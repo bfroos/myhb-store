@@ -107,7 +107,7 @@ export function purchaseFaqs(input: {
   out.push({
     topic: "consult",
     question: "Ist die Beratung kostenlos?",
-    answer: "Ja. Die Beratung durch unsere Kundenberater ist kostenlos und unverbindlich. Das ärztliche Aufklärungsgespräch vor der Behandlung ist im Behandlungspreis enthalten.",
+    answer: "Ja. Die Beratung ist kostenlos und unverbindlich. Das ärztliche Aufklärungsgespräch vor der Behandlung ist im Behandlungspreis enthalten.",
   });
   out.push({
     topic: "walkin",

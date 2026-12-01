@@ -30,7 +30,7 @@
         <ol class="ha-teaser__steps">
           <li><strong>Selfie machen</strong> in unserer App</li>
           <li><strong>Hautbild sehen</strong> in rund 30 Sekunden</li>
-          <li><strong>Besprechen</strong> in einer kostenlosen Beratung mit unseren Kundenberatern</li>
+          <li><strong>Besprechen</strong> in einer kostenlosen Beratung bei uns</li>
         </ol>
         <UiAtomBaseButton
           class="ha-teaser__cta"

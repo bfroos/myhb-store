@@ -128,7 +128,7 @@ const REGELN: Record<MerkmalKey, Omit<Empfehlung, "merkmal">> = {
   },
   feuchtigkeit: {
     titel: "Feuchtigkeit auffüllen",
-    text: "Deine Haut hält aktuell wenig Feuchtigkeit. Was dazu passt, besprichst du kostenlos mit unseren Kundenberatern; medizinische Fragen klärt der Arzt vor der Behandlung.",
+    text: "Deine Haut hält aktuell wenig Feuchtigkeit. Was dazu passt, besprichst du in einer kostenlosen Beratung bei uns.",
     behandlung: { name: "PROFHILO®", slug: "profhilo" },
   },
   poren: {
@@ -143,7 +143,7 @@ const REGELN: Record<MerkmalKey, Omit<Empfehlung, "merkmal">> = {
   },
   pigment: {
     titel: "Pigmentunterschiede besprechen",
-    text: "Dein Hautton ist ungleichmäßig. Dafür haben wir keine eigene Behandlung — aber in der kostenlosen Beratung mit unseren Kundenberatern erfährst du ehrlich, was sinnvoll ist.",
+    text: "Dein Hautton ist ungleichmäßig. Dafür haben wir keine eigene Behandlung — aber in der kostenlosen Beratung erfährst du ehrlich, was sinnvoll ist.",
     behandlung: null,
   },
   roetung: {

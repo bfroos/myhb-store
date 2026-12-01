@@ -207,7 +207,27 @@
                 <UiMoleculeReviewAuthenticityNote class="hero__auth-note" />
               </div>
             </header>
-            <!-- Medienlogos (Bild/WDR/The Sun/RTL) entfernt: Abmahnung Wettbewerbszentrale F 10 0023/26, keine belegbare Fundstelle (§ 5a UWG). -->
+            <!-- „Bekannt aus“ nur mit belegbarer Fundstelle (Abmahnung Wettbewerbszentrale F 10 0023/26, § 5a UWG). The Sun ohne Fundstelle, daher nicht aufgeführt. -->
+            <div v-if="showCompanyLogos && !isAdsMode" class="hero__press">
+              <p class="hero__press-label">Bekannt aus</p>
+              <ul class="hero__logos" role="list">
+                <li class="hero__logo">
+                  <a href="https://www.bild.de/bild-plus/unterhaltung/leute/leute/verena-kerths-marc-terenzi-mit-dickem-auge-dschungel-star-redet-klartext-82908292.bild.html" target="_blank" rel="noopener nofollow" aria-label="BILD, Bericht vom 15.02.2023">
+                    <ImageBildLogo style="height: 30px" />
+                  </a>
+                </li>
+                <li class="hero__logo">
+                  <a href="https://www.rtl.de/cms/verena-kerth-schockiert-was-ist-hier-mit-marc-terenzi-passiert-5030486.html" target="_blank" rel="noopener nofollow" aria-label="RTL, Bericht vom 16.02.2023">
+                    <ImageRtlLogo style="height: 16px" />
+                  </a>
+                </li>
+                <li class="hero__logo">
+                  <a href="https://www1.wdr.de/nachrichten/ruhrgebiet/botox-kostenlos-praxis-duisburg-100.html" target="_blank" rel="noopener nofollow" aria-label="WDR, Bericht vom 27.03.2026">
+                    <ImageWdrLogo style="height: 18px" />
+                  </a>
+                </li>
+              </ul>
+            </div>
           </div>
         </div>
       </div>
@@ -955,6 +975,35 @@ const discountLabel = computed(() => {
 .hero__logo {
   display: flex;
   align-items: center;
+}
+
+.hero__logo a {
+  display: flex;
+  align-items: center;
+  color: inherit;
+}
+
+.hero__press {
+  margin-left: var(--space-card-pad);
+  margin-right: var(--space-card-pad);
+  padding-top: var(--space-card-pad);
+  border-top: 1px solid var(--color-border-mute);
+}
+
+.hero__press .hero__logos {
+  margin-left: 0;
+  margin-right: 0;
+  padding-top: 0;
+  border-top: 0;
+}
+
+.hero__press-label {
+  margin: 0 0 var(--space-200);
+  text-align: center;
+  font-size: 0.8125rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--color-text-light);
 }
 
 .hero__logo :deep(svg) {
