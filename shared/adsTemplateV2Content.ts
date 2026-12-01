@@ -1554,7 +1554,7 @@ export function adsV2Objections(
       key: "info",
       question: "Ich möchte mich erst mal nur informieren.",
       answer:
-        "Gern. Die Beratung ist kostenlos und unverbindlich: Deine Ärztin oder dein Arzt beantwortet deine Fragen, du entscheidest danach in Ruhe.",
+        "Gern. Die Beratung durch unsere Kundenberater ist kostenlos und unverbindlich. Medizinische Fragen klärt dein Arzt vor der Behandlung, du entscheidest danach in Ruhe.",
       action: "booking",
     },
   ];

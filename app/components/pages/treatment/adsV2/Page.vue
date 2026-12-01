@@ -234,7 +234,7 @@
           <p class="v2-firstvisit__offer"><strong>{{ priceCards[0]!.offer }}</strong></p>
           <p class="v2-firstvisit__sub">{{ priceCards[0]!.label }}<template v-if="!isB"> · {{ discountPct }}&nbsp;% Neukunden-Vorteil</template></p>
           <ul class="v2-firstvisit__list" role="list">
-            <li><IconCheck size="18" aria-hidden="true" /> Kostenloses ärztliches Beratungsgespräch</li>
+            <li><IconCheck size="18" aria-hidden="true" /> Ärztliches Aufklärungsgespräch vor der Behandlung</li>
             <li><IconCheck size="18" aria-hidden="true" /> Individueller Behandlungsplan</li>
             <li><IconCheck size="18" aria-hidden="true" /> Behandlung durch Ärzte</li>
           </ul>
@@ -1152,7 +1152,7 @@ const processSteps = computed(() => {
       key: "vor",
       image: pic(0),
       title: "Vor der Behandlung",
-      text: "Kostenloses Beratungsgespräch mit deiner Ärztin oder deinem Arzt: Ihr besprecht Wunsch, Ausgangslage und Ablauf – danach entscheidest du in Ruhe.",
+      text: "Aufklärungsgespräch mit deiner Ärztin oder deinem Arzt: Ihr besprecht Wunsch, Ausgangslage und Ablauf – danach entscheidest du in Ruhe.",
       list: none,
     },
     { key: "waehrend", image: pic(1), title: "Während der Behandlung", text: during || timeline.value[0]!.text, list: none },
@@ -1175,7 +1175,7 @@ const doctorFeature = computed(() => {
     name: f?.name ?? "",
     text: [
       "Bei uns behandeln ausschließlich approbierte Ärztinnen und Ärzte.",
-      "Vor jeder Behandlung steht ein kostenloses Beratungsgespräch: Deine Ärztin oder dein Arzt schaut sich deine Ausgangslage an und erstellt mit dir einen individuellen Behandlungsplan.",
+      "Vor jeder Behandlung steht ein Aufklärungsgespräch: Deine Ärztin oder dein Arzt schaut sich deine Ausgangslage an und erstellt mit dir einen individuellen Behandlungsplan.",
     ],
   };
 });
