@@ -63,7 +63,7 @@ export function keywordCostFaq(pathKey: string, priceText: string | null, where:
   return {
     topic: "keyword",
     question: q(where),
-    answer: `Bei MY HEALTH & BEAUTY kostet die Behandlung ${priceText}. Der Preis gilt an allen unseren Standorten; das ärztliche Beratungsgespräch vorher ist kostenlos.`,
+    answer: `Bei MY HEALTH & BEAUTY kostet die Behandlung ${priceText}. Der Preis gilt an allen unseren Standorten und enthält das ärztliche Aufklärungsgespräch vor der Behandlung.`,
   };
 }
 
@@ -103,11 +103,11 @@ export function purchaseFaqs(input: {
       answer: `Bei MY HEALTH & BEAUTY kostet sie ${p}. Der Preis gilt an allen unseren Standorten; das ärztliche Beratungsgespräch und die Nachkontrolle sind inklusive.`,
     });
   }
-  out.push({ topic: "included", question: "Was ist im Preis enthalten?", answer: `Das ärztliche Beratungsgespräch, die Behandlung und: ${adsV2Guarantee(key).faq}` });
+  out.push({ topic: "included", question: "Was ist im Preis enthalten?", answer: `Das ärztliche Aufklärungsgespräch, die Behandlung und: ${adsV2Guarantee(key).faq}` });
   out.push({
     topic: "consult",
     question: "Ist die Beratung kostenlos?",
-    answer: "Ja. Das ärztliche Beratungsgespräch ist kostenlos und unverbindlich – auch wenn du dich danach gegen eine Behandlung entscheidest.",
+    answer: "Ja. Die Beratung durch unsere Kundenberater ist kostenlos und unverbindlich. Das ärztliche Aufklärungsgespräch vor der Behandlung ist im Behandlungspreis enthalten.",
   });
   out.push({
     topic: "walkin",

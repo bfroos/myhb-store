@@ -207,20 +207,7 @@
                 <UiMoleculeReviewAuthenticityNote class="hero__auth-note" />
               </div>
             </header>
-            <ul v-if="showCompanyLogos && !isAdsMode" class="hero__logos" role="list">
-              <li class="hero__logo">
-                <ImageBildLogo style="height: 30px" />
-              </li>
-              <li class="hero__logo">
-                <ImageWdrLogo style="height: 18px" />
-              </li>
-              <li class="hero__logo">
-                <ImageTheSunLogo style="height: 20px" />
-              </li>
-              <li class="hero__logo">
-                <ImageRtlLogo style="height: 16px" />
-              </li>
-            </ul>
+            <!-- Medienlogos (Bild/WDR/The Sun/RTL) entfernt: Abmahnung Wettbewerbszentrale F 10 0023/26, keine belegbare Fundstelle (§ 5a UWG). -->
           </div>
         </div>
       </div>

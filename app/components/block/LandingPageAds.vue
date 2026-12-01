@@ -173,7 +173,7 @@ const processSteps = ref<ProcessStep[]>([
   {
     number: 1,
     title: 'Beratung',
-    description: 'Kostenlose Konsultation mit unserem Facharzt. Wir besprechen Ihre Wünsche und gestalten den Plan.',
+    description: 'Kostenlose Beratung durch unsere Kundenberater. Vor der Behandlung klärt der Arzt alles Medizinische mit Ihnen.',
     icon: '👨‍⚕️',
   },
   {
