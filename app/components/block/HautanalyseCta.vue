@@ -8,7 +8,7 @@
         <h2 class="hautanalyse-cta__title">{{ titel }}</h2>
         <p class="hautanalyse-cta__body">
           Mach die kostenlose Hautanalyse per Selfie in unserer App. Danach
-          besprichst du alles in einer kostenlosen Beratung mit unseren Kundenberatern.
+          besprichst du alles in einer kostenlosen Beratung bei uns.
         </p>
         <p class="hautanalyse-cta__hint">
           Dafür brauchst du ein kostenloses Konto. Die Analyse ersetzt keine
