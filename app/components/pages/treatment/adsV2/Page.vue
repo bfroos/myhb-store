@@ -1152,7 +1152,7 @@ const processSteps = computed(() => {
       key: "vor",
       image: pic(0),
       title: "Vor der Behandlung",
-      text: "Aufklärungsgespräch mit deiner Ärztin oder deinem Arzt: Ihr besprecht Wunsch, Ausgangslage und Ablauf – danach entscheidest du in Ruhe.",
+      text: "Aufklärungsgespräch mit deinem Arzt: Ihr besprecht Wunsch, Ausgangslage und Ablauf – danach entscheidest du in Ruhe.",
       list: none,
     },
     { key: "waehrend", image: pic(1), title: "Während der Behandlung", text: during || timeline.value[0]!.text, list: none },
@@ -1175,7 +1175,7 @@ const doctorFeature = computed(() => {
     name: f?.name ?? "",
     text: [
       "Bei uns behandeln ausschließlich approbierte Ärztinnen und Ärzte.",
-      "Vor jeder Behandlung steht ein Aufklärungsgespräch: Deine Ärztin oder dein Arzt schaut sich deine Ausgangslage an und erstellt mit dir einen individuellen Behandlungsplan.",
+      "Vor jeder Behandlung steht ein Aufklärungsgespräch: Dein Arzt schaut sich deine Ausgangslage an und erstellt mit dir einen individuellen Behandlungsplan.",
     ],
   };
 });
