@@ -17,7 +17,8 @@ const extras = Object.values(SEO_CITY_EXTRAS);
 test("Ergaenzung wird je Behandlung und Standort gefunden", () => {
   assert.equal(seoCityExtra("/botox/", "koeln", "koeln-arcaden")?.key, "botox@koeln/koeln-arcaden");
   assert.equal(seoCityExtra("botox", "duesseldorf", "duesseldorf-arcaden")?.key, "botox@duesseldorf/duesseldorf-arcaden");
-  assert.equal(seoCityExtra("botox", "duisburg", "forum"), null);
+  assert.equal(seoCityExtra("botox", "duisburg", "forum")?.key, "botox@duisburg/forum");
+  assert.equal(seoCityExtra("botox", "koeln", "mediapark-klinik"), null);
   assert.equal(seoCityExtra("hyaluron", "koeln", "koeln-arcaden")?.key, "hyaluron@koeln/koeln-arcaden");
   assert.equal(seoCityExtra("botox/zornesfalte", "koeln", "koeln-arcaden"), null);
 });
@@ -64,5 +65,15 @@ test("Ergaenzungen derselben Behandlung sind keine Klone voneinander", () => {
       const sim = wordSequenceSimilarity(neutralizedWords(extraOwnText(a), names), neutralizedWords(extraOwnText(b), names));
       assert.ok(sim < MAX_SIMILARITY_CITY, `${a.key} vs ${b.key}: Aehnlichkeit ${sim.toFixed(2)}`);
     }
+  }
+});
+
+test("jede Botox-Stadt hat eine Ergaenzung mit Standortfakten", () => {
+  const cities = ["koeln/koeln-arcaden", "duesseldorf/duesseldorf-arcaden", "leipzig/hoefe-am-bruehl", "recklinghausen/palais-vest", "duisburg/forum", "moenchengladbach/minto", "aachen/aquis-plaza", "kaiserslautern/k-in-lautern", "berlin/gesundbrunnencenter"];
+  for (const c of cities) {
+    const [city, loc] = c.split("/");
+    assert.ok(seoCityExtra("botox", city, loc), `botox@${c} fehlt`);
+    const f = cityFactsBase(city!, loc!);
+    assert.ok(f && f.parking.length && f.factsSource, `${c}: Fakten fehlen`);
   }
 });

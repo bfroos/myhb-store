@@ -26,9 +26,9 @@
       </ul>
       <h3 class="seo-h3">Barrierefreiheit</h3>
       <p>{{ facts.accessibility }}</p>
-      <h3 class="seo-h3">Aus diesen Stadtteilen und Orten kommen Kundinnen zu uns</h3>
+      <h3 class="seo-h3">So kommst du zu uns</h3>
       <p>{{ facts.serviceAreaText }}</p>
-      <ul class="seo-places" role="list">
+      <ul v-if="facts.serviceArea?.length" class="seo-places" role="list">
         <li v-for="p in facts.serviceArea" :key="p">{{ p }}</li>
       </ul>
       <p class="seo-muted">{{ facts.factsSource }}</p>
