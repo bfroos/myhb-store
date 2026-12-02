@@ -15,7 +15,7 @@
  * keine Aerztenamen im Text, kein Neukundenrabatt, Preise nur ueber Links
  * (die Preise stehen in Strapi). Jeder Satz soll nur hier stimmen.
  */
-import { SEO_CITY_LIPPEN, paragraphText, type SeoFaq, type SeoParagraph } from "./seoPilotLippen.ts";
+import { SEO_CITY_LIPPEN, paragraphText, type SeoCityContent, type SeoFaq, type SeoParagraph } from "./seoPilotLippen.ts";
 
 export type SeoCityExtra = {
   /** "pathKey@stadt/standort" */
@@ -201,6 +201,399 @@ export const SEO_CITY_EXTRAS: Record<string, SeoCityExtra> = {
       },
     ],
   },
+  "botox@leipzig/hoefe-am-bruehl": {
+    key: "botox@leipzig/hoefe-am-bruehl",
+    pathKey: "botox",
+    citySlug: "leipzig",
+    locationSlug: "hoefe-am-bruehl",
+    hubPath: BOTOX_HUB,
+    headline: "Botox in Leipzig: in den Höfen am Brühl, nah am Hauptbahnhof",
+    intro: [
+      [
+        "Unsere Lounge liegt in den Höfen am Brühl auf Ebene −1, gleich neben LIDL. Wer aus der Innenstadt kommt, ist zu Fuß schnell da, vom Hauptbahnhof sind es nur wenige Minuten. Mit dem Auto fährst du ins Parkhaus des Centers, montags bis samstags haben wir von 10 bis 20 Uhr geöffnet.",
+      ],
+      [
+        "Beim ersten Termin klärst du mit der Ärztin oder dem Arzt, welche Zonen bei dir sinnvoll sind: Stirn, Zornesfalte, Krähenfüße oder eine Kombination. Die Injektion selbst dauert dann meist nur 10 bis 20 Minuten. Das Ergebnis lässt sich nach etwa 10 bis 14 Tagen beurteilen, dann gibt es auf Wunsch eine Kontrolle.",
+      ],
+      [
+        "Die Preise pro Zone stehen unter ",
+        { text: "Botox Kosten: Preise pro Zone", href: BOTOX_KOSTEN },
+        ". Wie das Muskelrelaxans wirkt und welche Nebenwirkungen möglich sind, erklären wir auf der Seite ",
+        { text: "Botox-Behandlung beim Arzt", href: BOTOX_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus und Anreise zu den Höfen am Brühl",
+    faqHeadline: "Botox in Leipzig: Fragen zu Lage und Anfahrt",
+    faqs: [
+      {
+        question: "Wo genau finde ich euch in den Höfen am Brühl?",
+        answer: ["Auf Ebene −1, gleich neben LIDL. Die Aufzüge im Center fahren alle Ebenen an."],
+      },
+      {
+        question: "Was kostet das Parken an den Höfen am Brühl?",
+        answer: [
+          "Laut Center kostet im Parkhaus jede angefangene Stunde 2,50 €, höchstens 18,00 € am Tag. Montags zwischen 10 und 14 Uhr gibt es an der Information eine Stunde kostenlos.",
+        ],
+      },
+      {
+        question: "Wann habt ihr in Leipzig geöffnet?",
+        answer: ["Montags bis samstags von 10 bis 20 Uhr, sonntags ist geschlossen. Ohne Termin geht es nach Verfügbarkeit."],
+      },
+    ],
+  },
+  "botox@recklinghausen/palais-vest": {
+    key: "botox@recklinghausen/palais-vest",
+    pathKey: "botox",
+    citySlug: "recklinghausen",
+    locationSlug: "palais-vest",
+    hubPath: BOTOX_HUB,
+    headline: "Botox in Recklinghausen: im Palais Vest am Hauptbahnhof",
+    intro: [
+      [
+        "Du findest uns im Palais Vest im 1. Obergeschoss neben C&A. Vom Hauptbahnhof Recklinghausen sind es rund fünf Minuten zu Fuß, mit dem Auto fährst du über den Kaiserwall ins Parkhaus des Centers. Geöffnet haben wir montags bis donnerstags von 13 bis 18 Uhr, freitags von 13 bis 19 Uhr und samstags von 11 bis 19 Uhr.",
+      ],
+      [
+        "Wer zum ersten Mal kommt, spricht zuerst mit der Ärztin oder dem Arzt über die Wunschzone und mögliche Gegenanzeigen. Erst dann wird behandelt, was meist nicht länger als 20 Minuten dauert. Nach etwa zwei Wochen zeigt sich das Ergebnis, und bei Bedarf wird bei der Kontrolle nachgebessert.",
+      ],
+      [
+        "Was eine Zone kostet, steht unter ",
+        { text: "Botox Kosten: Preise pro Zone", href: BOTOX_KOSTEN },
+        ". Alles zu Wirkung, Ablauf und Risiken findest du auf unserer Seite ",
+        { text: "Botox-Behandlung beim Arzt", href: BOTOX_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parken am Palais Vest und Anreise mit Bahn und Bus",
+    faqHeadline: "Botox im Palais Vest: Fragen zu Lage und Parken",
+    faqs: [
+      {
+        question: "Auf welcher Ebene im Palais Vest seid ihr?",
+        answer: ["Im 1. Obergeschoss, direkt neben C&A."],
+      },
+      {
+        question: "Wie parke ich am Palais Vest?",
+        answer: [
+          "Die Einfahrt ins Parkhaus liegt am Kaiserwall (Navi: Hermann-Bresser-Straße 10). Laut Center kostet jede Stunde 1,50 €, höchstens 12,00 € am Tag. Ein Ticket brauchst du nicht, das Kennzeichen wird erkannt.",
+        ],
+      },
+      {
+        question: "Komme ich mit dem Bus bis vor die Tür?",
+        answer: [
+          "Ja. Direkt am Center halten unter anderem die Linien SB20, SB23, SB24, 214, 220 und 223. Der Hauptbahnhof ist etwa fünf Gehminuten entfernt.",
+        ],
+      },
+    ],
+  },
+  "botox@duisburg/forum": {
+    key: "botox@duisburg/forum",
+    pathKey: "botox",
+    citySlug: "duisburg",
+    locationSlug: "forum",
+    hubPath: BOTOX_HUB,
+    headline: "Botox in Duisburg: im Forum, direkt an der Stadtbahn",
+    intro: [
+      [
+        "Unsere Lounge im Forum Duisburg liegt im 1. Untergeschoss zwischen McPaper und Cosmo. Praktisch: Die Stadtbahn-Haltestelle König-Heinrich-Platz hat einen eigenen Eingang genau auf dieser Ebene, die Linien U79, 901 und 903 bringen dich ohne Umweg bis zu uns. Vom Hauptbahnhof läufst du etwa fünf Minuten.",
+      ],
+      [
+        "Montags bis donnerstags sind wir von 13 bis 18 Uhr da, freitags bis 19 Uhr und samstags von 11 bis 19 Uhr. Für eine Faltenbehandlung mit Muskelrelaxans reicht oft eine knappe halbe Stunde inklusive Gespräch, die Injektion selbst ist meist nach 10 bis 20 Minuten vorbei.",
+      ],
+      [
+        "Eine Übersicht der Preise je Zone findest du unter ",
+        { text: "Botox Kosten: Preise pro Zone", href: BOTOX_KOSTEN },
+        ". Wirkung, Gegenanzeigen und Nachsorge erklären wir ausführlich auf der Seite ",
+        { text: "Botox-Behandlung beim Arzt", href: BOTOX_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Forum und Anreise mit der Stadtbahn",
+    faqHeadline: "Botox im Forum Duisburg: Fragen zur Anfahrt",
+    faqs: [
+      {
+        question: "Welche Bahn hält direkt am Forum Duisburg?",
+        answer: [
+          "Die Stadtbahn-Linien U79, 901 und 903 an der Haltestelle König-Heinrich-Platz. Von dort gibt es einen eigenen Eingang ins 1. Untergeschoss, wo unsere Lounge liegt.",
+        ],
+      },
+      {
+        question: "Wo parke ich am Forum?",
+        answer: [
+          "Im Parkhaus des Forums, Einfahrt über die Lenzmannstraße. Laut Center kostet jede Stunde 2,50 €, höchstens 18,00 € am Tag. Die Einfahrt ist höchstens 2,10 m hoch.",
+        ],
+      },
+      {
+        question: "Ist das Forum barrierefrei?",
+        answer: [
+          "Laut Center sind fast alle Eingänge barrierefrei, in der Tiefgarage liegen Behindertenparkplätze direkt an den Eingängen.",
+        ],
+      },
+    ],
+  },
+  "botox@moenchengladbach/minto": {
+    key: "botox@moenchengladbach/minto",
+    pathKey: "botox",
+    citySlug: "moenchengladbach",
+    locationSlug: "minto",
+    hubPath: BOTOX_HUB,
+    headline: "Botox in Mönchengladbach: im Minto, ein paar Schritte vom Hauptbahnhof",
+    intro: [
+      [
+        "Im Minto findest du uns auf Ebene 1, gegenüber von Müller. Der Hauptbahnhof Mönchengladbach ist nur wenige Gehminuten entfernt, und mit dem Auto parkst du im Parkhaus des Centers ganz ohne Ticket, weil das Kennzeichen erkannt wird. Wir haben montags bis samstags von 10 bis 20 Uhr geöffnet.",
+      ],
+      [
+        "Vor jeder Behandlung steht ein Gespräch mit der Ärztin oder dem Arzt: Welche Falte stört dich, und wie viel Mimik soll bleiben? Danach geht es schnell, die Behandlung selbst dauert meist 10 bis 20 Minuten. Viele kommen deshalb direkt nach dem Einkauf oder in der Mittagspause.",
+      ],
+      [
+        "Was eine Zone kostet, steht unter ",
+        { text: "Botox Kosten: Preise pro Zone", href: BOTOX_KOSTEN },
+        ". Wie Botox wirkt und für wen es nicht geeignet ist, liest du auf der Seite ",
+        { text: "Botox-Behandlung beim Arzt", href: BOTOX_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parken im Minto und Anreise mit der Bahn",
+    faqHeadline: "Botox im Minto: Fragen zu Lage und Parken",
+    faqs: [
+      {
+        question: "Wo im Minto ist eure Lounge?",
+        answer: ["Auf Ebene 1, gegenüber von Müller. Mehrere Aufzüge fahren jede Ebene an."],
+      },
+      {
+        question: "Was kostet das Parken im Minto?",
+        answer: [
+          "Laut Center kostet jede Stunde je nach Auslastung 1,90 € oder 2,40 €, höchstens 10,00 € am Tag. Wer innerhalb von 30 Minuten nach der Einfahrt am Automaten bucht, parkt 6 Stunden für 8,00 €.",
+        ],
+      },
+      {
+        question: "Gibt es Ladesäulen für E-Autos?",
+        answer: ["Ja, laut Center gibt es vier Ladesäulen auf Parkebene P5 bei Eingang 5."],
+      },
+    ],
+  },
+  "botox@aachen/aquis-plaza": {
+    key: "botox@aachen/aquis-plaza",
+    pathKey: "botox",
+    citySlug: "aachen",
+    locationSlug: "aquis-plaza",
+    hubPath: BOTOX_HUB,
+    headline: "Botox in Aachen: im Aquis Plaza am Kaiserplatz",
+    intro: [
+      [
+        "Unsere Lounge im Aquis Plaza liegt im Untergeschoss, gegenüber von dm. Direkt vor dem Center hält am Kaiserplatz ein großer Teil der Aachener Buslinien, mit dem Auto fährst du ins Parkhaus des Centers. Geöffnet haben wir montags bis donnerstags von 13 bis 18 Uhr, freitags bis 19 Uhr und samstags von 11 bis 19 Uhr.",
+      ],
+      [
+        "Ob Stirn, Zornesfalte oder Krähenfüße: Welche Zone bei dir passt, besprichst du vorab mit der Ärztin oder dem Arzt. Die Behandlung ist danach meist in 10 bis 20 Minuten erledigt. Die Wirkung baut sich über einige Tage auf, nach etwa 14 Tagen siehst du das Ergebnis.",
+      ],
+      [
+        "Die Preise pro Zone stehen unter ",
+        { text: "Botox Kosten: Preise pro Zone", href: BOTOX_KOSTEN },
+        ". Mehr zu Wirkung und möglichen Nebenwirkungen auf der Seite ",
+        { text: "Botox-Behandlung beim Arzt", href: BOTOX_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Aquis Plaza und Anreise mit dem Bus",
+    faqHeadline: "Botox im Aquis Plaza: Fragen zu Lage und Parken",
+    faqs: [
+      {
+        question: "Wo finde ich euch im Aquis Plaza?",
+        answer: ["Im Untergeschoss, gegenüber von dm. Vier Personenaufzüge verbinden alle Ebenen."],
+      },
+      {
+        question: "Wie teuer ist das Parkhaus am Aquis Plaza?",
+        answer: [
+          "Laut Center kostet jede Stunde 2,00 €, höchstens 15,00 € am Tag. Die Durchfahrtshöhe ist auf 1,90 m begrenzt, auf Parkdeck 2 gibt es Ladepunkte für E-Autos.",
+        ],
+      },
+      {
+        question: "Welcher Bus hält am Aquis Plaza?",
+        answer: [
+          "An der Haltestelle Kaiserplatz direkt vor dem Center halten unter anderem die Linien 2, 3A, 3B, 4, 5, 12, 22, 25 und 35.",
+        ],
+      },
+    ],
+  },
+  "botox@kaiserslautern/k-in-lautern": {
+    key: "botox@kaiserslautern/k-in-lautern",
+    pathKey: "botox",
+    citySlug: "kaiserslautern",
+    locationSlug: "k-in-lautern",
+    hubPath: BOTOX_HUB,
+    headline: "Botox in Kaiserslautern: im K in Lautern in der Stadtmitte",
+    intro: [
+      [
+        "Das K in Lautern liegt mitten in der Stadt am Fackelrondell, unsere Lounge findest du im Untergeschoss gegenüber von dm. Mit dem Auto fährst du über die Humboldtstraße ins Parkhaus, bezahlt wird dort ticketlos. Wir sind montags bis samstags von 10 bis 20 Uhr für dich da.",
+      ],
+      [
+        "Eine Faltenbehandlung mit Muskelrelaxans beginnt bei uns immer mit einem ärztlichen Gespräch. Erst wenn klar ist, welche Zone sinnvoll ist und nichts dagegen spricht, wird behandelt. Das dauert meist 10 bis 20 Minuten, das Ergebnis lässt sich nach rund zwei Wochen beurteilen.",
+      ],
+      [
+        "Was eine Zone kostet, findest du unter ",
+        { text: "Botox Kosten: Preise pro Zone", href: BOTOX_KOSTEN },
+        ". Wirkung, Gegenanzeigen und Nachsorge erklären wir auf der Seite ",
+        { text: "Botox-Behandlung beim Arzt", href: BOTOX_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus K in Lautern und Barrierefreiheit",
+    faqHeadline: "Botox im K in Lautern: Fragen zu Lage und Parken",
+    faqs: [
+      {
+        question: "Wo ist eure Lounge im K in Lautern?",
+        answer: ["Im Untergeschoss, gegenüber von dm."],
+      },
+      {
+        question: "Was kostet das Parken im K in Lautern?",
+        answer: [
+          "Laut Center kostet die erste Stunde 1,30 €, die zweite 1,50 € und jede weitere 2,00 €. Die Einfahrt liegt an der Humboldtstraße, das Parkhaus ist montags bis samstags von 7 bis 22 Uhr geöffnet.",
+        ],
+      },
+      {
+        question: "Ist das Center barrierefrei?",
+        answer: [
+          "Laut Center liegen auf allen Parkebenen Behindertenparkplätze nahe den Aufzügen, von dort geht es barrierefrei ins Center. Rollstühle gibt es am Info Desk.",
+        ],
+      },
+    ],
+  },
+  "botox@berlin/gesundbrunnencenter": {
+    key: "botox@berlin/gesundbrunnencenter",
+    pathKey: "botox",
+    citySlug: "berlin",
+    locationSlug: "gesundbrunnencenter",
+    hubPath: BOTOX_HUB,
+    headline: "Botox in Berlin: im Gesundbrunnen-Center direkt am Bahnhof",
+    intro: [
+      [
+        "Unsere Berliner Lounge liegt im Gesundbrunnen-Center im Obergeschoss, gegenüber von H&M. Das Center steht direkt am Bahnhof Gesundbrunnen: S-Bahn, U8 und Regionalzüge halten vor der Tür, die Ringbahn S41 und S42 eingeschlossen. Geöffnet haben wir montags bis samstags von 10 bis 20 Uhr.",
+      ],
+      [
+        "Viele Berliner kommen auf dem Weg nach Hause vorbei. Vor der ersten Behandlung klärst du mit der Ärztin oder dem Arzt, welche Zonen sinnvoll sind und ob etwas dagegen spricht. Die Injektion dauert dann meist 10 bis 20 Minuten, nach etwa zwei Wochen lässt sich das Ergebnis beurteilen.",
+      ],
+      [
+        "Die Preise pro Zone stehen unter ",
+        { text: "Botox Kosten: Preise pro Zone", href: BOTOX_KOSTEN },
+        ". Wie Botox wirkt und welche Risiken es gibt, erklären wir auf der Seite ",
+        { text: "Botox-Behandlung beim Arzt", href: BOTOX_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Gesundbrunnen-Center und Anreise mit S- und U-Bahn",
+    faqHeadline: "Botox im Gesundbrunnen-Center: Fragen zu Lage und Anfahrt",
+    faqs: [
+      {
+        question: "Welche Bahnen halten am Gesundbrunnen-Center?",
+        answer: [
+          "Am Bahnhof Gesundbrunnen direkt am Center halten die S-Bahnen S1, S2, S25, S26, S41 und S42, die U8 und Regionalzüge. Der Bus 247 hält vor dem Center.",
+        ],
+      },
+      {
+        question: "Wo parke ich am Gesundbrunnen-Center?",
+        answer: [
+          "Im Parkhaus des Centers, Einfahrt über die Bellermannstraße. Laut Center kosten die ersten drei Stunden je 1,50 €, jede weitere 2,00 €, höchstens 15,00 € am Tag. Das Kennzeichen wird erkannt, ein Ticket brauchst du nicht.",
+        ],
+      },
+      {
+        question: "Auf welcher Ebene finde ich euch?",
+        answer: ["Im Obergeschoss, gegenüber von H&M."],
+      },
+    ],
+  },
+};
+
+/** Standortfakten fuer Staedte ohne Lippen-Pilot (02.12.2026, Quelle je Eintrag). */
+export type SeoCityFacts = {
+  parking: string[];
+  accessibility: string;
+  serviceAreaText: string;
+  serviceArea: string[];
+  factsSource: string;
+};
+
+export const SEO_CITY_FACTS: Record<string, SeoCityFacts> = {
+  "leipzig/hoefe-am-bruehl": {
+    parking: [
+      "Parkhaus Höfe am Brühl mit 820 Plätzen, Einfahrtshöhe 2,10 m",
+      "Jede angefangene Stunde 2,50 €, höchstens 18,00 € am Tag",
+      "Montags von 10 bis 14 Uhr eine Stunde kostenlos (an der Information einlösen)",
+      "29 Behindertenparkplätze, E-Ladestation im Parkhaus",
+    ],
+    accessibility: "Über die Aufzüge kommst du laut Center barrierefrei in alle Bereiche.",
+    serviceAreaText: "Die Höfe am Brühl liegen mitten in der Leipziger Innenstadt, der Hauptbahnhof ist wenige Gehminuten entfernt.",
+    serviceArea: [],
+    factsSource: "Parken laut Höfe am Brühl, Stand Dezember 2026. Angaben ohne Gewähr.",
+  },
+  "recklinghausen/palais-vest": {
+    parking: [
+      "Parkhaus Palais Vest mit über 950 Plätzen, Einfahrt über den Kaiserwall (Navi: Hermann-Bresser-Straße 10)",
+      "Jede Stunde 1,50 €, höchstens 12,00 € am Tag",
+      "Ohne Ticket: Das Kennzeichen wird erkannt, bezahlt wird bis 24 Stunden nach der Ausfahrt",
+      "Schwerbehinderte parken während der Öffnungszeiten kostenlos (Ausweis an der Rezeption zeigen)",
+    ],
+    accessibility: "Behindertenparkplätze liegen im 2. und 3. Obergeschoss des Parkhauses.",
+    serviceAreaText: "Das Palais Vest liegt in der Innenstadt, der Hauptbahnhof ist rund fünf Minuten zu Fuß entfernt. Am Center halten unter anderem diese Buslinien:",
+    serviceArea: ["SB20", "SB23", "SB24", "214", "220", "223", "224", "230"],
+    factsSource: "Parken und Buslinien laut Palais Vest, Stand Dezember 2026. Angaben ohne Gewähr.",
+  },
+  "duisburg/forum": {
+    parking: [
+      "Parkhaus Forum mit rund 600 Plätzen, Einfahrt Lenzmannstraße, Einfahrtshöhe 2,10 m",
+      "Jede Stunde 2,50 €, höchstens 18,00 € am Tag",
+      "Behindertenparkplätze direkt an den Eingängen in der Tiefgarage",
+    ],
+    accessibility: "Laut Center sind fast alle Eingänge barrierefrei, es gibt ein Behinderten-WC und einen Rollstuhlverleih.",
+    serviceAreaText: "Mit der Stadtbahn kommst du ohne Umsteigen bis ins Untergeschoss des Forums:",
+    serviceArea: ["Linie U79", "Linie 901", "Linie 903", "Duisburg Hbf (5 Gehminuten)"],
+    factsSource: "Parken und Linien laut Forum Duisburg, Stand Dezember 2026. Angaben ohne Gewähr.",
+  },
+  "moenchengladbach/minto": {
+    parking: [
+      "Parkhaus Minto mit rund 500 Plätzen auf P5 und P6, Einfahrt Am Minto 3, Einfahrtshöhe 2,00 m",
+      "Jede Stunde 1,90 € (bei hoher Auslastung 2,40 €), höchstens 10,00 € am Tag",
+      "Ticketlos mit Kennzeichenerkennung",
+      "Vier Ladesäulen für E-Autos auf P5 bei Eingang 5",
+    ],
+    accessibility: "Laut Center kommst du über die Aufzüge barrierefrei auf jede Ebene.",
+    serviceAreaText: "Das Minto liegt in der Innenstadt, der Hauptbahnhof Mönchengladbach ist wenige Gehminuten entfernt.",
+    serviceArea: [],
+    factsSource: "Parken laut Minto, Stand Dezember 2026. Angaben ohne Gewähr.",
+  },
+  "aachen/aquis-plaza": {
+    parking: [
+      "Parkhaus Aquis Plaza mit rund 600 Plätzen, Durchfahrtshöhe höchstens 1,90 m",
+      "Jede Stunde 2,00 €, höchstens 15,00 € am Tag",
+      "Ladepunkte für E-Autos auf Parkdeck 2",
+      "Barrierefreie Parkplätze nahe den Aufzügen",
+    ],
+    accessibility: "Laut Center verbinden vier Personenaufzüge alle Shopping- und Parkebenen.",
+    serviceAreaText: "Direkt vor dem Center, an der Haltestelle Kaiserplatz, halten unter anderem diese Buslinien:",
+    serviceArea: ["2", "3A", "3B", "4", "5", "12", "22", "25", "35"],
+    factsSource: "Parken und Buslinien laut Aquis Plaza, Stand Dezember 2026. Angaben ohne Gewähr.",
+  },
+  "kaiserslautern/k-in-lautern": {
+    parking: [
+      "Parkhaus K in Lautern mit 490 Plätzen, Einfahrt Humboldtstraße, Höhe höchstens 2,00 m",
+      "1. Stunde 1,30 €, 2. Stunde 1,50 €, ab der 3. Stunde 2,00 € je Stunde",
+      "Geöffnet montags bis samstags von 7 bis 22 Uhr, ticketlos mit APCOA FLOW",
+    ],
+    accessibility: "Auf allen Parkebenen liegen Behindertenparkplätze nahe den Aufzügen, barrierefreie WCs gibt es im 2. OG.",
+    serviceAreaText: "Das K in Lautern liegt in der Stadtmitte von Kaiserslautern am Fackelrondell.",
+    serviceArea: [],
+    factsSource: "Parken laut K in Lautern, Stand Dezember 2026. Angaben ohne Gewähr.",
+  },
+  "berlin/gesundbrunnencenter": {
+    parking: [
+      "Parkhaus Gesundbrunnen-Center mit 1.000 Plätzen, Einfahrt Bellermannstraße, Höhe höchstens 2 m",
+      "1. bis 3. Stunde je 1,50 €, jede weitere 2,00 €, höchstens 15,00 € am Tag",
+      "Ticketlos mit Kennzeichenerkennung, E-Ladestationen im Parkhaus",
+      "Geöffnet montags bis samstags von 8 bis 22 Uhr",
+    ],
+    accessibility: "Laut Center gibt es barrierefreie WCs und Behindertenparkplätze nahe den Eingängen.",
+    serviceAreaText: "Am Bahnhof Gesundbrunnen direkt am Center halten:",
+    serviceArea: ["S1", "S2", "S25", "S26", "S41", "S42", "U8", "Regionalzüge RE3 und RE5"],
+    factsSource: "Parken und Linien laut Gesundbrunnen-Center, Stand Dezember 2026. Angaben ohne Gewähr.",
+  },
 };
 
 function normKey(pathKey: string | null | undefined): string {
@@ -221,8 +614,20 @@ export function seoCityExtra(
  * gelten: Parken, Barrierefreiheit, Einzugsgebiet, Quelle. Die Seite legt
  * Strapi-localFacts darueber (applyLocalFacts).
  */
-export function cityFactsBase(citySlug: string, locationSlug: string) {
-  return SEO_CITY_LIPPEN[`${citySlug}/${locationSlug}`] ?? null;
+export function cityFactsBase(citySlug: string, locationSlug: string): SeoCityContent | null {
+  const key = `${citySlug}/${locationSlug}`;
+  const lippen = SEO_CITY_LIPPEN[key];
+  if (lippen) return lippen;
+  const f = SEO_CITY_FACTS[key];
+  if (!f) return null;
+  // Nur die Felder, die LocalExtra zeigt; der Rest bleibt leer (kein Lippen-Pilot fuer diese Stadt).
+  return {
+    key, citySlug, locationSlug, city: "", district: "", center: "", metaTitle: "", metaDescription: "",
+    h1: "", subline: "", intro: [], costLocal: "", whereHeadline: "", whereSteps: [], transit: [], car: [],
+    parking: f.parking, accessibility: f.accessibility, factsSource: f.factsSource,
+    serviceAreaText: f.serviceAreaText, serviceArea: f.serviceArea, languages: "", processLocal: "",
+    profileHeadline: "", profile: [], faqs: [],
+  };
 }
 
 /** Fragen als Strapi-Rich-Text fuer das gemeinsame FAQPage-Schema. */
