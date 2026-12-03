@@ -30,7 +30,7 @@ export const SEO_TITLES: Record<string, SeoTitle> = {
   "botox/zornesfalte": { title: "Zornesfalte Botox: Zornesfalte glätten", withPrice: true, h1: "Zornesfalte mit Botox glätten", keyword: "zornesfalte botox 1.650" },
   "botox/stirnfalte": { title: "Botox Stirn: Stirnfalten glätten", withPrice: true, h1: "Stirnfalten mit Botox glätten", keyword: "botox stirn 1.650" },
   "botox/kraehenfuesse": { title: "Krähenfüße Botox: Augenfältchen glätten", withPrice: true, h1: "Krähenfüße mit Botox glätten", keyword: "krähenfüße botox 1.150" },
-  "botox/masseter": { title: "Masseter Botox beim Arzt", withPrice: true, h1: "Masseter Botox Behandlung", keyword: "masseter botox 8.900" },
+  "botox/masseter": { title: "Masseter Botox: Kosten und Wirkung beim Arzt", withPrice: true, h1: "Masseter Botox Behandlung", keyword: "masseter botox 8.850, masseter botox kosten 750 (03.12.2026)" },
   "botox/lipflip": { title: "Lip Flip mit Botox", withPrice: true, h1: "Lip Flip mit Botox", keyword: "lip flip 7.050" },
   "botox/baby-botox": { title: "Baby Botox: sanfte Faltenbehandlung", withPrice: true, keyword: "baby botox 1.950" },
   "botox/barbie-botox": { title: "Barbie Botox: Trapezmuskel entspannen", withPrice: true },

@@ -21,6 +21,10 @@ test("Ergaenzung wird je Behandlung und Standort gefunden", () => {
   assert.equal(seoCityExtra("botox", "koeln", "mediapark-klinik"), null);
   assert.equal(seoCityExtra("hyaluron", "koeln", "koeln-arcaden")?.key, "hyaluron@koeln/koeln-arcaden");
   assert.equal(seoCityExtra("botox/zornesfalte", "koeln", "koeln-arcaden"), null);
+  assert.equal(seoCityExtra("hyaluron/lippen-aufspritzen", "berlin", "gesundbrunnencenter")?.key, "hyaluron/lippen-aufspritzen@berlin/gesundbrunnencenter");
+  assert.equal(seoCityExtra("botox/masseter", "berlin", "gesundbrunnencenter")?.key, "botox/masseter@berlin/gesundbrunnencenter");
+  // Koeln/Duesseldorf Masseter haben eigene Texte (seo-local-texts.json), die eine Ergaenzung verdraengen wuerde
+  assert.equal(seoCityExtra("botox/masseter", "koeln", "koeln-arcaden"), null);
 });
 
 test("jede Ergaenzung hat das Mindestpaket: Text, Hub-Link, lokale Fragen, Fakten", () => {

@@ -38,6 +38,10 @@ const BOTOX_KOSTEN = "/p/botox-kosten";
 const HYALURON_HUB = "/behandlungen/hyaluron";
 const HYALURON_KOSTEN = "/p/hyaluron-spritzen-kosten";
 const KOELN = "/standorte/koeln/koeln-arcaden/hyaluron";
+const MASSETER_HUB = "/behandlungen/botox/masseter";
+const BRUXISMUS_HUB = "/behandlungen/botox/zaehneknirschen-bruxismus";
+const LIPPEN_HUB = "/behandlungen/hyaluron/lippen-aufspritzen";
+const BERLIN = "/standorte/berlin/gesundbrunnencenter";
 
 export const SEO_CITY_EXTRAS: Record<string, SeoCityExtra> = {
   "botox@koeln/koeln-arcaden": {
@@ -497,6 +501,100 @@ export const SEO_CITY_EXTRAS: Record<string, SeoCityExtra> = {
       {
         question: "Auf welcher Ebene finde ich euch?",
         answer: ["Im Obergeschoss, gegenüber von H&M."],
+      },
+    ],
+  },
+  // 03.12.2026 (Benjamin: umsatzstaerkste Behandlungen in den grossen Staedten
+  // nach vorne). Berlin hatte fuer beide Seiten weder Pilot noch eigenen Text
+  // und stand nicht in den Top 100 (SISTRIX 30.11.: "lippen aufspritzen berlin"
+  // 900/Monat, "masseter botox berlin" 450/Monat).
+  "hyaluron/lippen-aufspritzen@berlin/gesundbrunnencenter": {
+    key: "hyaluron/lippen-aufspritzen@berlin/gesundbrunnencenter",
+    pathKey: "hyaluron/lippen-aufspritzen",
+    citySlug: "berlin",
+    locationSlug: "gesundbrunnencenter",
+    hubPath: LIPPEN_HUB,
+    headline: "Lippen aufspritzen in Berlin: Gesundbrunnen, S- und U-Bahn vor der Tür",
+    intro: [
+      [
+        "In Berlin behandeln wir im Gesundbrunnen-Center an der Badstraße, im Obergeschoss gegenüber von H&M. Der Bahnhof Gesundbrunnen liegt direkt am Center: Ringbahn, weitere S-Bahnen, die U8 und Regionalzüge halten dort. Aus Wedding, Mitte, Pankow oder Prenzlauer Berg bist du meist in wenigen Minuten da, aus Reinickendorf oder Spandau ohne großen Umweg.",
+      ],
+      [
+        "Vor dem ersten Einstich schaut sich die Ärztin oder der Arzt deine Lippenform, die Proportionen zu Kinn und Nase und deine Mimik an. Oft wird mit wenig Hyaluron begonnen, weil die Lippen in den ersten Tagen noch etwas geschwollen sind und das Ergebnis erst nach etwa 10 bis 14 Tagen richtig zu beurteilen ist. Dann ist Zeit für die Kontrolle und, wenn du möchtest, für eine kleine Ergänzung. Für Gespräch, Betäubung und Behandlung plane etwa 30 bis 45 Minuten ein.",
+      ],
+      [
+        "Was eine Lippenbehandlung kostet und wie viel Hyaluron üblich ist, steht auf der Seite ",
+        { text: "Lippen aufspritzen: Ablauf, Kosten und Risiken", href: LIPPEN_HUB },
+        ". Wenn du eher die Kontur der Oberlippe betonen möchtest, ohne Volumen, kann auch ein ",
+        { text: "Lip Flip in Berlin", href: `${BERLIN}/botox/lipflip` },
+        " passen. Das klärt ihr im Gespräch.",
+      ],
+    ],
+    factsHeadline: "Parkhaus Gesundbrunnen-Center und Anreise mit S- und U-Bahn",
+    faqHeadline: "Lippen aufspritzen im Gesundbrunnen-Center: Fragen vor dem Termin",
+    faqs: [
+      {
+        question: "Wie lange sind die Lippen nach dem Aufspritzen geschwollen?",
+        answer: [
+          "Meist zwei bis drei Tage, manchmal etwas länger. Kleine blaue Flecken sind möglich. Plane einen wichtigen Termin in Berlin, ein Fotoshooting oder eine Feier deshalb lieber mit zwei Wochen Abstand, dann ist auch die Kontrolle schon vorbei.",
+        ],
+      },
+      {
+        question: "Kann ich mit der Bahn direkt zu euch kommen?",
+        answer: [
+          "Ja. Am Bahnhof Gesundbrunnen direkt am Center halten die S-Bahnen S1, S2, S25, S26, S41 und S42, die U8 und Regionalzüge. Im Center fährst du ins Obergeschoss, wir sind gegenüber von H&M.",
+        ],
+      },
+      {
+        question: "Wann habt ihr in Berlin geöffnet?",
+        answer: [
+          "Montags bis samstags von 10 bis 20 Uhr. Für die Lippenbehandlung buchst du am besten vorher einen Termin, damit genug Zeit für das ärztliche Gespräch bleibt.",
+        ],
+      },
+    ],
+  },
+  "botox/masseter@berlin/gesundbrunnencenter": {
+    key: "botox/masseter@berlin/gesundbrunnencenter",
+    pathKey: "botox/masseter",
+    citySlug: "berlin",
+    locationSlug: "gesundbrunnencenter",
+    hubPath: MASSETER_HUB,
+    headline: "Masseter Botox in Berlin: wenn der Kiefer verspannt ist oder das Gesicht breit wirkt",
+    intro: [
+      [
+        "Zu uns ins Gesundbrunnen-Center kommen zwei Gruppen mit derselben Behandlung: Die einen pressen nachts die Zähne aufeinander und wachen mit müdem Kiefer auf, die anderen stört ein kantiger, breiter Unterkiefer. In beiden Fällen ist der Kaumuskel, der Masseter, kräftig ausgebildet. Ein Muskelrelaxans kann ihn entspannen. Das Muskelvolumen nimmt dann über einige Wochen ab, das Gesicht kann schmaler wirken und das Pressen nachlassen.",
+      ],
+      [
+        "Die Injektion selbst dauert meist 15 bis 20 Minuten, vorher tastet die Ärztin oder der Arzt den Muskel ab und bittet dich, kräftig zuzubeißen. Kauen und Sprechen gehen danach normal, sehr harte Lebensmittel können sich anfangs etwas anders anfühlen. Das Ergebnis hält meist drei bis sechs Monate. Wer wegen Zähneknirschen kommt, sollte die Behandlung mit seiner Zahnärztin oder seinem Zahnarzt abstimmen, etwa wenn schon eine Aufbissschiene genutzt wird.",
+      ],
+      [
+        "Wie die Behandlung wirkt und was sie kostet, erklären wir auf der Seite ",
+        { text: "Masseter Botox: Wirkung, Ablauf und Kosten", href: MASSETER_HUB },
+        ". Geht es dir vor allem um nächtliches Knirschen, lies auch ",
+        { text: "Botox gegen Zähneknirschen (Bruxismus)", href: BRUXISMUS_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Gesundbrunnen-Center und Anreise mit S- und U-Bahn",
+    faqHeadline: "Masseter Botox im Gesundbrunnen-Center: Fragen vor dem Termin",
+    faqs: [
+      {
+        question: "Wann sehe ich nach Masseter Botox ein schmaleres Gesicht?",
+        answer: [
+          "Die Entspannung des Muskels setzt nach einigen Tagen ein. Dass das Gesicht schmaler wirkt, siehst du meist erst nach einigen Wochen, weil der Muskel langsam an Volumen verliert. Nach etwa zwei Wochen kommst du zur Kontrolle.",
+        ],
+      },
+      {
+        question: "Kann ich nach der Behandlung normal essen?",
+        answer: [
+          "Ja. Die Beißkraft kann anfangs leicht reduziert sein, normales Kauen, Sprechen und Essen gehen aber weiter. Sehr zähe oder harte Speisen fühlen sich in den ersten Wochen manchmal anders an.",
+        ],
+      },
+      {
+        question: "Wo parke ich in Berlin-Gesundbrunnen?",
+        answer: [
+          "Im Parkhaus des Gesundbrunnen-Centers, Einfahrt über die Bellermannstraße. Laut Center kosten die ersten drei Stunden je 1,50 €, jede weitere 2,00 €, höchstens 15,00 € am Tag. Ein Ticket brauchst du nicht, das Kennzeichen wird erkannt.",
+        ],
       },
     ],
   },
