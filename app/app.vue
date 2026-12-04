@@ -29,8 +29,10 @@ const organizationSchema = computed(() => ({
     width: 512,
     height: 512,
   },
+  // Instagram-Handle wie im Footer (AppFooter.vue). Achtung: instagram.com/
+  // myhealthandbeauty (ohne Endung) ist ein fremdes, leeres Konto.
   sameAs: [
-    "https://www.instagram.com/myhealthandbeauty/",
+    "https://www.instagram.com/myhealthandbeauty.app/",
     "https://www.facebook.com/myhealthbeautylounge",
   ],
   contactPoint: {
