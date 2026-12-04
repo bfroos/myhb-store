@@ -207,7 +207,7 @@
                 <UiMoleculeReviewAuthenticityNote class="hero__auth-note" />
               </div>
             </header>
-            <!-- „Bekannt aus“ nur mit belegbarer Fundstelle (Abmahnung Wettbewerbszentrale F 10 0023/26, § 5a UWG). The Sun ohne Fundstelle, daher nicht aufgeführt. -->
+            <!-- „Bekannt aus“ nur mit belegbarer Fundstelle (Abmahnung Wettbewerbszentrale F 10 0023/26, § 5a UWG). Jede Fundstelle stand so auf der alten Shopify-Seite und ist noch abrufbar. -->
             <div v-if="showCompanyLogos && !isAdsMode" class="hero__press">
               <p class="hero__press-label">Bekannt aus</p>
               <ul class="hero__logos" role="list">
@@ -230,6 +230,18 @@
                 <li class="hero__logo">
                   <a href="https://www.the-sun.com/lifestyle/7099784/controversial-surgery-dark-eye-bags-face-blew-up/" target="_blank" rel="noopener nofollow" aria-label="The Sun, Bericht vom 10.01.2023">
                     <ImageTheSunLogo style="height: 20px" />
+                  </a>
+                </li>
+                <!-- Promiflash, 10.01.2023: Cathy Lugner, Carboxy-Behandlung (Link von der alten Shopify-Seite) -->
+                <li class="hero__logo">
+                  <a href="https://www.promiflash.de/news/2023/01/10/cathy-lugner-laesst-sich-fuer-weniger-falten-mit-gas-behandeln.html" target="_blank" rel="noopener nofollow" aria-label="Promiflash, Bericht vom 10.01.2023">
+                    <ImagePromiflashLogo style="height: 18px" />
+                  </a>
+                </li>
+                <!-- heute.at, 10.01.2023: Cathy Lugner, Carboxy-Behandlung bei Dr. Reith in Berlin (Link von der alten Shopify-Seite) -->
+                <li class="hero__logo">
+                  <a href="https://www.heute.at/s/schock-fotos-cathy-lugner-33-kaum-mehr-zu-erkennen-100248351" target="_blank" rel="noopener nofollow" aria-label="heute.at, Bericht vom 10.01.2023">
+                    <ImageHeuteLogo style="height: 20px" />
                   </a>
                 </li>
               </ul>
