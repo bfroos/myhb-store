@@ -226,6 +226,12 @@
                     <ImageWdrLogo style="height: 18px" />
                   </a>
                 </li>
+                <!-- The U.S. Sun, 10.01.2023: Carboxy-Behandlung von Cathy Lugner bei Dr. Reith in Berlin (Link stand so auf der alten Shopify-Seite) -->
+                <li class="hero__logo">
+                  <a href="https://www.the-sun.com/lifestyle/7099784/controversial-surgery-dark-eye-bags-face-blew-up/" target="_blank" rel="noopener nofollow" aria-label="The Sun, Bericht vom 10.01.2023">
+                    <ImageTheSunLogo style="height: 20px" />
+                  </a>
+                </li>
               </ul>
             </div>
           </div>
