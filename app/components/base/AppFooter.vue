@@ -174,6 +174,19 @@
                   </svg>
                   <span>{{ $t("navigation.footer.preferredSource") }}</span>
                 </a>
+                <!-- Trustpilot-Profil (beansprucht, Domain .com): der Link hilft Google,
+                     dieses Profil statt des alten myhealthandbeauty.app zu zeigen. -->
+                <a
+                  class="appFooter__preferredSource"
+                  href="https://de.trustpilot.com/review/myhealthandbeauty.com"
+                  target="_blank"
+                  rel="noopener"
+                >
+                  <svg viewBox="0 0 24 24" width="32" height="32" aria-hidden="true">
+                    <path fill="#00B67A" d="M12 1.5l3.09 7.26 7.91.68-6 5.2 1.8 7.73L12 18.27l-6.8 4.1 1.8-7.73-6-5.2 7.91-.68z" />
+                  </svg>
+                  <span>{{ $t("navigation.footer.trustpilot") }}</span>
+                </a>
               </nav>
             </div>
             <!-- E24 #395: je Stadt die gefragtesten Behandlungen (shared/cityLinks.ts) -->
@@ -449,8 +462,10 @@ function priceCategoryLink(category: { slug: string }) {
 
 .appFooter__preferredSourceNav {
   display: flex;
-  align-items: center;
+  flex-wrap: wrap;
+  align-items: stretch;
   justify-content: center;
+  gap: var(--space-400);
 }
 
 .appFooter a.appFooter__preferredSource {
