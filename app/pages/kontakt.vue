@@ -58,8 +58,8 @@
  */
 import { IconBrandWhatsapp, IconMail } from "@tabler/icons-vue";
 
-const SUPPORT_EMAIL = "support@myhb.app";
-const INFO_EMAIL = "info@myhb.app";
+const SUPPORT_EMAIL = "support@myhealthandbeauty.com";
+const INFO_EMAIL = "info@myhealthandbeauty.com";
 const WHATSAPP_URL = "https://wa.me/491628425037";
 
 const { trackEvent } = useGoogleAnalytics();
@@ -73,7 +73,7 @@ useHead({
     {
       name: "description",
       content:
-        "Fragen zu Termin, Behandlung oder Rechnung? Schreib uns per WhatsApp oder an support@myhb.app.",
+        "Fragen zu Termin, Behandlung oder Rechnung? Schreib uns per WhatsApp oder an support@myhealthandbeauty.com.",
     },
   ],
 });
