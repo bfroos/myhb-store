@@ -233,13 +233,13 @@
                   </a>
                 </li>
                 <!-- Promiflash, 10.01.2023: Cathy Lugner, Carboxy-Behandlung (Link von der alten Shopify-Seite) -->
-                <li class="hero__logo">
+                <li class="hero__logo hero__logo--wide-only">
                   <a href="https://www.promiflash.de/news/2023/01/10/cathy-lugner-laesst-sich-fuer-weniger-falten-mit-gas-behandeln.html" target="_blank" rel="noopener nofollow" aria-label="Promiflash, Bericht vom 10.01.2023">
                     <ImagePromiflashLogo style="height: 18px" />
                   </a>
                 </li>
                 <!-- heute.at, 10.01.2023: Cathy Lugner, Carboxy-Behandlung bei Dr. Reith in Berlin (Link von der alten Shopify-Seite) -->
-                <li class="hero__logo">
+                <li class="hero__logo hero__logo--wide-only">
                   <a href="https://www.heute.at/s/schock-fotos-cathy-lugner-33-kaum-mehr-zu-erkennen-100248351" target="_blank" rel="noopener nofollow" aria-label="heute.at, Bericht vom 10.01.2023">
                     <ImageHeuteLogo style="height: 20px" />
                   </a>
@@ -1013,6 +1013,23 @@ const discountLabel = computed(() => {
   margin-right: 0;
   padding-top: 0;
   border-top: 0;
+  /* Feste Raster statt freiem Umbruch: 3 + 3, am Handy 2 + 2 (keine einzelne Restzeile) */
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: center;
+  justify-items: center;
+}
+
+@media (max-width: 479px) {
+  .hero__press .hero__logos {
+    grid-template-columns: repeat(2, auto);
+    column-gap: var(--space-700);
+  }
+
+  /* Am Handy nur vier Logos, sonst wirkt die Leiste überladen */
+  .hero__press .hero__logo--wide-only {
+    display: none;
+  }
 }
 
 .hero__press-label {
