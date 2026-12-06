@@ -136,7 +136,7 @@
                     </NuxtLinkLocale>
                   </li>
                   <li v-if="locale === 'de'">
-                    <NuxtLink to="/partnerpraxis">Partnerpraxis für Ärzte</NuxtLink>
+                    <NuxtLink :to="isAdsMode ? 'https://www.myhealthandbeauty.com/partnerpraxis' : '/partnerpraxis'">Partnerpraxis für Ärzte</NuxtLink>
                   </li>
                 </ul>
               </nav>

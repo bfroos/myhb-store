@@ -9,7 +9,7 @@
           Marke, Website, Software und Einkauf kommen fertig von uns.
         </p>
       </div>
-      <NuxtLink to="/partnerpraxis" class="partnerTeaser__knopf" @click="klick">Partnerprogramm ansehen</NuxtLink>
+      <NuxtLink :to="ziel" class="partnerTeaser__knopf" @click="klick">Partnerprogramm ansehen</NuxtLink>
     </aside>
   </UiLayoutSectionBlock>
 </template>
@@ -21,6 +21,9 @@
 const { locale } = useI18n();
 const { trackEvent } = useGoogleAnalytics();
 const route = useRoute();
+// go. (Ads-Modus) zeigt das Partnerprogramm nicht (#440): direkt auf www.
+const { isAdsMode } = useSiteModeFlags();
+const ziel = computed(() => (isAdsMode.value ? "https://www.myhealthandbeauty.com/partnerpraxis" : "/partnerpraxis"));
 function klick() {
   trackEvent("partner_cta_click", { event_category: "engagement", position: `karriere:${route.path}` });
 }

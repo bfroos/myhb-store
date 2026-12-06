@@ -3,6 +3,7 @@ import assert from "node:assert/strict";
 import {
   AACHEN_LIPS_TARGET,
   adsRedirectTarget,
+  adsWwwRedirectTarget,
   legacyPageRedirect,
   needsAdsRedirect,
 } from "./adsRedirects.ts";
@@ -112,4 +113,16 @@ test("Nicht betroffen", () => {
     assert.equal(needsAdsRedirect(p), false, p);
     assert.equal(adsRedirectTarget(p, { adsPathKeys }), null, p);
   }
+});
+
+test("go.: Partnerpraxis-Seiten auf www (Botox-Kurse im Text, #440)", () => {
+  assert.equal(adsWwwRedirectTarget("/partnerpraxis"), "https://www.myhealthandbeauty.com/partnerpraxis");
+  assert.equal(adsWwwRedirectTarget("/partnerpraxis/"), "https://www.myhealthandbeauty.com/partnerpraxis");
+  assert.equal(
+    adsWwwRedirectTarget("/partnerpraxis/aesthetische-medizin-ausbildung", "?utm_source=x"),
+    "https://www.myhealthandbeauty.com/partnerpraxis/aesthetische-medizin-ausbildung?utm_source=x",
+  );
+  assert.equal(adsWwwRedirectTarget("/partner"), null);
+  assert.equal(adsWwwRedirectTarget("/partnerpraxisx"), null);
+  assert.equal(adsWwwRedirectTarget("/behandlungen"), null);
 });
