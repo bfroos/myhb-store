@@ -7,9 +7,9 @@ export default defineAppConfig({
      */
     aggregateRating: {
       ratingValue: 4.9,
-      reviewCount: 1787,
+      reviewCount: 1788,
       source: "Google Business Profile (aggregated)",
-      lastUpdated: "2026-12-05",
+      lastUpdated: "2026-12-06",
     },
 
     /**
