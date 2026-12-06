@@ -3,6 +3,7 @@
 // jede Adresse mit "botox"/"btx" im Pfad.
 import {
   adsRedirectTarget,
+  adsWwwRedirectTarget,
   legacyPageRedirect,
   locationTreatmentParts,
   needsAdsRedirect,
@@ -19,6 +20,9 @@ export async function resolvePatternRedirect(
   const config = useRuntimeConfig(event);
   const isAds = config.public.siteMode === 'ads';
   let target: string | null = null;
+  // go.: Partnerprogramm fuer Aerzte gehoert auf www (#440: Botox-Kurse im Text).
+  const www = isAds ? adsWwwRedirectTarget(pathname, search) : null;
+  if (www) return { target: www, code: 301 };
   if (!isAds) {
     target = legacyPageRedirect(pathname);
   } else if (needsAdsRedirect(pathname)) {

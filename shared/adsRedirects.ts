@@ -11,6 +11,11 @@
  *    RESTRICTED_DRUG_TERMS: die URL zaehlt wie sichtbarer Text). Ziel ist die
  *    passende Muskelrelaxans-Seite, wenn es sie gibt, sonst die Uebersicht.
  *
+ * 4. go.* (Ads-Modus): Partnerprogramm fuer Aerzte (/partnerpraxis/**) auf
+ *    www. Die Seiten richten sich an Aerzte und sprechen offen ueber Botox-
+ *    und Filler-Kurse; auf der Anzeigendomain sind sie fehl am Platz
+ *    (bfroos/myhb-store#440, #185, Entscheidung 06.12.2026).
+ *
  * www behaelt Blog und Botox-Seiten (dort laufen /p/botox-meta-rabatt und
  * /p/lippen-meta-rabatt als Meta-Anzeigenziel).
  */
@@ -35,6 +40,19 @@ const ADS_FIXED: Record<string, string> = {
   "/p/botox-meta-rabatt": ADS_MR_OVERVIEW,
   "/lp/botox-zornesfalte-koeln": "/standorte/koeln/koeln-arcaden/muskelrelaxans/zornesfalte",
 };
+
+const WWW_SITE = "https://www.myhealthandbeauty.com";
+const PARTNER = /^\/partnerpraxis(?:\/|$)/i;
+
+/**
+ * go.: Adressen, die ganz auf www gehoeren (Partnerprogramm fuer Aerzte).
+ * Liefert die absolute www-Adresse inkl. Query oder `null`.
+ */
+export function adsWwwRedirectTarget(pathname: string, search = ""): string | null {
+  const path = normalizeRedirectPath(pathname);
+  if (!PARTNER.test(path)) return null;
+  return `${WWW_SITE}${path}${search || ""}`;
+}
 
 export function normalizeRedirectPath(input: string): string {
   let path = input || "/";
