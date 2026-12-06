@@ -3341,8 +3341,8 @@
   },
   {
     "from": "/products/lebensmittelunvertraglichkeitstest",
-    "to": "/produkte/lebensmittelunvertraglichkeitstest",
-    "code": 410
+    "to": "/behandlungen/infusionen",
+    "code": 301
   },
   {
     "from": "/products/weight-balance-test",
