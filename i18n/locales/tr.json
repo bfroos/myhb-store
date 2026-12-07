@@ -94,6 +94,7 @@
   },
 
   "cta": {
+    "openingNotify": "Açılıştan haberdar ol",
     "newsletterSignUp": "Bültene abone ol",
     "bookAppointment": "Randevu al",
     "bookAppointmentNotAvailable": "Randevu alınamaz",
@@ -511,6 +512,7 @@
 
   "newsletter": {
     "marketingText": {
+      "openingHint": "Açıldığımızda ilk sen haberdar ol ve yeni müşteri olarak ilk tedavinde %{newsletterDiscountPercentage} indirim kazan.",
       "headline": "Deals and news. Now in the newsletter!",
       "headlineDiscount": "Yeni müşteriler için: {newsletterDiscountPercentage}% özel indirim kazan!",
       "exlusiveOffers": "Özel Teklifler",

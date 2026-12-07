@@ -20,6 +20,14 @@
           })
         }}
       </h2>
+      <p v-if="eroeffnung" class="newsletterSignUpDialog__intro" data-testid="eroeffnung-hinweis">
+        {{
+          $t("newsletter.marketingText.openingHint", {
+            newsletterDiscountPercentage:
+              globals?.ecommerce?.newsletterDiscountPercentage,
+          })
+        }}
+      </p>
       <ul class="newsletterSignUpDialog__benefits">
         <li>
           <IconRosetteDiscount size="28" stroke="1.25" />
@@ -321,8 +329,14 @@ type BookingData = {
 const booking = computed<BookingData | undefined>(
   () => dialogRef?.value?.data as BookingData | undefined,
 );
+// #1411: Eröffnungs-Knopf eines noch nicht eröffneten Standorts. Dort gibt
+// es keine Buchung danach, nur die Anmeldung mit Rabatt und Eröffnungsnachricht.
+const eroeffnung = computed(
+  () => (dialogRef?.value?.data as { eroeffnung?: boolean } | undefined)?.eroeffnung === true,
+);
 const hasBooking = computed(
   () =>
+    !eroeffnung.value &&
     !!booking.value &&
     !!(
       booking.value.appBookingUrl ||

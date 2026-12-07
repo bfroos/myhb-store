@@ -14,6 +14,7 @@
   </UiAtomBaseButton>
 </template>
 <script setup lang="ts">
+import { istEroeffnungsKnopf } from "#shared/eroeffnungKnopf";
 import { defineAsyncComponent } from "vue";
 import { useDialog } from "primevue/usedialog";
 import type { SharedButtonDto } from "~/lib/strapi/dto/components";
@@ -67,7 +68,9 @@ const button = computed<SharedButtonDto | null>(() => {
   if (
     props.button?.method === "action" &&
     props.button.action === SharedButtonAction.NEWSLETTER_SIGN_UP &&
-    !rabattBerechtigt.value
+    !rabattBerechtigt.value &&
+    // #1411: Am noch nicht eröffneten Standort gibt es nichts zu buchen.
+    !istEroeffnungsKnopf(props.button)
   ) {
     return {
       ...props.button,
@@ -336,7 +339,9 @@ const openNewsletterSignUpDialog = () => {
         draggable: false,
         // Mit Buchungsziel ist der Dialog der Rabatt-Schritt vor der
         // Buchung, nicht die Newsletter-Anmeldung (07.10.2026).
-        header: hasBookingTarget()
+        header: istEroeffnungsKnopf(button.value)
+          ? t("cta.openingNotify")
+          : hasBookingTarget()
           ? t("dialogs.newsletterSignUp.headerDiscount", {
               newsletterDiscountPercentage:
                 globals.value?.ecommerce?.newsletterDiscountPercentage ?? 20,

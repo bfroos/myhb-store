@@ -92,6 +92,7 @@
     }
   },
   "cta": {
+    "openingNotify": "Être informé de l'ouverture",
     "newsletterSignUp": "S'abonner à la newsletter",
     "bookAppointment": "Prendre rendez-vous",
     "bookAppointmentNotAvailable": "Non réservable",
@@ -522,6 +523,7 @@
   },
   "newsletter": {
     "marketingText": {
+      "openingHint": "Soyez le premier informé de notre ouverture et profitez de {newsletterDiscountPercentage} % de réduction sur votre premier soin en tant que nouveau client.",
       "headline": "Offres et actualités. Maintenant dans la newsletter!",
       "headlineDiscount": "Pour tous les nouveaux clients: Obtenez maintenant {newsletterDiscountPercentage}% de réduction!",
       "exlusiveOffers": "Offres exclusives",

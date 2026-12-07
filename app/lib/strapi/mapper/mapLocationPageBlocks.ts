@@ -9,6 +9,7 @@ import {
 } from "../dto/enums";
 import type { SharedButtonDto } from "../dto/components";
 import { bookingUrlsOf } from "~/lib/strapi/bookingUrls";
+import { eroeffnungKnopfZeigen } from "#shared/eroeffnungKnopf";
 import type { LocationDto, TreatmentPageDto } from "../dto/collections";
 import { DEFAULT_TIMEZONE } from "../config";
 import { formatDate } from "~/utils/date";
@@ -33,6 +34,20 @@ export function mapLocationFixedBlocks(
    * `isBookingAllowed`.
    */
   const buchungGesperrt = location?.isBookingAllowed === false;
+  // #1411: Noch nicht eröffnet und Buchung aus -> Newsletter-Knopf
+  // „Eröffnung nicht verpassen“ statt keinem Knopf (Hero) bzw. statt
+  // „Newsletter abonnieren“ (Über-uns-Block).
+  const eroeffnungKnopf: SharedButtonDto | undefined = eroeffnungKnopfZeigen(
+    location?.isBookingAllowed,
+    locationOpenStatus,
+  )
+    ? {
+        label: t("cta.openingNotify"),
+        method: SharedButtonMethod.ACTION,
+        action: SharedButtonAction.NEWSLETTER_SIGN_UP,
+        data: { eroeffnung: true, stadt: location?.city?.name },
+      }
+    : undefined;
 
   const fixed = {
     hero: buildTreatmentHeroBlockModel(),
@@ -45,13 +60,13 @@ export function mapLocationFixedBlocks(
   };
 
   function buildTreatmentHeroBlockModel() {
-    const cta = location?.isBookingAllowed
+    const cta = eroeffnungKnopf ?? (location?.isBookingAllowed
       ? ({
           label: t("blocks.treatmentHero.ctaActionLabel"),
           method: SharedButtonMethod.ACTION,
           action: SharedButtonAction.APPOINTMENT_BOOKING,
         } as SharedButtonDto)
-      : undefined;
+      : undefined);
 
     const announcementText = {
       [LocationOpenStatus.OPEN]: undefined,
@@ -160,7 +175,7 @@ export function mapLocationFixedBlocks(
     // Sperre — auf den Seiten von Wuppertal und Magdeburg stand er direkt
     // neben "Coming Soon". Wer nicht buchen kann, soll wenigstens erfahren,
     // wann es losgeht.
-    const link = buchungGesperrt
+    const link = eroeffnungKnopf ?? (buchungGesperrt
       ? {
           label: t("cta.newsletterSignUp"),
           method: SharedButtonMethod.ACTION,
@@ -170,7 +185,7 @@ export function mapLocationFixedBlocks(
           label: t("cta.bookAppointment"),
           method: SharedButtonMethod.ACTION,
           action: SharedButtonAction.APPOINTMENT_BOOKING,
-        };
+        });
 
     const replacements = [
       {
