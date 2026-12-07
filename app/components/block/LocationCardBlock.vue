@@ -50,7 +50,7 @@
           <span class="loc__icon">
             <IconBrandWhatsapp :size="22" stroke="1.75" aria-hidden="true" />
           </span>
-          <a class="loc__pill" :href="whatsapp" target="_blank" rel="noopener">
+          <a class="loc__pill" :href="whatsappHref" target="_blank" rel="noopener">
             WhatsApp Chat
           </a>
         </div>
@@ -130,6 +130,17 @@ const mapReady = ref(false);
 const mapError = ref<string>("");
 
 const phoneClean = computed(() => (props.phone ?? "").replace(/[^\d+]/g, ""));
+
+// Im CMS steht im Feld "whatsapp" oft nur die Nummer (+49162…). Als href
+// waere das ein relativer Link (/p/+49162… → 404). Ist es keine URL,
+// bauen wir den wa.me-Link wie in LocationItem.vue und LocationContact.vue.
+const whatsappHref = computed(() => {
+  const value = (props.whatsapp ?? "").trim();
+  if (!value) return "";
+  if (/^(https?:|whatsapp:)/i.test(value)) return value;
+  const digits = value.replace(/[^\d]/g, "");
+  return digits ? `https://wa.me/${digits}` : "";
+});
 
 const addressText = computed(() =>
   props.address ? `${props.address.street}, ${props.address.zip} ${props.address.city}` : "",
