@@ -94,6 +94,7 @@
   },
 
   "cta": {
+    "openingNotify": "أخبرني عند الافتتاح",
     "newsletterSignUp": "اشترك في النشرة الإخبارية",
     "bookAppointment": "احجز موعدًا",
     "bookAppointmentNotAvailable": "احجز موعدًا غير متاح",
@@ -511,6 +512,7 @@
 
   "newsletter": {
     "marketingText": {
+      "openingHint": "كن أول من يعرف موعد افتتاحنا واحصل كعميل جديد على خصم {newsletterDiscountPercentage} % على علاجك الأول.",
       "headline": "عروض وأخبار. الآن في النشرة الإخبارية!",
       "headlineDiscount": "لجميع العملاء الجدد: احصل على خصم {newsletterDiscountPercentage}% حصري!",
       "exlusiveOffers": "عروض حصرية",

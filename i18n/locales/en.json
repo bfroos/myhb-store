@@ -96,6 +96,7 @@
   },
 
   "cta": {
+    "openingNotify": "Get notified at opening",
     "newsletterSignUp": "Subscribe to newsletter",
     "bookAppointment": "Book appointment",
     "bookAppointmentNotAvailable": "Booking not available",
@@ -544,6 +545,7 @@
 
   "newsletter": {
     "marketingText": {
+      "openingHint": "Be the first to know when we open, and get {newsletterDiscountPercentage} % off your first treatment as a new customer.",
       "headline": "Deals and news. Now in the newsletter!",
       "headlineDiscount": "For all new customers: Get {newsletterDiscountPercentage}% exclusive discount!",
       "exlusiveOffers": "Exclusive Offers",

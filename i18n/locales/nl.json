@@ -92,6 +92,7 @@
     }
   },
   "cta": {
+    "openingNotify": "Hoor het als eerste bij de opening",
     "newsletterSignUp": "Nieuwsbrief abonneren",
     "bookAppointment": "Afspraak maken",
     "bookAppointmentNotAvailable": "Niet boekbaar",
@@ -522,6 +523,7 @@
   },
   "newsletter": {
     "marketingText": {
+      "openingHint": "Hoor als eerste wanneer we opengaan en krijg als nieuwe klant {newsletterDiscountPercentage} % korting op je eerste behandeling.",
       "headline": "Deals en nieuws. Nu in de nieuwsbrief!",
       "headlineDiscount": "Voor alle nieuwe klanten: krijg nu {newsletterDiscountPercentage}% korting!",
       "exlusiveOffers": "Exclusieve aanbiedingen",

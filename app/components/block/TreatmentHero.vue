@@ -336,6 +336,7 @@
 </template>
 
 <script setup lang="ts">
+import { istEroeffnungsKnopf } from "#shared/eroeffnungKnopf";
 import {
   ReviewSource,
   ImageFormat,
@@ -470,6 +471,7 @@ const forceBothButtons = computed(
 // das als Wunsch belegt ist - Entscheidung liegt bei Benjamin.
 const bookingButtonVisible = computed(
   () =>
+    istEroeffnungsKnopf(props.cta) ||
     forceBothButtons.value ||
     (strapiMode.value && !!props.cta) ||
     props.showBookingButton ||
@@ -486,7 +488,11 @@ const rabattSeite = computed(
     !(ADS_NO_DISCOUNT && isAdsMode.value) &&
     (forceBothButtons.value || !!props.showGlobalDiscount),
 );
-const discountButtonVisible = computed(() => rabattSeite.value && rabattBerechtigt.value);
+// #1411: Der Eröffnungs-Knopf ist schon die Rabatt-Anmeldung, kein zweiter Knopf.
+const eroeffnungCta = computed(() => istEroeffnungsKnopf(props.cta));
+const discountButtonVisible = computed(
+  () => rabattSeite.value && rabattBerechtigt.value && !eroeffnungCta.value,
+);
 
 // go.: Neukundenpreis (20 % Newsletter-Rabatt eingerechnet). Texte sind
 // deutsch; andere Sprachen zeigen nichts.
