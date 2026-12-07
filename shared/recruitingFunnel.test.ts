@@ -2,6 +2,8 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import {
   FUNNEL_FRAGEN,
+  KUNDENBERATER_FRAGEN,
+  rolleAus,
   MEHRFACH_TRENNER,
   antwortGueltig,
   kurzbewerbungFuerApp,
@@ -87,4 +89,42 @@ test("Mehrfachauswahl bei den Zielen", () => {
   });
   assert.equal(body.wohnort, "Bonn");
   assert.equal(body.antworten.find((a) => a.frage === ziele.frage)?.antwort, zwei);
+});
+
+test("Kundenberater-Funnel: eigene Städte, Fragen und Stelle", () => {
+  assert.equal(stadtAusSlug("berlin", "kundenberater")?.name, "Berlin");
+  assert.equal(stadtAusSlug("berlin"), null);
+  assert.equal(rolleAus("kundenberater"), "kundenberater");
+  assert.equal(rolleAus("irgendwas"), "arzt");
+  const antworten = Object.fromEntries(
+    KUNDENBERATER_FRAGEN.map((f) => [f.id, f.optionen[1]!]),
+  );
+  const gut = {
+    vorname: "A", nachname: "B", email: "a@b.de", telefon: "0221 123456",
+    antworten, datenschutz: true,
+  };
+  assert.equal(pruefeKurzbewerbung(gut, "kundenberater"), null);
+  // Arzt-Pruefung verlangt Ziele und Approbation, die hier fehlen.
+  assert.match(pruefeKurzbewerbung(gut)!, /Fragen/);
+  const body = kurzbewerbungFuerApp({
+    ...gut,
+    stadt: stadtAusSlug("leipzig", "kundenberater")!,
+    tracking: { utm_campaign: "kb-leipzig" },
+    rolle: "kundenberater",
+  });
+  assert.equal(body.stelle, "Kundenberater (m/w/d)");
+  assert.equal(body.standort, "Leipzig");
+  assert.equal(body.ausbildungsstand, null);
+  assert.equal(body.nachricht, null);
+  assert.equal(body.herkunft.formular, "funnel-kundenberater-leipzig");
+  assert.equal(body.antworten.length, KUNDENBERATER_FRAGEN.length);
+});
+
+test("Arzt bleibt Standard", () => {
+  const body = kurzbewerbungFuerApp({
+    vorname: "A", nachname: "B", email: "a@b.de", telefon: "0221 1",
+    stadt: stadtAusSlug("koeln")!, antworten: alleAntworten, tracking: {},
+  });
+  assert.equal(body.stelle, "Arzt (m/w/d)");
+  assert.equal(body.herkunft.formular, "funnel-koeln");
 });

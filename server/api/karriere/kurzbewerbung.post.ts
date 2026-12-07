@@ -1,5 +1,6 @@
 /**
- * Kurzbewerbung aus dem Recruiting-Funnel (/karriere/bewerben/<stadt>).
+ * Kurzbewerbung aus dem Recruiting-Funnel (/karriere/bewerben/<stadt>,
+ * Kundenberater: /karriere/bewerben/kundenberater/<stadt>, Feld `rolle`).
  *
  * Ersatz fuer den Perspective-Funnel: JSON ohne Lebenslauf, direkt an
  * `bewerbung-eingang` der App (Bewerber-Board, Mail an das Recruiting).
@@ -9,6 +10,7 @@
 import {
   kurzbewerbungFuerApp,
   pruefeKurzbewerbung,
+  rolleAus,
   stadtAusSlug,
   trackingAusQuery,
 } from "#shared/recruitingFunnel";
@@ -23,7 +25,8 @@ export default defineEventHandler(async (event) => {
   // Honeypot wie im grossen Formular: ausgefuellt = Bot, still mit 200 beantworten.
   if (body.website) return { status: "ok" as const };
 
-  const stadt = stadtAusSlug(String(body.stadt ?? ""));
+  const rolle = rolleAus(body.rolle);
+  const stadt = stadtAusSlug(String(body.stadt ?? ""), rolle);
   if (!stadt) {
     throw createError({ statusCode: 400, statusMessage: "Unbekannter Standort" });
   }
@@ -37,7 +40,7 @@ export default defineEventHandler(async (event) => {
     antworten: (body.antworten && typeof body.antworten === "object" ? body.antworten : {}) as Record<string, string>,
     datenschutz: body.datenschutz === true,
   };
-  const problem = pruefeKurzbewerbung(eingabe);
+  const problem = pruefeKurzbewerbung(eingabe, rolle);
   if (problem) throw createError({ statusCode: 400, statusMessage: problem });
 
   const runtime = useRuntimeConfig() as any;
@@ -58,6 +61,7 @@ export default defineEventHandler(async (event) => {
       body: kurzbewerbungFuerApp({
         ...eingabe,
         stadt,
+        rolle,
         tracking: trackingAusQuery(
           body.tracking && typeof body.tracking === "object" ? body.tracking : {},
         ),
