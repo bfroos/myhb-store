@@ -6,7 +6,19 @@
         <ul class="locationDoctors__list" role="list">
           <li v-for="d in doctors" :key="d.slug">
             <NuxtLinkLocale :to="`/aerzte/${d.slug}`" class="locationDoctors__link">
-              {{ d.name }}
+              <span class="locationDoctors__image">
+                <img
+                  v-if="d.photo"
+                  :src="d.photo"
+                  :alt="d.name"
+                  loading="lazy"
+                  decoding="async"
+                  width="300"
+                  height="375"
+                >
+                <span v-else class="locationDoctors__initial" aria-hidden="true">{{ d.initial }}</span>
+              </span>
+              <span class="locationDoctors__name">{{ d.name }}</span>
             </NuxtLinkLocale>
           </li>
         </ul>
@@ -40,24 +52,71 @@ const title = computed(() => (locale.value === "en" ? "Our doctors at this locat
 </script>
 
 <style scoped>
+/* Store#79: Karten wie im Ärzte-Team-Block (Bild, Name, runde Ecken) statt
+   nackter Links; Innenabstand wie die übrigen Karten (--space-card-pad). */
 .locationDoctors {
   display: flex;
   flex-direction: column;
-  gap: var(--spacing-s, 0.75rem);
+  gap: var(--space-500);
+  padding: var(--space-card-pad);
 }
 .locationDoctors__title {
   margin: 0;
-  font-size: var(--font-l, 1.25rem);
 }
 .locationDoctors__list {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem 1.5rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(160px, 100%), 1fr));
+  gap: var(--space-500);
   margin: 0;
   padding: 0;
   list-style: none;
 }
+@media (max-width: 599px) {
+  .locationDoctors__list {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-400);
+  }
+}
 .locationDoctors__link {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-200);
+  color: inherit;
+  text-decoration: none;
+}
+.locationDoctors__image {
+  display: block;
+  aspect-ratio: 4 / 5;
+  border-radius: var(--border-radius-card-figure);
+  overflow: hidden;
+  /* Karte ist soft-grau: Fläche für die Initiale heller absetzen */
+  background: var(--color-white);
+}
+.locationDoctors__image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+.locationDoctors__link:hover .locationDoctors__image img {
+  transform: scale(1.03);
+}
+.locationDoctors__initial {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  height: 100%;
+  font-size: 3rem;
+  font-weight: var(--font-bold);
+  color: var(--color-text-light);
+}
+.locationDoctors__name {
+  font-weight: var(--font-bold);
+  font-size: var(--font-md);
+}
+.locationDoctors__link:hover .locationDoctors__name {
   text-decoration: underline;
   text-underline-offset: 2px;
 }

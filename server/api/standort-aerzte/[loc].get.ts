@@ -1,6 +1,6 @@
 // store#422 (E24): Ärzte eines Standorts als Links für die Standortseite.
 // Gleiche Strapi-Abfrage wie locationDoctors (server/utils/adsLocationData.ts),
-// aber nur Name und Slug, ohne Obergrenze. Test-Einträge fallen über
+// aber nur Name, Slug und Foto, ohne Obergrenze. Test-Einträge fallen über
 // sanitizeReviewsDeep raus. 5 Minuten im Speicher, 5 Minuten am CDN.
 import { standortAerzteLinks } from "#shared/standortAerzte";
 import { sanitizeReviewsDeep } from "#shared/reviewPrivacy";
@@ -24,6 +24,9 @@ async function alleAerzte(event: any, locale: string): Promise<any[]> {
     "fields[5]": "hideFromPublic",
     "fields[6]": "slug",
     "populate[locations][fields][0]": "slug",
+    // Store#79: Karten mit Foto statt nackter Links
+    "populate[photo][fields][0]": "url",
+    "populate[photo][fields][1]": "formats",
   });
   const res: any = await $fetch(`${base}/api/employees?${params}`);
   const data = sanitizeReviewsDeep(res?.data ?? []);

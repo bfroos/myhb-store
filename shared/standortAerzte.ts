@@ -12,6 +12,10 @@ import { employeeDisplayName, pickAdsV2Doctors, type EmployeeLike } from "./adsT
 export interface StandortArztLink {
   name: string;
   slug: string;
+  /** Foto-URL (kleines Format, wenn vorhanden), sonst null: Karte zeigt die Initiale. */
+  photo: string | null;
+  /** Initiale für Karten ohne Foto: Nachname, sonst Vorname („Arzt Masoud“ → „M“). */
+  initial: string;
 }
 
 type Mitarbeiter = EmployeeLike & { slug?: string | null };
@@ -23,7 +27,28 @@ export function standortAerzteLinks(
   if (!standortSlug) return [];
   const gesehen = new Set<string>();
   return pickAdsV2Doctors(mitarbeiter ?? [], standortSlug, Number.POSITIVE_INFINITY)
-    .map((e) => ({ name: employeeDisplayName(e), slug: String(e.slug ?? "").trim() }))
+    .map((e) => ({
+      name: employeeDisplayName(e),
+      slug: String(e.slug ?? "").trim(),
+      photo: fotoUrl(e.photo),
+      initial: initiale(e),
+    }))
     .filter((d) => d.name && d.slug && !gesehen.has(d.slug) && gesehen.add(d.slug))
     .sort((a, b) => a.name.localeCompare(b.name, "de"));
+}
+
+type Medium = { url?: string | null; formats?: Record<string, { url?: string | null } | null> | null };
+
+/** Store#79: Karten statt nackter Links brauchen ein kleines Foto. */
+export function fotoUrl(photo: unknown): string | null {
+  const m = photo as Medium | null | undefined;
+  if (!m || typeof m !== "object") return null;
+  const f = m.formats ?? {};
+  const url = f.small?.url || f.medium?.url || m.url;
+  return url ? String(url) : null;
+}
+
+function initiale(e: Mitarbeiter): string {
+  const quelle = String(e.lastName ?? "").trim() || String(e.firstName ?? "").trim();
+  return quelle.charAt(0).toLocaleUpperCase("de");
 }
