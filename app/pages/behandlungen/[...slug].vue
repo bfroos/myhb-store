@@ -183,7 +183,11 @@ if (treatmentPageLoaded) {
         ? ({ ...(seo.value ?? {}), metaTitle: seoTitle.value.title } as any)
         : seo.value,
   );
-  await fetchRelatedArticles(treatmentPage.value?.pathKey?.split("/")[0]);
+  await fetchRelatedArticles(
+    treatmentPage.value?.pathKey?.split("/")[0],
+    3,
+    treatmentPage.value?.pathKey ?? undefined,
+  );
 }
 
 // Schema.org MedicalProcedure
