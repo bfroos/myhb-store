@@ -411,7 +411,8 @@
       "age": "Alter",
       "treatmentGoal": "Ziel",
       "week": "Woche",
-      "stepsAriaLabel": "Behandlungsplan Schritte"
+      "stepsAriaLabel": "Behandlungsplan Schritte",
+      "exampleTitle": "So kann dein Plan aussehen"
     },
     "locationTeasers": {
       "filter": {

@@ -390,7 +390,8 @@
       "age": "العمر",
       "treatmentGoal": "الهدف",
       "week": "الأسبوع",
-      "stepsAriaLabel": "خطوات خطة العلاج"
+      "stepsAriaLabel": "خطوات خطة العلاج",
+      "exampleTitle": "هكذا يمكن أن تبدو خطتك"
     },
     "locationTeasers": {
       "filter": {

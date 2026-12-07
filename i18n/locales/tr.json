@@ -390,7 +390,8 @@
       "age": "Yaş",
       "treatmentGoal": "Hedef",
       "week": "Hafta",
-      "stepsAriaLabel": "Tedavi planı adımları"
+      "stepsAriaLabel": "Tedavi planı adımları",
+      "exampleTitle": "Planın böyle görünebilir"
     },
     "locationTeasers": {
       "filter": {

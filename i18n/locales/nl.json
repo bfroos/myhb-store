@@ -404,7 +404,8 @@
       "age": "Leeftijd",
       "treatmentGoal": "Doel",
       "week": "Week",
-      "stepsAriaLabel": "Behandelplan stappen"
+      "stepsAriaLabel": "Behandelplan stappen",
+      "exampleTitle": "Zo kan jouw plan eruitzien"
     },
     "locationTeasers": {
       "filter": {
