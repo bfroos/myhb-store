@@ -24,8 +24,37 @@ export const FUNNEL_STAEDTE: readonly FunnelStadt[] = [
   { slug: "kaiserslautern", name: "Kaiserslautern" },
 ];
 
-export const stadtAusSlug = (slug: string | undefined): FunnelStadt | null =>
-  FUNNEL_STAEDTE.find((s) => s.slug === (slug ?? "").toLowerCase()) ?? null;
+/**
+ * Zwei Funnels: Aerzte (/karriere/bewerben/<stadt>) und Kundenberater
+ * (/karriere/bewerben/kundenberater/<stadt>, Ersatz fuer den Perspective-Funnel
+ * "Kundenberater", myhb-os#1462).
+ */
+export type FunnelRolle = "arzt" | "kundenberater";
+
+export const rolleAus = (v: unknown): FunnelRolle =>
+  v === "kundenberater" ? "kundenberater" : "arzt";
+
+/** Kundenberater werden an allen Lounges gesucht. */
+export const KUNDENBERATER_STAEDTE: readonly FunnelStadt[] = [
+  { slug: "aachen", name: "Aachen" },
+  { slug: "berlin", name: "Berlin" },
+  { slug: "duisburg", name: "Duisburg" },
+  { slug: "duesseldorf", name: "Düsseldorf" },
+  { slug: "kaiserslautern", name: "Kaiserslautern" },
+  { slug: "koeln", name: "Köln" },
+  { slug: "leipzig", name: "Leipzig" },
+  { slug: "moenchengladbach", name: "Mönchengladbach" },
+  { slug: "recklinghausen", name: "Recklinghausen" },
+];
+
+export const staedteFuer = (rolle: FunnelRolle): readonly FunnelStadt[] =>
+  rolle === "kundenberater" ? KUNDENBERATER_STAEDTE : FUNNEL_STAEDTE;
+
+export const stadtAusSlug = (
+  slug: string | undefined,
+  rolle: FunnelRolle = "arzt",
+): FunnelStadt | null =>
+  staedteFuer(rolle).find((s) => s.slug === (slug ?? "").toLowerCase()) ?? null;
 
 export interface FunnelFrage {
   id: string;
@@ -105,6 +134,50 @@ export const FUNNEL_FRAGEN: readonly FunnelFrage[] = [
   },
 ];
 
+/**
+ * Fragen fuer Kundenberater. Die Antworten sind woertlich die des
+ * Perspective-Funnels "Kundenberater" (so stehen sie in den 8 Bewerbungen
+ * im Board), damit alte und neue Bewerbungen vergleichbar bleiben.
+ */
+export const KUNDENBERATER_FRAGEN: readonly FunnelFrage[] = [
+  {
+    id: "situation",
+    frage: "Wie würdest du deine aktuelle Situation beschreiben?",
+    optionen: ["Ich bin aktiv auf der Suche", "Ich bin offen für neue Angebote"],
+  },
+  {
+    id: "wichtig",
+    frage: "Was ist dir wichtig, um in deinem Job richtig aufzublühen?",
+    optionen: [
+      "Kundenkontakt & Sinnhaftigkeit",
+      "Flexibilität & faire Vergütung",
+      "Innovation & modernes Arbeitsumfeld",
+      "Eigenverantwortung",
+    ],
+  },
+  {
+    id: "standortwechsel",
+    frage: "Könntest du auch in einer anderen Lounge aushelfen?",
+    optionen: [
+      "Ja, ich bin mobil und kann flexibel eingesetzt werden",
+      "Nein, ich bin an meinen aktuellen Standort gebunden",
+    ],
+  },
+  {
+    id: "erfahrung",
+    frage: "Wie viel Erfahrung hast du in Beratung, Verkauf oder am Empfang?",
+    optionen: [
+      "Neu im Bereich – keine Erfahrung",
+      "1-3 Jahre Erfahrung",
+      "3-5 Jahre Erfahrung",
+      "Erfahrener Profi (5+ Jahre)",
+    ],
+  },
+];
+
+export const fragenFuer = (rolle: FunnelRolle): readonly FunnelFrage[] =>
+  rolle === "kundenberater" ? KUNDENBERATER_FRAGEN : FUNNEL_FRAGEN;
+
 /** Gueltige Antwort auf eine Frage (bei Mehrfachauswahl jede Teilantwort). */
 export function antwortGueltig(f: FunnelFrage, antwort: string | undefined): boolean {
   if (!antwort) return false;
@@ -152,11 +225,14 @@ export interface KurzbewerbungEingabe {
   stadt: FunnelStadt;
   antworten: Record<string, string>;
   tracking: Record<string, string>;
+  rolle?: FunnelRolle;
 }
 
 /** Eingabe -> Body im "eigenen Format" von bewerbung-eingang (myhb-os). */
 export function kurzbewerbungFuerApp(e: KurzbewerbungEingabe) {
-  const antworten = FUNNEL_FRAGEN
+  const rolle = e.rolle ?? "arzt";
+  const arzt = rolle === "arzt";
+  const antworten = fragenFuer(rolle)
     .filter((f) => antwortGueltig(f, e.antworten[f.id]))
     .map((f) => ({ frage: f.frage, antwort: e.antworten[f.id]! }));
   return {
@@ -165,17 +241,17 @@ export function kurzbewerbungFuerApp(e: KurzbewerbungEingabe) {
     email: kurz(e.email, 254).toLowerCase(),
     telefon: kurz(e.telefon, 40),
     wohnort: kurz(e.wohnort, 120) || null,
-    stelle: "Arzt (m/w/d)",
+    stelle: arzt ? "Arzt (m/w/d)" : "Kundenberater (m/w/d)",
     standort: e.stadt.name,
-    ausbildungsstand: e.antworten.approbation ?? null,
-    nachricht: ohneApprobation(e.antworten)
+    ausbildungsstand: arzt ? (e.antworten.approbation ?? null) : null,
+    nachricht: arzt && ohneApprobation(e.antworten)
       ? "Hinweis aus dem Funnel: noch keine Approbation."
       : null,
     quelle: "funnel",
     datenschutz: true,
     antworten,
     herkunft: {
-      formular: `funnel-${e.stadt.slug}`,
+      formular: arzt ? `funnel-${e.stadt.slug}` : `funnel-kundenberater-${e.stadt.slug}`,
       stadt: e.stadt.name,
       ...e.tracking,
     },
@@ -190,8 +266,8 @@ export function pruefeKurzbewerbung(e: {
   telefon: string;
   antworten: Record<string, string>;
   datenschutz: boolean;
-}): string | null {
-  for (const f of FUNNEL_FRAGEN) {
+}, rolle: FunnelRolle = "arzt"): string | null {
+  for (const f of fragenFuer(rolle)) {
     if (!antwortGueltig(f, e.antworten[f.id])) {
       return "Bitte beantworte alle Fragen.";
     }
