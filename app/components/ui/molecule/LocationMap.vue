@@ -6,34 +6,67 @@
       </UiLayoutIconWrapper>
     </div>
 
+    <!-- Store#79: Google Maps überträgt Daten an Google und lädt deshalb erst
+         nach Einwilligung (Cookiebot „Präferenzen“). Bis dahin eine lokale,
+         gezeichnete Kartenfläche mit Pin statt eines grauen Kastens; sie
+         ruft nichts bei Google oder anderen Diensten ab. -->
     <div
       v-else-if="(!isReady && didTimeout) || !hasPreferencesConsent"
       class="locationMap__consent"
     >
-      <UiLayoutIconWrapper :size="40">
-        <IconMapOff />
-      </UiLayoutIconWrapper>
-      <h3>
-        {{ $t("googleMaps.consentRequired") }}
-      </h3>
-      <p>
-        {{ $t("googleMaps.consentDescription") }}
-      </p>
-      <UiAtomBaseButton
-        type="button"
-        variant="link"
-        size="sm"
-        @click="openCookieSettings"
+      <svg
+        class="locationMap__sketch"
+        viewBox="0 0 400 300"
+        preserveAspectRatio="xMidYMid slice"
+        aria-hidden="true"
+        focusable="false"
       >
-        {{ $t("googleMaps.consentButton") }}
-      </UiAtomBaseButton>
+        <rect width="400" height="300" class="sketch__land" />
+        <path d="M-10 230 C 80 200, 140 260, 230 235 S 360 190, 420 215 L 420 320 L -10 320 Z" class="sketch__water" />
+        <rect x="262" y="38" width="92" height="64" rx="10" class="sketch__park" />
+        <rect x="34" y="150" width="70" height="46" rx="8" class="sketch__park" />
+        <g class="sketch__street sketch__street--main">
+          <path d="M-10 128 L 410 96" />
+          <path d="M168 -10 L 214 310" />
+        </g>
+        <g class="sketch__street">
+          <path d="M-10 54 L 410 30" />
+          <path d="M-10 196 L 410 168" />
+          <path d="M70 -10 L 104 310" />
+          <path d="M300 -10 L 330 310" />
+          <path d="M120 60 L 260 140" />
+        </g>
+      </svg>
+      <span class="locationMap__pin" aria-hidden="true">
+        <img :src="markerSrc" alt="" width="40" height="40">
+      </span>
+      <div class="locationMap__consentCard">
+        <IconMapPin class="locationMap__consentIcon" size="1.25em" aria-hidden="true" />
+        <div>
+          <p class="locationMap__consentTitle">
+            {{ singleName ?? $t("googleMaps.consentRequired") }}
+          </p>
+          <p class="locationMap__consentText">
+            {{ $t("googleMaps.consentDescription") }}
+          </p>
+          <UiAtomBaseButton
+            type="button"
+            variant="link"
+            size="sm"
+            class="locationMap__consentButton"
+            @click="openCookieSettings"
+          >
+            {{ $t("googleMaps.consentButton") }}
+          </UiAtomBaseButton>
+        </div>
+      </div>
     </div>
 
     <div v-show="isReady && hasPreferencesConsent" ref="mapEl"></div>
   </div>
 </template>
 <script setup lang="ts">
-import { IconLoader, IconMapOff } from "@tabler/icons-vue";
+import { IconLoader, IconMapPin } from "@tabler/icons-vue";
 import type { Marker as ClusterMarker } from "@googlemaps/markerclusterer";
 import { loadGoogleMaps } from "~/composables/useGoogleMaps";
 import markerIcon from "~/assets/images/my-circle.svg";
@@ -59,6 +92,16 @@ const props = defineProps<{
 
 const { hasPreferencesConsent, openCookieSettings, isReady, didTimeout } =
   useCookiebot();
+
+// Platzhalter ohne Einwilligung: eigenes Pin-Bild, bei genau einem Standort
+// dessen Name als Titel.
+const markerSrc =
+  typeof markerIcon === "string"
+    ? markerIcon
+    : ((markerIcon as { default?: string })?.default ?? "");
+const singleName = computed(() =>
+  props.locations.length === 1 ? props.locations[0]?.name || null : null,
+);
 
 const emit = defineEmits<{
   (e: "markerClick", loc: Location): void;
@@ -344,8 +387,7 @@ watch(isReady, async (ready) => {
   min-height: 0;
 }
 
-.locationMap__loading,
-.locationMap__consent {
+.locationMap__loading {
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -357,23 +399,91 @@ watch(isReady, async (ready) => {
   background-color: var(--color-gray-900);
 }
 
-.locationMap__loading :deep(svg),
-.locationMap__consent :deep(svg) {
+.locationMap__loading :deep(svg) {
   color: var(--color-text-muted);
 }
 
-.locationMap__loading h3,
-.locationMap__consent h3 {
-  margin: 0;
-  font-size: var(--font-lg);
-  line-height: var(--line-lg);
-  font-weight: var(--font-bold);
+/* Store#79: gezeichnete Karte statt grauem Kasten (lokal, ohne Google) */
+.locationMap__consent {
+  position: relative;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  min-height: 320px;
+  padding: var(--space-500);
+  overflow: hidden;
+  background: #ebe8e2;
 }
 
-.locationMap__consent p {
+.locationMap__sketch {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+.sketch__land {
+  fill: #ebe8e2;
+}
+.sketch__water {
+  fill: #c9dbe6;
+}
+.sketch__park {
+  fill: #d4e3c8;
+}
+.sketch__street path {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.sketch__street--main path {
+  stroke: #f7f4ee;
+  stroke-width: 14;
+}
+
+.locationMap__pin {
+  position: absolute;
+  top: 30%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  filter: drop-shadow(0 4px 8px rgb(0 0 0 / 0.25));
+}
+.locationMap__pin img {
+  display: block;
+}
+
+.locationMap__consentCard {
+  position: relative;
+  display: flex;
+  gap: var(--space-300);
+  width: 100%;
+  max-width: 420px;
+  padding: var(--space-400) var(--space-500);
+  border-radius: var(--border-radius-card-sm);
+  background: rgb(255 255 255 / 0.94);
+  color: var(--color-black);
+  text-align: left;
+  box-shadow: 0 4px 12px rgb(0 0 0 / 0.12);
+}
+.locationMap__consentIcon {
+  flex: 0 0 auto;
+  margin-top: 2px;
+}
+.locationMap__consentTitle {
   margin: 0;
+  font-weight: var(--font-bold);
+  font-size: var(--font-md);
+  line-height: var(--line-md);
+}
+.locationMap__consentText {
+  margin: var(--space-100) 0 var(--space-200);
   font-size: var(--font-sm);
   line-height: var(--line-sm);
-  max-width: 60ch;
+  color: var(--color-gray-700);
+}
+.locationMap__consentButton {
+  color: var(--color-black);
+  padding-left: 0;
+  padding-right: 0;
 }
 </style>

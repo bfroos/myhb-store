@@ -68,16 +68,28 @@ defineProps<{
   text-decoration: none;
 }
 
+/* Store#79: Bild füllt den Rahmen (cover statt contain), sonst wirkten die
+   Ecken eckig, weil das Bild im abgerundeten Kasten nur mittig saß. Radius
+   wie bei allen anderen Kartenbildern. */
 .relatedArticles__picture {
   display: block;
   width: 100%;
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: var(--border-radius-card-figure);
+  background: var(--color-gray-100);
 }
 
 .relatedArticles__picture :deep(img) {
+  display: block;
   width: 100%;
-  aspect-ratio: 16 / 9;
-  object-fit: contain;
-  border-radius: var(--space-200, 0.5rem);
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.3s ease;
+}
+
+.relatedArticles__link:hover .relatedArticles__picture :deep(img) {
+  transform: scale(1.03);
 }
 
 .relatedArticles__title {

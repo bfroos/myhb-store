@@ -30,7 +30,10 @@
         </div>
         <aside v-if="hasSteps" class="plan__example">
           <div class="plan__example-inner">
-            <h3 class="plan__example-title">{{ headline }}</h3>
+            <!-- Store#79: nicht noch einmal die H2 wiederholen -->
+            <h3 v-if="headline" class="plan__example-title">
+              {{ t("blocks.treatmentPlan.exampleTitle") }}
+            </h3>
             <div v-if="hasPersona" class="plan__persona">
               <UiAtomMediaPicture
                 v-if="personaPhoto"
@@ -52,6 +55,8 @@
               </dl>
             </div>
           </div>
+          <!-- Store#79: Zeitleiste mit Nummern-Punkten und Schritt-Karten
+               statt schwarzer „Woche“-Balken (gilt für alle Behandlungen). -->
           <ol
             class="plan__steps"
             role="list"
@@ -63,31 +68,24 @@
               class="plan__step"
               :class="{
                 'plan__step--end': !isStepType(step),
+                'plan__step--last': isLastStep(index),
               }"
             >
-              <div class="plan__step-header">
-                <h4 v-if="isStepType(step)" class="plan__step-title">
-                  {{ t("blocks.treatmentPlan.week") }} {{ step.week }}
-                </h4>
-                <div v-else class="plan__step-icon" aria-hidden="true">
+              <div class="plan__step-rail" aria-hidden="true">
+                <span class="plan__step-dot">
+                  <template v-if="isStepType(step)">{{ stepNumber(index) }}</template>
                   <IconCheck
-                    v-if="step.type === TreatmentPlanStepType.END_OF_PLAN"
+                    v-else-if="step.type === TreatmentPlanStepType.END_OF_PLAN"
                     size="1em"
                   />
-                  <IconReload
-                    v-else-if="
-                      step.type === TreatmentPlanStepType.FOLLOW_UP_PLAN
-                    "
-                    size="1em"
-                  />
-                </div>
-                <span
-                  v-if="!isLastStep(index)"
-                  class="plan__step-line"
-                  aria-hidden="true"
-                />
+                  <IconReload v-else size="1em" />
+                </span>
               </div>
-              <div class="plan__step-content">
+              <div class="plan__step-card">
+                <p v-if="isStepType(step) && step.week != null" class="plan__step-week">
+                  <IconCalendarEvent size="1em" aria-hidden="true" />
+                  {{ t("blocks.treatmentPlan.week") }} {{ step.week }}
+                </p>
                 <h4
                   v-if="step.type === TreatmentPlanStepType.END_OF_PLAN"
                   class="plan__step-heading"
@@ -140,7 +138,7 @@
 </template>
 
 <script setup lang="ts">
-import { IconCheck, IconReload } from "@tabler/icons-vue";
+import { IconCalendarEvent, IconCheck, IconReload } from "@tabler/icons-vue";
 import type {
   BlockTreatmentPlanDto,
   TreatmentPlanStepDto,
@@ -179,6 +177,11 @@ const personaImageSources = {
 
 function isStepType(step: TreatmentPlanStepDto): boolean {
   return step.type === TreatmentPlanStepType.STEP;
+}
+
+// Laufende Nummer nur über echte Schritte (Abschluss/Wiederholen zählen nicht).
+function stepNumber(index: number): number {
+  return (props.steps ?? []).slice(0, index + 1).filter(isStepType).length;
 }
 
 function isLastStep(index: number): boolean {
@@ -289,56 +292,101 @@ function getTreatmentLinkPath(
   padding: 0;
 }
 
+/* Store#79: Zeitleiste. Links Punkt mit Nummer an einer durchgehenden Linie,
+   rechts je Schritt eine weiße Karte mit Woche, Titel und Text. */
 .plan__step {
   display: grid;
-  /* minmax(0, …): ein langes Wort („Auffrischungsbehandlung“) darf die
-     Textspalte nicht ueber den Kartenrand schieben (320/360 px). */
-  grid-template-columns: 76px minmax(0, 1fr);
-  gap: var(--space-300);
+  grid-template-columns: 32px minmax(0, 1fr);
+  gap: var(--space-400);
 }
 @media (min-width: 480px) {
   .plan__step {
-    grid-template-columns: 88px minmax(0, 1fr);
+    grid-template-columns: 40px minmax(0, 1fr);
     gap: var(--space-500);
   }
 }
 
-.plan__step-header {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
+.plan__step-rail {
+  --dot-half: 16px;
   position: relative;
+  display: flex;
+  justify-content: center;
 }
 
-.plan__step-header > h4 {
-  width: 100%;
-  padding: var(--space-200) var(--space-300);
-  background: var(--color-black);
-  color: var(--color-white);
-  border-radius: var(--border-radius-300);
-  font-size: var(--font-xs);
-  line-height: var(--line-xs);
-  font-weight: var(--font-bold);
-  text-align: center;
+/* Linie vom Punkt bis zum nächsten Punkt (über den Kartenabstand hinweg). */
+.plan__step-rail::after {
+  content: "";
+  position: absolute;
+  /* von der Mitte dieses Punkts bis zur Mitte des nächsten */
+  top: calc(var(--space-500) + var(--dot-half));
+  bottom: calc(-1 * (var(--space-400) + var(--space-500) + var(--dot-half)));
+  left: 50%;
+  width: 2px;
+  transform: translateX(-50%);
+  background: var(--color-border-light);
+}
+.plan__step--last .plan__step-rail::after {
+  display: none;
 }
 
-.plan__step-icon {
-  flex-shrink: 0;
-  width: 24px;
-  height: 24px;
+.plan__step-dot {
+  position: relative;
+  z-index: 1;
   display: flex;
   align-items: center;
   justify-content: center;
+  width: 32px;
+  height: 32px;
+  margin-top: var(--space-500);
   border-radius: 50%;
   background: var(--color-black);
   color: var(--color-white);
+  font-size: var(--font-sm);
+  font-weight: var(--font-bold);
+  box-shadow: 0 0 0 4px var(--color-gray-50);
+}
+@media (min-width: 480px) {
+  .plan__step-rail {
+    --dot-half: 20px;
+  }
+  .plan__step-dot {
+    width: 40px;
+    height: 40px;
+    font-size: var(--font-md);
+  }
 }
 
-.plan__step-line {
-  width: 2px;
-  height: 100%;
-  flex: 1;
-  background: var(--color-black);
+.plan__step--end .plan__step-dot {
+  background: var(--color-white);
+  color: var(--color-black);
+  border: 2px solid var(--color-black);
+}
+
+.plan__step-card {
+  margin-bottom: var(--space-400);
+  padding: var(--space-500);
+  background: var(--color-white);
+  border-radius: var(--border-radius-card-sm);
+  box-shadow: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+}
+.plan__step--last .plan__step-card {
+  margin-bottom: 0;
+}
+
+.plan__step-week {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  margin: 0 0 var(--space-200);
+  padding: 2px var(--space-300);
+  border-radius: 999px;
+  background: var(--color-gray-100);
+  color: var(--color-text-light);
+  font-size: var(--font-xs);
+  line-height: var(--line-xs);
+  font-weight: var(--font-bold);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
 }
 
 .plan__step-heading {
@@ -347,14 +395,16 @@ function getTreatmentLinkPath(
   font-size: var(--font-lg);
   line-height: var(--line-lg);
   font-weight: var(--font-bold);
-  margin: 0 0 var(--space-300);
+  margin: 0;
 }
 
 .plan__treatments {
   display: flex;
   flex-wrap: wrap;
+  font-size: var(--font-lg);
+  line-height: var(--line-lg);
   font-weight: var(--font-bold);
-  margin: 0 0 var(--space-300);
+  margin: 0;
   list-style: none;
   padding: 0;
 }
@@ -368,6 +418,7 @@ function getTreatmentLinkPath(
 
 .plan__treatments a {
   text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .plan__treatments a:hover {
@@ -379,15 +430,17 @@ function getTreatmentLinkPath(
   font-size: var(--font-sm);
   line-height: var(--line-sm);
   color: var(--color-text-light);
-  margin: 0 0 var(--space-600);
+  margin: var(--space-200) 0 0;
 }
 
-.plan__step--end .plan__step-line {
-  display: none;
+/* Dunkle Kartenthemen: Karten und Linie mitziehen */
+.theme-strong .plan__step-card,
+.theme-neutral .plan__step-card {
+  background: var(--color-gray-800, #2a2a2a);
 }
-
-.plan__step--end .plan__step-desc {
-  margin: 0;
+.theme-strong .plan__step-dot,
+.theme-neutral .plan__step-dot {
+  box-shadow: 0 0 0 4px var(--color-gray-900);
 }
 
 @media (min-width: 900px) {

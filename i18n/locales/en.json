@@ -126,9 +126,9 @@
   },
 
   "googleMaps": {
-    "consentRequired": "Map not available",
-    "consentDescription": "To display the map we need your consent for Google Maps. Please accept the cookie settings.",
-    "consentButton": "Open cookie settings"
+    "consentRequired": "Map",
+    "consentDescription": "We only load Google Maps after you agree in the cookie settings.",
+    "consentButton": "Show Google map"
   },
 
   "location": {
@@ -422,7 +422,8 @@
       "age": "Age",
       "treatmentGoal": "Goal",
       "week": "Week",
-      "stepsAriaLabel": "Treatment plan steps"
+      "stepsAriaLabel": "Treatment plan steps",
+      "exampleTitle": "What your plan could look like"
     },
     "locationTeasers": {
       "filter": {

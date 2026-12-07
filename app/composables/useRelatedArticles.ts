@@ -1,4 +1,5 @@
 import type { BlogArticleDto } from "~/lib/strapi/dto/collections";
+import { sortRelatedArticles } from "#shared/relatedArticles";
 
 /**
  * Maps a treatment's top-level category slug (from pathKey, e.g. "botox") to the
@@ -35,6 +36,8 @@ export function useRelatedArticles() {
   async function fetchRelated(
     topCategorySlug?: string,
     limit = 3,
+    /** Store#79: voller pathKey („botox/zornesfalte“), passende Artikel zuerst */
+    pathKey?: string,
   ): Promise<void> {
     const categorySlug = resolveBlogCategorySlug(topCategorySlug);
     if (!categorySlug) return;
@@ -48,7 +51,11 @@ export function useRelatedArticles() {
       },
     });
 
-    articles.value = (data.value?.data?.articles ?? []).slice(0, limit);
+    articles.value = sortRelatedArticles(
+      data.value?.data?.articles ?? [],
+      pathKey ?? topCategorySlug,
+      categorySlug,
+    ).slice(0, limit);
   }
 
   return { articles, fetchRelated };

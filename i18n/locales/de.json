@@ -122,9 +122,9 @@
     "consentButton": "Cookie-Einstellungen öffnen"
   },
   "googleMaps": {
-    "consentRequired": "Karte nicht verfügbar",
-    "consentDescription": "Um die Karte anzuzeigen, benötigen wir deine Zustimmung für Google Maps. Bitte akzeptiere die Cookie-Einstellungen.",
-    "consentButton": "Cookie-Einstellungen öffnen"
+    "consentRequired": "Karte",
+    "consentDescription": "Google Maps laden wir erst, wenn du in den Cookie-Einstellungen zustimmst.",
+    "consentButton": "Google-Karte anzeigen"
   },
   "location": {
     "comingSoon": "Coming soon",
@@ -411,7 +411,8 @@
       "age": "Alter",
       "treatmentGoal": "Ziel",
       "week": "Woche",
-      "stepsAriaLabel": "Behandlungsplan Schritte"
+      "stepsAriaLabel": "Behandlungsplan Schritte",
+      "exampleTitle": "So kann dein Plan aussehen"
     },
     "locationTeasers": {
       "filter": {

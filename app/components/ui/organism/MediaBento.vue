@@ -108,6 +108,21 @@ const hasContent = computed(() => {
   background: var(--color-black);
 }
 
+/* Store#79: Hochformat-Video schmal und mittig, ohne schwarze Balken */
+.mediaBento__media__container:has(video.mediaVideo--portrait) {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.mediaBento__media__container :deep(video.mediaVideo--portrait) {
+  position: relative;
+  width: auto;
+  max-width: 100%;
+  height: min(70svh, 560px);
+  background: transparent;
+  object-fit: cover;
+}
+
 .mediaBento__body {
   padding: var(--space-card-pad);
 }
@@ -150,6 +165,14 @@ const hasContent = computed(() => {
     top: 0;
     left: 0;
     height: 100%;
+  }
+
+  .mediaBento__media__container :deep(video.mediaVideo--portrait) {
+    position: relative;
+    top: auto;
+    left: auto;
+    width: auto;
+    height: min(80svh, 640px);
   }
 
   .mediaBento > div:nth-of-type(1) {
