@@ -307,6 +307,7 @@ function getTreatmentLinkPath(
 }
 
 .plan__step-rail {
+  --dot-half: 16px;
   position: relative;
   display: flex;
   justify-content: center;
@@ -316,8 +317,9 @@ function getTreatmentLinkPath(
 .plan__step-rail::after {
   content: "";
   position: absolute;
-  top: 0;
-  bottom: calc(-1 * var(--space-400));
+  /* von der Mitte dieses Punkts bis zur Mitte des nächsten */
+  top: calc(var(--space-500) + var(--dot-half));
+  bottom: calc(-1 * (var(--space-400) + var(--space-500) + var(--dot-half)));
   left: 50%;
   width: 2px;
   transform: translateX(-50%);
@@ -344,6 +346,9 @@ function getTreatmentLinkPath(
   box-shadow: 0 0 0 4px var(--color-gray-50);
 }
 @media (min-width: 480px) {
+  .plan__step-rail {
+    --dot-half: 20px;
+  }
   .plan__step-dot {
     width: 40px;
     height: 40px;
