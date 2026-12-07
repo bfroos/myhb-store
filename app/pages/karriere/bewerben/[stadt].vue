@@ -535,6 +535,9 @@ async function absenden() {
     trackCareerApply({ job_type: "arzt", location_slug: stadt.slug });
     // Meta-Pixel (ueber GTM/Cookiebot geladen, nur mit Einwilligung): Lead fuer die Kampagnenoptimierung.
     (window as any).fbq?.("track", "Lead", { content_name: `recruiting-${stadt.slug}` });
+    // Die Recruiting-Kampagnen in Meta optimieren auf "Bewerbung einreichen" (SubmitApplication),
+    // das Perspective bisher meldete. Ohne dieses Event sieht Meta nach dem Linktausch keine Bewerbung mehr (#1462).
+    (window as any).fbq?.("track", "SubmitApplication", { content_name: `recruiting-${stadt.slug}` });
   } catch (e: any) {
     fehler.value = e?.data?.statusMessage || e?.statusMessage || "Das hat nicht geklappt. Bitte versuche es noch einmal.";
   } finally {

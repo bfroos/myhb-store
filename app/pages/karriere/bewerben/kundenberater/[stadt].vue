@@ -283,6 +283,7 @@ async function absenden() {
     erfolg.value = true;
     trackCareerApply({ job_type: "kundenberater", location_slug: stadt.slug });
     (window as any).fbq?.("track", "Lead", { content_name: `recruiting-kundenberater-${stadt.slug}` });
+    (window as any).fbq?.("track", "SubmitApplication", { content_name: `recruiting-kundenberater-${stadt.slug}` });
   } catch (e: any) {
     fehler.value = e?.data?.statusMessage || e?.statusMessage || "Das hat nicht geklappt. Bitte versuche es noch einmal.";
   } finally {
