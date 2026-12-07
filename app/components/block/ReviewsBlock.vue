@@ -146,6 +146,11 @@ function themeClass(index: number) {
   display: none;
 }
 
+/* Store#79: Abstand zwischen Echtheitshinweis und „Termin buchen“ */
+.reviews__auth-note {
+  margin-bottom: var(--space-600);
+}
+
 .reviews__scroll {
   --horizontalScroll-padding-x: var(--space-400);
   --horizontalScroll-padding-y: var(--space-card-pad-xs);
@@ -210,7 +215,13 @@ function themeClass(index: number) {
   .reviews__header--floating {
     display: flex;
     flex-direction: column;
-    justify-content: space-between;
+    justify-content: flex-start;
+  }
+
+  /* Store#79: Hinweis und Knopf unten zusammen, aber mit Luft dazwischen
+     (vorher klebte „Woher die Bewertungen kommen“ am Knopf). */
+  .reviews__header--floating .reviews__auth-note {
+    margin-top: auto;
   }
 
   /* H2 bleibt im Accessibility-Tree, nur unsichtbar (vorher nur go.). */
