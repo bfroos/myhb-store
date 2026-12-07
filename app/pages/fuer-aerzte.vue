@@ -3,10 +3,10 @@
     <section class="pp__hero">
       <div class="pp__breite">
         <p class="pp__eyebrow">Für Ärzte</p>
-        <h1>Vier Wege zu MY HEALTH & BEAUTY</h1>
+        <h1>Drei Wege zu MY HEALTH & BEAUTY</h1>
         <p class="pp__lead">
-          Ob du gerade in die Ästhetik einsteigst, schon Erfahrung hast, deine eigene Praxis willst
-          oder nur unsere Software und unseren Einkauf nutzen möchtest: Hier findest du deinen Weg.
+          Ob du bei uns arbeiten, deine eigene Praxis unter unserer Marke eröffnen oder nur unsere
+          Software und unseren Einkauf nutzen möchtest: Hier findest du deinen Weg.
           <strong>Medizinische Entscheidungen triffst bei uns immer du.</strong>
         </p>
       </div>
@@ -20,7 +20,15 @@
             <h2 class="aw__titel">{{ w.titel }}</h2>
             <p><em>{{ w.fuerWen }}</em></p>
             <p>{{ w.text }}</p>
-            <NuxtLink :to="w.ziel" class="pp__knopf aw__knopf" @click="klick(w.id)">{{ w.knopf }}</NuxtLink>
+            <div class="aw__knoepfe">
+              <NuxtLink
+                v-for="k in w.knoepfe"
+                :key="k.ziel"
+                :to="k.ziel"
+                class="pp__knopf"
+                @click="klick(w.id)"
+              >{{ k.text }}</NuxtLink>
+            </div>
           </li>
         </ul>
       </div>
@@ -66,5 +74,5 @@ function klick(weg: string) {
 <style src="~/assets/css/partner-seite.css"></style>
 <style scoped>
 .aw__titel { font-size: 22px; margin: 8px 0; }
-.aw__knopf { margin-top: 16px; align-self: start; }
+.aw__knoepfe { margin-top: 16px; display: flex; flex-wrap: wrap; gap: 12px; }
 </style>
