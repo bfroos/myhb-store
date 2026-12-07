@@ -178,6 +178,27 @@ const hasMedia = computed(() => {
   border-radius: var(--border-radius-card-figure);
 }
 
+/* Store#79: Hochformat-Video schmal und mittig statt im Querformat-Rahmen
+   mit schwarzen Balken. Mobil höchstens 70 % der Bildschirmhöhe. */
+.mediaCard__media:has(video.mediaVideo--portrait) {
+  aspect-ratio: auto;
+  max-height: none;
+  height: auto;
+}
+.mediaCard__media__container:has(video.mediaVideo--portrait) {
+  display: flex;
+  justify-content: center;
+  height: auto;
+}
+.mediaCard__media__container :deep(video.mediaVideo--portrait) {
+  position: relative;
+  width: auto;
+  height: min(70svh, 560px);
+  max-width: 100%;
+  background: transparent;
+  object-fit: cover;
+}
+
 .mediaCard--isMediaVideo .mediaCard__media__caption {
   display: none;
 }
@@ -225,6 +246,26 @@ const hasMedia = computed(() => {
   .mediaCard--fixedImageAspectRatio.mediaCard--mediaAlignment-bottom
     .mediaCard__media {
     justify-content: flex-end;
+  }
+
+  /* Desktop: Hochformat-Video als schmale Spalte neben dem Text; bei
+     langem Text bleibt es oben stehen und läuft beim Scrollen mit. */
+  .mediaCard__media:has(video.mediaVideo--portrait) {
+    flex: 0 0 auto;
+    width: auto;
+    max-width: 50%;
+    justify-content: flex-start;
+  }
+  .mediaCard:has(video.mediaVideo--portrait) .mediaCard__body {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+  .mediaCard__media__container:has(video.mediaVideo--portrait) {
+    position: sticky;
+    top: var(--space-800, 48px);
+  }
+  .mediaCard__media__container :deep(video.mediaVideo--portrait) {
+    height: min(75svh, 600px);
   }
 
   .mediaCard--mediaRight {

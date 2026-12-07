@@ -2,6 +2,8 @@
   <video
     ref="videoRef"
     class="mediaVideo"
+    :class="{ 'mediaVideo--portrait': isPortrait }"
+    :style="ratio ? { aspectRatio: String(ratio) } : undefined"
     :src="boundSrc"
     :poster="posterSrc"
     :playsinline="normalizedVideoSettings?.playsInline || autoplayActive || undefined"
@@ -11,6 +13,7 @@
     :controls="!autoplayActive"
     :preload="videoPreloadAttr"
     @error="onVideoError"
+    @loadedmetadata="onMetadata"
   />
 </template>
 <script setup lang="ts">
@@ -140,6 +143,41 @@ function onVideoError() {
   }
 }
 
+/**
+ * Store#79: Seitenverhältnis des Videos (Breite / Höhe). Strapi hat für Videos
+ * meist keine Maße; ohne Metadaten zeichnet der Browser 300×150 (2:1), und ein
+ * Hochformat-Video stand mit breiten schwarzen Balken im Querformat-Rahmen.
+ * Quelle in dieser Reihenfolge: Maße aus Strapi, Größe des Vorschaubilds
+ * (kommt ohnehin), Metadaten des Videos. Hochformat bekommt eine eigene
+ * Klasse, die Rahmen-Komponenten (MediaCard) richten es schmal und mittig aus.
+ */
+function mediaRatio(m: StrapiMedia | undefined): number | null {
+  const w = Number((m as any)?.width);
+  const h = Number((m as any)?.height);
+  return w > 0 && h > 0 ? w / h : null;
+}
+const ratio = ref<number | null>(mediaRatio(props.media));
+const isPortrait = computed(() => ratio.value != null && ratio.value < 0.9);
+
+function onMetadata(e: Event) {
+  const el = e.target as HTMLVideoElement;
+  if (el.videoWidth > 0 && el.videoHeight > 0) {
+    ratio.value = el.videoWidth / el.videoHeight;
+  }
+}
+
+function probePoster() {
+  if (ratio.value || !posterSrc.value || typeof Image === "undefined") return;
+  const img = new Image();
+  img.decoding = "async";
+  img.onload = () => {
+    if (!ratio.value && img.naturalWidth > 0 && img.naturalHeight > 0) {
+      ratio.value = img.naturalWidth / img.naturalHeight;
+    }
+  };
+  img.src = posterSrc.value;
+}
+
 const videoRef = ref<HTMLVideoElement | null>(null);
 const firstScreenDone = ref(false);
 /**
@@ -166,6 +204,7 @@ onMounted(() => {
   whenFirstScreenDone(() => {
     firstScreenDone.value = true;
   });
+  probePoster();
 
   const el = videoRef.value;
   if (!el || typeof IntersectionObserver === "undefined") {
@@ -225,6 +264,12 @@ watch(mayLoad, (ok) => {
 .mediaVideo {
   object-fit: contain;
   background: var(--color-black);
+}
+
+/* Store#79: Hochformat ohne schwarze Balken; Breite folgt der Höhe. */
+.mediaVideo--portrait {
+  background: transparent;
+  object-fit: cover;
 }
 
 .mediaVideo:fullscreen,
