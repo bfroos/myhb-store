@@ -679,6 +679,15 @@ const discountLabel = computed(() => {
   margin: 0;
 }
 
+/* store#79: Unter 600 px eine Stufe kleiner, damit der Buchungsknopf auch bei
+   375 x 667 im ersten Screen steht. go.-Varianten setzen eigene Groessen. */
+@media (max-width: 599px) {
+  .hero__title {
+    font-size: 1.625rem;
+    line-height: 1.2;
+  }
+}
+
 .hero--has-reviews .hero__eyebrow + .hero__title {
   margin-top: 0;
 }

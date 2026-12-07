@@ -1,6 +1,7 @@
 <template>
   <UiOrganismBaseBreadcrumb v-if="!isAdsMode" :items="breadcrumbItems" />
-  <BlockTreatmentHero v-if="fixedBlocks?.hero" v-bind="fixedBlocks.hero" />
+  <!-- store#79: schwebende Buchungsleiste wie auf go. -->
+  <BlockTreatmentHero v-if="fixedBlocks?.hero" v-bind="fixedBlocks.hero" show-floating-cta />
   <BlockLocationContact
     v-if="fixedBlocks?.locationContact"
     id="standort"
