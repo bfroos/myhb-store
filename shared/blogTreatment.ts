@@ -51,6 +51,41 @@ export function blogTreatmentPathKey(slug: string | null | undefined, categorySl
   return BY_CATEGORY[String(categorySlug ?? "")] ?? null;
 }
 
+/**
+ * OP-Artikel (Benjamin 07.12.2026): Haartransplantation, Brust-OP und andere
+ * Schoenheits-OPs bucht man nicht am Standort, sie laufen ueber die Anfrage an
+ * die Klinik (shared/klinik.ts). Liefert die Behandlung fuer den Funnel
+ * ("" = allgemeine OP-Anfrage, der Funnel fragt dann den Eingriff) oder null.
+ */
+const KLINIK_RULES: ReadonlyArray<readonly [RegExp, string]> = [
+  [/haartransplantation/, "Haartransplantation"],
+  [/brust(straffung|vergroesserung|vergrosserung|op)/, "Brust-OP"],
+  [/lidstraffung|augenlidstraffung/, "Lidstraffung"],
+  [/facelift/, "Facelift"],
+  [/schonheitsoperation|schoenheitsoperation/, ""],
+];
+
+export function blogKlinikBehandlung(slug: string | null | undefined, categorySlug?: string | null): string | null {
+  const s = String(slug ?? "").toLowerCase();
+  // "ohne OP"-Ratgeber (liquid-facelift, augenlider-straffen-ohne-op) sind Spritzen-Themen.
+  if (/ohne-op|liquid-facelift/.test(s)) return null;
+  for (const [re, name] of KLINIK_RULES) if (re.test(s)) return name;
+  return categorySlug === "schoenheitsoperationen" ? "" : null;
+}
+
+/** Ratgeber-Link zur OP-Seite (Behandlung aus blogKlinikBehandlung). */
+export function klinikSeiteFuerBehandlung(behandlung: string): string {
+  const slug: Record<string, string> = {
+    Haartransplantation: "haartransplantation",
+    "Brust-OP": "bruststraffung",
+    Lidstraffung: "lidstraffung",
+    Facelift: "facelift",
+  };
+  return slug[behandlung]
+    ? `/behandlungen/schoenheitsoperationen/${slug[behandlung]}`
+    : "/behandlungen/schoenheitsoperationen";
+}
+
 /** Kostenseite je Kategorie. */
 export function costPageForPathKey(pathKey: string): { href: string; text: string } | null {
   if (pathKey === "hyaluron/lippen-aufspritzen") return { href: "/behandlungen/hyaluron/lippen-aufspritzen#kosten", text: "Lippen aufspritzen Kosten" };

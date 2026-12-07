@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { blogTreatmentPathKey, shortDescription } from "./blogTreatment.ts";
+import { blogKlinikBehandlung, blogTreatmentPathKey, klinikSeiteFuerBehandlung, shortDescription } from "./blogTreatment.ts";
 
 test("Zuordnung Artikel -> Behandlung", () => {
   assert.equal(blogTreatmentPathKey("zornesfalte-entfernen-kosten", "botox"), "botox/zornesfalte");
@@ -22,4 +22,18 @@ test("Kurze Meta-Description am Wortende", () => {
   const d = shortDescription(long);
   assert.ok(d.length <= 156, String(d.length));
   assert.match(d, / …$/);
+});
+
+test("OP-Artikel fuehren zur Klinik-Anfrage statt zur Buchung", () => {
+  assert.equal(blogKlinikBehandlung("haartransplantation-in-deutschland-vs-turkei-kosten-qualitat-und-patienten-erfahrungen", "haare"), "Haartransplantation");
+  assert.equal(blogKlinikBehandlung("die-turkei-als-mekka-der-haartransplantation-warum-reisen-so-viele-deutsche-dorthin", "haare"), "Haartransplantation");
+  assert.equal(blogKlinikBehandlung("bruststraffung-kosten", "schoenheitsoperationen"), "Brust-OP");
+  assert.equal(blogKlinikBehandlung("schonheitsoperationen-im-ausland-schnappchen-oder-risiko", "schoenheitsoperationen"), "");
+  // Spritzen-Themen bleiben Buchung am Standort
+  assert.equal(blogKlinikBehandlung("was-hilft-gegen-haarausfall", "haare"), null);
+  assert.equal(blogKlinikBehandlung("augenlider-straffen-ohne-op", "botox"), null);
+  assert.equal(blogKlinikBehandlung("liquid-facelift", "hyaluron"), null);
+  assert.equal(blogKlinikBehandlung("Fettwegspritze-oder-Fettabsaugung", "fettwegspritze"), null);
+  assert.equal(klinikSeiteFuerBehandlung("Haartransplantation"), "/behandlungen/schoenheitsoperationen/haartransplantation");
+  assert.equal(klinikSeiteFuerBehandlung(""), "/behandlungen/schoenheitsoperationen");
 });
