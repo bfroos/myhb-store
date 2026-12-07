@@ -88,4 +88,6 @@ export const KLINIK_AUSGEBLENDETE_BLOECKE: ReadonlySet<string> = new Set([
   "blocks.promo-strip",
   "blocks.promo-hero",
   "blocks.promo-floating-sticker",
+  // Blog (07.12.2026): "20 % Rabatt sichern" passt nicht zu OP-Artikeln.
+  "blog.newsletter",
 ]);

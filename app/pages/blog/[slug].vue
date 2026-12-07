@@ -6,6 +6,7 @@
   />
   <!-- E24 #316: Preiszeile oben, Buchungsbox unter dem Artikel (nur www, Deutsch) -->
   <BlogTreatmentBox v-if="bookingPathKey" :path-key="bookingPathKey" compact />
+  <BlogKlinikBox v-else-if="zeigeKlinikBox" :behandlung="klinikBehandlung!" compact />
   <PagesBlogArticleBlock
     :headline="article?.headline"
     :intro="article?.intro"
@@ -32,10 +33,12 @@
     </template>
   </PagesBlogArticleBlock>
   <BlogTreatmentBox v-if="bookingPathKey" :path-key="bookingPathKey" />
+  <BlogKlinikBox v-else-if="zeigeKlinikBox" :behandlung="klinikBehandlung!" />
 </template>
 
 <script setup lang="ts">
-import { blogTreatmentPathKey } from "#shared/blogTreatment";
+import { blogKlinikBehandlung, blogTreatmentPathKey } from "#shared/blogTreatment";
+import { ANFRAGE_MODAL_PREFIX } from "#shared/klinik";
 import { hatHautanalyseBlock } from "#shared/hautanalyseCta";
 import { blogBilder } from "#shared/blogBilder";
 
@@ -52,6 +55,20 @@ const bookingPathKey = computed(() =>
 const slug = computed(() => String(blogRoute.params.slug ?? ""));
 const bilder = computed(() => (!isAdsMode.value && blogLocale.value === "de" ? blogBilder(slug.value) : []));
 const zeigeHautanalyse = computed(() => !!bookingPathKey.value && hatHautanalyseBlock(bookingPathKey.value));
+
+// Benjamin 07.12.2026: OP-Artikel (Haartransplantation, Brust-OP, ...) fuehren
+// zur Anfrage an die Klinik. Jeder "Termin buchen"-/Haaranalyse-Knopf aus Strapi
+// oeffnet dann den Anfrage-Funnel (SharedButton), der 20-%-Block faellt weg.
+const klinikBehandlung = computed(() =>
+  blogKlinikBehandlung(
+    String(blogRoute.params.slug ?? ""),
+    (article.value as any)?.category?.slug ?? null,
+  ),
+);
+provideKlinikSeite(() =>
+  klinikBehandlung.value === null ? null : `${ANFRAGE_MODAL_PREFIX}${klinikBehandlung.value}`,
+);
+const zeigeKlinikBox = computed(() => klinikBehandlung.value !== null && blogLocale.value === "de");
 
 const pageLoaded = await fetchPage();
 

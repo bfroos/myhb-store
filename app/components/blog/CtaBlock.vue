@@ -1,16 +1,27 @@
 <template>
   <div class="ctaBlock">
-    <h2>{{ headline }}</h2>
+    <h2>{{ titel }}</h2>
     <SharedButton :button="button" />
   </div>
 </template>
 <script setup lang="ts">
 import type { SharedButtonDto } from "~/lib/strapi/dto/components";
 
+import { istAnfrageModal, modalBehandlung } from "#shared/klinik";
+
 const props = defineProps<{
   button: SharedButtonDto;
   headline: string;
 }>();
+
+// OP-Artikel (07.12.2026): Strapi-Titel wie "Jetzt Termin buchen" passen nicht
+// zur Anfrage an die Klinik; der Knopf selbst wird in SharedButton umgestellt.
+const klinikZiel = useKlinikSeite();
+const titel = computed(() => {
+  const ziel = klinikZiel.value;
+  if (!istAnfrageModal(ziel)) return props.headline;
+  return `${modalBehandlung(ziel) ?? "Schönheits-OP"}: kostenlose Analyse anfragen`;
+});
 </script>
 <style scoped>
 .ctaBlock {
