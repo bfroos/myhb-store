@@ -1,5 +1,5 @@
 <template>
-  <BlockRenderer v-if="blocks && blocks.length > 0" :blocks="blocks">
+  <BlockRenderer v-if="blocks && blocks.length > 0" :blocks="blocks" schwebende-leiste>
     <!-- myhb-os#1445: sichtbarer Link zur kostenlosen Hautanalyse direkt unter dem ersten Block -->
     <template v-if="zeigeHautanalyse" #nach-erstem-block>
       <BlockHautanalyseTeaser />

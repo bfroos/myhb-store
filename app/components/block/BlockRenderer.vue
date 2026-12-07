@@ -6,6 +6,11 @@ import { KLINIK_AUSGEBLENDETE_BLOECKE, istAnfrageModal, modalBehandlung } from "
 const props = defineProps<{
   blocks: StrapiBlock[];
   anchorOf?: (block: StrapiBlock) => string | undefined;
+  /**
+   * store#79: Startseite bekommt wie go. die schwebende Buchungsleiste, sobald
+   * der Hero aus dem Bild ist. Gilt nur fuer einen Hero an erster Stelle.
+   */
+  schwebendeLeiste?: boolean;
 }>();
 
 const getBlockProps = (block: StrapiBlock) => {
@@ -211,6 +216,7 @@ const registry: Record<string, ReturnType<typeof defineAsyncComponent>> = {
       :id="anchorOf?.(block)"
       v-bind="getBlockProps(block)"
       :priority="index === 0"
+      :show-floating-cta="schwebendeLeiste && index === 0 && block.__component === 'blocks.treatment-hero' ? true : undefined"
     />
     <!-- Optional: Inhalt direkt nach dem ersten sichtbaren Block (Startseite, myhb-os#1445) -->
     <slot v-if="index === 0" name="nach-erstem-block" />
