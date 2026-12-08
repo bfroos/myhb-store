@@ -18,6 +18,7 @@ import {
 import { adsTreatmentHeadline } from "~/lib/strapi/mapper/adsTreatmentHeadline";
 import { isAdsTemplateV2Excluded } from "#shared/adsTemplateV2";
 import { ADS_NO_DISCOUNT } from "#shared/adsOfferVariant";
+import { goPreisAktionFuer } from "#shared/goPreisAktion";
 import { TREATMENT_LINK_CONTEXT } from "~/lib/treatmentLinkContext";
 
 export function useLocationTreatmentPage() {
@@ -276,6 +277,7 @@ export function useLocationTreatmentPage() {
     treatmentPrice.value = price;
   }
   
+  const aktionJetzt = useState<number>("myhb_go_preisaktion_jetzt", () => Date.now());
   const generatedSeo = computed(() => {
     const loc = location.value;
     const treatmentName = treatmentPage.value?.name ?? "";
@@ -307,7 +309,20 @@ export function useLocationTreatmentPage() {
                 globals.value?.ecommerce?.newsletterDiscountPercentage,
             })
           : null;
+      // Dezember-Aktion (shared/goPreisAktion.ts): derselbe Preis wie im Hero.
+      // Zeitpunkt wie in useGoPreisAktion (Server vor, Browser nach dem Mount).
+      const aktion =
+        currentLocale === "de"
+          ? goPreisAktionFuer({
+              citySlug: loc?.city?.slug,
+              locationSlug: loc?.slug,
+              pathKey: treatmentPage.value?.pathKey,
+              priceCent: price,
+              jetzt: new Date(aktionJetzt.value),
+            })
+          : null;
       const priceTag =
+        aktion?.preisZeile ||
         (currentLocale === "de" &&
           !isSurgeryPathKey(treatmentPage.value?.pathKey) &&
           (offer?.heroLine.replace(/^Neukunden\s+/, "") ||

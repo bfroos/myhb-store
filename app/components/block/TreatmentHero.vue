@@ -165,6 +165,18 @@
                      Preiszeile; "20 % Rabatt sichern" gibt es weiter unten
                      (Preise, Schlussaufruf). -->
               </div>
+              <p v-if="templateV2 && v2ExtraCta" class="hero__v2-extra-cta" data-track-placement="hero_mehrzonen">
+                <SharedButton
+                  :button="v2ExtraCta"
+                  :data="{
+                    appBookingUrl: appBookingUrl,
+                    locationSlug: locationSlug,
+                    appTreatmentSlug: appTreatmentSlug,
+                    treatmentType: treatment?.type,
+                  }"
+                  :button-props="{ size: 'sm', variant: 'secondary' }"
+                />
+              </p>
               <!-- Naechster freier Termin live aus der App (08.10.2026) -->
               <p v-if="templateV2 && v2NextSlot" class="hero__v2-next">
                 <span class="hero__v2-next-dot" aria-hidden="true" /> {{ v2NextSlot }}
@@ -375,6 +387,11 @@ const props = withDefaults(
        * { main: "Ab 119,99 €*", extra: "– mit 20 % Neukundenrabatt" }.
        */
       v2PriceLine?: { main: string; extra?: string | null } | null;
+      /**
+       * v2: kleine Zeile mit Knopf unter dem Hauptknopf (Dezember-Aktion auf
+       * Zonen-Seiten: "Ab 2 Zonen: 20 % Neukundenrabatt sichern").
+       */
+      v2ExtraCta?: SharedButtonDto | null;
       /** go.-Vorlage v2: kleine Zeile unter dem Knopf (Vertrauen). */
       v2Note?: string | null;
       v2NextSlot?: string | null;
@@ -408,6 +425,7 @@ const props = withDefaults(
     heroClip: null,
     stickyCtaLabel: null,
     v2PriceLine: null,
+    v2ExtraCta: null,
     v2Note: null,
     v2NextSlot: null,
     v2StickyPrice: null,
@@ -898,6 +916,12 @@ const discountLabel = computed(() => {
 .hero__price-extra {
   font-size: var(--font-md, 1rem);
   line-height: 1.3;
+}
+
+.hero__v2-extra-cta {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-200) 0 0;
 }
 
 .hero__v2-next {
@@ -1461,6 +1485,10 @@ const discountLabel = computed(() => {
   }
 
   .hero--desk .hero__cta {
+    justify-content: flex-start;
+  }
+
+  .hero--desk .hero__v2-extra-cta {
     justify-content: flex-start;
   }
 
