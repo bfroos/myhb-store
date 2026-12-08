@@ -1,0 +1,28 @@
+import { test } from "node:test";
+import assert from "node:assert/strict";
+import { STANDORT_AKTIONEN, berlinerDatum, standortAktionFuer } from "./standortAktionen.ts";
+
+test("München zeigt die Dezember-Aktion vom 08. bis 31.12.2026", () => {
+  assert.equal(standortAktionFuer("muenchen", "douglas-flagship", new Date("2026-12-08T10:00:00Z"))?.id, "dezember-2026-muenchen");
+  assert.equal(standortAktionFuer("Muenchen", "Douglas-Flagship", new Date("2026-12-31T22:30:00Z"))?.id, "dezember-2026-muenchen");
+  assert.equal(standortAktionFuer("muenchen", "douglas-flagship", new Date("2026-12-31T23:30:00Z")), null);
+  assert.equal(standortAktionFuer("muenchen", "douglas-flagship", new Date("2026-12-07T12:00:00Z")), null);
+});
+
+test("andere Filialen zeigen nichts", () => {
+  assert.equal(standortAktionFuer("duisburg", "forum", new Date("2026-12-10T10:00:00Z")), null);
+  assert.equal(standortAktionFuer(undefined, undefined, new Date("2026-12-10T10:00:00Z")), null);
+});
+
+test("Berliner Datum kippt um Mitternacht Berlin, nicht UTC", () => {
+  assert.equal(berlinerDatum(new Date("2026-12-31T23:30:00Z")), "2027-01-01");
+});
+
+test("Texte: 'ab' vor dem Preis, 'oder', kein Markenname, kein Streichpreis", () => {
+  for (const a of STANDORT_AKTIONEN) {
+    const t = `${a.headline} ${a.text}`;
+    assert.match(t, /ab 99,99 €/);
+    assert.match(a.text, / oder /);
+    assert.doesNotMatch(t, /botox|botulinum|statt|regulär/i);
+  }
+});

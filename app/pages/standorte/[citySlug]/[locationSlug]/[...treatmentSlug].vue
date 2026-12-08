@@ -1,4 +1,6 @@
 <template>
+  <!-- myhb-os: Aktionshinweis je Filiale (shared/standortAktionen.ts), z. B. München Dezember 2026 -->
+  <BlockStandortAktion :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
   <!-- go.-Seitenvorlage v2 (shared/adsTemplateV2.ts, seit 01.10.2026 live) -->
   <PagesTreatmentAdsV2Page
     v-if="isV2 && fixedBlocks?.hero"

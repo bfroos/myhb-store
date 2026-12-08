@@ -1,0 +1,60 @@
+/**
+ * Aktionshinweis auf den Seiten einzelner Filialen (Standortseite und ihre
+ * Behandlungsseiten, www und go.).
+ *
+ * Anlass: Eröffnung München am 15.12.2026. Benjamin 08.12.2026: „in München
+ * alle Landingpages mit der Dezember-Aktion direkt: 1 Zone für 99,99 und 1 ml
+ * für 99,99“. Den Preis zieht die App-Kasse ab (myhb-os, standort_aktionen,
+ * Welle 3), die Seite kündigt ihn nur an.
+ *
+ * Wortwahl wie in der Dezember-Mail (Michael 02.12.): „1 Zone ODER 1 ml“,
+ * vor jedem Preis „ab“, kein Streichpreis, kein Markenname des Muskelrelaxans
+ * (go.-Seiten, HWG).
+ *
+ * Reine Funktionen ohne Nuxt-Abhängigkeit (Unit-Tests mit node --test).
+ */
+
+export type StandortAktion = {
+  id: string;
+  /** "stadt/filiale" wie in der URL, klein geschrieben. */
+  standort: string;
+  /** Erster und letzter Tag, an dem der Hinweis erscheint (Berliner Datum, inklusiv). */
+  zeigenVon: string;
+  zeigenBis: string;
+  headline: string;
+  text: string;
+};
+
+export const STANDORT_AKTIONEN: readonly StandortAktion[] = [
+  {
+    id: "dezember-2026-muenchen",
+    standort: "muenchen/douglas-flagship",
+    zeigenVon: "2026-12-08",
+    zeigenBis: "2026-12-31",
+    headline: "Eröffnungs-Aktion in München: ab 99,99 €",
+    text:
+      "1 Zone Faltenbehandlung oder 1 ml Hyaluron (ALIAXIN) ab 99,99 €. " +
+      "Gilt für Behandlungen vom 15. bis 31. Dezember 2026, solange der Vorrat reicht. " +
+      "Nicht mit anderen Rabatten kombinierbar.",
+  },
+];
+
+/** Heutiges Datum in Berlin als "YYYY-MM-DD". */
+export function berlinerDatum(jetzt: Date = new Date()): string {
+  return new Intl.DateTimeFormat("sv-SE", { timeZone: "Europe/Berlin" }).format(jetzt);
+}
+
+/** Die Aktion für diese Filiale an diesem Tag, sonst null. */
+export function standortAktionFuer(
+  citySlug: string | null | undefined,
+  locationSlug: string | null | undefined,
+  jetzt: Date = new Date(),
+  aktionen: readonly StandortAktion[] = STANDORT_AKTIONEN,
+): StandortAktion | null {
+  const standort = `${(citySlug ?? "").toLowerCase()}/${(locationSlug ?? "").toLowerCase()}`;
+  const heute = berlinerDatum(jetzt);
+  return (
+    aktionen.find((a) => a.standort === standort && a.zeigenVon <= heute && heute <= a.zeigenBis) ??
+    null
+  );
+}

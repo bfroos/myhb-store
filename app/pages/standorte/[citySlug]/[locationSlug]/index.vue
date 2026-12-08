@@ -1,5 +1,7 @@
 <template>
   <UiOrganismBaseBreadcrumb v-if="!isAdsMode" :items="breadcrumbItems" />
+  <!-- myhb-os: Aktionshinweis je Filiale (shared/standortAktionen.ts) -->
+  <BlockStandortAktion :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
   <!-- store#79: schwebende Buchungsleiste wie auf go. -->
   <BlockTreatmentHero v-if="fixedBlocks?.hero" v-bind="fixedBlocks.hero" show-floating-cta />
   <BlockLocationContact
