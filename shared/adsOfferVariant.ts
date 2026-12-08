@@ -90,6 +90,34 @@ export function adsOfferCookieVariant(cookie: string | null | undefined): AdsOff
   return m ? (m[1] as AdsOfferVariant) : null;
 }
 
+/**
+ * Sieht ein Besucher auf go.* den Knopf „20 % Rabatt sichern“, auch ohne
+ * Meta-Berührung? (useRabattBerechtigt)
+ *
+ * Ja, solange Google mit Rabatt wirbt (ADS_NO_DISCOUNT aus), außer unter
+ * dem Pfad der Variante B. Das Cookie b zählt nur, solange der A/B-Test
+ * läuft (autoSplit an). Danach sehen alle den Rabatt.
+ *
+ * Fehler vom 22.11.2026: Diese Regel hing am Schalter ADS_OFFER_AUTO_SPLIT.
+ * Beim Beenden des Tests („alle mit Rabatt“) verschwand der Knopf deshalb
+ * für ALLE Google-Besucher, obwohl die Seite weiter den Rabattpreis zeigte.
+ * Ergebnis: von etwa 5 Google-Anmeldungen am Tag auf 0 (myhb-app/myhb-os#1843).
+ */
+export function googleRabattSichtbar(opts: {
+  isAdsMode: boolean;
+  path: string;
+  cookie: string | null | undefined;
+  noDiscount?: boolean;
+  autoSplit?: boolean;
+}): boolean {
+  const noDiscount = opts.noDiscount ?? ADS_NO_DISCOUNT;
+  const autoSplit = opts.autoSplit ?? ADS_OFFER_AUTO_SPLIT;
+  if (!opts.isAdsMode || noDiscount) return false;
+  if (isAdsOfferBPath(opts.path)) return false;
+  if (autoSplit && adsOfferCookieVariant(opts.cookie) === "b") return false;
+  return true;
+}
+
 /** Anteil Variante B bei automatischer Aufteilung. */
 export const ADS_OFFER_B_SHARE = 0.5;
 

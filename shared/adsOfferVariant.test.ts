@@ -12,6 +12,7 @@ import {
   adsOfferCookieVariant,
   stripAdsOfferB,
   wantsAdsOfferB,
+  googleRabattSichtbar,
 } from "./adsOfferVariant.ts";
 import { formatEuroCent } from "./newCustomerOffer.ts";
 import { adsV2PriceCards } from "./adsTemplateV2.ts";
@@ -103,4 +104,21 @@ test("Angebots-Test: Zuteilung aus dem Cookie", () => {
   assert.equal(adsOfferCookieVariant("myhb_offer_ab=a"), "a");
   assert.equal(adsOfferCookieVariant("xmyhb_offer_ab=b"), null);
   assert.equal(adsOfferCookieVariant(""), null);
+});
+
+test("Google-Rabattknopf: hängt am Rabatt-Schalter, nicht am A/B-Schalter (Fehler 22.11.2026)", () => {
+  const cookieB = "myhb_offer_ab=b";
+  // heutiger Stand: Test beendet, Rabatt an -> jeder Google-Besucher sieht den Knopf
+  assert.equal(googleRabattSichtbar({ isAdsMode: true, path: P, cookie: "" }), true);
+  assert.equal(googleRabattSichtbar({ isAdsMode: true, path: P, cookie: cookieB }), true);
+  assert.equal(googleRabattSichtbar({ isAdsMode: true, path: P, cookie: "", noDiscount: false, autoSplit: false }), true);
+  // während eines A/B-Tests: Gruppe b sieht ihn nicht, Gruppe a schon
+  assert.equal(googleRabattSichtbar({ isAdsMode: true, path: P, cookie: cookieB, noDiscount: false, autoSplit: true }), false);
+  assert.equal(googleRabattSichtbar({ isAdsMode: true, path: P, cookie: "myhb_offer_ab=a", noDiscount: false, autoSplit: true }), true);
+  // Pfad der Variante B nie
+  assert.equal(googleRabattSichtbar({ isAdsMode: true, path: `/ab-beratung${P}`, cookie: "" }), false);
+  // Google ohne Rabatt (ADS_NO_DISCOUNT) nie
+  assert.equal(googleRabattSichtbar({ isAdsMode: true, path: P, cookie: "", noDiscount: true }), false);
+  // www (kein go.*) nie über diese Regel: dort gilt nur die Meta-Berührung
+  assert.equal(googleRabattSichtbar({ isAdsMode: false, path: P, cookie: "" }), false);
 });

@@ -1,6 +1,6 @@
 import { loadRaw } from "~/lib/attribution";
 import { rabattBerechtigt } from "#shared/rabattBerechtigt";
-import { ADS_NO_DISCOUNT, ADS_OFFER_AUTO_SPLIT, adsOfferCookieVariant, isAdsOfferBPath } from "#shared/adsOfferVariant";
+import { googleRabattSichtbar } from "#shared/adsOfferVariant";
 
 /**
  * Darf dieser Besucher den 20-%-Neukundenrabatt sehen? (shared/rabattBerechtigt.ts)
@@ -11,9 +11,10 @@ import { ADS_NO_DISCOUNT, ADS_OFFER_AUTO_SPLIT, adsOfferCookieVariant, isAdsOffe
  * (das utm-persist-Plugin hat sie dann meist schon gespeichert, ohne
  * Einwilligung aber nur in der Sitzung).
  *
- * Google-A/B-Test (13.11.2026, myhb-app/myhb-os#1843): Auf go.* sieht die
- * Gruppe A (echter Pfad /standorte/..., Cookie nicht "b") den Rabatt auch
- * ohne Meta-Beruehrung. Gruppe B (/ab-beratung/...) nie.
+ * Google (go.*): Solange Google mit Rabatt wirbt, sieht jeder Besucher dort
+ * den Rabatt, auch ohne Meta-Berührung (googleRabattSichtbar). Bis zum
+ * 08.12.2026 hing das am Schalter des A/B-Tests; seit dessen Ende am 22.11.
+ * fehlte der Knopf deshalb für alle Google-Besucher (myhb-app/myhb-os#1843).
  */
 export function useRabattBerechtigt() {
   const berechtigt = useState<boolean>("myhb_rabatt_berechtigt", () => false);
@@ -21,11 +22,11 @@ export function useRabattBerechtigt() {
   onMounted(() => {
     if (berechtigt.value) return;
     if (
-      isAdsMode.value &&
-      !ADS_NO_DISCOUNT &&
-      ADS_OFFER_AUTO_SPLIT &&
-      !isAdsOfferBPath(window.location.pathname) &&
-      adsOfferCookieVariant(document.cookie) !== "b"
+      googleRabattSichtbar({
+        isAdsMode: isAdsMode.value,
+        path: window.location.pathname,
+        cookie: document.cookie,
+      })
     ) {
       berechtigt.value = true;
       return;
