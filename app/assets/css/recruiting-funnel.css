@@ -1,49 +1,148 @@
 /* Ergaenzungen fuer den Recruiting-Funnel, alles unter .rf */
 .rf .pp__heroText { gap: 20px; }
-.rf__frageKarte {
-  background: #fff;
-  border-radius: 20px;
-  padding: 24px;
-  box-shadow: 0 10px 30px rgba(17, 17, 17, 0.06);
+/* ---------- Fortschritt: ein Balken ueber alle Schritte, am unteren Rand ---------- */
+.rf__fortschritt {
+  position: fixed;
+  inset: auto 0 0 0;
+  z-index: 20;
+  height: 5px;
+  background: var(--pp-linie);
 }
-.rf__frage { display: grid; gap: 16px; }
-.rf__frageTitel {
+.rf__fortschritt span {
+  display: block;
+  height: 100%;
+  background: var(--pp-schwarz);
+  transition: width 0.3s ease;
+}
+
+/* ---------- Kopfzeile der Schritte: Zurueck links, Zaehler rechts ---------- */
+.rf__kopf {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  width: 100%;
+  min-height: 44px;
+}
+.rf__zaehler {
   margin: 0;
-  font-size: clamp(20px, 2.2vw, 26px);
-  line-height: 1.25;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  color: var(--pp-akzent);
+}
+.rf__zurueck {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  margin-inline-start: -8px;
+  padding: 0 8px;
+  font: inherit;
+  font-size: 15px;
+  font-weight: 600;
+  background: none;
+  border: 0;
+  border-radius: 10px;
+  color: var(--pp-text);
+  cursor: pointer;
+}
+.rf__zurueck:dir(rtl) svg { transform: scaleX(-1); }
+
+/* ---------- Frage ---------- */
+.rf__frageKarte {
+  display: grid;
+  gap: 12px;
+  width: 100%;
+  background: #fff;
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 12px 34px rgba(17, 17, 17, 0.08);
+  scroll-margin-top: 24px;
+}
+.rf__frage { display: grid; gap: 16px; width: 100%; }
+/* .pp h1/.pp h2 sind spezifischer als eine einzelne Klasse, daher mit .rf davor. */
+.rf .rf__frageTitel {
+  margin: 0;
+  max-width: none;
+  font-size: clamp(21px, 2.2vw, 26px);
+  line-height: 1.22;
   font-weight: 700;
   letter-spacing: -0.3px;
+  text-wrap: balance;
+  outline: none;
 }
 .rf__optionen { display: grid; gap: 10px; }
 .rf__option {
+  display: flex;
+  align-items: center;
+  gap: 12px;
   font: inherit;
   font-size: 16px;
   font-weight: 600;
-  text-align: left;
-  min-height: 56px;
-  padding: 14px 20px;
+  line-height: 1.3;
+  text-align: start;
+  min-height: 58px;
+  padding: 14px 18px;
   border: 1.5px solid var(--pp-linie);
-  border-radius: 14px;
+  border-radius: 16px;
   background: #fff;
   color: var(--pp-schwarz);
   cursor: pointer;
-  transition: border-color 0.15s, background 0.15s, transform 0.15s;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.15s, background 0.15s, color 0.15s, transform 0.15s, box-shadow 0.15s;
 }
-.rf__option:hover { border-color: var(--pp-schwarz); transform: translateY(-1px); }
-.rf__option--aktiv { border-color: var(--pp-schwarz); background: var(--pp-puder); }
-.rf__option--mehrfach { padding-left: 52px; position: relative; }
+@media (hover: hover) {
+  .rf__option:hover { border-color: var(--pp-schwarz); transform: translateY(-1px); }
+}
+.rf__option:active { transform: scale(0.98); }
+.rf__option--aktiv {
+  border-color: var(--pp-schwarz);
+  background: var(--pp-schwarz);
+  color: #fff;
+}
+
+/* Kacheln: dunkle Flaechen mit Icon, zwei nebeneinander, auch am Handy. */
+.rf__optionen--kacheln { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rf__option--kachel {
+  flex-direction: column;
+  justify-content: center;
+  gap: 12px;
+  min-height: 132px;
+  padding: 18px 12px;
+  text-align: center;
+  font-size: 15px;
+  line-height: 1.25;
+  hyphens: auto;
+  overflow-wrap: anywhere;
+  border-radius: 20px;
+  border-color: var(--pp-schwarz);
+  background: var(--pp-schwarz);
+  color: #fff;
+}
+.rf__optionIcon { flex: none; width: 36px; height: 36px; color: #e6cfc2; }
+.rf__option--kachel.rf__option--aktiv {
+  background: #fff;
+  color: var(--pp-schwarz);
+  box-shadow: 0 0 0 3px var(--pp-akzent);
+}
+.rf__option--kachel.rf__option--aktiv .rf__optionIcon { color: var(--pp-akzent); }
+
+/* Mehrfachauswahl: Zeilen mit Kaestchen. */
+.rf__option--mehrfach { padding-inline-start: 52px; position: relative; }
 .rf__option--mehrfach::before {
   content: "";
   position: absolute;
-  left: 18px;
+  inset-inline-start: 18px;
   top: 50%;
-  width: 20px;
-  height: 20px;
-  margin-top: -10px;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
   border: 1.5px solid var(--pp-akzent);
-  border-radius: 6px;
+  border-radius: 7px;
   background: #fff;
 }
+.rf__option--mehrfach.rf__option--aktiv { background: var(--pp-puder); color: var(--pp-schwarz); }
 .rf__option--mehrfach.rf__option--aktiv::before {
   content: "✓";
   display: grid;
@@ -51,27 +150,170 @@
   background: var(--pp-schwarz);
   border-color: var(--pp-schwarz);
   color: #fff;
-  font-size: 13px;
+  font-size: 14px;
+  font-weight: 700;
 }
+.rf__weiter {
+  position: sticky;
+  bottom: 17px;
+  display: grid;
+  gap: 8px;
+  justify-items: center;
+  justify-self: stretch;
+  padding: 12px;
+  margin: 0 -12px;
+  border-radius: 20px;
+  background: color-mix(in srgb, var(--pp-creme) 94%, transparent);
+  box-shadow: 0 -10px 24px -18px rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(6px);
+}
+.rf__weiter .pp__knopf { width: 100%; }
+
 .rf__klein { margin: 0; font-size: 14px; color: var(--pp-leise); line-height: 1.5; }
 .rf__mitte { display: grid; justify-items: center; gap: 10px; margin-top: 40px; text-align: center; }
-.rf__fokus { min-height: 70vh; }
-.rf__fokus .pp__formular { max-width: 680px; display: grid; gap: 16px; }
-.rf__fokus .pp__formular h2 { margin: 0; }
-.rf__fortschritt { height: 6px; border-radius: 3px; background: var(--pp-linie); overflow: hidden; }
-.rf__fortschritt span { display: block; height: 100%; background: var(--pp-schwarz); transition: width 0.3s ease; }
-.rf__zurueck {
-  justify-self: start;
-  font: inherit;
-  font-size: 14px;
-  background: none;
-  border: 0;
-  padding: 0;
-  color: var(--pp-leise);
-  text-decoration: underline;
-  cursor: pointer;
+
+/* Knopf mit zweiter Zeile (wie bei Perspective: Aufwand steht im Knopf). */
+.rf .rf__knopfZwei {
+  flex-direction: column;
+  gap: 2px;
+  min-height: 64px;
+  padding: 10px 32px;
+  border-radius: 20px;
+  line-height: 1.2;
 }
-.rf__danke { display: grid; gap: 12px; }
+.rf__knopfZwei span { font-size: 17px; }
+.rf__knopfZwei small { font-size: 13px; font-weight: 500; opacity: 0.8; }
+
+/* ---------- Startseite: erste Frage im ersten Bildschirm ---------- */
+.rf__start .pp__lead { font-size: 16px; }
+@media (max-width: 899px) {
+  .rf .rf__start { padding: 12px 0 40px; }
+  .rf .rf__start .pp__heroText { gap: 14px; justify-items: center; text-align: center; }
+  .rf .rf__start .pp__eyebrow { margin: 0; font-size: 11.5px; letter-spacing: 1.4px; }
+  .rf .rf__start h1 {
+    max-width: 21ch;
+    font-size: clamp(25px, 7vw, 34px);
+    line-height: 1.1;
+    letter-spacing: -0.6px;
+    text-wrap: balance;
+  }
+  .rf__start .rf__frageKarte { text-align: center; }
+  .rf__start .rf__zaehler { text-align: center; }
+}
+.rf h1[data-rf-fokus] { outline: none; }
+
+/* ---------- Leseseiten: Weiter-Knopf bleibt am Handy immer erreichbar ---------- */
+.rf .rf__info { padding-top: 16px; }
+.rf__leiste { display: none; }
+@media (max-width: 759px) {
+  .rf__leiste {
+    display: block;
+    position: fixed;
+    inset: auto 0 5px 0;
+    z-index: 19;
+    padding: 10px 16px calc(10px + env(safe-area-inset-bottom));
+    background: rgba(255, 255, 255, 0.94);
+    backdrop-filter: blur(8px);
+    border-top: 1px solid var(--pp-linie);
+  }
+  .rf__leiste .pp__knopf { width: 100%; }
+  .rf__info .pp__knoepfe .pp__knopf { width: 100%; }
+}
+
+/* ---------- Frage- und Kontakt-Bildschirm: eine Sache pro Bildschirm ---------- */
+.rf .rf__fokus {
+  min-height: calc(100svh - 120px);
+  padding: 8px 0 72px;
+}
+.rf__buehne {
+  display: grid;
+  gap: 20px;
+  max-width: 620px;
+  margin: 0 auto;
+  justify-items: center;
+  text-align: center;
+}
+.rf .rf__buehne .rf__frageTitel {
+  margin: 0 auto;
+  max-width: 20ch;
+  font-size: clamp(27px, 7.2vw, 42px);
+  line-height: 1.1;
+  letter-spacing: -0.8px;
+}
+.rf__buehne .rf__frage { gap: 22px; justify-items: center; }
+.rf__buehne .rf__optionen { width: 100%; }
+.rf__buehne .rf__option--kachel { min-height: 148px; }
+.rf-wechsel-enter-active,
+.rf-wechsel-leave-active { transition: opacity 0.18s ease, transform 0.18s ease; }
+.rf-wechsel-enter-from { opacity: 0; transform: translateY(10px); }
+.rf-wechsel-leave-to { opacity: 0; }
+
+/* ---------- Kontakt ---------- */
+.rf__buehne--kontakt { justify-items: stretch; text-align: start; max-width: 560px; }
+.rf .rf__kontakt { gap: 16px; margin-top: 0; }
+.rf .rf__kontakt h1,
+.rf .rf__danke h1 {
+  max-width: none;
+  font-size: clamp(26px, 6.6vw, 38px);
+  line-height: 1.12;
+  letter-spacing: -0.6px;
+  text-wrap: balance;
+}
+.rf .rf__kontakt .pp__eyebrow { margin: 0; }
+.rf .rf__kontakt .pp__text { margin: 0; }
+.rf .rf__reihe--name { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.rf .rf__kontakt .pp__feld .p-inputtext {
+  min-height: 54px;
+  padding-inline: 16px;
+  font-size: 16px; /* unter 16px zoomt iOS beim Antippen */
+  border-radius: 14px;
+  background: #fff;
+}
+.rf__optional { font-weight: 400; color: var(--pp-leise); }
+.rf__feldFehler { margin: 0; font-size: 14px; line-height: 1.4; font-weight: 600; color: #b42318; }
+.rf .rf__kontakt > .pp__knopf { width: 100%; min-height: 58px; font-size: 17px; }
+.rf__vertrauen { text-align: center; }
+
+/* ---------- Danke ---------- */
+.rf__danke { display: grid; gap: 16px; justify-items: center; text-align: center; padding-top: 24px; }
+.rf__danke .pp__eyebrow { margin: 0; }
+.rf__dankeZeichen {
+  display: grid;
+  place-items: center;
+  width: 68px;
+  height: 68px;
+  border-radius: 50%;
+  background: var(--pp-schwarz);
+  color: #fff;
+}
+.rf__danach {
+  list-style: none;
+  counter-reset: danach;
+  width: 100%;
+  margin: 12px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 12px;
+  text-align: start;
+}
+.rf__danach li {
+  counter-increment: danach;
+  display: grid;
+  gap: 4px;
+  padding: 16px 18px;
+  border-radius: 16px;
+  background: #fff;
+}
+.rf__danach strong::before { content: "Danach: "; color: var(--pp-akzent); }
+.rf__danach span { color: var(--pp-text); line-height: 1.5; font-size: 15px; }
+
+/* ---------- Fokus fuer Tastatur ---------- */
+.rf :is(.rf__option, .pp__knopf, .rf__zurueck, .rf__play):focus-visible {
+  outline: 3px solid var(--pp-akzent);
+  outline-offset: 3px;
+}
+
+/* ---------- Videos ---------- */
 .rf__videos { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
 .rf__video {
   position: relative;
@@ -82,7 +324,14 @@
 }
 .rf__video img,
 .rf__video iframe { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; border: 0; }
-.rf__video img { opacity: 0.75; }
+.rf__video::after {
+  content: "";
+  position: absolute;
+  inset: 55% 0 0;
+  background: linear-gradient(transparent, rgba(17, 17, 17, 0.7));
+  pointer-events: none;
+}
+.rf__video:has(iframe)::after { display: none; }
 .rf__play {
   position: absolute;
   inset: 0;
@@ -100,8 +349,7 @@
   border-radius: 50%;
   background: #fff;
   color: var(--pp-schwarz);
-  font-size: 22px;
-  padding-left: 4px;
+  padding-inline-start: 3px;
   box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
 }
 .rf__videoHinweis {
@@ -110,7 +358,8 @@
   right: 12px;
   bottom: 10px;
   margin: 0;
-  font-size: 11px;
+  z-index: 1;
+  font-size: 12px;
   color: #fff;
   text-align: center;
   pointer-events: none;
@@ -128,4 +377,18 @@
 @media (min-width: 760px) {
   .rf__optionen--zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rf__schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (min-width: 900px) {
+  .rf__buehne { gap: 28px; }
+  .rf__buehne .rf__optionen--kacheln:has(> :nth-child(4)) { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rf__frageKarte { padding: 28px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .rf__option,
+  .rf__fortschritt span,
+  .rf-wechsel-enter-active,
+  .rf-wechsel-leave-active { transition: none; }
+  .rf__option:hover,
+  .rf__option:active,
+  .rf-wechsel-enter-from { transform: none; }
 }

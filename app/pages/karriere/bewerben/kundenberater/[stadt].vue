@@ -3,21 +3,40 @@
     Recruiting-Funnel Kundenberater fuer Meta-Anzeigen, eine Seite je Stadt
     (/karriere/bewerben/kundenberater/<stadt>). Ersetzt den Perspective-Funnel
     "Kundenberater" (myhb-os#1462). Kuerzer als der Aerzte-Funnel: Start mit
-    erster Frage, drei Fragen, Kontakt. Gleicher Look (.pp/.rf), gleiche
-    Bewerbungs-Route, die Bewerbung landet mit Stelle "Kundenberater (m/w/d)"
-    im Bewerber-Board der App. noindex: nur fuer Anzeigen-Traffic.
+    erster Frage, drei Fragen, Kontakt. Gleicher Look (.pp/.rf), gleicher
+    Ablauf (useRecruitingFunnel), gleiche Bewerbungs-Route; die Bewerbung
+    landet mit Stelle "Kundenberater (m/w/d)" im Bewerber-Board der App.
+    noindex: nur fuer Anzeigen-Traffic.
   -->
   <div class="pp rf">
-    <template v-if="seite === 'start'">
-      <section class="pp__hero">
+    <div
+      class="rf__fortschritt"
+      role="progressbar"
+      aria-label="Fortschritt deiner Bewerbung"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      :aria-valuenow="fortschritt"
+    >
+      <span :style="{ width: `${fortschritt}%` }" />
+    </div>
+
+    <template v-if="schritt === 'start'">
+      <section class="pp__hero rf__start">
         <div class="pp__breite pp__heroRaster">
           <div class="pp__heroText">
-            <p class="pp__eyebrow">Kundenberater (m/w/d) · {{ stadt.name }} · Keine Unterlagen nötig</p>
-            <h1>Bewirb dich in 2 Minuten als Kundenberater in unserer Lounge in {{ stadt.name }}</h1>
-            <p class="pp__lead">Empfang, Beratung und Verkauf in der Ästhetik – mit Festgehalt plus Provision.</p>
-            <div class="rf__frageKarte">
-              <FunnelFrageBlock :frage="fragen[0]!" :antworten="antworten" @gewaehlt="weiter" />
+            <p class="pp__eyebrow">Kundenberater (m/w/d) · {{ stadt.name }} · Ohne Lebenslauf</p>
+            <h1 tabindex="-1" data-rf-fokus>
+              Bewirb dich in 2 Minuten als Kundenberater in unserer Lounge in {{ stadt.name }}
+            </h1>
+            <div ref="frageKarte" class="rf__frageKarte">
+              <p class="rf__zaehler">Frage 1 von {{ fragen.length }} · ein Tipp genügt</p>
+              <CareerFunnelFrage
+                :frage="fragen[0]!"
+                :antwort="antworten[fragen[0]!.id]"
+                @gewaehlt="beantworte(fragen[0]!, $event)"
+              />
             </div>
+            <p class="pp__lead">Empfang, Beratung und Verkauf in der Ästhetik – mit Festgehalt plus Provision.</p>
           </div>
           <img class="pp__heroBild" v-bind="B.empfang" fetchpriority="high">
           <ul class="pp__fakten pp__vollbreit" role="list">
@@ -70,83 +89,53 @@
 
       <section class="pp__abschnitt pp__abschnitt--dunkel pp__mitte">
         <div class="pp__breite">
-          <h2>Bewirb dich jetzt in nur 2 Minuten als Kundenberater (m/w/d)</h2>
-          <p class="pp__text">Ohne Bewerbungsschreiben oder Lebenslauf. Unser Recruiting ruft dich zurück.</p>
-          <button type="button" class="pp__knopf pp__knopf--hell" @click="nachOben">Jetzt bewerben</button>
+          <h2>Bewirb dich jetzt als Kundenberater (m/w/d)</h2>
+          <p class="pp__text">Vier Fragen, deine Kontaktdaten, fertig. Unser Recruiting ruft dich zurück.</p>
+          <button type="button" class="pp__knopf pp__knopf--hell rf__knopfZwei" @click="zurFrage">
+            <span>Jetzt in 2 Minuten bewerben</span>
+            <small>Ohne Anschreiben oder Lebenslauf</small>
+          </button>
         </div>
       </section>
     </template>
 
-    <section v-else-if="seite === 'fragen'" class="pp__hero rf__fokus">
+    <section v-else-if="frageIndex > 0" class="pp__hero rf__fokus">
       <div class="pp__breite">
-        <div class="pp__formular">
-          <div class="rf__fortschritt" :aria-label="`Frage ${frageIndex} von ${fragen.length - 1}`">
-            <span :style="{ width: `${(frageIndex / fragen.length) * 100}%` }" />
+        <div class="rf__buehne">
+          <div class="rf__kopf">
+            <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
+            <p class="rf__zaehler" aria-live="polite">Frage {{ frageIndex + 1 }} von {{ fragen.length }}</p>
           </div>
-          <p class="pp__eyebrow">Frage {{ frageIndex }} von {{ fragen.length - 1 }}</p>
-          <FunnelFrageBlock :key="frageIndex" :frage="fragen[frageIndex]!" :antworten="antworten" @gewaehlt="weiter" />
-          <button type="button" class="rf__zurueck" @click="zurueck">Zurück</button>
+          <Transition name="rf-wechsel" mode="out-in">
+            <CareerFunnelFrage
+              :key="frageIndex"
+              :frage="fragen[frageIndex]!"
+              :antwort="antworten[fragen[frageIndex]!.id]"
+              tag="h1"
+              fokus
+              @gewaehlt="beantworte(fragen[frageIndex]!, $event)"
+            />
+          </Transition>
         </div>
       </div>
     </section>
 
     <section v-else class="pp__hero rf__fokus">
       <div class="pp__breite">
-        <div class="pp__formular">
-          <div v-if="erfolg" class="rf__danke">
-            <p class="pp__eyebrow">Bewerbung eingegangen</p>
-            <h2>Danke, {{ form.vorname }}!</h2>
-            <p class="pp__text">
-              Deine Bewerbung ist bei uns. Unser Recruiting meldet sich in den nächsten Tagen telefonisch bei dir.
-            </p>
+        <div class="rf__buehne rf__buehne--kontakt">
+          <div v-if="!erfolg" class="rf__kopf">
+            <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
           </div>
-          <form v-else class="pp__form" novalidate @submit.prevent="absenden">
-            <div class="rf__fortschritt"><span style="width: 100%" /></div>
-            <p class="pp__eyebrow">Letzter Schritt</p>
-            <h2>Super! Wie erreichen wir dich am besten?</h2>
-            <Message v-if="fehler" severity="error" class="pp__meldung">{{ fehler }}</Message>
-            <div class="pp__reihe">
-              <div class="pp__feld">
-                <label for="kb-vorname">Vorname</label>
-                <InputText id="kb-vorname" v-model="form.vorname" autocomplete="given-name" />
-              </div>
-              <div class="pp__feld">
-                <label for="kb-nachname">Nachname</label>
-                <InputText id="kb-nachname" v-model="form.nachname" autocomplete="family-name" />
-              </div>
-            </div>
-            <div class="pp__reihe">
-              <div class="pp__feld">
-                <label for="kb-email">E-Mail</label>
-                <InputText id="kb-email" v-model="form.email" type="email" autocomplete="email" />
-              </div>
-              <div class="pp__feld">
-                <label for="kb-telefon">Telefon (für den Rückruf)</label>
-                <InputText id="kb-telefon" v-model="form.telefon" type="tel" inputmode="tel" autocomplete="tel" />
-              </div>
-            </div>
-            <div class="pp__feld">
-              <label for="kb-wohnort">Aktueller Wohnort</label>
-              <InputText id="kb-wohnort" v-model="form.wohnort" autocomplete="address-level2" />
-            </div>
-            <div class="pp__honeypot" aria-hidden="true">
-              <input v-model="form.website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <label class="pp__einwilligung">
-              <Checkbox v-model="form.datenschutz" binary />
-              <span>
-                Ich habe die <NuxtLinkLocale to="/p/datenschutz" target="_blank">Datenschutzerklärung</NuxtLinkLocale>
-                gelesen und akzeptiere sie.
-              </span>
-            </label>
-            <button type="submit" class="pp__knopf" :disabled="laedt">
-              {{ laedt ? "Wird gesendet …" : "Bewerbung absenden" }}
-            </button>
-            <p class="rf__klein">
-              Deine Daten sind bei uns sicher – wir nutzen sie ausschließlich für deinen Bewerbungsprozess.
-            </p>
-            <button type="button" class="rf__zurueck" @click="zurueck">Zurück</button>
-          </form>
+          <CareerFunnelKontakt
+            :rolle="ROLLE"
+            :stadt="stadt"
+            :form="form"
+            :antworten="antworten"
+            :tracking="tracking"
+            :erfolg="erfolg"
+            @gesendet="abgeschlossen"
+            @frage-offen="zurOffenenFrage"
+          />
         </div>
       </div>
     </section>
@@ -154,16 +143,8 @@
 </template>
 
 <script setup lang="ts">
-import { defineComponent, h } from "vue";
-import InputText from "primevue/inputtext";
-import Checkbox from "primevue/checkbox";
-import {
-  type FunnelFrage,
-  fragenFuer,
-  pruefeKurzbewerbung,
-  stadtAusSlug,
-  trackingAusQuery,
-} from "#shared/recruitingFunnel";
+import { IconArrowLeft } from "@tabler/icons-vue";
+import { fragenFuer, stadtAusSlug, trackingAusQuery } from "#shared/recruitingFunnel";
 import { FUNNEL_BILDER as B } from "#shared/recruitingFunnelInhalt";
 
 definePageMeta({ layout: "landing" });
@@ -198,97 +179,29 @@ useHead({
   meta: [{ name: "robots", content: "noindex, nofollow" }],
 });
 
-/* Eine Frage mit Klickantworten (im Kundenberater-Funnel nur Einfachauswahl). */
-const FunnelFrageBlock = defineComponent({
-  props: {
-    frage: { type: Object as () => FunnelFrage, required: true },
-    antworten: { type: Object as () => Record<string, string>, required: true },
-  },
-  emits: ["gewaehlt"],
-  setup(props, { emit }) {
-    return () => h("div", { class: "rf__frage" }, [
-      h("h2", { class: "rf__frageTitel" }, props.frage.frage),
-      h("div", { class: ["rf__optionen", { "rf__optionen--zwei": props.frage.optionen.length === 2 }] },
-        props.frage.optionen.map((o) => {
-          const aktiv = props.antworten[props.frage.id] === o;
-          return h("button", {
-            type: "button",
-            class: ["rf__option", { "rf__option--aktiv": aktiv }],
-            "aria-pressed": aktiv,
-            onClick: () => {
-              props.antworten[props.frage.id] = o;
-              emit("gewaehlt");
-            },
-          }, o);
-        })),
-    ]);
-  },
-});
-
-const { trackCareerApply } = useGoogleAnalytics();
 const tracking = trackingAusQuery(route.query as Record<string, unknown>);
 
-type Seite = "start" | "fragen" | "kontakt";
-const seite = ref<Seite>("start");
-const frageIndex = ref(1);
-const antworten = reactive<Record<string, string>>({});
-const verlauf: Array<{ seite: Seite; frage: number }> = [];
+const {
+  schritt,
+  frageIndex,
+  fortschritt,
+  erfolg,
+  antworten,
+  form,
+  zurueck,
+  beantworte,
+  zurOffenenFrage,
+  abgeschlossen,
+} = useRecruitingFunnel({ rolle: ROLLE, stadt, fragen });
 
-const form = reactive({
-  vorname: "",
-  nachname: "",
-  email: "",
-  telefon: "",
-  wohnort: "",
-  datenschutz: false,
-  website: "",
-});
-const laedt = ref(false);
-const fehler = ref<string | null>(null);
-const erfolg = ref(false);
-
-function nachOben() {
-  if (import.meta.client) window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function weiter() {
-  verlauf.push({ seite: seite.value, frage: frageIndex.value });
-  if (seite.value === "start") {
-    seite.value = "fragen";
-  } else if (frageIndex.value < fragen.length - 1) {
-    frageIndex.value++;
-    return;
-  } else {
-    seite.value = "kontakt";
-  }
-  if (import.meta.client) window.scrollTo({ top: 0 });
-}
-
-function zurueck() {
-  const vorher = verlauf.pop();
-  if (!vorher) return;
-  seite.value = vorher.seite;
-  frageIndex.value = vorher.frage;
-}
-
-async function absenden() {
-  fehler.value = pruefeKurzbewerbung({ ...form, antworten }, ROLLE);
-  if (fehler.value) return;
-  laedt.value = true;
-  try {
-    await $fetch("/api/karriere/kurzbewerbung", {
-      method: "POST",
-      body: { ...form, stadt: stadt.slug, rolle: ROLLE, antworten, tracking },
-    });
-    erfolg.value = true;
-    trackCareerApply({ job_type: "kundenberater", location_slug: stadt.slug });
-    (window as any).fbq?.("track", "Lead", { content_name: `recruiting-kundenberater-${stadt.slug}` });
-    (window as any).fbq?.("track", "SubmitApplication", { content_name: `recruiting-kundenberater-${stadt.slug}` });
-  } catch (e: any) {
-    fehler.value = e?.data?.statusMessage || e?.statusMessage || "Das hat nicht geklappt. Bitte versuche es noch einmal.";
-  } finally {
-    laedt.value = false;
-  }
+/* Der Knopf am Seitenende fuehrt zur ersten Frage, nicht nur nach oben. */
+const frageKarte = ref<HTMLElement | null>(null);
+function zurFrage() {
+  const karte = frageKarte.value;
+  if (!karte) return;
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  karte.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "center" });
+  karte.querySelector<HTMLElement>(".rf__option")?.focus({ preventScroll: true });
 }
 </script>
 

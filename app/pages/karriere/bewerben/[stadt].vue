@@ -3,23 +3,44 @@
     Recruiting-Funnel Aerzte fuer Meta-Anzeigen, eine Seite je Stadt.
     Ersetzt den Perspective-Funnel recruiting.myhealthandbeauty.com/docs1 und
     folgt ihm Seite fuer Seite (Start mit erster Frage, "Warum MY",
-    "Ein typischer Tag", Fragen, Kontakt). Aufbau und Look wie die
-    Partnerpraxis-Seite (assets/css/partner-seite.css, Klassen .pp),
-    Bilder vom eigenen Shooting. Die Bewerbung landet im Bewerber-Board der
-    App. noindex: nur fuer Anzeigen-Traffic.
+    "Ein typischer Tag", Fragen, Kontakt). Look wie die Partnerpraxis-Seite
+    (assets/css/partner-seite.css, Klassen .pp), Bilder vom eigenen Shooting.
+    Ablauf (Schritt in der Adresse, Zwischenstand, Fortschritt) in
+    useRecruitingFunnel. Die Bewerbung landet im Bewerber-Board der App.
+    noindex: nur fuer Anzeigen-Traffic.
   -->
   <div class="pp rf">
+    <div
+      class="rf__fortschritt"
+      role="progressbar"
+      aria-label="Fortschritt deiner Bewerbung"
+      aria-valuemin="0"
+      aria-valuemax="100"
+      :aria-valuenow="fortschritt"
+    >
+      <span :style="{ width: `${fortschritt}%` }" />
+    </div>
+
     <!-- ============ Seite 1: Start ============ -->
-    <template v-if="seite === 'start'">
-      <section class="pp__hero">
+    <template v-if="schritt === 'start'">
+      <section class="pp__hero rf__start">
         <div class="pp__breite pp__heroRaster">
           <div class="pp__heroText">
-            <p class="pp__eyebrow">Arzt (m/w/d) · {{ stadt.name }} · Keine Unterlagen nötig</p>
-            <h1>Bewirb dich in 2 Minuten als Arzt in der Ästhetischen Medizin in {{ stadt.name }}</h1>
-            <p class="pp__lead">Sichere dir eine attraktive Fixvergütung plus Provision!</p>
-            <div class="rf__frageKarte">
-              <FunnelFrageBlock :frage="FUNNEL_FRAGEN[0]!" :antworten="antworten" @gewaehlt="weiterNachFrage" />
+            <p class="pp__eyebrow">Arzt (m/w/d) · {{ stadt.name }} · Ohne Lebenslauf</p>
+            <h1 tabindex="-1" data-rf-fokus>
+              Bewirb dich in 2 Minuten als Arzt für ästhetische Medizin in {{ stadt.name }}
+            </h1>
+            <div ref="frageKarte" class="rf__frageKarte">
+              <p class="rf__zaehler">Frage 1 von {{ FUNNEL_FRAGEN.length }} · ein Tipp genügt</p>
+              <CareerFunnelFrage
+                :frage="FUNNEL_FRAGEN[0]!"
+                :antwort="antworten[FUNNEL_FRAGEN[0]!.id]"
+                @gewaehlt="beantworte(FUNNEL_FRAGEN[0]!, $event)"
+              />
             </div>
+            <p class="pp__lead">
+              Festes Gehalt plus Provision. Du beantwortest ein paar kurze Fragen, dann ruft dich unser Recruiting an.
+            </p>
           </div>
           <img class="pp__heroBild" v-bind="B.team" fetchpriority="high">
           <ul class="pp__fakten pp__vollbreit" role="list">
@@ -40,12 +61,12 @@
             <div class="pp__text">
               <p>
                 MY HEALTH &amp; BEAUTY ist das, was entsteht, wenn leidenschaftliche Menschen zusammenkommen, um
-                ästhetische Behandlungen revolutionär zu gestalten. Unsere Werte sind uns wichtig und spiegeln sich in
+                ästhetische Behandlungen neu zu gestalten. Unsere Werte sind uns wichtig und spiegeln sich in
                 allem wider, was wir tun.
               </p>
               <p>
                 Wir glauben, dass jeder Zugang zu hochwertigen Beauty-Behandlungen haben sollte. Begleite uns auf
-                unserer Mission, die Schönheitsbranche mit unserem innovativen Walk-in-Konzept zu verändern.
+                unserer Mission, die Schönheitsbranche mit unserem Walk-in-Konzept zu verändern.
               </p>
             </div>
           </div>
@@ -57,7 +78,7 @@
           <p class="pp__eyebrow">Deine Vorteile</p>
           <h2>Diese Vorteile erwarten dich</h2>
           <p class="pp__text pp__text--schmal">
-            Wir suchen leidenschaftliche Menschen, denen Qualität und Patientenzufriedenheit am Herzen liegt. Bei uns
+            Wir suchen leidenschaftliche Menschen, denen Qualität und zufriedene Kunden am Herzen liegen. Bei uns
             erwartet dich eine Kultur der Innovation und Professionalität – mit dem Raum, den du brauchst, um dich
             fachlich und persönlich weiterzuentwickeln.
           </p>
@@ -70,8 +91,10 @@
             </li>
           </ul>
           <div class="rf__mitte">
-            <button type="button" class="pp__knopf" @click="nachOben">Bewirb dich in nur 2 Minuten</button>
-            <p class="rf__klein">Ohne Bewerbungsschreiben oder Lebenslauf</p>
+            <button type="button" class="pp__knopf rf__knopfZwei" @click="zurFrage">
+              <span>Bewirb dich in nur 2 Minuten</span>
+              <small>Ohne Anschreiben oder Lebenslauf</small>
+            </button>
           </div>
         </div>
       </section>
@@ -79,16 +102,15 @@
       <section class="pp__abschnitt">
         <div class="pp__breite pp__zwei">
           <div>
-            <p class="pp__eyebrow">Aus dem Team</p>
+            <p class="pp__eyebrow">Im Video</p>
             <h2>So arbeiten wir bei MY HEALTH &amp; BEAUTY</h2>
             <p class="pp__text">
-              Mit unserem innovativen Walk-in-Konzept können Kunden während ihrer Mittagspause oder beim Shopping
-              spontan zu uns kommen. Unsere Welt braucht mehr Flexibilität und Zugänglichkeit in der Ästhetik – genau
-              das bieten wir.
+              Mit unserem Walk-in-Konzept können Kunden während ihrer Mittagspause oder beim Shopping spontan zu uns
+              kommen. Mehr Flexibilität und Zugänglichkeit in der Ästhetik – genau das bieten wir.
             </p>
           </div>
           <div class="rf__videos">
-            <VimeoVideo v-for="v in FUNNEL_VIDEOS" :key="v.id" :id="v.id" :titel="v.titel" :poster="v.poster" />
+            <CareerFunnelVideo v-for="v in FUNNEL_VIDEOS" :id="v.id" :key="v.id" :titel="v.titel" :poster="v.poster" />
           </div>
         </div>
       </section>
@@ -96,7 +118,7 @@
       <section class="pp__abschnitt pp__abschnitt--puder">
         <div class="pp__breite">
           <p class="pp__eyebrow">So geht es weiter</p>
-          <h2>6 Schritte, um unserem Team beizutreten</h2>
+          <h2>In 6 Schritten ins Team</h2>
           <p class="pp__text pp__text--schmal">
             Unser Ziel ist es, den Bewerbungsprozess unkompliziert zu gestalten und auf maximal 2 Wochen zu verkürzen,
             damit wir gemeinsam herausfinden, ob wir gut zueinander passen.
@@ -124,29 +146,34 @@
 
       <section class="pp__abschnitt pp__abschnitt--dunkel pp__mitte">
         <div class="pp__breite">
-          <h2>Bewirb dich jetzt in nur 2 Minuten als Ästhetischer Arzt (m/w/d)</h2>
+          <h2>Bewirb dich jetzt als Arzt (m/w/d) für ästhetische Medizin</h2>
           <p class="pp__text">
-            Wir glauben, dass qualifizierte Fachkräfte die Freiheit brauchen, ihre Expertise voll zu entfalten.
-            Begleite uns auf unserer Mission, die Ästhetikbranche mit unserem Walk-in-Konzept zu revolutionieren.
+            Ein paar Fragen, deine Kontaktdaten, fertig. Unser Recruiting ruft dich an.
           </p>
-          <button type="button" class="pp__knopf pp__knopf--hell" @click="nachOben">Jetzt bewerben</button>
+          <button type="button" class="pp__knopf pp__knopf--hell rf__knopfZwei" @click="zurFrage">
+            <span>Jetzt in 2 Minuten bewerben</span>
+            <small>Ohne Anschreiben oder Lebenslauf</small>
+          </button>
         </div>
       </section>
     </template>
 
     <!-- ============ Seite 2: Warum MY ============ -->
-    <template v-else-if="seite === 'warum'">
-      <section class="pp__hero">
+    <template v-else-if="schritt === 'warum'">
+      <section class="pp__hero rf__info">
         <div class="pp__breite pp__heroRaster">
           <div class="pp__heroText">
-            <p class="pp__eyebrow">Schritt 2 von 4 · Lerne uns kennen</p>
-            <h1>Warum du zu MY kommen solltest</h1>
+            <div class="rf__kopf">
+              <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
+              <p class="rf__zaehler">Kurz zu uns · danach 5 Fragen</p>
+            </div>
+            <h1 tabindex="-1" data-rf-fokus>Warum du zu MY kommen solltest</h1>
             <p class="pp__lead">
-              Wir suchen Menschen, die Gesundheit und Schönheit zugänglich machen möchten. In unserem innovativen
-              Walk-in-Konzept findest du eine Kultur der professionellen Exzellenz und menschlichen Verbindung.
+              Ästhetische Medizin ohne Terminzwang: Kunden kommen spontan in die Lounge, du berätst und behandelst –
+              in einem Team, das professionell und menschlich arbeitet.
             </p>
             <div class="pp__knoepfe">
-              <button type="button" class="pp__knopf" @click="geheZu('tag')">Weiter zur nächsten Seite</button>
+              <button type="button" class="pp__knopf" @click="weiter">Weiter: dein Arbeitstag</button>
             </div>
           </div>
           <img class="pp__heroBild" v-bind="B.aerzte" fetchpriority="high">
@@ -198,24 +225,31 @@
             Medizin neu definiert!“
           </blockquote>
           <p class="rf__autor">Michael Auf der Mauer, Gründer</p>
-          <button type="button" class="pp__knopf pp__knopf--hell" @click="geheZu('tag')">Weiter zur nächsten Seite</button>
+          <button type="button" class="pp__knopf pp__knopf--hell" @click="weiter">Weiter: dein Arbeitstag</button>
         </div>
       </section>
+
+      <div class="rf__leiste">
+        <button type="button" class="pp__knopf" @click="weiter">Weiter: dein Arbeitstag</button>
+      </div>
     </template>
 
     <!-- ============ Seite 3: Ein typischer Tag ============ -->
-    <template v-else-if="seite === 'tag'">
-      <section class="pp__hero">
+    <template v-else-if="schritt === 'tag'">
+      <section class="pp__hero rf__info">
         <div class="pp__breite pp__heroRaster">
           <div class="pp__heroText">
-            <p class="pp__eyebrow">Schritt 3 von 4 · Deine Rolle</p>
-            <h1>Ein typischer Tag als Arzt bei MY</h1>
+            <div class="rf__kopf">
+              <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
+              <p class="rf__zaehler">Kurz zu deiner Rolle · danach 5 Fragen</p>
+            </div>
+            <h1 tabindex="-1" data-rf-fokus>Ein typischer Tag als Arzt bei MY</h1>
             <p class="pp__lead">
               Du arbeitest direkt mit unseren Kunden in {{ stadt.name }} und sorgst dafür, dass sie mit einem Lächeln
               unsere Lounge verlassen – ohne Terminzwang, mit professioneller Beratung und hochwertigen Behandlungen.
             </p>
             <div class="pp__knoepfe">
-              <button type="button" class="pp__knopf" @click="geheZu('fragen')">Lass uns herausfinden, ob wir zusammenpassen</button>
+              <button type="button" class="pp__knopf" @click="weiter">Weiter zu den 5 Fragen</button>
             </div>
           </div>
           <img class="pp__heroBild" v-bind="B.behandlung" fetchpriority="high">
@@ -248,33 +282,43 @@
       </section>
 
       <section class="pp__abschnitt pp__abschnitt--puder">
-        <div class="pp__breite pp__zwei">
+        <div class="pp__breite pp__zwei pp__zwei--bild">
           <div>
-            <p class="pp__eyebrow">Was deine Kollegen sagen</p>
+            <p class="pp__eyebrow">Dein Team</p>
             <h2>Ein engagiertes Team aus medizinischen Experten</h2>
             <p class="pp__text">
               Unsere Mission ist es, hochwertige ästhetische Behandlungen für jeden zugänglich zu machen – ohne
               Terminzwang, dafür mit maximaler Flexibilität.
             </p>
-            <button type="button" class="pp__knopf" @click="geheZu('fragen')">Lass uns herausfinden, ob wir zusammenpassen</button>
+            <button type="button" class="pp__knopf" @click="weiter">Lass uns herausfinden, ob wir zusammenpassen</button>
           </div>
-          <div class="rf__videos">
-            <VimeoVideo v-for="v in FUNNEL_VIDEOS" :key="v.id" :id="v.id" :titel="v.titel" :poster="v.poster" />
-          </div>
+          <img class="pp__bild" v-bind="B.gespraech" loading="lazy">
         </div>
       </section>
+
+      <div class="rf__leiste">
+        <button type="button" class="pp__knopf" @click="weiter">Weiter zu den 5 Fragen</button>
+      </div>
     </template>
 
     <!-- ============ Fragen ============ -->
-    <section v-else-if="seite === 'fragen'" class="pp__hero rf__fokus">
+    <section v-else-if="frageIndex > 0" class="pp__hero rf__fokus">
       <div class="pp__breite">
-        <div class="pp__formular">
-          <div class="rf__fortschritt" :aria-label="`Frage ${frageIndex} von ${FUNNEL_FRAGEN.length - 1}`">
-            <span :style="{ width: `${(frageIndex / FUNNEL_FRAGEN.length) * 100}%` }" />
+        <div class="rf__buehne">
+          <div class="rf__kopf">
+            <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
+            <p class="rf__zaehler" aria-live="polite">Frage {{ frageIndex + 1 }} von {{ FUNNEL_FRAGEN.length }}</p>
           </div>
-          <p class="pp__eyebrow">Frage {{ frageIndex }} von {{ FUNNEL_FRAGEN.length - 1 }}</p>
-          <FunnelFrageBlock :key="frageIndex" :frage="FUNNEL_FRAGEN[frageIndex]!" :antworten="antworten" @gewaehlt="weiterNachFrage" />
-          <button type="button" class="rf__zurueck" @click="zurueck">Zurück</button>
+          <Transition name="rf-wechsel" mode="out-in">
+            <CareerFunnelFrage
+              :key="frageIndex"
+              :frage="FUNNEL_FRAGEN[frageIndex]!"
+              :antwort="antworten[FUNNEL_FRAGEN[frageIndex]!.id]"
+              tag="h1"
+              fokus
+              @gewaehlt="beantworte(FUNNEL_FRAGEN[frageIndex]!, $event)"
+            />
+          </Transition>
         </div>
       </div>
     </section>
@@ -282,63 +326,21 @@
     <!-- ============ Kontakt ============ -->
     <section v-else class="pp__hero rf__fokus">
       <div class="pp__breite">
-        <div class="pp__formular">
-          <div v-if="erfolg" class="rf__danke">
-            <p class="pp__eyebrow">Bewerbung eingegangen</p>
-            <h2>Danke, {{ form.vorname }}!</h2>
-            <p class="pp__text">
-              Deine Bewerbung ist bei uns. Unser Recruiting meldet sich in den nächsten Tagen telefonisch bei dir.
-            </p>
+        <div class="rf__buehne rf__buehne--kontakt">
+          <div v-if="!erfolg" class="rf__kopf">
+            <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
           </div>
-          <form v-else class="pp__form" novalidate @submit.prevent="absenden">
-            <div class="rf__fortschritt"><span style="width: 100%" /></div>
-            <p class="pp__eyebrow">Letzter Schritt</p>
-            <h2>Perfekt! Du könntest ein echter Game-Changer für unser Team sein!</h2>
-            <p class="pp__text">Wie können wir dich am besten erreichen, um das Gespräch zu beginnen?</p>
-            <Message v-if="fehler" severity="error" class="pp__meldung">{{ fehler }}</Message>
-            <div class="pp__reihe">
-              <div class="pp__feld">
-                <label for="rf-vorname">Vorname</label>
-                <InputText id="rf-vorname" v-model="form.vorname" autocomplete="given-name" />
-              </div>
-              <div class="pp__feld">
-                <label for="rf-nachname">Nachname</label>
-                <InputText id="rf-nachname" v-model="form.nachname" autocomplete="family-name" />
-              </div>
-            </div>
-            <div class="pp__reihe">
-              <div class="pp__feld">
-                <label for="rf-email">E-Mail</label>
-                <InputText id="rf-email" v-model="form.email" type="email" autocomplete="email" />
-              </div>
-              <div class="pp__feld">
-                <label for="rf-telefon">Telefon (für den Rückruf)</label>
-                <InputText id="rf-telefon" v-model="form.telefon" type="tel" inputmode="tel" autocomplete="tel" />
-              </div>
-            </div>
-            <div class="pp__feld">
-              <label for="rf-wohnort">Aktueller Wohnort</label>
-              <InputText id="rf-wohnort" v-model="form.wohnort" autocomplete="address-level2" />
-            </div>
-            <div class="pp__honeypot" aria-hidden="true">
-              <input v-model="form.website" type="text" tabindex="-1" autocomplete="off">
-            </div>
-            <label class="pp__einwilligung">
-              <Checkbox v-model="form.datenschutz" binary />
-              <span>
-                Ich habe die <NuxtLinkLocale to="/p/datenschutz" target="_blank">Datenschutzerklärung</NuxtLinkLocale>
-                gelesen und akzeptiere sie.
-              </span>
-            </label>
-            <button type="submit" class="pp__knopf" :disabled="laedt">
-              {{ laedt ? "Wird gesendet …" : "Jetzt zur MY HEALTH & BEAUTY Familie" }}
-            </button>
-            <p class="rf__klein">
-              Deine Daten sind bei uns sicher – wir nutzen sie ausschließlich für deinen Bewerbungsprozess und
-              behandeln sie vertraulich.
-            </p>
-            <button type="button" class="rf__zurueck" @click="zurueck">Zurück</button>
-          </form>
+          <CareerFunnelKontakt
+            rolle="arzt"
+            :stadt="stadt"
+            :form="form"
+            :antworten="antworten"
+            :tracking="tracking"
+            :erfolg="erfolg"
+            :naechste-schritte="SCHRITTE.slice(1, 3)"
+            @gesendet="abgeschlossen"
+            @frage-offen="zurOffenenFrage"
+          />
         </div>
       </div>
     </section>
@@ -346,17 +348,8 @@
 </template>
 
 <script setup lang="ts">
-import { defineComponent, h, ref as vueRef } from "vue";
-import InputText from "primevue/inputtext";
-import Checkbox from "primevue/checkbox";
-import {
-  FUNNEL_FRAGEN,
-  MEHRFACH_TRENNER,
-  type FunnelFrage,
-  pruefeKurzbewerbung,
-  stadtAusSlug,
-  trackingAusQuery,
-} from "#shared/recruitingFunnel";
+import { IconArrowLeft } from "@tabler/icons-vue";
+import { FUNNEL_FRAGEN, stadtAusSlug, trackingAusQuery } from "#shared/recruitingFunnel";
 import {
   AUFGABEN,
   FUNNEL_BILDER as B,
@@ -381,168 +374,36 @@ useHead({
   meta: [{ name: "robots", content: "noindex, nofollow" }],
 });
 
-/* Eine Frage mit Klickantworten; bei Mehrfachauswahl mit "Weiter". */
-const FunnelFrageBlock = defineComponent({
-  props: {
-    frage: { type: Object as () => FunnelFrage, required: true },
-    antworten: { type: Object as () => Record<string, string>, required: true },
-  },
-  emits: ["gewaehlt"],
-  setup(props, { emit }) {
-    const auswahl = vueRef<string[]>(
-      props.frage.mehrfach && props.antworten[props.frage.id]
-        ? props.antworten[props.frage.id]!.split(MEHRFACH_TRENNER)
-        : [],
-    );
-    const klick = (o: string) => {
-      if (!props.frage.mehrfach) {
-        props.antworten[props.frage.id] = o;
-        emit("gewaehlt");
-        return;
-      }
-      auswahl.value = auswahl.value.includes(o)
-        ? auswahl.value.filter((x) => x !== o)
-        : [...auswahl.value, o];
-    };
-    const fertig = () => {
-      if (!auswahl.value.length) return;
-      props.antworten[props.frage.id] = props.frage.optionen
-        .filter((o) => auswahl.value.includes(o))
-        .join(MEHRFACH_TRENNER);
-      emit("gewaehlt");
-    };
-    return () => h("div", { class: "rf__frage" }, [
-      h("h2", { class: "rf__frageTitel" }, props.frage.frage),
-      props.frage.hinweis ? h("p", { class: "rf__klein" }, props.frage.hinweis) : null,
-      h("div", { class: ["rf__optionen", { "rf__optionen--zwei": props.frage.optionen.length === 2 }] },
-        props.frage.optionen.map((o) => {
-          const aktiv = props.frage.mehrfach
-            ? auswahl.value.includes(o)
-            : props.antworten[props.frage.id] === o;
-          return h("button", {
-            type: "button",
-            class: ["rf__option", { "rf__option--aktiv": aktiv, "rf__option--mehrfach": props.frage.mehrfach }],
-            "aria-pressed": aktiv,
-            onClick: () => klick(o),
-          }, o);
-        })),
-      props.frage.mehrfach
-        ? h("button", {
-            type: "button",
-            class: "pp__knopf",
-            disabled: !auswahl.value.length,
-            onClick: fertig,
-          }, "Weiter")
-        : null,
-    ]);
-  },
-});
-
-/*
- * Vimeo erst nach Klick laden (Zwei-Klick-Loesung), mit dnt=1: vorher geht
- * keine Anfrage an Vimeo, danach setzt Vimeo keine Tracking-Cookies.
- */
-const VimeoVideo = defineComponent({
-  props: {
-    id: { type: String, required: true },
-    titel: { type: String, required: true },
-    poster: { type: String, required: true },
-  },
-  setup(props) {
-    const aktiv = vueRef(false);
-    return () => h("div", { class: "rf__video" }, aktiv.value
-      ? [h("iframe", {
-          src: `https://player.vimeo.com/video/${props.id}?dnt=1&autoplay=1&title=0&byline=0&portrait=0`,
-          title: props.titel,
-          allow: "autoplay; fullscreen; picture-in-picture",
-          allowfullscreen: true,
-          loading: "lazy",
-        })]
-      : [
-          h("img", { src: props.poster, alt: "", loading: "lazy" }),
-          h("button", {
-            type: "button",
-            class: "rf__play",
-            "aria-label": `Video abspielen: ${props.titel}`,
-            onClick: () => { aktiv.value = true; },
-          }, [h("span", { class: "rf__playIcon", "aria-hidden": "true" }, "▶")]),
-          h("p", { class: "rf__videoHinweis" }, "Beim Abspielen lädt das Video von Vimeo."),
-        ]);
-  },
-});
-
-const { trackCareerApply } = useGoogleAnalytics();
-
 // Kampagne aus dem Anzeigenlink merken, bevor jemand weiterklickt.
 const tracking = trackingAusQuery(route.query as Record<string, unknown>);
 
-type Seite = "start" | "warum" | "tag" | "fragen" | "kontakt";
-const seite = ref<Seite>("start");
-const frageIndex = ref(1);
-const antworten = reactive<Record<string, string>>({});
-const verlauf: Array<{ seite: Seite; frage: number }> = [];
-
-const form = reactive({
-  vorname: "",
-  nachname: "",
-  email: "",
-  telefon: "",
-  wohnort: "",
-  datenschutz: false,
-  website: "",
+const {
+  schritt,
+  frageIndex,
+  fortschritt,
+  erfolg,
+  antworten,
+  form,
+  weiter,
+  zurueck,
+  beantworte,
+  zurOffenenFrage,
+  abgeschlossen,
+} = useRecruitingFunnel({
+  rolle: "arzt",
+  stadt,
+  fragen: FUNNEL_FRAGEN,
+  infoSeiten: ["warum", "tag"],
 });
-const laedt = ref(false);
-const fehler = ref<string | null>(null);
-const erfolg = ref(false);
 
-function nachOben() {
-  if (import.meta.client) window.scrollTo({ top: 0, behavior: "smooth" });
-}
-
-function geheZu(neu: Seite) {
-  verlauf.push({ seite: seite.value, frage: frageIndex.value });
-  seite.value = neu;
-  if (import.meta.client) window.scrollTo({ top: 0 });
-}
-
-function weiterNachFrage() {
-  if (seite.value === "start") return geheZu("warum");
-  if (frageIndex.value < FUNNEL_FRAGEN.length - 1) {
-    verlauf.push({ seite: "fragen", frage: frageIndex.value });
-    frageIndex.value++;
-    return;
-  }
-  geheZu("kontakt");
-}
-
-function zurueck() {
-  const vorher = verlauf.pop();
-  if (!vorher) return;
-  seite.value = vorher.seite;
-  frageIndex.value = vorher.frage;
-}
-
-async function absenden() {
-  fehler.value = pruefeKurzbewerbung({ ...form, antworten });
-  if (fehler.value) return;
-  laedt.value = true;
-  try {
-    await $fetch("/api/karriere/kurzbewerbung", {
-      method: "POST",
-      body: { ...form, stadt: stadt.slug, antworten, tracking },
-    });
-    erfolg.value = true;
-    trackCareerApply({ job_type: "arzt", location_slug: stadt.slug });
-    // Meta-Pixel (ueber GTM/Cookiebot geladen, nur mit Einwilligung): Lead fuer die Kampagnenoptimierung.
-    (window as any).fbq?.("track", "Lead", { content_name: `recruiting-${stadt.slug}` });
-    // Die Recruiting-Kampagnen in Meta optimieren auf "Bewerbung einreichen" (SubmitApplication),
-    // das Perspective bisher meldete. Ohne dieses Event sieht Meta nach dem Linktausch keine Bewerbung mehr (#1462).
-    (window as any).fbq?.("track", "SubmitApplication", { content_name: `recruiting-${stadt.slug}` });
-  } catch (e: any) {
-    fehler.value = e?.data?.statusMessage || e?.statusMessage || "Das hat nicht geklappt. Bitte versuche es noch einmal.";
-  } finally {
-    laedt.value = false;
-  }
+/* Die Knoepfe weiter unten fuehren zur ersten Frage, nicht nur nach oben. */
+const frageKarte = ref<HTMLElement | null>(null);
+function zurFrage() {
+  const karte = frageKarte.value;
+  if (!karte) return;
+  const ruhig = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  karte.scrollIntoView({ behavior: ruhig ? "auto" : "smooth", block: "center" });
+  karte.querySelector<HTMLElement>(".rf__option")?.focus({ preventScroll: true });
 }
 </script>
 

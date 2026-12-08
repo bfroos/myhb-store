@@ -258,29 +258,76 @@ export function kurzbewerbungFuerApp(e: KurzbewerbungEingabe) {
   };
 }
 
-/** Pruefung fuer Formular und Route. Gibt die erste Fehlermeldung zurueck. */
-export function pruefeKurzbewerbung(e: {
+/** Felder, an denen das Formular einen Fehler zeigen kann. */
+export type KurzbewerbungFeld =
+  | "antworten"
+  | "vorname"
+  | "nachname"
+  | "email"
+  | "telefon"
+  | "datenschutz";
+
+interface KurzbewerbungPruefEingabe {
   vorname: string;
   nachname: string;
   email: string;
   telefon: string;
   antworten: Record<string, string>;
   datenschutz: boolean;
-}, rolle: FunnelRolle = "arzt"): string | null {
-  for (const f of fragenFuer(rolle)) {
-    if (!antwortGueltig(f, e.antworten[f.id])) {
-      return "Bitte beantworte alle Fragen.";
-    }
+}
+
+/** Erste Frage ohne gueltige Antwort (Index in fragenFuer), sonst -1. */
+export function ersteOffeneFrage(
+  antworten: Record<string, string>,
+  rolle: FunnelRolle = "arzt",
+): number {
+  return fragenFuer(rolle).findIndex((f) => !antwortGueltig(f, antworten[f.id]));
+}
+
+/**
+ * Alle Fehler auf einmal, je Feld eine Meldung. Das Formular zeigt sie am
+ * Feld; eine Sammelmeldung ueber fuenf Feldern liegt am Handy ausserhalb des
+ * Bildschirms, wenn unten auf "Absenden" getippt wird.
+ */
+export function fehlerKurzbewerbung(
+  e: KurzbewerbungPruefEingabe,
+  rolle: FunnelRolle = "arzt",
+): Partial<Record<KurzbewerbungFeld, string>> {
+  const fehler: Partial<Record<KurzbewerbungFeld, string>> = {};
+  if (ersteOffeneFrage(e.antworten, rolle) !== -1) {
+    fehler.antworten = "Eine Antwort fehlt noch. Bitte beantworte alle Fragen.";
   }
-  if (!e.vorname.trim() || !e.nachname.trim()) {
-    return "Bitte gib deinen Vor- und Nachnamen an.";
-  }
+  if (!e.vorname.trim()) fehler.vorname = "Bitte trag deinen Vornamen ein.";
+  if (!e.nachname.trim()) fehler.nachname = "Bitte trag deinen Nachnamen ein.";
   if (!/^\S+@\S+\.\S+$/.test(e.email.trim())) {
-    return "Bitte gib eine gültige E-Mail-Adresse an.";
+    fehler.email = "Die E-Mail-Adresse sieht unvollständig aus.";
   }
   if (e.telefon.replace(/\D/g, "").length < 6) {
-    return "Bitte gib deine Telefonnummer an.";
+    fehler.telefon = "Bitte gib eine Telefonnummer an, unter der wir dich zurückrufen können.";
   }
-  if (!e.datenschutz) return "Bitte stimme der Datenschutzerklärung zu.";
+  if (!e.datenschutz) {
+    fehler.datenschutz = "Bitte setz noch den Haken bei der Datenschutzerklärung.";
+  }
+  return fehler;
+}
+
+const FEHLER_REIHENFOLGE: readonly KurzbewerbungFeld[] = [
+  "antworten",
+  "vorname",
+  "nachname",
+  "email",
+  "telefon",
+  "datenschutz",
+];
+
+/** Pruefung fuer die Route. Gibt die erste Fehlermeldung zurueck. */
+export function pruefeKurzbewerbung(
+  e: KurzbewerbungPruefEingabe,
+  rolle: FunnelRolle = "arzt",
+): string | null {
+  const fehler = fehlerKurzbewerbung(e, rolle);
+  for (const feld of FEHLER_REIHENFOLGE) {
+    if (fehler[feld]) return fehler[feld]!;
+  }
   return null;
 }

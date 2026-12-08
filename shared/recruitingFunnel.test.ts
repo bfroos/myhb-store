@@ -8,6 +8,8 @@ import {
   antwortGueltig,
   kurzbewerbungFuerApp,
   pruefeKurzbewerbung,
+  fehlerKurzbewerbung,
+  ersteOffeneFrage,
   stadtAusSlug,
   trackingAusQuery,
 } from "./recruitingFunnel.ts";
@@ -127,4 +129,29 @@ test("Arzt bleibt Standard", () => {
   });
   assert.equal(body.stelle, "Arzt (m/w/d)");
   assert.equal(body.herkunft.formular, "funnel-koeln");
+});
+
+test("fehlerKurzbewerbung meldet alle Felder auf einmal", () => {
+  const leer = {
+    vorname: "", nachname: " ", email: "kaputt", telefon: "12",
+    antworten: {}, datenschutz: false,
+  };
+  assert.deepEqual(
+    Object.keys(fehlerKurzbewerbung(leer)).sort(),
+    ["antworten", "datenschutz", "email", "nachname", "telefon", "vorname"],
+  );
+  assert.deepEqual(
+    fehlerKurzbewerbung({
+      vorname: "A", nachname: "B", email: "a@b.de", telefon: "0221 123456",
+      antworten: alleAntworten, datenschutz: true,
+    }),
+    {},
+  );
+});
+
+test("ersteOffeneFrage findet die Lücke", () => {
+  assert.equal(ersteOffeneFrage({}), 0);
+  assert.equal(ersteOffeneFrage(alleAntworten), -1);
+  const { erfahrung: _weg, ...ohne } = alleAntworten as Record<string, string>;
+  assert.equal(ersteOffeneFrage(ohne), FUNNEL_FRAGEN.findIndex((f) => f.id === "erfahrung"));
 });
