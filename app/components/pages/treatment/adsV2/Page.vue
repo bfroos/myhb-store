@@ -1121,7 +1121,7 @@ const heroPriceLine = computed(() => {
   const p = shortPrice.value;
   if (!p) return null;
   if (aktion.value) {
-    // "Ab 99,99 € je ml*" bzw. "1 Zone 99,99 €*" mit Chip "Dezember-Aktion"
+    // "Ab 99,99 € je ml*" bzw. "1 Zone ab 99,99 €*" mit Chip "Dezember-Aktion"
     return { main: `${p[0]!.toUpperCase()}${p.slice(1)}`.replace(/\s/g, "\u00a0"), extra: aktion.value.chip };
   }
   return {

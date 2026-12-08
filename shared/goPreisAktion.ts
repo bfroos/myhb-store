@@ -62,7 +62,7 @@ export type GoPreisAktion = {
   preisCent: number;
   /** Chip neben dem Hero-Preis, z. B. "Dezember-Aktion". */
   chip: string;
-  /** Kurze Preiszeile (Hero, Leiste, Steckbrief): "ab 99,99 € je ml*" bzw. "1 Zone 99,99 €*". */
+  /** Kurze Preiszeile (Hero, Leiste, Steckbrief): "ab 99,99 € je ml*" bzw. "1 Zone ab 99,99 €*". */
   preisZeile: string;
   /** Preiskarte der Aktion. */
   karte: { label: string; offer: string; note: string };
@@ -82,9 +82,25 @@ function istZonenSeite(pathKey: string, priceCent: number | null | undefined): b
   return priceCent == null || priceCent === ONE_ZONE_PRICE_CENT;
 }
 
-/** Hyaluron-Fueller? hyaluron/hylase loest Hyaluron auf und ist keiner. */
+/**
+ * Hyaluron-Seiten mit Aktion: Positivliste (Benjamin 08.12.2026). Alle
+ * anderen Hyaluron-Pfade (Dekollete, Haende, Full Face, Augenringe/
+ * Traenenrinne, Russian Lips, Plisseefalten, Hylase ...) bleiben bei 20 %.
+ * Kinn: jeder Pfad, der mit "kinn" beginnt (heute hyaluron/kinnkorrektur).
+ */
+export const GO_PREIS_AKTION_HYALURON: readonly string[] = [
+  "lippen-aufspritzen",
+  "lippenkorrektur",
+  "jawline",
+  "wangenaufbau",
+  "marionettenfalten",
+  "nasolabialfalte",
+];
+
 function istHyaluronSeite(pathKey: string): boolean {
-  return pathKey.startsWith("hyaluron/") && !/^hyaluron\/hylase(?:\/|$)/.test(pathKey);
+  const m = /^hyaluron\/([a-z0-9-]+)$/.exec(pathKey);
+  if (!m) return false;
+  return GO_PREIS_AKTION_HYALURON.includes(m[1]!) || m[1]!.startsWith("kinn");
 }
 
 export function goPreisAktionArt(
@@ -154,8 +170,8 @@ export function goPreisAktionTexte(def: GoPreisAktionDef, art: GoPreisAktionArt)
     art,
     preisCent: def.preisCent,
     chip: def.name,
-    preisZeile: `1 Zone ${preis}*`,
-    karte: { label: "1 Zone", offer: `${preis}*`, note: def.name },
+    preisZeile: `1 Zone ab ${preis}*`,
+    karte: { label: "1 Zone", offer: `ab ${preis}*`, note: def.name },
     fussnote:
       `*Aktionspreis für Behandlungen bis ${bis} an diesem Standort, je 1 Zone Faltenbehandlung mit Muskelrelaxans. ` +
       "Nicht mit anderen Rabatten kombinierbar. Ab 2 Zonen gilt der Mehrzonenpreis.",
@@ -184,5 +200,5 @@ export function goPreisAktionKarten<
 /** Antwort auf "Das ist mir zu teuer." waehrend der Aktion (ohne "kostenlos"). */
 export function goPreisAktionPreisAntwort(aktion: GoPreisAktion): string {
   const was = aktion.art === "hyaluron" ? "je 1 ml ALIAXIN" : "für 1 Zone";
-  return `Im Dezember zahlst du hier ${was} ${formatEuroCent(aktion.preisCent)}. Lieber in Raten zahlen? Das geht über einen Gutschein.`;
+  return `Im Dezember zahlst du hier ${was} ab ${formatEuroCent(aktion.preisCent)}. Lieber in Raten zahlen? Das geht über einen Gutschein.`;
 }

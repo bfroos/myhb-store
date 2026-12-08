@@ -53,10 +53,14 @@ test("Standort: nur die neun Aktions-Standorte, Slugs wie in der URL", () => {
   assert.equal(goPreisAktionFuer({ citySlug: "Koeln", locationSlug: "Koeln-Arcaden", pathKey: "hyaluron/jawline", jetzt: DEZ })?.art, "hyaluron");
 });
 
-test("Hyaluron ja, Hylase nein", () => {
-  assert.equal(goPreisAktionArt("hyaluron/lippen-aufspritzen"), "hyaluron");
-  assert.equal(goPreisAktionArt("hyaluron/nasolabialfalte-rabatt"), "hyaluron");
-  assert.equal(goPreisAktionArt("hyaluron/full-face-hyaluron"), "hyaluron");
+test("Hyaluron nur Positivliste: Lippen ja, Dekolleté/Full Face/Hylase nein", () => {
+  for (const k of ["lippen-aufspritzen", "lippenkorrektur", "jawline", "kinnkorrektur", "kinnaufbau", "wangenaufbau", "wangenaufbau-rabatt", "marionettenfalten", "nasolabialfalte", "nasolabialfalte-rabatt"]) {
+    assert.equal(goPreisAktionArt(`hyaluron/${k}`), "hyaluron", k);
+  }
+  for (const k of ["dekolletee", "haende", "full-face-hyaluron", "augenringe-unterspritzen", "traenenrinne", "russian-lips", "plisseefalten"]) {
+    assert.equal(goPreisAktionArt(`hyaluron/${k}`), null, k);
+    assert.equal(goPreisAktionFuer({ ...koelnLippen, pathKey: `hyaluron/${k}`, jetzt: DEZ }), null, k);
+  }
   assert.equal(goPreisAktionArt("hyaluron/hylase"), null);
   assert.equal(goPreisAktionArt("hyaluron/hylase-rabatt"), null);
   assert.equal(goPreisAktionFuer({ ...koelnLippen, pathKey: "hyaluron/hylase", jetzt: DEZ }), null);
@@ -90,7 +94,7 @@ test("Texte: Hero, Chip, Fussnote wie vorgegeben", () => {
   assert.match(h.fussnote, /Nicht mit anderen Rabatten kombinierbar\./);
   assert.equal(h.mehrzonenKnopf, undefined);
   const z = goPreisAktionFuer({ ...aachenStirn, jetzt: DEZ })!;
-  assert.equal(z.preisZeile, "1 Zone 99,99 €*");
+  assert.equal(z.preisZeile, "1 Zone ab 99,99 €*");
   assert.match(z.fussnote, /je 1 Zone .*Nicht mit anderen Rabatten kombinierbar\. Ab 2 Zonen gilt der Mehrzonenpreis\./);
   assert.equal(z.mehrzonenKnopf, "Ab 2 Zonen: 20 % Neukundenrabatt sichern");
 });
@@ -115,7 +119,7 @@ test("Preiskarten: Hyaluron nur die Aktionskarte, Zonen 1 Zone Aktion + 2/3 Zone
   };
   const z = goPreisAktionKarten(adsV2PriceCards("muskelrelaxans/stirnfalte", zonen), goPreisAktionFuer({ ...aachenStirn, jetzt: DEZ })!);
   assert.deepEqual(z.map((c) => [c.label, c.offer, c.regular]), [
-    ["1 Zone", "99,99 €*", ""],
+    ["1 Zone", "ab 99,99 €*", ""],
     ["2 Zonen", "159,99 €*", "regulär 199,99 €"],
     ["3 Zonen", "239,99 €*", "regulär 299,99 €"],
   ]);
