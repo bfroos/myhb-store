@@ -113,8 +113,14 @@
       <section class="pp__abschnitt">
         <div class="pp__breite">
           <p class="pp__eyebrow">Deine Lounge</p>
-          <h2>Unsere Lounge in {{ stadt.name }}: ein moderner Wohlfühlort</h2>
-          <p class="pp__text pp__text--schmal">
+          <h2 v-if="stadt.neu">Unsere neue Lounge in {{ stadt.name }}: sei von Anfang an dabei</h2>
+          <h2 v-else>Unsere Lounge in {{ stadt.name }}: ein moderner Wohlfühlort</h2>
+          <p v-if="stadt.neu" class="pp__text pp__text--schmal">
+            In {{ stadt.name }} eröffnen wir eine neue Lounge und bauen dafür jetzt das Team auf. Sie wird so
+            eingerichtet wie unsere bestehenden Lounges: eine stilvolle Atmosphäre für entspannte und professionelle
+            Behandlungen in bester Lage.
+          </p>
+          <p v-else class="pp__text pp__text--schmal">
             Unsere stilvoll eingerichteten Lounges bieten die perfekte Atmosphäre für entspannte und professionelle
             Behandlungen in bester Lage.
           </p>
@@ -175,8 +181,10 @@
             <div class="pp__text">
               <p>
                 Unsere Mission ist es, ästhetische und Wellness-Behandlungen für jeden zugänglich zu machen. Mit unserem
-                Walk-in-Konzept haben wir bereits mehrere Lounges in deutschen Großstädten eröffnet – darunter
-                {{ stadt.name }} – und ermöglichen Menschen hochwertige Behandlungen wie Botox, Hyaluronfiller,
+                Walk-in-Konzept haben wir bereits mehrere Lounges in deutschen Großstädten eröffnet<template
+                  v-if="stadt.neu"
+                > – als Nächstes kommt {{ stadt.name }} dazu –</template><template v-else> – darunter
+                {{ stadt.name }} –</template> und ermöglichen Menschen hochwertige Behandlungen wie Botox, Hyaluronfiller,
                 Mesotherapie und Vitamin-Infusionen ohne Terminvereinbarung.
               </p>
               <p>
