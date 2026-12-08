@@ -234,7 +234,7 @@ onBeforeUnmount(() => {
 // E24 #315: Link von der Stadtseite auf die bundesweite Seite (Hub-Signal)
 // und die Kostenseite des Themas. Nur www, Deutsch.
 const COST_PAGE_BY_CATEGORY: Record<string, { href: string; text: string }> = {
-  botox: { href: "/p/botox-kosten", text: "Kosten pro Zone" },
+  botox: { href: "/p/botox-kosten", text: "Botox Kosten" },
   hyaluron: { href: "/p/hyaluron-spritzen-kosten", text: "Hyaluron Kosten" },
   skinbooster: { href: "/p/skinbooster-preise", text: "Skinbooster Kosten" },
 };
@@ -244,8 +244,6 @@ const hubLink = computed(() => {
   if (!/^\/standorte\//.test(hubRoute.path)) return null;
   const pathKey = String((treatmentPage.value as any)?.pathKey ?? "");
   if (!pathKey || pathKey.startsWith("schoenheitsoperationen")) return null;
-  // Kontrollgruppe des Lippen-Pilots (Leipzig, Aachen) bleibt unveraendert.
-  if (pathKey === "hyaluron/lippen-aufspritzen" && ["hoefe-am-bruehl", "aquis-plaza"].includes(String(hubRoute.params.locationSlug ?? ""))) return null;
   const name = seoTitleFor(pathKey, null)?.h1 ?? treatmentPage.value?.name ?? "";
   const cost = COST_PAGE_BY_CATEGORY[pathKey.split("/")[0] ?? ""];
   return {
