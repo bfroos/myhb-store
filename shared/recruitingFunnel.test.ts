@@ -23,10 +23,11 @@ test("stadtAusSlug kennt Köln und lehnt Unbekanntes ab", () => {
   assert.equal(stadtAusSlug(undefined), null);
 });
 
-test("Saarbrücken: Ärzte-Funnel als neuer Standort, kein Kundenberater-Funnel", () => {
+test("Saarbrücken und München: Ärzte-Funnel als neuer Standort, kein Kundenberater-Funnel", () => {
   const s = stadtAusSlug("saarbruecken");
   assert.equal(s?.name, "Saarbrücken");
   assert.equal(s?.neu, true);
+  assert.equal(stadtAusSlug("muenchen")?.neu, true);
   assert.equal(stadtAusSlug("koeln")?.neu, undefined);
   assert.equal(stadtAusSlug("saarbruecken", "kundenberater"), null);
 });

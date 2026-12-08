@@ -13,7 +13,7 @@ export interface FunnelStadt {
   slug: string;
   name: string;
   /**
-   * Neuer Standort, der noch nicht eroeffnet hat (Saarbruecken, myhb-os#1462):
+   * Neuer Standort, der noch nicht eroeffnet hat (Muenchen, Saarbruecken; myhb-os#1462):
    * Die Seite spricht dann vom Team, das wir aufbauen, nicht von einer
    * bestehenden Lounge, und nennt bewusst kein Eroeffnungsdatum.
    */
@@ -28,6 +28,7 @@ export const FUNNEL_STAEDTE: readonly FunnelStadt[] = [
   { slug: "koeln", name: "Köln" },
   { slug: "recklinghausen", name: "Recklinghausen" },
   { slug: "kaiserslautern", name: "Kaiserslautern" },
+  { slug: "muenchen", name: "München", neu: true },
   { slug: "saarbruecken", name: "Saarbrücken", neu: true },
 ];
 
