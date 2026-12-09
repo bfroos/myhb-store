@@ -104,7 +104,6 @@
             <div class="rf__fortschritt"><span style="width: 100%" /></div>
             <p class="pp__eyebrow">Letzter Schritt</p>
             <h2>Super! Wie erreichen wir dich am besten?</h2>
-            <Message v-if="fehler" severity="error" class="pp__meldung">{{ fehler }}</Message>
             <div class="pp__reihe">
               <div class="pp__feld">
                 <label for="kb-vorname">Vorname</label>
@@ -139,6 +138,7 @@
                 gelesen und akzeptiere sie.
               </span>
             </label>
+            <Message v-if="fehler" id="kb-fehler" severity="error" class="pp__meldung" role="alert">{{ fehler }}</Message>
             <button type="submit" class="pp__knopf" :disabled="laedt">
               {{ laedt ? "Wird gesendet …" : "Bewerbung absenden" }}
             </button>
@@ -257,23 +257,36 @@ function weiter() {
     seite.value = "fragen";
   } else if (frageIndex.value < fragen.length - 1) {
     frageIndex.value++;
+    vorwaerts();
     return;
   } else {
     seite.value = "kontakt";
   }
+  vorwaerts();
   if (import.meta.client) window.scrollTo({ top: 0 });
 }
 
-function zurueck() {
+function zurueckIntern() {
   const vorher = verlauf.pop();
   if (!vorher) return;
   seite.value = vorher.seite;
   frageIndex.value = vorher.frage;
+  fehler.value = null;
+  if (import.meta.client) window.scrollTo({ top: 0 });
+}
+
+// Browser-Zurueck fuehrt einen Schritt zurueck statt aus dem Funnel heraus.
+const { vorwaerts, zurueck } = useFunnelVerlauf(() => verlauf.length, zurueckIntern);
+
+/* Fehler sichtbar machen: Auf dem Handy lag die Meldung sonst oberhalb des Bildschirms. */
+async function zeigeFehler() {
+  await nextTick();
+  if (import.meta.client) document.getElementById("kb-fehler")?.scrollIntoView({ block: "center", behavior: "smooth" });
 }
 
 async function absenden() {
   fehler.value = pruefeKurzbewerbung({ ...form, antworten }, ROLLE);
-  if (fehler.value) return;
+  if (fehler.value) return zeigeFehler();
   laedt.value = true;
   try {
     await $fetch("/api/karriere/kurzbewerbung", {
@@ -286,6 +299,7 @@ async function absenden() {
     (window as any).fbq?.("track", "SubmitApplication", { content_name: `recruiting-kundenberater-${stadt.slug}` });
   } catch (e: any) {
     fehler.value = e?.data?.statusMessage || e?.statusMessage || "Das hat nicht geklappt. Bitte versuche es noch einmal.";
+    zeigeFehler();
   } finally {
     laedt.value = false;
   }
