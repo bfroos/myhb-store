@@ -206,6 +206,8 @@ const TRACKING = [
   "utm_term",
   "utm_id",
   "fbclid",
+  // A/B-Weiche (shared/recruitingAb.ts): Arm "eigen" landet so im Board.
+  "ab",
 ] as const;
 
 const kurz = (v: unknown, max: number): string =>
