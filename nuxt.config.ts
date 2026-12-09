@@ -530,6 +530,15 @@ export default defineNuxtConfig({
               "vercel-cdn-cache-control": "public, s-maxage=60, stale-while-revalidate=120",
             },
           },
+          // A/B-Weiche Recruiting (myhb-os#1462): jeder Aufruf muss neu losen.
+          "/karriere/ab/**": {
+            isr: false,
+            headers: {
+              "cache-control": "private, no-store",
+              "cdn-cache-control": "no-store",
+              "vercel-cdn-cache-control": "no-store",
+            },
+          },
           "/api/**": {
             isr: false,
             headers: {
