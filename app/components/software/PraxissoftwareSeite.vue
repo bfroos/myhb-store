@@ -35,7 +35,7 @@
           <h2>Basis {{ PREIS.basis }}, Pro {{ PREIS.pro }} je Nutzer und Monat</h2>
           <p class="pp__text">
             Netto, mindestens {{ PREIS.mindest }} je Praxis und Monat. {{ PREIS.einrichtung.charAt(0).toUpperCase() + PREIS.einrichtung.slice(1) }}.
-            Laufzeit {{ PREIS.laufzeit }}.
+            {{ PREIS.laufzeit.charAt(0).toUpperCase() + PREIS.laufzeit.slice(1) }}.
           </p>
           <NuxtLink v-if="seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__mehr">Alle Preise und Rechenbeispiele →</NuxtLink>
         </div>

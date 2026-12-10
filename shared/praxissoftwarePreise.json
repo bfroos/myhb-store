@@ -5,7 +5,9 @@
   "stand_iso": "2026-12-10",
   "waehrung": "EUR",
   "einrichtung_cent": 0,
-  "laufzeit_monate": 12,
+  "kuendigung": "monatlich",
+  "jahresabo_rabatt_prozent": 20,
+  "_laufzeit_hinweis": "Benjamin 10.12.2026: monatlich kuendbar, Jahresabo 20 % guenstiger. Ob die Betraege unten der Monats- oder der Jahrespreis sind, ist offen; bis dahin keine eigenen Betraege fuer Monats-/Jahresabo zeigen.",
   "mindestbetrag_praxis_cent": 9900,
   "stufen": {
     "basis": {

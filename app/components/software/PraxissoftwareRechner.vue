@@ -37,7 +37,7 @@
         netto, zzgl. 19 % USt.
         <template v-if="ergebnis.mindestGreift"> Der Mindestbetrag von {{ PREIS.mindest }} je Praxis greift.</template>
         <template v-if="module.length"> Plus Verbrauch für Minuten und Nachrichten.</template>
-        Keine Einrichtungsgebühr, Laufzeit {{ PREIS.laufzeit }}.
+        Keine Einrichtungsgebühr, {{ PREIS.laufzeit.charAt(0).toUpperCase() + PREIS.laufzeit.slice(1) }}.
       </small>
     </div>
   </div>

@@ -109,6 +109,10 @@ test("Ehrlich: Kasse, Datenimport, Anzahlung, DATEV und KI-Chat werden nicht als
 test("KI-Telefon nur mit Hinweis, dass Anrufer mit einer KI sprechen", () => {
   const s = JSON.stringify(findeSwSeite("ki-telefonassistent"));
   assert.match(s, /dass (sie|er) mit einer KI spr/);
+  assert.match(s, /nur zusammen mit der MYHB Praxissoftware, nicht einzeln/);
+  // Benjamin 10.12.2026: monatlich kuendbar, Jahresabo 20 % guenstiger
+  assert.match(STECKBRIEF.join(" "), /monatlich kündbar, im Jahresabo 20 % günstiger/);
+  for (const seite of SW_SEITEN.filter((x) => x.slug !== "vergleich")) assert.doesNotMatch(JSON.stringify(seite), /12 Monate/, seite.slug);
   assert.match(s, /keine medizinische Beratung|Berät die KI auch medizinisch/i);
 });
 

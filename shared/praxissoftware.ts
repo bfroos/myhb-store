@@ -60,7 +60,7 @@ export const PREIS = {
   kiTelefon: euro(preise.module.ki_telefon.praxis_monat_cent),
   whatsapp: euro(preise.module.whatsapp.praxis_monat_cent),
   chatbot: euro(preise.module.chatbot.praxis_monat_cent),
-  laufzeit: `${preise.laufzeit_monate} Monate`,
+  laufzeit: `monatlich kündbar, im Jahresabo ${preise.jahresabo_rabatt_prozent} % günstiger`,
   einrichtung: preise.einrichtung_cent === 0 ? "keine Einrichtungsgebühr" : `Einrichtung ${euro(preise.einrichtung_cent)}`,
 };
 
@@ -90,7 +90,7 @@ export type Bildschirm = { id: string; titel: string; text: string; bild: string
 export const STECKBRIEF: string[] = [
   "Für wen: ästhetische Privatpraxen und Selbstzahler-Praxen, also ästhetische Medizin, Schönheitsmedizin, Schönheitskliniken, plastische Chirurgie und Dermatologie mit Selbstzahlern.",
   `Preis: Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto.`,
-  `Mindestbetrag: ${PREIS.mindest} je Praxis und Monat, netto. Keine Einrichtungsgebühr. Laufzeit ${PREIS.laufzeit}.`,
+  `Mindestbetrag: ${PREIS.mindest} je Praxis und Monat, netto. Keine Einrichtungsgebühr. Vertrag: ${PREIS.laufzeit}.`,
   `Zusatzmodule je Praxis und Monat, netto: KI-Telefon ${PREIS.kiTelefon}, WhatsApp ${PREIS.whatsapp}, jeweils plus Verbrauch.`,
   "Daten: Jede Praxis bekommt eine eigene Datenbank in Frankfurt am Main (EU). Keine gemeinsame Datenbank mit anderen Praxen.",
   "Technik: läuft im Browser auf Mac, Windows, iPad und Handy. Kein eigener Server nötig.",
@@ -142,7 +142,7 @@ export const bildschirm = (id: string) => BILDSCHIRME.find((b) => b.id === id);
 /** Fragen, die zu jeder Seite passen (Preis, Daten, Kassenpraxis). */
 const FRAGE_PREIS: Frage = {
   frage: "Was kostet die MYHB Praxissoftware?",
-  antwort: `Basis kostet ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto. Je Praxis zahlst du mindestens ${PREIS.mindest} im Monat. Es gibt keine Einrichtungsgebühr, die Laufzeit ist ${PREIS.laufzeit}. Das KI-Telefon kostet ${PREIS.kiTelefon}, WhatsApp ${PREIS.whatsapp} je Praxis und Monat, jeweils plus Verbrauch.`,
+  antwort: `Basis kostet ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto. Je Praxis zahlst du mindestens ${PREIS.mindest} im Monat. Es gibt keine Einrichtungsgebühr. Der Vertrag ist ${PREIS.laufzeit}. Das KI-Telefon kostet ${PREIS.kiTelefon}, WhatsApp ${PREIS.whatsapp} je Praxis und Monat, jeweils plus Verbrauch.`,
 };
 const FRAGE_DATEN: Frage = {
   frage: "Wo liegen die Daten meiner Praxis?",
@@ -328,6 +328,7 @@ const PREISSEITE: SwSeite = {
       titel: "Was es nicht gibt",
       liste: [
         "Keine Einrichtungsgebühr",
+        "Keine Mindestlaufzeit: monatlich kündbar",
         "Keine Kosten für Updates",
         "Keine Gebühr je Termin oder je Buchung",
         "Keine kostenlose Testphase: Wir zeigen dir die Software stattdessen in einer Demo",
@@ -342,7 +343,7 @@ const PREISSEITE: SwSeite = {
     },
     {
       frage: "Gibt es eine Mindestlaufzeit?",
-      antwort: `Ja, die Laufzeit ist ${PREIS.laufzeit}. Bei einer Kündigung bekommst du alle deine Daten als Export.`,
+      antwort: `Nein. Die Software ist ${PREIS.laufzeit}. Bei einer Kündigung bekommst du alle deine Daten als Export.`,
     },
     {
       frage: "Was kostet der Verbrauch beim KI-Telefon und bei WhatsApp?",
@@ -404,8 +405,7 @@ const VERGLEICH: SwSeite = {
     {
       titel: "Wo andere heute weiter sind",
       liste: [
-        "Laufzeit: Patientify, Treatflow und AesthOS sind laut ihren Seiten monatlich kündbar oder ohne Mindestlaufzeit. Wir binden 12 Monate.",
-        "Testphase: Mehrere Anbieter bieten 14 oder 30 Tage zum Testen. Wir zeigen die Software in einer Demo.",
+                "Testphase: Mehrere Anbieter bieten 14 oder 30 Tage zum Testen. Wir zeigen die Software in einer Demo.",
         "Datenimport: NuvaFace bietet einen Import gegen Gebühr an. Bei uns ist der Import noch in Planung.",
         "Kasse: Treatflow hat eine Kasse als Zusatz. Unsere Kasse für Abo-Praxen ist noch in Arbeit.",
       ],
@@ -507,7 +507,7 @@ const KI_TELEFON: SwSeite = {
   einleitung:
     "Das Telefon klingelt, während du behandelst. Unser KI-Telefon nimmt den Anruf an, findet einen freien Termin und trägt ihn direkt in deinen Kalender ein. Auch abends und am Wochenende.",
   fakten: [
-    `Preis: ${PREIS.kiTelefon} je Praxis und Monat, netto, plus Telefonminuten. Zusatzmodul zur Praxissoftware.`,
+    `Preis: ${PREIS.kiTelefon} je Praxis und Monat, netto, plus Telefonminuten. Nur zusammen mit der MYHB Praxissoftware, nicht einzeln.`,
     "Anrufer hören zu Beginn, dass sie mit einer KI sprechen.",
     "Bucht, verschiebt und sagt Termine ab, direkt im Kalender der Praxis, nicht als Notiz.",
     "Bei MYHB im November 2026: 216 Termine über KI-Telefon und WhatsApp-KI.",
@@ -535,7 +535,7 @@ const KI_TELEFON: SwSeite = {
   fragen: [
     {
       frage: "Was kostet der KI-Telefonassistent?",
-      antwort: `${PREIS.kiTelefon} je Praxis und Monat, netto, plus Telefonminuten nach Verbrauch. Das KI-Telefon ist ein Zusatzmodul zur MYHB Praxissoftware.`,
+      antwort: `${PREIS.kiTelefon} je Praxis und Monat, netto, plus Telefonminuten nach Verbrauch. Das KI-Telefon gibt es nur zusammen mit der MYHB Praxissoftware, nicht einzeln.`,
     },
     {
       frage: "Muss der Anrufer wissen, dass er mit einer KI spricht?",
