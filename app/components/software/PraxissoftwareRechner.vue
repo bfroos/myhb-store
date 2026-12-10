@@ -14,10 +14,20 @@
     </div>
 
     <fieldset class="swr__gruppe">
+      <legend>Vertrag</legend>
+      <div class="swr__abo">
+        <label v-for="a in ABOS" :key="a.id" class="swr__wahl swr__wahl--klein" :class="{ 'swr__wahl--an': abo === a.id }">
+          <input v-model="abo" type="radio" name="swr-abo" :value="a.id">
+          <span><strong>{{ a.name }}</strong></span>
+        </label>
+      </div>
+    </fieldset>
+
+    <fieldset class="swr__gruppe">
       <legend>Stufe</legend>
       <label v-for="s in STUFEN" :key="s.id" class="swr__wahl" :class="{ 'swr__wahl--an': stufe === s.id }">
         <input v-model="stufe" type="radio" name="swr-stufe" :value="s.id">
-        <span><strong>{{ s.name }}</strong> · {{ s.preis }} je Nutzer</span>
+        <span><strong>{{ s.name }}</strong> · {{ euro(nutzerpreis(s.id, abo)) }} je Nutzer</span>
         <small>{{ s.kurz }}</small>
       </label>
     </fieldset>
@@ -28,6 +38,7 @@
         <input v-model="module" type="checkbox" :value="m.id">
         <span>{{ m.name }} · {{ m.preis }} plus Verbrauch</span>
       </label>
+      <p class="swr__klein">KI-Telefon gibt es als Zusatz, nur zusammen mit der Software. Den Preis nennen wir dir im Angebot.</p>
     </fieldset>
 
     <div class="swr__ergebnis" aria-live="polite">
@@ -37,7 +48,7 @@
         netto, zzgl. 19 % USt.
         <template v-if="ergebnis.mindestGreift"> Der Mindestbetrag von {{ PREIS.mindest }} je Praxis greift.</template>
         <template v-if="module.length"> Plus Verbrauch für Minuten und Nachrichten.</template>
-        Keine Einrichtungsgebühr, {{ PREIS.laufzeit.charAt(0).toUpperCase() + PREIS.laufzeit.slice(1) }}.
+        {{ abo === "jahr" ? "Im Jahresabo." : "Monatlich kündbar." }} Keine Einrichtungsgebühr.
       </small>
     </div>
   </div>
@@ -47,28 +58,34 @@
 /**
  * Preisrechner der Praxissoftware (E34). Rechnet mit monatspreis() aus
  * shared/praxissoftware.ts, Werte nur aus praxissoftwarePreise.json.
- * Nur fertige Module zum Ankreuzen (KI-Chat ist noch geplant).
+ * Nur fertige Module mit Betrag zum Ankreuzen (KI-Chat ist noch geplant,
+ * KI-Telefon ohne oeffentlichen Grundbetrag).
  */
-import { PREIS, SW_PREISE, euro, monatspreis, type Modul, type Stufe } from "#shared/praxissoftware";
+import { PREIS, SW_PREISE, euro, monatspreis, nutzerpreis, type Abo, type Modul, type Stufe } from "#shared/praxissoftware";
+
+const ABOS: { id: Abo; name: string }[] = [
+  { id: "jahr", name: "Jahresabo" },
+  { id: "monat", name: "Monatlich kündbar" },
+];
 
 const STUFEN = (["basis", "pro"] as Stufe[]).map((id) => ({
   id,
   name: SW_PREISE.stufen[id].name,
-  preis: euro(SW_PREISE.stufen[id].nutzer_monat_cent),
   kurz: SW_PREISE.stufen[id].kurz,
 }));
 const MODULE = (Object.keys(SW_PREISE.module) as Modul[])
-  .filter((id) => SW_PREISE.module[id].status === "live")
-  .map((id) => ({ id, name: SW_PREISE.module[id].name, preis: euro(SW_PREISE.module[id].praxis_monat_cent) }));
+  .filter((id) => SW_PREISE.module[id].status === "live" && SW_PREISE.module[id].praxis_monat_cent != null)
+  .map((id) => ({ id, name: SW_PREISE.module[id].name, preis: euro(SW_PREISE.module[id].praxis_monat_cent as number) }));
 
 const nutzer = ref(3);
 const stufe = ref<Stufe>("pro");
+const abo = ref<Abo>("jahr");
 const module = ref<Modul[]>([]);
-const ergebnis = computed(() => monatspreis(stufe.value, Number(nutzer.value) || 1, module.value));
+const ergebnis = computed(() => monatspreis(stufe.value, Number(nutzer.value) || 1, module.value, abo.value));
 
 const { trackEvent } = useGoogleAnalytics();
 let gemeldet = false;
-watch([nutzer, stufe, module], () => {
+watch([nutzer, stufe, module, abo], () => {
   if (gemeldet) return;
   gemeldet = true;
   trackEvent("software_rechner", { event_category: "engagement" });
@@ -91,6 +108,9 @@ watch([nutzer, stufe, module], () => {
 .swr__wahl--an { border-color: #111; background: var(--pp-hell, #faf7f4); }
 .swr__wahl small { grid-column: 2; color: var(--pp-leise, #666); line-height: 1.4; }
 .swr__wahl input, .swr__haken input { accent-color: #111; width: 18px; height: 18px; }
+.swr__abo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.swr__wahl--klein { padding: 10px 12px; }
+.swr__klein { margin: 2px 0 0; color: var(--pp-leise, #666); font-size: 14px; line-height: 1.4; }
 .swr__haken { display: flex; gap: 10px; align-items: center; cursor: pointer; }
 .swr__ergebnis { display: grid; gap: 4px; background: #111; color: #fff; border-radius: 16px; padding: 18px 20px; }
 .swr__ergebnis strong { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; }

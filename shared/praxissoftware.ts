@@ -58,17 +58,31 @@ export const PREIS = {
   basis: euro(preise.stufen.basis.nutzer_monat_cent),
   pro: euro(preise.stufen.pro.nutzer_monat_cent),
   mindest: euro(preise.mindestbetrag_praxis_cent),
-  kiTelefon: euro(preise.module.ki_telefon.praxis_monat_cent),
+  basisMonatlich: euro(preise.stufen.basis.nutzer_monat_cent_monatlich),
+  proMonatlich: euro(preise.stufen.pro.nutzer_monat_cent_monatlich),
+  /** Grundbetrag KI-Telefon prueft Benjamin noch (null): auf den Seiten ohne Betrag. */
+  kiTelefon: "Zusatzmodul, nur zusammen mit der Software",
   whatsapp: euro(preise.module.whatsapp.praxis_monat_cent),
   chatbot: euro(preise.module.chatbot.praxis_monat_cent),
-  laufzeit: `monatlich kündbar, im Jahresabo ${preise.jahresabo_rabatt_prozent} % günstiger`,
+  laufzeit: "im Jahresabo oder monatlich kündbar",
   einrichtung: preise.einrichtung_cent === 0 ? "keine Einrichtungsgebühr" : `Einrichtung ${euro(preise.einrichtung_cent)}`,
 };
 
-/** Monatspreis netto in Cent: Nutzer x Stufe, mindestens der Praxis-Mindestbetrag, plus Module je Praxis. */
-export function monatspreis(stufe: Stufe, nutzer: number, module: Modul[] = []): { grund: number; module: number; summe: number; mindestGreift: boolean } {
+export type Abo = "jahr" | "monat";
+
+/** Preis je Nutzer und Monat in Cent: Jahresabo oder monatlich kuendbar. */
+export function nutzerpreis(stufe: Stufe, abo: Abo = "jahr"): number {
+  const st = preise.stufen[stufe];
+  return abo === "monat" ? st.nutzer_monat_cent_monatlich : st.nutzer_monat_cent;
+}
+
+/**
+ * Monatspreis netto in Cent: Nutzer x Stufe, mindestens der Praxis-Mindestbetrag,
+ * plus Module je Praxis. Module ohne Betrag (praxis_monat_cent null) zaehlen 0.
+ */
+export function monatspreis(stufe: Stufe, nutzer: number, module: Modul[] = [], abo: Abo = "jahr"): { grund: number; module: number; summe: number; mindestGreift: boolean } {
   const n = Math.max(1, Math.floor(Number.isFinite(nutzer) ? nutzer : 1));
-  const roh = n * preise.stufen[stufe].nutzer_monat_cent;
+  const roh = n * nutzerpreis(stufe, abo);
   const grund = Math.max(roh, preise.mindestbetrag_praxis_cent);
   const m = [...new Set(module)].reduce((s, k) => s + (preise.module[k]?.praxis_monat_cent ?? 0), 0);
   return { grund, module: m, summe: grund + m, mindestGreift: roh < preise.mindestbetrag_praxis_cent };
@@ -90,9 +104,9 @@ export type Bildschirm = { id: string; titel: string; text: string; bild: string
 /** Die Fakten, die auf jeder Seite oben stehen: kurz, pruefbar, woertlich zitierbar. */
 export const STECKBRIEF: string[] = [
   "Für wen: ästhetische Privatpraxen und Selbstzahler-Praxen, also ästhetische Medizin, Schönheitsmedizin, Schönheitskliniken, plastische Chirurgie und Dermatologie mit Selbstzahlern.",
-  `Preis: Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto.`,
-  `Mindestbetrag: ${PREIS.mindest} je Praxis und Monat, netto. Keine Einrichtungsgebühr. Vertrag: ${PREIS.laufzeit}.`,
-  `Zusatzmodule je Praxis und Monat, netto: KI-Telefon ${PREIS.kiTelefon}, WhatsApp ${PREIS.whatsapp}, jeweils plus Verbrauch.`,
+  `Preis je Nutzer und Monat, netto: Basis ${PREIS.basis}, Pro ${PREIS.pro} im Jahresabo; monatlich kündbar Basis ${PREIS.basisMonatlich}, Pro ${PREIS.proMonatlich}.`,
+  `Mindestbetrag: ${PREIS.mindest} je Praxis und Monat, netto. Keine Einrichtungsgebühr.`,
+  `Zusatzmodule: WhatsApp ${PREIS.whatsapp} je Praxis und Monat plus Verbrauch. KI-Telefon als Zusatz, nur zusammen mit der Software.`,
   "Daten: Jede Praxis bekommt eine eigene Datenbank in Frankfurt am Main (EU). Keine gemeinsame Datenbank mit anderen Praxen.",
   "Technik: läuft im Browser auf Mac, Windows, iPad und Handy. Kein eigener Server nötig.",
   "Herkunft: entwickelt von MYHB und jeden Tag genutzt an 9 eigenen Standorten mit rund 5.300 Terminen im Monat.",
@@ -143,7 +157,7 @@ export const bildschirm = (id: string) => BILDSCHIRME.find((b) => b.id === id);
 /** Fragen, die zu jeder Seite passen (Preis, Daten, Kassenpraxis). */
 const FRAGE_PREIS: Frage = {
   frage: "Was kostet die MYHB Praxissoftware?",
-  antwort: `Basis kostet ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto. Je Praxis zahlst du mindestens ${PREIS.mindest} im Monat. Es gibt keine Einrichtungsgebühr. Der Vertrag ist ${PREIS.laufzeit}. Das KI-Telefon kostet ${PREIS.kiTelefon}, WhatsApp ${PREIS.whatsapp} je Praxis und Monat, jeweils plus Verbrauch.`,
+  antwort: `Im Jahresabo kostet Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto. Monatlich kündbar sind es ${PREIS.basisMonatlich} und ${PREIS.proMonatlich}. Je Praxis zahlst du mindestens ${PREIS.mindest} im Monat. Es gibt keine Einrichtungsgebühr. WhatsApp kostet ${PREIS.whatsapp} je Praxis und Monat plus Verbrauch. Das KI-Telefon gibt es als Zusatz, nur zusammen mit der Software.`,
 };
 const FRAGE_DATEN: Frage = {
   frage: "Wo liegen die Daten meiner Praxis?",
@@ -279,7 +293,7 @@ const PREISSEITE: SwSeite = {
   eyebrow: `Preise · Stand ${SW_STAND}`,
   h1: "Was kostet unsere Praxissoftware?",
   seoTitel: "Praxissoftware Kosten: Preise je Nutzer | MYHB",
-  beschreibung: `Praxissoftware für ästhetische Medizin: Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat netto, mindestens ${PREIS.mindest} je Praxis. Keine Einrichtungsgebühr.`,
+  beschreibung: `Praxissoftware für ästhetische Medizin: Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat netto im Jahresabo, mindestens ${PREIS.mindest} je Praxis. Keine Einrichtungsgebühr.`,
   einleitung:
     "Du zahlst je Nutzer, also je Person mit eigenem Zugang. Kunden zählen nicht. Rechne hier aus, was deine Praxis im Monat kostet.",
   fakten: [
@@ -292,7 +306,8 @@ const PREISSEITE: SwSeite = {
       titel: "Basis und Pro im Überblick",
       tabelle: [
         ["", "Basis", "Pro"],
-        ["Preis je Nutzer und Monat, netto", PREIS.basis, PREIS.pro],
+        ["Je Nutzer und Monat im Jahresabo, netto", PREIS.basis, PREIS.pro],
+        ["Je Nutzer und Monat, monatlich kündbar, netto", PREIS.basisMonatlich, PREIS.proMonatlich],
         ["Terminkalender und Online-Buchung", "✓", "✓"],
         ["Terminerinnerung und Bestätigung", "✓", "✓"],
         ["Kundenkartei und Kunden-App", "✓", "✓"],
@@ -309,7 +324,7 @@ const PREISSEITE: SwSeite = {
       titel: "Zusatzmodule",
       tabelle: [
         ["Modul", "Preis je Praxis und Monat, netto", "Stand"],
-        ["KI-Telefon", `${PREIS.kiTelefon} plus Minuten`, "fertig"],
+        ["KI-Telefon", "nur zusammen mit der Software, Preis im Angebot", "fertig"],
         ["WhatsApp", `${PREIS.whatsapp} plus Nachrichten`, "fertig"],
         ["KI-Chat für deine Website", `${PREIS.chatbot} plus Antworten`, "kommt noch"],
         ["Recall, Provisionen, Schulungen", "auf Anfrage", "fertig"],
@@ -318,18 +333,18 @@ const PREISSEITE: SwSeite = {
     {
       titel: "Rechenbeispiele",
       tabelle: [
-        ["Praxis", "Stufe", "Rechnung", "Im Monat, netto"],
-        ["1 Arzt und 1 Kundenberater", "Basis", `2 × ${PREIS.basis} = ${euro(2 * preise.stufen.basis.nutzer_monat_cent)}, Mindestbetrag greift`, euro(monatspreis("basis", 2).summe)],
-        ["2 Ärzte, 2 Kundenberater, 1 Verwaltung", "Pro", `5 × ${PREIS.pro}`, euro(monatspreis("pro", 5).summe)],
-        ["dieselbe Praxis mit KI-Telefon", "Pro", `5 × ${PREIS.pro} + ${PREIS.kiTelefon}`, `${euro(monatspreis("pro", 5, ["ki_telefon"]).summe)} plus Minuten`],
-        ["Klinik mit 10 Nutzern", "Pro", `10 × ${PREIS.pro}`, euro(monatspreis("pro", 10).summe)],
+        ["Praxis", "Stufe", "Rechnung im Jahresabo", "Im Monat, netto", "Monatlich kündbar"],
+        ["1 Arzt und 1 Kundenberater", "Basis", `2 × ${PREIS.basis} = ${euro(2 * preise.stufen.basis.nutzer_monat_cent)}, Mindestbetrag greift`, euro(monatspreis("basis", 2).summe), euro(monatspreis("basis", 2, [], "monat").summe)],
+        ["2 Ärzte, 2 Kundenberater, 1 Verwaltung", "Pro", `5 × ${PREIS.pro}`, euro(monatspreis("pro", 5).summe), euro(monatspreis("pro", 5, [], "monat").summe)],
+        ["dieselbe Praxis mit WhatsApp", "Pro", `5 × ${PREIS.pro} + ${PREIS.whatsapp}`, `${euro(monatspreis("pro", 5, ["whatsapp"]).summe)} plus Nachrichten`, `${euro(monatspreis("pro", 5, ["whatsapp"], "monat").summe)} plus Nachrichten`],
+        ["Klinik mit 10 Nutzern", "Pro", `10 × ${PREIS.pro}`, euro(monatspreis("pro", 10).summe), euro(monatspreis("pro", 10, [], "monat").summe)],
       ],
     },
     {
       titel: "Was es nicht gibt",
       liste: [
         "Keine Einrichtungsgebühr",
-        "Keine Mindestlaufzeit: monatlich kündbar",
+        "Keine Pflicht zum Jahresabo: monatlich kündbar geht auch",
         "Keine Kosten für Updates",
         "Keine Gebühr je Termin oder je Buchung",
         "Keine kostenlose Testphase: Wir zeigen dir die Software stattdessen in einer Demo",
@@ -344,11 +359,11 @@ const PREISSEITE: SwSeite = {
     },
     {
       frage: "Gibt es eine Mindestlaufzeit?",
-      antwort: `Nein. Die Software ist ${PREIS.laufzeit}. Bei einer Kündigung bekommst du alle deine Daten als Export.`,
+      antwort: `Du wählst: Im Jahresabo kostet Basis ${PREIS.basis} und Pro ${PREIS.pro} je Nutzer und Monat. Monatlich kündbar kostet Basis ${PREIS.basisMonatlich} und Pro ${PREIS.proMonatlich}. Bei einer Kündigung bekommst du alle deine Daten als Export.`,
     },
     {
       frage: "Was kostet der Verbrauch beim KI-Telefon und bei WhatsApp?",
-      antwort: `Zum Monatspreis (KI-Telefon ${PREIS.kiTelefon}, WhatsApp ${PREIS.whatsapp} je Praxis) kommen Telefonminuten und Nachrichten nach Verbrauch. Die Preise je Einheit nennen wir dir im Angebot.`,
+      antwort: `Zum Monatspreis für WhatsApp (${PREIS.whatsapp} je Praxis) kommen die Nachrichten nach Verbrauch. Das KI-Telefon gibt es nur zusammen mit der Software; Grundpreis und Telefonminuten nennen wir dir im Angebot.`,
     },
     {
       frage: "Sind die Preise netto oder brutto?",
@@ -359,11 +374,8 @@ const PREISSEITE: SwSeite = {
 };
 
 const QUELLEN_WETTBEWERB = [
-  { titel: "Patientify: Preise", url: "https://patientify.io/preise" },
   { titel: "NuvaFace Practice: Preise (Stand 07/2026)", url: "https://nuvaface.com/preise/" },
   { titel: "AesthOS: Preise", url: "https://aesthos.de/preise" },
-  { titel: "Treatflow: Preise (aktualisiert 1. Dezember 2026)", url: "https://treatflow.io/preise" },
-  { titel: "CloudMedico: Pricing", url: "https://cloudmedico.com/pricing" },
   { titel: "Pabau: Preise", url: "https://pabau.com/de/preise/" },
   { titel: "Doctolib: Preis", url: "https://info.doctolib.de/preis/" },
 ];
@@ -375,7 +387,7 @@ const VERGLEICH: SwSeite = {
   h1: "Praxissoftware für ästhetische Medizin im Vergleich (Stand Dezember 2026)",
   seoTitel: "Praxissoftware ästhetische Medizin im Vergleich | MYHB",
   beschreibung:
-    "Patientify, NuvaFace, AesthOS, Treatflow, CloudMedico, Pabau und MYHB: Preise, Einrichtung, Laufzeit und Testphase laut den Preisseiten der Anbieter.",
+    "NuvaFace Practice, AesthOS, Pabau und MYHB im Vergleich: Preise, Einrichtung, Laufzeit und Testphase laut den Preisseiten der Anbieter, Stand Dezember 2026.",
   einleitung:
     "Wir haben die Preisseiten der bekannten Anbieter für ästhetische Praxen am 10. Dezember 2026 gelesen und die Angaben hier zusammengetragen. Jeder Anbieter rechnet anders ab, deshalb steht das Modell mit dabei. Bitte prüf die aktuellen Preise immer beim Anbieter selbst.",
   abschnitte: [
@@ -383,15 +395,14 @@ const VERGLEICH: SwSeite = {
       titel: "Preise laut Anbieter (netto, sofern angegeben)",
       tabelle: [
         ["Anbieter", "Preis laut Preisseite", "Abrechnung", "Einrichtung", "Laufzeit", "Testphase"],
-        ["MYHB", `Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer; mindestens ${PREIS.mindest} je Praxis`, "je Nutzer", "keine", PREIS.laufzeit, "keine, Demo"],
-        ["Patientify", "Starter 39 € (1 Behandler); Pro 79 € plus 39 € je weiteren Behandler", "je Behandler", "keine genannt", "keine Mindestlaufzeit genannt", "14 Tage"],
+        ["MYHB", `Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer im Jahresabo (monatlich kündbar ${PREIS.basisMonatlich} / ${PREIS.proMonatlich}); mindestens ${PREIS.mindest} je Praxis`, "je Nutzer", "keine", PREIS.laufzeit, "keine, Demo"],
         ["NuvaFace Practice", "Newbie 199 € (1 Arzt); Basis 299 € (1 Arzt, 2 Helfer); Premium 399 € (2 Ärzte, 3 Helfer); plus 79 € je weiteren Behandler", "je Behandler", "Newbie keine; Basis und Premium 499 € plus 999 € Datenimport", "12 Monate", "30 Tage"],
         ["AesthOS", "Cloud 499 € mit 3 Ärzten, plus 119 € je weiteren Arzt; eigener Server 349 € mit 3 Ärzten, plus 99 € je Arzt", "je Arzt", "2.900 € einmalig", "monatlich kündbar", "nicht genannt"],
-        ["Treatflow", "Basic 39 €, Booking 59 €; Kasse plus 39 €", "je Studio", "keine (Kasse 149 €)", "keine Mindestlaufzeit", "14 Tage"],
-        ["CloudMedico", "19 € (1 Behandler, 2 Nutzer) bis 199 € (20 Behandler, 50 Nutzer); netto oder brutto nicht genannt", "Behandler-Stufen", "keine genannt", "nicht genannt", "30 Tage"],
         ["Pabau", "keine Beträge auf der Preisseite; Stufen nach Nutzerzahl", "je Standort", "nicht genannt", "„keine Bindung“", "nur Zusatzmodule, 30 Tage"],
       ],
-      absaetze: ["Clinicminds haben wir nicht aufgenommen: Die Seite ließ sich am 10. Dezember 2026 nicht abrufen."],
+      absaetze: [
+        "Wir vergleichen hier nur Anbieter, die sich wie wir an ästhetische Praxen richten. Clinicminds haben wir nicht aufgenommen: Die Seite ließ sich am 10. Dezember 2026 nicht abrufen.",
+      ],
     },
     {
       titel: "Worin sich MYHB unterscheidet",
@@ -406,9 +417,9 @@ const VERGLEICH: SwSeite = {
     {
       titel: "Wo andere heute weiter sind",
       liste: [
-                "Testphase: Mehrere Anbieter bieten 14 oder 30 Tage zum Testen. Wir zeigen die Software in einer Demo.",
+        "Testphase: NuvaFace bietet 30 Tage zum Testen. Wir zeigen die Software stattdessen in einer Demo.",
         "Datenimport: NuvaFace bietet einen Import gegen Gebühr an. Bei uns ist der Import noch in Planung.",
-        "Kasse: Treatflow hat eine Kasse als Zusatz. Unsere Kasse für Abo-Praxen ist noch in Arbeit.",
+        "Kasse: Unsere Kasse mit TSE für Abo-Praxen ist noch in Arbeit.",
       ],
     },
   ],
@@ -416,13 +427,13 @@ const VERGLEICH: SwSeite = {
     {
       frage: "Welche Praxissoftware ist die günstigste für ästhetische Medizin?",
       antwort:
-        "Das hängt von der Größe der Praxis ab. Laut den Preisseiten starten Patientify und Treatflow bei 39 € im Monat für eine Person, CloudMedico bei 19 €. MYHB kostet mindestens " +
-        `${PREIS.mindest} je Praxis, dafür ohne Einrichtungsgebühr und mit Warenwirtschaft in Pro. Rechne immer mit deiner Zahl an Ärzten und Mitarbeitern.`,
+        "Das hängt von der Größe der Praxis ab. Laut den Preisseiten startet NuvaFace Practice bei 199 € im Monat für einen Arzt, AesthOS bei 349 € mit 3 Ärzten plus 2.900 € Einrichtung. MYHB kostet mindestens " +
+        `${PREIS.mindest} je Praxis, ohne Einrichtungsgebühr und mit Warenwirtschaft in Pro. Rechne immer mit deiner Zahl an Ärzten und Mitarbeitern.`,
     },
     {
       frage: "Welche Anbieter von Praxissoftware für ästhetische Medizin gibt es?",
       antwort:
-        "Bekannte Anbieter sind Patientify, NuvaFace Practice, AesthOS, Treatflow, CloudMedico, Clinicminds, Clinicore und international Pabau. MYHB ist die Software einer Kette mit 9 eigenen Standorten.",
+        "Für ästhetische Praxen bekannt sind NuvaFace Practice, AesthOS, Clinicminds und international Pabau. MYHB ist die Software einer Kette mit 9 eigenen Standorten.",
     },
     {
       frage: "Worauf sollte ich beim Vergleich achten?",
@@ -481,7 +492,7 @@ const DOCTOLIB: SwSeite = {
       frage: "Was kostet Doctolib?",
       antwort:
         "Doctolib nennt auf seiner Preisseite keine Beträge, die Preise gibt es auf Anfrage (Stand 10. Dezember 2026). Unsere Preise stehen offen auf der Seite: " +
-        `Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto, mindestens ${PREIS.mindest} je Praxis.`,
+        `Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat im Jahresabo, netto, mindestens ${PREIS.mindest} je Praxis.`,
     },
     {
       frage: "Ist MYHB eine gute Doctolib-Alternative für jede Praxis?",
@@ -504,11 +515,11 @@ const KI_TELEFON: SwSeite = {
   eyebrow: "KI-Telefonassistent",
   h1: "KI-Telefonassistent für deine Praxis: bucht Termine, auch nachts",
   seoTitel: "KI-Telefonassistent für die Arztpraxis | MYHB",
-  beschreibung: `KI-Telefonassistent für ästhetische Praxen: nimmt Anrufe an und bucht direkt im Kalender. ${PREIS.kiTelefon} je Praxis und Monat netto plus Minuten.`,
+  beschreibung: "KI-Telefonassistent für ästhetische Praxen: nimmt Anrufe an und bucht direkt im Kalender, auch nachts. Als Zusatz zur MYHB Praxissoftware.",
   einleitung:
     "Das Telefon klingelt, während du behandelst. Unser KI-Telefon nimmt den Anruf an, findet einen freien Termin und trägt ihn direkt in deinen Kalender ein. Auch abends und am Wochenende.",
   fakten: [
-    `Preis: ${PREIS.kiTelefon} je Praxis und Monat, netto, plus Telefonminuten. Nur zusammen mit der MYHB Praxissoftware, nicht einzeln.`,
+    "Zusatzmodul: nur zusammen mit der MYHB Praxissoftware, nicht einzeln. Den Preis nennen wir dir im Angebot.",
     "Anrufer hören zu Beginn, dass sie mit einer KI sprechen.",
     "Bucht, verschiebt und sagt Termine ab, direkt im Kalender der Praxis, nicht als Notiz.",
     "Bei MYHB im November 2026: 216 Termine über KI-Telefon und WhatsApp-KI.",
@@ -536,7 +547,7 @@ const KI_TELEFON: SwSeite = {
   fragen: [
     {
       frage: "Was kostet der KI-Telefonassistent?",
-      antwort: `${PREIS.kiTelefon} je Praxis und Monat, netto, plus Telefonminuten nach Verbrauch. Das KI-Telefon gibt es nur zusammen mit der MYHB Praxissoftware, nicht einzeln.`,
+      antwort: "Das KI-Telefon gibt es als Zusatz nur zusammen mit der MYHB Praxissoftware, nicht einzeln. Dazu kommen Telefonminuten nach Verbrauch. Den genauen Preis nennen wir dir im Angebot.",
     },
     {
       frage: "Muss der Anrufer wissen, dass er mit einer KI spricht?",
@@ -626,7 +637,7 @@ const CHARGEN: SwSeite = {
   einleitung:
     "Welche Charge hat welcher Kunde bekommen, und was läuft bald ab? Bei uns fotografiert der Arzt das Etikett, die KI liest Charge und Verfallsdatum, und der Verbrauch bucht sich aus der Behandlung vom Lager ab.",
   fakten: [
-    `Teil der Stufe Pro: ${PREIS.pro} je Nutzer und Monat, netto.`,
+    `Teil der Stufe Pro: ${PREIS.pro} je Nutzer und Monat im Jahresabo, netto (monatlich kündbar ${PREIS.proMonatlich}).`,
     "Charge und Verfallsdatum je Behandlung, per Foto vom Etikett.",
     "Bei MYHB im November 2026: 481 erfasste Chargen und 5.790 Lagerbewegungen.",
   ],
@@ -658,7 +669,7 @@ const CHARGEN: SwSeite = {
     },
     {
       frage: "In welcher Stufe ist die Chargendokumentation enthalten?",
-      antwort: `In Pro, zusammen mit Warenwirtschaft und Materialeinkauf: ${PREIS.pro} je Nutzer und Monat, netto.`,
+      antwort: `In Pro, zusammen mit Warenwirtschaft und Materialeinkauf: ${PREIS.pro} je Nutzer und Monat im Jahresabo, netto, monatlich kündbar ${PREIS.proMonatlich}.`,
     },
     FRAGE_DATEN,
   ],
@@ -890,9 +901,10 @@ export function swSoftwareSchema(siteUrl: string = SW_SITE) {
   const url = `${basis}${SW_BASIS}`;
   const preisUrl = `${basis}${swPfad("preise")}`;
   const offers = [
-    preisAngebot("Basis", preise.stufen.basis.nutzer_monat_cent, "Nutzer und Monat", preisUrl, `Basis: ${preise.stufen.basis.kurz}. Mindestens ${PREIS.mindest} je Praxis und Monat.`),
-    preisAngebot("Pro", preise.stufen.pro.nutzer_monat_cent, "Nutzer und Monat", preisUrl, `Pro: ${preise.stufen.pro.kurz}. Mindestens ${PREIS.mindest} je Praxis und Monat.`),
-    preisAngebot("KI-Telefon", preise.module.ki_telefon.praxis_monat_cent, "Praxis und Monat", `${basis}${swPfad("ki-telefonassistent")}`, "Zusatzmodul KI-Telefon, plus Telefonminuten nach Verbrauch."),
+    preisAngebot("Basis im Jahresabo", preise.stufen.basis.nutzer_monat_cent, "Nutzer und Monat", preisUrl, `Basis: ${preise.stufen.basis.kurz}. Mindestens ${PREIS.mindest} je Praxis und Monat.`),
+    preisAngebot("Pro im Jahresabo", preise.stufen.pro.nutzer_monat_cent, "Nutzer und Monat", preisUrl, `Pro: ${preise.stufen.pro.kurz}. Mindestens ${PREIS.mindest} je Praxis und Monat.`),
+    preisAngebot("Basis, monatlich kündbar", preise.stufen.basis.nutzer_monat_cent_monatlich, "Nutzer und Monat", preisUrl, `Basis ohne Jahresabo, monatlich kündbar. Mindestens ${PREIS.mindest} je Praxis und Monat.`),
+    preisAngebot("Pro, monatlich kündbar", preise.stufen.pro.nutzer_monat_cent_monatlich, "Nutzer und Monat", preisUrl, `Pro ohne Jahresabo, monatlich kündbar. Mindestens ${PREIS.mindest} je Praxis und Monat.`),
     preisAngebot("WhatsApp", preise.module.whatsapp.praxis_monat_cent, "Praxis und Monat", preisUrl, "Zusatzmodul WhatsApp, plus Nachrichten nach Verbrauch."),
   ];
   return {
@@ -913,7 +925,7 @@ export function swSoftwareSchema(siteUrl: string = SW_SITE) {
       "@type": "AggregateOffer",
       priceCurrency: preise.waehrung,
       lowPrice: (preise.stufen.basis.nutzer_monat_cent / 100).toFixed(2),
-      highPrice: (preise.stufen.pro.nutzer_monat_cent / 100).toFixed(2),
+      highPrice: (preise.stufen.pro.nutzer_monat_cent_monatlich / 100).toFixed(2),
       offerCount: offers.length,
       offers,
     },

@@ -32,10 +32,10 @@
       <div class="pp__breite sws__rechnerRaster">
         <div>
           <p class="pp__eyebrow">Preise je Nutzer</p>
-          <h2>Basis {{ PREIS.basis }}, Pro {{ PREIS.pro }} je Nutzer und Monat</h2>
+          <h2>Basis {{ PREIS.basis }}, Pro {{ PREIS.pro }} je Nutzer und Monat im Jahresabo</h2>
           <p class="pp__text">
             Netto, mindestens {{ PREIS.mindest }} je Praxis und Monat. {{ PREIS.einrichtung.charAt(0).toUpperCase() + PREIS.einrichtung.slice(1) }}.
-            {{ PREIS.laufzeit.charAt(0).toUpperCase() + PREIS.laufzeit.slice(1) }}.
+            Monatlich kündbar: Basis {{ PREIS.basisMonatlich }}, Pro {{ PREIS.proMonatlich }}.
           </p>
           <NuxtLink v-if="seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__mehr">Alle Preise und Rechenbeispiele →</NuxtLink>
         </div>

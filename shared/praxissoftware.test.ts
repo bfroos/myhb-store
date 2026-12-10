@@ -13,6 +13,7 @@ import {
   euro,
   findeSwSeite,
   monatspreis,
+  nutzerpreis,
   swLlmsZeilen,
   swPfad,
   swRobots,
@@ -29,9 +30,16 @@ test("Rechner: Nutzer mal Stufe, Mindestbetrag je Praxis, Module je Praxis", () 
   assert.equal(monatspreis("pro", 3).summe, 3 * preise.stufen.pro.nutzer_monat_cent);
   assert.equal(monatspreis("pro", 3).mindestGreift, false);
   assert.equal(
-    monatspreis("pro", 5, ["ki_telefon", "ki_telefon", "whatsapp"]).summe,
-    5 * preise.stufen.pro.nutzer_monat_cent + preise.module.ki_telefon.praxis_monat_cent + preise.module.whatsapp.praxis_monat_cent,
+    monatspreis("pro", 5, ["whatsapp", "whatsapp"]).summe,
+    5 * preise.stufen.pro.nutzer_monat_cent + preise.module.whatsapp.praxis_monat_cent,
   );
+  // Jahresabo ist der Standard, monatlich kuendbar kostet mehr
+  assert.equal(monatspreis("pro", 3, [], "monat").summe, 3 * preise.stufen.pro.nutzer_monat_cent_monatlich);
+  assert.equal(nutzerpreis("basis", "monat"), preise.stufen.basis.nutzer_monat_cent_monatlich);
+  assert.ok(preise.stufen.basis.nutzer_monat_cent_monatlich > preise.stufen.basis.nutzer_monat_cent);
+  assert.ok(preise.stufen.pro.nutzer_monat_cent_monatlich > preise.stufen.pro.nutzer_monat_cent);
+  // KI-Telefon ohne Grundbetrag (prueft Benjamin noch): zaehlt 0, kein Betrag erfunden
+  assert.equal(monatspreis("pro", 5, ["ki_telefon"]).summe, monatspreis("pro", 5).summe);
   assert.equal(monatspreis("basis", 0).summe, preise.mindestbetrag_praxis_cent);
   assert.equal(monatspreis("basis", NaN).summe, preise.mindestbetrag_praxis_cent);
   assert.equal(euro(4900), "49\u00a0€");
@@ -41,12 +49,14 @@ test("Rechner: Nutzer mal Stufe, Mindestbetrag je Praxis, Module je Praxis", () 
 
 test("Preise stehen nirgends von Hand: jeder Euro-Betrag der Texte kommt aus der Preisdatei oder ist ein belegter Wettbewerberpreis", () => {
   const unsere = new Set<string>([
-    PREIS.basis, PREIS.pro, PREIS.mindest, PREIS.kiTelefon, PREIS.whatsapp, PREIS.chatbot,
-    ...[1, 2, 3, 5, 10].flatMap((n) => [euro(monatspreis("basis", n).summe), euro(monatspreis("pro", n).summe), euro(n * preise.stufen.basis.nutzer_monat_cent)]),
-    euro(monatspreis("pro", 5, ["ki_telefon"]).summe),
+    PREIS.basis, PREIS.pro, PREIS.basisMonatlich, PREIS.proMonatlich, PREIS.mindest, PREIS.whatsapp, PREIS.chatbot,
+    ...[1, 2, 3, 5, 10].flatMap((n) => (["jahr", "monat"] as const).flatMap((abo) => [
+      euro(monatspreis("basis", n, [], abo).summe), euro(monatspreis("pro", n, [], abo).summe),
+      euro(monatspreis("pro", n, ["whatsapp"], abo).summe), euro(n * nutzerpreis("basis", abo)),
+    ])),
   ]);
   // Nur auf Vergleich und Doctolib-Seite, mit Quelle (docs/saas-keywords.md Abschnitt 4).
-  const wettbewerb = new Set(["19 €", "39 €", "59 €", "79 €", "99 €", "119 €", "149 €", "199 €", "299 €", "349 €", "399 €", "499 €", "999 €", "2.900 €"].map((b) => b.replace(" ", "\u00a0")));
+  const wettbewerb = new Set(["79 €", "99 €", "119 €", "199 €", "299 €", "349 €", "399 €", "499 €", "999 €", "2.900 €"].map((b) => b.replace(" ", "\u00a0")));
   const quelle = readFileSync(new URL("./praxissoftware.ts", import.meta.url), "utf8");
   // Im Quelltext darf kein eigener Preis als Zahl stehen (sonst wurde er getippt statt abgeleitet).
   const textTeil = quelle.split("// ---------------------------------------------------------------- Seiten")[1]!.split("const QUELLEN_WETTBEWERB")[0]!;
@@ -65,7 +75,7 @@ test("Preise stehen nirgends von Hand: jeder Euro-Betrag der Texte kommt aus der
 
 test("Steckbrief enthält die nackten Fakten", () => {
   const t = STECKBRIEF.join(" ");
-  assert.match(t, new RegExp(`Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto`));
+  assert.match(t, new RegExp(`Basis ${PREIS.basis}, Pro ${PREIS.pro} im Jahresabo; monatlich kündbar Basis ${PREIS.basisMonatlich}, Pro ${PREIS.proMonatlich}`));
   assert.match(t, new RegExp(`Mindestbetrag: ${PREIS.mindest} je Praxis`));
   assert.match(t, /Keine Einrichtungsgebühr/);
   assert.match(t, /Frankfurt am Main/);
@@ -110,8 +120,16 @@ test("KI-Telefon nur mit Hinweis, dass Anrufer mit einer KI sprechen", () => {
   const s = JSON.stringify(findeSwSeite("ki-telefonassistent"));
   assert.match(s, /dass (sie|er) mit einer KI spr/);
   assert.match(s, /nur zusammen mit der MYHB Praxissoftware, nicht einzeln/);
-  // Benjamin 10.12.2026: monatlich kuendbar, Jahresabo 20 % guenstiger
-  assert.match(STECKBRIEF.join(" "), /monatlich kündbar, im Jahresabo 20 % günstiger/);
+  // 10.12.2026 (myhb-os#3714): KI-Telefon-Grundbetrag prueft Benjamin noch, also nirgends ein Betrag
+  assert.equal(preise.module.ki_telefon.praxis_monat_cent, null);
+  assert.match(STECKBRIEF.join(" "), /KI-Telefon als Zusatz, nur zusammen mit der Software/);
+  for (const seite of SW_SEITEN) {
+    for (const m of JSON.stringify(seite).matchAll(/"[^"]*"/g)) {
+      for (const satz of m[0].split(/(?<=[.;:])\s/)) {
+        if (/KI-Telefon/.test(satz)) assert.doesNotMatch(satz, /\d\s?€/, satz);
+      }
+    }
+  }
   for (const seite of SW_SEITEN.filter((x) => x.slug !== "vergleich")) assert.doesNotMatch(JSON.stringify(seite), /12 Monate/, seite.slug);
   assert.match(s, /keine medizinische Beratung|Berät die KI auch medizinisch/i);
 });
@@ -145,8 +163,12 @@ test("Strukturdaten: SoftwareApplication mit Offers aus der Preisdatei, FAQ wie 
   const [software, faq] = swSchema(seite, "https://www.x.com") as any[];
   assert.equal(software["@type"], "SoftwareApplication");
   const offers = software.offers.offers;
-  const basis = offers.find((o: any) => o.name === "Basis");
-  const pro = offers.find((o: any) => o.name === "Pro");
+  const basis = offers.find((o: any) => o.name === "Basis im Jahresabo");
+  const pro = offers.find((o: any) => o.name === "Pro im Jahresabo");
+  const proMonat = offers.find((o: any) => o.name === "Pro, monatlich kündbar");
+  assert.equal(proMonat.price, (preise.stufen.pro.nutzer_monat_cent_monatlich / 100).toFixed(2));
+  assert.equal(software.offers.highPrice, proMonat.price);
+  assert.ok(!offers.some((o: any) => /KI-Telefon/.test(o.name)), "KI-Telefon ohne Betrag im Schema");
   assert.equal(basis.price, (preise.stufen.basis.nutzer_monat_cent / 100).toFixed(2));
   assert.equal(pro.price, (preise.stufen.pro.nutzer_monat_cent / 100).toFixed(2));
   assert.equal(basis.priceSpecification.valueAddedTaxIncluded, false);
@@ -170,4 +192,10 @@ test("Freigabe-Schalter: vorher noindex und nicht in llms.txt, danach drin", () 
   assert.match(zeilen[0]!, /\(https:\/\/www\.x\.com\/praxissoftware-aesthetische-medizin\)/);
   assert.match(zeilen.join("\n"), new RegExp(`Basis ${PREIS.basis}`));
   assert.doesNotMatch(zeilen.join("\n"), /Botox/);
+});
+
+test("Vergleich nur mit Ästhetik-Anbietern (NuvaFace, AesthOS, Pabau), nicht Patientify oder Treatflow", () => {
+  const s = JSON.stringify(findeSwSeite("vergleich")) + JSON.stringify(SW_SEITEN);
+  for (const n of ["NuvaFace", "AesthOS", "Pabau"]) assert.match(JSON.stringify(findeSwSeite("vergleich")), new RegExp(n));
+  assert.doesNotMatch(s, /Patientify|Treatflow|CloudMedico/);
 });
