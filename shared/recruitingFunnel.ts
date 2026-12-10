@@ -131,15 +131,6 @@ export const FUNNEL_FRAGEN: readonly FunnelFrage[] = [
       "Eigene Praxis oder Lounge eröffnen",
     ],
   },
-  {
-    id: "approbation",
-    frage: "Hast du eine deutsche Approbation als Arzt?",
-    optionen: [
-      "Ja, ich bin approbiert",
-      "Approbation ist beantragt",
-      "Nein, noch nicht",
-    ],
-  },
 ];
 
 /**
@@ -194,7 +185,11 @@ export function antwortGueltig(f: FunnelFrage, antwort: string | undefined): boo
   return teile.length > 0 && teile.every((t) => f.optionen.includes(t));
 }
 
-/** Antworten, die das Recruiting sofort sehen soll: keine Approbation. */
+/**
+ * Antworten, die das Recruiting sofort sehen soll: keine Approbation.
+ * Die Frage ist seit 10.12.2026 raus (Funnel wie Perspective, fairer A/B-Test);
+ * die Auswertung bleibt fuer aeltere Antworten.
+ */
 export const ohneApprobation = (antworten: Record<string, string>): boolean =>
   antworten.approbation === "Nein, noch nicht";
 

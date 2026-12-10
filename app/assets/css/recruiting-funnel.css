@@ -129,3 +129,12 @@
   .rf__optionen--zwei { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .rf__schritte { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
+/* Sterne unter der ersten Frage wie bei Perspective (A/B-Test, 10.12.2026) */
+.rf__bewertung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-200);
+  margin-top: var(--space-300);
+}
