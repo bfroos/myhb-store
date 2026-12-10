@@ -27,6 +27,6 @@
     "ki_telefon": { "name": "KI-Telefon", "praxis_monat_cent": null, "verbrauch": true, "status": "live" },
     "whatsapp": { "name": "WhatsApp", "praxis_monat_cent": 4900, "verbrauch": true, "status": "live" },
     "chatbot": { "name": "KI-Chat für deine Website", "praxis_monat_cent": 4900, "verbrauch": true, "status": "geplant" },
-    "homepage": { "name": "Praxis-Website mit SEO und Google-Unternehmensprofil", "praxis_monat_cent": 9900, "einrichtung_cent": 249000, "verbrauch": false, "status": "geplant", "_hinweis": "Vorschlag 10.12.2026, Betraege prueft Benjamin (myhb-app/myhb-os, Ticket Homepage-Modul). Eigene Einrichtungsgebuehr, anders als die Software." }
+    "homepage": { "name": "Praxis-Website mit SEO und Google-Unternehmensprofil", "praxis_monat_cent": 9900, "einrichtung_cent": 249000, "verbrauch": false, "status": "geplant", "_hinweis": "Betraege von Benjamin am 10.12.2026 bestaetigt (myhb-app/myhb-os#3730). Eigene Einrichtungsgebuehr, anders als die Software; nur zusammen mit der Software. Auf der Seite erst, wenn status live." }
   }
 }
