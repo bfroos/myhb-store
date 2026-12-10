@@ -10,7 +10,7 @@
  * - Preise NIE von Hand tippen: alles aus praxissoftwarePreise.json ueber
  *   euro()/PREIS. Dieselben Werte gehen in Rechner, Schema und llms.txt.
  * - Ehrlich: Was im Leistungsumfang "teilweise", "nein" oder "geplant" ist
- *   (Kasse ohne Shopify, Datenimport, Anzahlung bei Online-Buchung, DATEV,
+ *   (Kasse ohne Shopify, Datenimport, DATEV,
  *   KI-Chat, Buchungsfenster fuer fremde Websites), steht als solches da.
  * - "Aerzte", "Kunden", "Kundenberater", nie die weibliche Form. Kein
  *   "Franchise". "Botulinumtoxin" statt "Botox". Keine Heilversprechen,
@@ -323,7 +323,7 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "Mehrere Standorte", status: "ja", text: "Bei uns laufen 9 Standorte in einer Software." },
     { punkt: "Mac und iPad", status: "ja", text: "Läuft im Browser, kein eigener Server." },
     { punkt: "Umsatzsteuer", status: "teilweise", text: "Ästhetische Behandlungen werden mit 19 % abgerechnet. Eine steuerfreie Abrechnung von Heilbehandlungen ist nicht eingebaut.", kurz: "Steuerfreie Heilbehandlungen nicht eingebaut, alles mit 19 %." },
-    { punkt: "Anzahlung bei Online-Buchung", status: "noch nicht", text: "Heute nur bei bestimmten Angeboten. Für alle Buchungen ist sie eingeplant.", kurz: "Heute bei einzelnen Angeboten, für alle eingeplant." },
+    { punkt: "Anzahlung bei Online-Buchung", status: "ja", text: "Du stellst je Behandlung eine Anzahlung ein, als festen Betrag oder in Prozent. Deine Kunden zahlen beim Buchen online, an der Kasse wird sie verrechnet. Bei Absage oder Nichterscheinen gilt deine Regel.", kurz: "Je Behandlung, mit deiner Storno-Regel." },
     { punkt: "Kasse mit TSE", status: "noch nicht", text: "Unsere Kasse läuft heute über unser eigenes Kassensystem. Eine Kasse für deine Praxis ist in Arbeit.", kurz: "In Arbeit. Bis dahin Tageskasse und Bezahllink." },
     { punkt: "Datenimport aus der alten Software", status: "noch nicht", text: "Ein Import ist in Planung. Bis dahin übernehmen wir nichts automatisch.", kurz: "In Planung, heute noch nicht automatisch." },
     { punkt: "DATEV-Export der Umsätze", status: "noch nicht", text: "Eingeplant. Heute gibt es Exporte als CSV.", kurz: "Eingeplant. Heute Export als CSV." },
@@ -908,7 +908,6 @@ const ONLINE_BUCHUNG: SwSeite = {
     {
       titel: "Was noch fehlt",
       liste: [
-        "Anzahlung bei jeder Online-Buchung: heute nur bei bestimmten Angeboten, für alle Buchungen eingeplant",
         "Buchungsfenster zum Einbetten auf deiner eigenen Website: in Planung. Bis dahin verlinkst du die Buchung per Knopf",
       ],
     },
@@ -921,7 +920,7 @@ const ONLINE_BUCHUNG: SwSeite = {
     },
     {
       frage: "Kann ich bei der Online-Buchung eine Anzahlung verlangen?",
-      antwort: "Heute noch nicht für jede Buchung. Die Anzahlung bei Online-Buchung ist für Abo-Praxen fest eingeplant.",
+      antwort: "Ja. Du stellst je Behandlung ein, ob eine Anzahlung fällig ist, als festen Betrag oder in Prozent vom Preis. Dein Kunde zahlt beim Buchen online per Karte oder Apple Pay, erst dann gilt der Termin. Beim Kassieren wird die Anzahlung verrechnet. Du legst fest, bis wann man kostenlos absagen kann und ob die Anzahlung bei später Absage oder Nichterscheinen verfällt.",
     },
     {
       frage: "Wie funktioniert der Recall?",
