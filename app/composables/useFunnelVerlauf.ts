@@ -14,6 +14,18 @@ export function useFunnelVerlauf(tiefe: () => number, zurueckIntern: () => void)
   const route = useRoute();
   const router = useRouter();
 
+  // Der Browser stellt sonst bei jedem Adresswechsel (?s=…) die alte
+  // Scrollposition wieder her und zieht gegen unser "nach oben". Ergebnis
+  // war ein Header, der beim Klicken hin und her sprang (Benjamin 10.12.2026).
+  let vorherRestoration: ScrollRestoration | undefined;
+  onMounted(() => {
+    vorherRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+  });
+  onBeforeUnmount(() => {
+    if (vorherRestoration) history.scrollRestoration = vorherRestoration;
+  });
+
   // Neu geladen mitten im Funnel: die Antworten sind weg, also von vorn.
   onMounted(() => {
     if (route.query.s === undefined) return;
@@ -29,6 +41,17 @@ export function useFunnelVerlauf(tiefe: () => number, zurueckIntern: () => void)
     },
   );
 
+  /**
+   * Nach einem Schrittwechsel an den Seitenanfang, aber erst, wenn der neue
+   * Schritt gezeichnet ist. Vorher scrollte die Seite, solange noch der alte
+   * Schritt stand, und landete je nach Hoehe ein Stueck unter dem Header.
+   */
+  async function nachOben() {
+    if (!import.meta.client) return;
+    await nextTick();
+    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+  }
+
   /** Nach jedem Schritt vorwaerts aufrufen (nachdem der Verlauf gewachsen ist). */
   function vorwaerts() {
     router.push({ query: { ...route.query, s: String(tiefe()) } });
@@ -39,5 +62,5 @@ export function useFunnelVerlauf(tiefe: () => number, zurueckIntern: () => void)
     if (tiefe() > 0) router.back();
   }
 
-  return { vorwaerts, zurueck };
+  return { vorwaerts, zurueck, nachOben };
 }
