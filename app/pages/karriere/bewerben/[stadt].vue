@@ -313,11 +313,6 @@
               <label for="rf-name">Dein vollständiger Name</label>
               <InputText id="rf-name" v-model="form.name" autocomplete="name" />
             </div>
-              <div class="pp__feld">
-                <label for="rf-nachname">Nachname</label>
-                <InputText id="rf-nachname" v-model="form.nachname" autocomplete="family-name" />
-              </div>
-            </div>
             <div class="pp__reihe">
               <div class="pp__feld">
                 <label for="rf-email">E-Mail</label>
