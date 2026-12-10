@@ -10,7 +10,7 @@
  * - Preise NIE von Hand tippen: alles aus praxissoftwarePreise.json ueber
  *   euro()/PREIS. Dieselben Werte gehen in Rechner, Schema und llms.txt.
  * - Ehrlich: Was im Leistungsumfang "teilweise", "nein" oder "geplant" ist
- *   (Kasse ohne Shopify, Datenimport, Anzahlung bei Online-Buchung, DATEV,
+ *   (Kasse ohne Shopify, Datenimport, Anzahlung bei Online-Buchung,
  *   KI-Chat, Buchungsfenster fuer fremde Websites), steht als solches da.
  * - "Aerzte", "Kunden", "Kundenberater", nie die weibliche Form. Kein
  *   "Franchise". "Botulinumtoxin" statt "Botox". Keine Heilversprechen,
@@ -326,7 +326,7 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "Anzahlung bei Online-Buchung", status: "noch nicht", text: "Heute nur bei bestimmten Angeboten. Für alle Buchungen ist sie eingeplant.", kurz: "Heute bei einzelnen Angeboten, für alle eingeplant." },
     { punkt: "Kasse mit TSE", status: "noch nicht", text: "Unsere Kasse läuft heute über unser eigenes Kassensystem. Eine Kasse für deine Praxis ist in Arbeit.", kurz: "In Arbeit. Bis dahin Tageskasse und Bezahllink." },
     { punkt: "Datenimport aus der alten Software", status: "noch nicht", text: "Ein Import ist in Planung. Bis dahin übernehmen wir nichts automatisch.", kurz: "In Planung, heute noch nicht automatisch." },
-    { punkt: "DATEV-Export der Umsätze", status: "noch nicht", text: "Eingeplant. Heute gibt es Exporte als CSV.", kurz: "Eingeplant. Heute Export als CSV." },
+    { punkt: "DATEV-Export der Umsätze", status: "ja", text: "Buchungsstapel je Monat für deinen Steuerberater, mit Zahlart und Steuersatz. Konten nach SKR03 oder SKR04 frei einstellbar." },
     { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "Daran arbeiten wir: An einigen Stellen steht heute noch MYHB.", kurz: "Teilweise, an manchen Stellen steht noch MYHB." },
   ],
   bildschirme: ["kalender", "termin-details", "live-liste"],
@@ -677,13 +677,13 @@ const KASSE: SwSeite = {
         "Abrechnungsprüfung: findet Behandlungen, bei denen Doku und Abrechnung nicht zusammenpassen",
         "Tageskasse mit Soll und Ist und Alarm bei Differenzen",
         "Bezahllink für offene Beträge",
+        "DATEV-Export der Umsätze als Buchungsstapel je Monat, Konten nach SKR03 oder SKR04",
       ],
     },
     {
       titel: "Was noch kommt",
       liste: [
         "Eigene Kasse mit TSE für deine Praxis. Bei MYHB läuft die Kasse heute über unser eigenes Kassensystem, das wir so nicht weitergeben.",
-        "DATEV-Export der Umsätze. Heute gibt es Exporte als CSV.",
       ],
     },
     {
