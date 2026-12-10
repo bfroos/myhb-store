@@ -228,7 +228,7 @@ async function absenden() {
 .sw { display: grid; gap: 16px; max-width: 720px; }
 .sw__titel { margin: 0; }
 .sw__text { margin: 0; color: #555; line-height: 1.5; }
-.sw__form { display: grid; gap: 16px; }
+.sw__form { display: grid; gap: 16px; scroll-margin-top: 120px; }
 .sw__reihe { display: grid; gap: 16px; grid-template-columns: 1fr; }
 @media (min-width: 640px) { .sw__reihe { grid-template-columns: 1fr 1fr; } }
 .sw__feld { display: grid; gap: 6px; min-width: 0; }
