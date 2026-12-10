@@ -309,7 +309,7 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "GOÄ-Rechnung", status: "ja", text: "Honorarvereinbarung und Rechnung als PDF mit Ziffer, Faktor und Punktwert." },
     { punkt: "Mehrere Standorte", status: "ja", text: "Bei uns laufen 9 Standorte in einer Software." },
     { punkt: "Mac und iPad", status: "ja", text: "Läuft im Browser, kein eigener Server." },
-    { punkt: "Umsatzsteuer", status: "teilweise", text: "Ästhetische Behandlungen werden mit 19 % abgerechnet. Eine steuerfreie Abrechnung von Heilbehandlungen ist nicht eingebaut.", kurz: "Steuerfreie Heilbehandlungen nicht eingebaut, alles mit 19 %." },
+    { punkt: "Umsatzsteuer", status: "ja", text: "Je Behandlung einstellbar: 19 % für ästhetische Behandlungen oder steuerfrei als Heilbehandlung. Rechnung und Kassenbeleg weisen den Satz je Position aus." },
     { punkt: "Anzahlung bei Online-Buchung", status: "noch nicht", text: "Heute nur bei bestimmten Angeboten. Für alle Buchungen ist sie eingeplant.", kurz: "Heute bei einzelnen Angeboten, für alle eingeplant." },
     { punkt: "Kasse mit TSE", status: "noch nicht", text: "Unsere Kasse läuft heute über unser eigenes Kassensystem. Eine Kasse für deine Praxis ist in Arbeit.", kurz: "In Arbeit. Bis dahin Tageskasse und Bezahllink." },
     { punkt: "Datenimport aus der alten Software", status: "noch nicht", text: "Ein Import ist in Planung. Bis dahin übernehmen wir nichts automatisch.", kurz: "In Planung, heute noch nicht automatisch." },
@@ -675,7 +675,7 @@ const KASSE: SwSeite = {
     {
       titel: "Umsatzsteuer",
       absaetze: [
-        "Ästhetische Behandlungen ohne medizinische Indikation sind umsatzsteuerpflichtig. Die Software rechnet sie mit 19 %. Eine steuerfreie Abrechnung von Heilbehandlungen nach § 4 Nr. 14 UStG ist nicht eingebaut. Sprich die Einordnung deiner Leistungen mit deinem Steuerberater ab.",
+        "Ästhetische Behandlungen ohne medizinische Indikation sind umsatzsteuerpflichtig, Heilbehandlungen mit Indikation nach § 4 Nr. 14 UStG steuerfrei. In der Software stellst du je Behandlung ein, ob sie mit 19 % oder steuerfrei abgerechnet wird. Rechnung und Kassenbeleg weisen den Satz je Position aus, bei steuerfreien Leistungen mit dem Hinweis auf die Befreiung. Ob eine Behandlung medizinisch begründet ist, entscheidet der Arzt. Sprich die Einordnung deiner Leistungen mit deinem Steuerberater ab.",
       ],
     },
   ],
@@ -691,7 +691,7 @@ const KASSE: SwSeite = {
     },
     {
       frage: "Wie trennt die Software steuerfreie und steuerpflichtige Leistungen?",
-      antwort: "Gar nicht: Sie rechnet ästhetische Behandlungen einheitlich mit 19 % Umsatzsteuer. Eine steuerfreie Abrechnung ist nicht eingebaut.",
+      antwort: "Je Behandlung: Du stellst ein, ob sie mit 19 % Umsatzsteuer oder steuerfrei als Heilbehandlung abgerechnet wird. Rechnung und Kassenbeleg trennen die Sätze je Position.",
     },
     FRAGE_PREIS,
   ],
