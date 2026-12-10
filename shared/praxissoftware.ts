@@ -10,7 +10,7 @@
  * - Preise NIE von Hand tippen: alles aus praxissoftwarePreise.json ueber
  *   euro()/PREIS. Dieselben Werte gehen in Rechner, Schema und llms.txt.
  * - Ehrlich: Was im Leistungsumfang "teilweise", "nein" oder "geplant" ist
- *   (Datenimport, Anzahlung bei Online-Buchung, DATEV,
+ *   (Bargeld in der App,
  *   KI-Chat, Buchungsfenster fuer fremde Websites), steht als solches da.
  * - "Aerzte", "Kunden", "Kundenberater", nie die weibliche Form. Kein
  *   "Franchise". "Botulinumtoxin" statt "Botox". Keine Heilversprechen,
@@ -322,11 +322,11 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "GOÄ-Rechnung", status: "ja", text: "Honorarvereinbarung und Rechnung als PDF mit Ziffer, Faktor und Punktwert." },
     { punkt: "Mehrere Standorte", status: "ja", text: "Bei uns laufen 9 Standorte in einer Software." },
     { punkt: "Mac und iPad", status: "ja", text: "Läuft im Browser, kein eigener Server." },
-    { punkt: "Umsatzsteuer", status: "teilweise", text: "Ästhetische Behandlungen werden mit 19 % abgerechnet. Eine steuerfreie Abrechnung von Heilbehandlungen ist nicht eingebaut.", kurz: "Steuerfreie Heilbehandlungen nicht eingebaut, alles mit 19 %." },
-    { punkt: "Anzahlung bei Online-Buchung", status: "noch nicht", text: "Heute nur bei bestimmten Angeboten. Für alle Buchungen ist sie eingeplant.", kurz: "Heute bei einzelnen Angeboten, für alle eingeplant." },
+    { punkt: "Umsatzsteuer", status: "ja", text: "Je Behandlung einstellbar: 19 % für ästhetische Behandlungen oder steuerfrei als Heilbehandlung. Rechnung und Kassenbeleg weisen den Satz je Position aus." },
+    { punkt: "Anzahlung bei Online-Buchung", status: "ja", text: "Du stellst je Behandlung eine Anzahlung ein, als festen Betrag oder in Prozent. Deine Kunden zahlen beim Buchen online, an der Kasse wird sie verrechnet. Bei Absage oder Nichterscheinen gilt deine Regel.", kurz: "Je Behandlung, mit deiner Storno-Regel." },
     { punkt: "Kasse (Kartenzahlung)", status: "ja", text: "Kassieren in der App mit Kartenzahlung über dein SumUp-Kartenlesegerät, mit Beleg, Storno, Tagesabschluss und Export für den Steuerberater. Bargeld in der App gibt es noch nicht. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle." },
-    { punkt: "Datenimport aus der alten Software", status: "noch nicht", text: "Ein Import ist in Planung. Bis dahin übernehmen wir nichts automatisch.", kurz: "In Planung, heute noch nicht automatisch." },
-    { punkt: "DATEV-Export der Umsätze", status: "noch nicht", text: "Eingeplant. Heute gibt es Exporte als CSV.", kurz: "Eingeplant. Heute Export als CSV." },
+    { punkt: "Datenimport aus der alten Software", status: "ja", text: "Kunden, Termine und frühere Behandlungen per CSV-Datei, mit Vorschau und Fehlerliste. Doppelte Kunden werden erkannt. Bei Kündigung lädst du alle Daten und Fotos als ein Paket herunter." },
+    { punkt: "DATEV-Export der Umsätze", status: "ja", text: "Buchungsstapel je Monat für deinen Steuerberater, mit Zahlart und Steuersatz. Konten nach SKR03 oder SKR04 frei einstellbar." },
     { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "Daran arbeiten wir: An einigen Stellen steht heute noch MYHB.", kurz: "Teilweise, an manchen Stellen steht noch MYHB." },
   ],
   bildschirme: ["kalender", "termin-details", "live-liste"],
@@ -352,7 +352,7 @@ const HAUPTSEITE: SwSeite = {
     {
       frage: "Kann ich meine Daten aus der alten Software mitnehmen?",
       antwort:
-        "Heute noch nicht automatisch. Ein Import ist in Planung. Umgekehrt bekommst du bei einer Kündigung alle deine Daten als Export.",
+        "Ja. Kunden, Termine und frühere Behandlungen übernimmst du selbst per CSV-Datei aus deiner alten Software. Du siehst vorher, was neu ist, was es schon gibt und welche Zeilen Fehler haben. Umgekehrt lädst du bei einer Kündigung alle deine Daten und Fotos als ein Paket herunter.",
     },
     {
       frage: "Gibt es eine Testphase?",
@@ -468,7 +468,7 @@ const VERGLEICH: SwSeite = {
     "NuvaFace Practice, AesthOS, Pabau und MYHB im Vergleich: Preise, Einrichtung, Laufzeit und Testphase laut den Preisseiten der Anbieter, Stand Dezember 2026.",
   einleitung:
     "Wir haben am 10. Dezember 2026 die Preisseiten von NuvaFace, AesthOS und Pabau gelesen und neben unsere gestellt. Wo andere weiter sind, steht das auch da.",
-  vorteile: ["Keine Einrichtungsgebühr, monatlich kündbar möglich", "Doku, Lager und Rechnung hängen zusammen", "Testphase und Datenimport gibt es bei anderen schon"],
+  vorteile: ["Keine Einrichtungsgebühr, monatlich kündbar möglich", "Doku, Lager und Rechnung hängen zusammen", "Datenimport ohne Gebühr, Testphase gibt es bei anderen schon"],
   heroVisual: "live-liste",
   abschnitte: [
     {
@@ -498,7 +498,6 @@ const VERGLEICH: SwSeite = {
       titel: "Wo andere heute weiter sind",
       liste: [
         "Testphase: NuvaFace bietet 30 Tage zum Testen. Wir zeigen die Software stattdessen in einer Demo.",
-        "Datenimport: NuvaFace bietet einen Import gegen Gebühr an. Bei uns ist der Import noch in Planung.",
         "Kasse: Bei uns kassierst du in der App mit Karte. Bargeld in der App geht noch nicht.",
       ],
     },
@@ -565,7 +564,7 @@ const DOCTOLIB: SwSeite = {
         "Buchungslink auf deine Website und dein Instagram setzen",
         "Kündigung bei Doctolib nach deinem Vertrag mit Doctolib",
       ],
-      absaetze: ["Ehrlich gesagt: Termine und Kundendaten aus Doctolib übernehmen wir heute noch nicht automatisch. Ein Import ist in Planung."],
+      absaetze: ["Kundendaten und Termine übernimmst du als CSV-Datei aus dem Export von Doctolib. Vor dem Import siehst du, was neu ist und welche Zeilen Fehler haben."],
     },
   ],
   bildschirme: ["online-buchung", "kalender", "termin-details"],
@@ -677,6 +676,7 @@ const KASSE: SwSeite = {
         "Abrechnungsprüfung: findet Behandlungen, bei denen Doku und Abrechnung nicht zusammenpassen",
         "Tageskasse mit Soll und Ist und Alarm bei Differenzen",
         "Bezahllink für offene Beträge",
+        "DATEV-Export der Umsätze als Buchungsstapel je Monat, Konten nach SKR03 oder SKR04",
         "Kassieren mit Karte am SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss (Z-Bon)",
         "Schnittstelle für Praxen, die ihre eigene Kasse behalten",
       ],
@@ -685,13 +685,12 @@ const KASSE: SwSeite = {
       titel: "Was noch kommt",
       liste: [
         "Bargeld in der App mit TSE. Heute kassierst du in der App nur mit Karte.",
-        "DATEV-Export der Umsätze. Heute gibt es Exporte als CSV.",
       ],
     },
     {
       titel: "Umsatzsteuer",
       absaetze: [
-        "Ästhetische Behandlungen ohne medizinische Indikation sind umsatzsteuerpflichtig. Die Software rechnet sie mit 19 %. Eine steuerfreie Abrechnung von Heilbehandlungen nach § 4 Nr. 14 UStG ist nicht eingebaut. Sprich die Einordnung deiner Leistungen mit deinem Steuerberater ab.",
+        "Ästhetische Behandlungen ohne medizinische Indikation sind umsatzsteuerpflichtig, Heilbehandlungen mit Indikation nach § 4 Nr. 14 UStG steuerfrei. In der Software stellst du je Behandlung ein, ob sie mit 19 % oder steuerfrei abgerechnet wird. Rechnung und Kassenbeleg weisen den Satz je Position aus, bei steuerfreien Leistungen mit dem Hinweis auf die Befreiung. Ob eine Behandlung medizinisch begründet ist, entscheidet der Arzt. Sprich die Einordnung deiner Leistungen mit deinem Steuerberater ab.",
       ],
     },
   ],
@@ -707,7 +706,7 @@ const KASSE: SwSeite = {
     },
     {
       frage: "Wie trennt die Software steuerfreie und steuerpflichtige Leistungen?",
-      antwort: "Gar nicht: Sie rechnet ästhetische Behandlungen einheitlich mit 19 % Umsatzsteuer. Eine steuerfreie Abrechnung ist nicht eingebaut.",
+      antwort: "Je Behandlung: Du stellst ein, ob sie mit 19 % Umsatzsteuer oder steuerfrei als Heilbehandlung abgerechnet wird. Rechnung und Kassenbeleg trennen die Sätze je Position.",
     },
     FRAGE_PREIS,
   ],
@@ -910,7 +909,6 @@ const ONLINE_BUCHUNG: SwSeite = {
     {
       titel: "Was noch fehlt",
       liste: [
-        "Anzahlung bei jeder Online-Buchung: heute nur bei bestimmten Angeboten, für alle Buchungen eingeplant",
         "Buchungsfenster zum Einbetten auf deiner eigenen Website: in Planung. Bis dahin verlinkst du die Buchung per Knopf",
       ],
     },
@@ -923,7 +921,7 @@ const ONLINE_BUCHUNG: SwSeite = {
     },
     {
       frage: "Kann ich bei der Online-Buchung eine Anzahlung verlangen?",
-      antwort: "Heute noch nicht für jede Buchung. Die Anzahlung bei Online-Buchung ist für Abo-Praxen fest eingeplant.",
+      antwort: "Ja. Du stellst je Behandlung ein, ob eine Anzahlung fällig ist, als festen Betrag oder in Prozent vom Preis. Dein Kunde zahlt beim Buchen online per Karte oder Apple Pay, erst dann gilt der Termin. Beim Kassieren wird die Anzahlung verrechnet. Du legst fest, bis wann man kostenlos absagen kann und ob die Anzahlung bei später Absage oder Nichterscheinen verfällt.",
     },
     {
       frage: "Wie funktioniert der Recall?",
