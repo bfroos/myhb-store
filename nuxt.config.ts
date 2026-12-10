@@ -255,6 +255,8 @@ export default defineNuxtConfig({
       // Partnerprogramm fuer Aerzte (E32) nur auf Deutsch: Zielgruppe sind Aerzte in Deutschland.
       partnerpraxis: { en: false, tr: false, ar: false, fr: false, nl: false },
       "partnerpraxis/[slug]": { en: false, tr: false, ar: false, fr: false, nl: false },
+      // Uebersicht fuer Aerzte (#3250), Entwurf, nur Deutsch.
+      "fuer-aerzte": { en: false, tr: false, ar: false, fr: false, nl: false },
       // Kundenvideos (E24): die Videos sind deutsch, also nur /videos.
       videos: { en: false, tr: false, ar: false, fr: false, nl: false },
       "videos/[slug]": { en: false, tr: false, ar: false, fr: false, nl: false },
