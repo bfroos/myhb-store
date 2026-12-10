@@ -149,45 +149,14 @@
       </div>
     </section>
 
-    <!-- 8. Ehrlich: was laeuft, was noch kommt -->
-    <section v-if="seite.ehrlich?.length" class="pp__abschnitt">
+    <!-- 8. Was schon laeuft (nur Fertiges; Offenes steht in Tickets, nicht auf der Seite) -->
+    <section v-if="laeuft.length" class="pp__abschnitt">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Ehrlich gesagt</p>
-        <h2>Was schon läuft und was noch kommt</h2>
-        <p class="pp__text pp__text--schmal">Wir sagen dir lieber vorher, was noch fehlt.</p>
-        <div class="sws__ehrlich">
-          <div>
-            <h3>Läuft schon</h3>
-            <ul class="sws__chips" role="list">
-              <li v-for="e in laeuft" :key="e.punkt">✓ {{ e.punkt }}</li>
-            </ul>
-          </div>
-          <div>
-            <h3>Kommt noch</h3>
-            <ul class="sws__kommt" role="list">
-              <li v-for="e in kommt" :key="e.punkt">
-                <strong>{{ e.punkt }}</strong>
-                <span class="sws__status" :class="`sws__status--${e.status.replace(' ', '-')}`">{{ e.status }}</span>
-                <small>{{ e.kurz ?? e.text }}</small>
-              </li>
-            </ul>
-          </div>
-        </div>
-        <details class="sws__details">
-          <summary>Alle Details als Tabelle</summary>
-          <div class="sws__tabelle">
-            <table>
-              <thead><tr><th scope="col">Punkt</th><th scope="col">Stand</th><th scope="col">Was genau</th></tr></thead>
-              <tbody>
-                <tr v-for="e in seite.ehrlich" :key="e.punkt">
-                  <td data-l="Punkt">{{ e.punkt }}</td>
-                  <td data-l="Stand"><span class="sws__status" :class="`sws__status--${e.status.replace(' ', '-')}`">{{ e.status }}</span></td>
-                  <td data-l="Was genau">{{ e.text }}</td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-        </details>
+        <p class="pp__eyebrow">Im Alltag erprobt</p>
+        <h2>Das läuft schon an unseren 9 Standorten</h2>
+        <ul class="sws__chips" role="list">
+          <li v-for="e in laeuft" :key="e.punkt">✓ {{ e.punkt }}</li>
+        </ul>
       </div>
     </section>
 
@@ -351,7 +320,6 @@ const bilder = computed(() =>
     .filter((b): b is NonNullable<typeof b> => !!b && b.id !== (props.seite.heroVisual ?? "kalender") && !(props.seite.spotlights ?? []).some((sp) => sp.visual === b.id)),
 );
 const laeuft = computed(() => (props.seite.ehrlich ?? []).filter((e) => e.status === "ja"));
-const kommt = computed(() => (props.seite.ehrlich ?? []).filter((e) => e.status !== "ja"));
 const ratgeber = computed(() => (props.seite.ratgeber ? findeRatgeber(props.seite.ratgeber) : undefined));
 const weitere = computed(() => {
   const andere = SW_SEITEN.filter((s) => s.slug && s.slug !== props.seite.slug);
@@ -508,9 +476,6 @@ function frageGeoeffnet(e: Event, frage: string) {
 @media (min-width: 900px) { .sws__ehrlich { grid-template-columns: 1fr 1.3fr; gap: 48px; } }
 .sws__chips { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
 .sws__chips li { background: #e3f1e6; color: #1d5b2c; font-weight: 600; font-size: 15px; padding: 8px 14px; border-radius: 999px; }
-.sws__kommt { list-style: none; margin: 0; padding: 0; display: grid; gap: 0; }
-.sws__kommt li { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding: 12px 0; border-top: 1px solid var(--pp-linie); }
-.sws__kommt small { grid-column: 1 / -1; color: var(--pp-leise); font-size: 14px; line-height: 1.45; }
 .sws__details { margin-top: 24px; }
 .sws__details summary { cursor: pointer; font-weight: 700; text-decoration: underline; text-underline-offset: 3px; }
 
