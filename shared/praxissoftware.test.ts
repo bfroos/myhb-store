@@ -100,14 +100,15 @@ test("Wortwahl: kein Franchise, kein Botox, nicht gegendert, MYHB-Schreibweise",
   assert.doesNotMatch(alles, /garantiert|heilt|schmerzfrei|risikofrei/i);
 });
 
-test("Ehrlich: Kasse, Datenimport, Anzahlung, DATEV und KI-Chat werden nicht als fertig beworben", () => {
+test("Ehrlich: Bargeld-Kasse, Datenimport, Anzahlung, DATEV und KI-Chat werden nicht als fertig beworben", () => {
   const start = findeSwSeite("")!;
   const status = Object.fromEntries((start.ehrlich ?? []).map((e) => [e.punkt, e.status]));
-  assert.equal(status["Kasse mit TSE"], "noch nicht");
+  // #3698: Kasse mit Karte ist fertig, Bargeld in der App noch nicht.
+  assert.equal(status["Kasse (Kartenzahlung)"], "ja");
   assert.equal(status["Datenimport aus der alten Software"], "noch nicht");
   assert.equal(status["Anzahlung bei Online-Buchung"], "noch nicht");
   assert.equal(status["DATEV-Export der Umsätze"], "noch nicht");
-  assert.match(JSON.stringify(findeSwSeite("kasse-goae-abrechnung")), /TSE.*in Arbeit/);
+  assert.match(JSON.stringify(findeSwSeite("kasse-goae-abrechnung")), /Bargeld in der App geht noch nicht/);
   assert.match(JSON.stringify(findeSwSeite("preise")), /KI-Chat für deine Website.*kommt noch/);
   assert.equal(preise.module.chatbot.status, "geplant");
   // Unser eigener Serverstandort (Irland) wird nicht als Frankfurt verkauft: Frankfurt nur fuer "jede Praxis".

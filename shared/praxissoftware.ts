@@ -10,7 +10,7 @@
  * - Preise NIE von Hand tippen: alles aus praxissoftwarePreise.json ueber
  *   euro()/PREIS. Dieselben Werte gehen in Rechner, Schema und llms.txt.
  * - Ehrlich: Was im Leistungsumfang "teilweise", "nein" oder "geplant" ist
- *   (Kasse ohne Shopify, Datenimport, Anzahlung bei Online-Buchung, DATEV,
+ *   (Datenimport, Anzahlung bei Online-Buchung, DATEV,
  *   KI-Chat, Buchungsfenster fuer fremde Websites), steht als solches da.
  * - "Aerzte", "Kunden", "Kundenberater", nie die weibliche Form. Kein
  *   "Franchise". "Botulinumtoxin" statt "Botox". Keine Heilversprechen,
@@ -324,7 +324,7 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "Mac und iPad", status: "ja", text: "Läuft im Browser, kein eigener Server." },
     { punkt: "Umsatzsteuer", status: "teilweise", text: "Ästhetische Behandlungen werden mit 19 % abgerechnet. Eine steuerfreie Abrechnung von Heilbehandlungen ist nicht eingebaut.", kurz: "Steuerfreie Heilbehandlungen nicht eingebaut, alles mit 19 %." },
     { punkt: "Anzahlung bei Online-Buchung", status: "noch nicht", text: "Heute nur bei bestimmten Angeboten. Für alle Buchungen ist sie eingeplant.", kurz: "Heute bei einzelnen Angeboten, für alle eingeplant." },
-    { punkt: "Kasse mit TSE", status: "noch nicht", text: "Unsere Kasse läuft heute über unser eigenes Kassensystem. Eine Kasse für deine Praxis ist in Arbeit.", kurz: "In Arbeit. Bis dahin Tageskasse und Bezahllink." },
+    { punkt: "Kasse (Kartenzahlung)", status: "ja", text: "Kassieren in der App mit Kartenzahlung über dein SumUp-Kartenlesegerät, mit Beleg, Storno, Tagesabschluss und Export für den Steuerberater. Bargeld in der App gibt es noch nicht. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle." },
     { punkt: "Datenimport aus der alten Software", status: "noch nicht", text: "Ein Import ist in Planung. Bis dahin übernehmen wir nichts automatisch.", kurz: "In Planung, heute noch nicht automatisch." },
     { punkt: "DATEV-Export der Umsätze", status: "noch nicht", text: "Eingeplant. Heute gibt es Exporte als CSV.", kurz: "Eingeplant. Heute Export als CSV." },
     { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "Daran arbeiten wir: An einigen Stellen steht heute noch MYHB.", kurz: "Teilweise, an manchen Stellen steht noch MYHB." },
@@ -394,7 +394,7 @@ const PREISSEITE: SwSeite = {
         ["Dienstplan, Stempeluhr, Auswertungen", "✓", "✓"],
         ["Warenwirtschaft, Chargen, Inventur", "–", "✓"],
         ["Materialeinkauf beim Lieferanten", "–", "✓"],
-        ["Kasse mit TSE", "–", "✓ (in Arbeit)"],
+        ["Kasse mit Kartenzahlung (SumUp)", "–", "✓"],
       ],
     },
     {
@@ -499,7 +499,7 @@ const VERGLEICH: SwSeite = {
       liste: [
         "Testphase: NuvaFace bietet 30 Tage zum Testen. Wir zeigen die Software stattdessen in einer Demo.",
         "Datenimport: NuvaFace bietet einen Import gegen Gebühr an. Bei uns ist der Import noch in Planung.",
-        "Kasse: Unsere Kasse mit TSE für Abo-Praxen ist noch in Arbeit.",
+        "Kasse: Bei uns kassierst du in der App mit Karte. Bargeld in der App geht noch nicht.",
       ],
     },
   ],
@@ -657,15 +657,15 @@ const KASSE: SwSeite = {
   h1: "GOÄ-Rechnung direkt aus der Doku",
   seoTitel: "Kassensystem für die Arztpraxis mit GOÄ | MYHB",
   beschreibung:
-    "GOÄ-Honorarvereinbarung und GOÄ-Rechnung als PDF, Abrechnungsprüfung und Tageskasse für ästhetische Praxen. Die Kasse mit TSE für Abo-Praxen ist in Arbeit.",
+    "GOÄ-Honorarvereinbarung und GOÄ-Rechnung als PDF, Abrechnungsprüfung und Kasse mit Kartenzahlung über SumUp für ästhetische Praxen.",
   einleitung:
-    "Du dokumentierst die Behandlung, die Software macht daraus Honorarvereinbarung und GOÄ-Rechnung. Die eigene Kasse mit TSE ist noch in Arbeit.",
+    "Du dokumentierst die Behandlung, die Software macht daraus Honorarvereinbarung und GOÄ-Rechnung. Kassiert wird in der App mit Karte über dein SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss.",
   vorteile: ["GOÄ-Rechnung als PDF mit Ziffer, Faktor und Punktwert", "Abrechnungsprüfung findet Lücken zwischen Doku und Rechnung", "Tageskasse mit Alarm bei Differenzen"],
   heroVisual: "mock-rechnung",
   fakten: [
     "GOÄ-Honorarvereinbarung nach § 2 GOÄ zum Unterschreiben, vor der Behandlung.",
     "GOÄ-Rechnung als PDF mit Ziffer, Faktor und Punktwert, im Kundenkonto abrufbar.",
-    "Kasse mit TSE für Abo-Praxen: in Arbeit, heute noch nicht verfügbar.",
+    "Kasse mit Kartenzahlung über SumUp: Beleg, Storno, Tagesabschluss und CSV für den Steuerberater. Bargeld in der App geht noch nicht.",
   ],
   abschnitte: [
     {
@@ -677,12 +677,14 @@ const KASSE: SwSeite = {
         "Abrechnungsprüfung: findet Behandlungen, bei denen Doku und Abrechnung nicht zusammenpassen",
         "Tageskasse mit Soll und Ist und Alarm bei Differenzen",
         "Bezahllink für offene Beträge",
+        "Kassieren mit Karte am SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss (Z-Bon)",
+        "Schnittstelle für Praxen, die ihre eigene Kasse behalten",
       ],
     },
     {
       titel: "Was noch kommt",
       liste: [
-        "Eigene Kasse mit TSE für deine Praxis. Bei MYHB läuft die Kasse heute über unser eigenes Kassensystem, das wir so nicht weitergeben.",
+        "Bargeld in der App mit TSE. Heute kassierst du in der App nur mit Karte.",
         "DATEV-Export der Umsätze. Heute gibt es Exporte als CSV.",
       ],
     },
@@ -700,8 +702,8 @@ const KASSE: SwSeite = {
       antwort: "Ja. Sie erstellt die Honorarvereinbarung nach § 2 GOÄ und die GOÄ-Rechnung als PDF mit Ziffer, Faktor und Punktwert. Faktor und Begründung legt der Arzt fest.",
     },
     {
-      frage: "Hat die Software eine Kasse mit TSE?",
-      antwort: "Noch nicht für Abo-Praxen. Die Kasse mit TSE ist in Arbeit und gehört dann zur Stufe Pro.",
+      frage: "Hat die Software eine Kasse?",
+      antwort: "Ja, für Kartenzahlung. Du kassierst in der App mit deinem SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss. Bargeld in der App geht noch nicht, dafür fehlt noch die TSE. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle. Ob reine Kartenzahlung für deine Praxis reicht, klärst du am besten kurz mit deinem Steuerberater.",
     },
     {
       frage: "Wie trennt die Software steuerfreie und steuerpflichtige Leistungen?",
