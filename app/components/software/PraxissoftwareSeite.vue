@@ -18,8 +18,8 @@
             <li v-for="v in seite.vorteile" :key="v">{{ v }}</li>
           </ul>
           <div class="pp__knoepfe">
-            <a href="#anfrage" class="pp__knopf" @click="klick('demo_anfragen', 'kopf')">Demo anfragen</a>
-            <a v-if="SW_DEMO_URL" :href="SW_DEMO_URL" class="pp__knopf pp__knopf--rand" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'kopf')">Demo ansehen</a>
+            <a v-if="SW_DEMO_URL" :href="SW_DEMO_URL" class="pp__knopf" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'kopf')">Demo ansehen</a>
+            <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'kopf')">Demo anfragen</a>
             <NuxtLink v-if="seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise ansehen</NuxtLink>
             <a v-else href="#rechner" class="pp__knopf pp__knopf--rand">Preis berechnen</a>
           </div>
@@ -230,7 +230,7 @@
           />
           <p v-if="SW_DEMO_URL" class="sws__demo">
             Lieber gleich selbst klicken?
-            <a :href="SW_DEMO_URL" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'formular')">Demo „Praxis Muster“ ansehen</a>
+            <a :href="SW_DEMO_URL" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'formular')">Demo „Praxis Dr. Muster“ ansehen</a>
           </p>
         </div>
       </div>
@@ -238,8 +238,9 @@
 
     <!-- Am Handy: feste Leiste, sobald der Kopf weg ist und bis das Formular kommt -->
     <div class="sws__leiste" :class="{ 'sws__leiste--an': leisteAn }">
-      <a href="#anfrage" class="pp__knopf" @click="klick('demo_anfragen', 'leiste')">Demo anfragen</a>
-      <NuxtLink v-if="seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise</NuxtLink>
+      <a v-if="SW_DEMO_URL" :href="SW_DEMO_URL" class="pp__knopf" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'leiste')">Demo ansehen</a>
+      <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'leiste')">Demo anfragen</a>
+      <NuxtLink v-if="!SW_DEMO_URL && seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise</NuxtLink>
     </div>
   </div>
 </template>
