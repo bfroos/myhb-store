@@ -20,6 +20,12 @@
             <div class="rf__frageKarte">
               <FunnelFrageBlock :frage="FUNNEL_FRAGEN[0]!" :antworten="antworten" @gewaehlt="weiterNachFrage" />
             </div>
+            <!-- Sterne unter der ersten Frage wie bei Perspective (fairer A/B-Test, 10.12.2026) -->
+            <div class="rf__bewertung">
+              <UiMoleculeReviewsBadge :source="ReviewSource.GOOGLE" :rating="5" />
+              <!-- #307: Echtheitshinweis (§ 5b Abs. 3 UWG) an den Sternen -->
+              <UiMoleculeReviewAuthenticityNote />
+            </div>
           </div>
           <img class="pp__heroBild" v-bind="B.team" fetchpriority="high">
           <ul class="pp__fakten pp__vollbreit" role="list">
@@ -293,7 +299,7 @@
         <div class="pp__formular">
           <div v-if="erfolg" class="rf__danke">
             <p class="pp__eyebrow">Bewerbung eingegangen</p>
-            <h2>Danke, {{ form.vorname }}!</h2>
+            <h2>Danke, {{ teileName(form.name).vorname }}!</h2>
             <p class="pp__text">
               Deine Bewerbung ist bei uns. Unser Recruiting meldet sich in den nächsten Tagen telefonisch bei dir.
             </p>
@@ -303,11 +309,10 @@
             <p class="pp__eyebrow">Letzter Schritt</p>
             <h2>Perfekt! Du könntest ein echter Game-Changer für unser Team sein!</h2>
             <p class="pp__text">Wie können wir dich am besten erreichen, um das Gespräch zu beginnen?</p>
-            <div class="pp__reihe">
-              <div class="pp__feld">
-                <label for="rf-vorname">Vorname</label>
-                <InputText id="rf-vorname" v-model="form.vorname" autocomplete="given-name" />
-              </div>
+            <div class="pp__feld">
+              <label for="rf-name">Dein vollständiger Name</label>
+              <InputText id="rf-name" v-model="form.name" autocomplete="name" />
+            </div>
               <div class="pp__feld">
                 <label for="rf-nachname">Nachname</label>
                 <InputText id="rf-nachname" v-model="form.nachname" autocomplete="family-name" />
@@ -356,6 +361,8 @@
 <script setup lang="ts">
 import { defineComponent, h, ref as vueRef } from "vue";
 import InputText from "primevue/inputtext";
+import { ReviewSource } from "~/lib/strapi/dto/enums";
+import { teileName } from "#shared/softwareAnfrage";
 import Checkbox from "primevue/checkbox";
 import {
   FUNNEL_FRAGEN,
@@ -491,6 +498,8 @@ const antworten = reactive<Record<string, string>>({});
 const verlauf: Array<{ seite: Seite; frage: number }> = [];
 
 const form = reactive({
+  /** Ein Feld wie bei Perspective; fuer die App in Vor- und Nachname geteilt. */
+  name: "",
   vorname: "",
   nachname: "",
   email: "",
@@ -544,6 +553,7 @@ async function zeigeFehler() {
 }
 
 async function absenden() {
+  Object.assign(form, form.name.trim() ? teileName(form.name) : { vorname: "", nachname: "" });
   fehler.value = pruefeKurzbewerbung({ ...form, antworten });
   if (fehler.value) return zeigeFehler();
   laedt.value = true;
