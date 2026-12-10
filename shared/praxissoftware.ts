@@ -63,6 +63,8 @@ export const PREIS = {
   kiTelefon: "Zusatzmodul, nur zusammen mit der Software",
   whatsapp: euro(preise.module.whatsapp.praxis_monat_cent),
   chatbot: euro(preise.module.chatbot.praxis_monat_cent),
+  homepage: euro(preise.module.homepage.praxis_monat_cent),
+  homepageEinrichtung: euro(preise.module.homepage.einrichtung_cent),
   laufzeit: "im Jahresabo oder monatlich kündbar",
   einrichtung: preise.einrichtung_cent === 0 ? "keine Einrichtungsgebühr" : `Einrichtung ${euro(preise.einrichtung_cent)}`,
 };
@@ -79,12 +81,15 @@ export function nutzerpreis(stufe: Stufe, abo: Abo = "jahr"): number {
  * Monatspreis netto in Cent: Nutzer x Stufe, mindestens der Praxis-Mindestbetrag,
  * plus Module je Praxis. Module ohne Betrag (praxis_monat_cent null) zaehlen 0.
  */
-export function monatspreis(stufe: Stufe, nutzer: number, module: Modul[] = [], abo: Abo = "jahr"): { grund: number; module: number; summe: number; mindestGreift: boolean } {
+export function monatspreis(stufe: Stufe, nutzer: number, module: Modul[] = [], abo: Abo = "jahr"): { grund: number; module: number; summe: number; mindestGreift: boolean; einrichtung: number } {
   const n = Math.max(1, Math.floor(Number.isFinite(nutzer) ? nutzer : 1));
   const roh = n * nutzerpreis(stufe, abo);
   const grund = Math.max(roh, preise.mindestbetrag_praxis_cent);
-  const m = [...new Set(module)].reduce((s, k) => s + (preise.module[k]?.praxis_monat_cent ?? 0), 0);
-  return { grund, module: m, summe: grund + m, mindestGreift: roh < preise.mindestbetrag_praxis_cent };
+  const gewaehlt = [...new Set(module)];
+  const m = gewaehlt.reduce((s, k) => s + (preise.module[k]?.praxis_monat_cent ?? 0), 0);
+  // Einmalig: allgemeine Einrichtung (0 €) plus Module mit eigener Einrichtungsgebuehr (Praxis-Website).
+  const einrichtung = preise.einrichtung_cent + gewaehlt.reduce((s, k) => s + ((preise.module[k] as { einrichtung_cent?: number })?.einrichtung_cent ?? 0), 0);
+  return { grund, module: m, summe: grund + m, mindestGreift: roh < preise.mindestbetrag_praxis_cent, einrichtung };
 }
 
 // ---------------------------------------------------------------- Bausteine
@@ -108,8 +113,8 @@ export type Bildschirm = { id: string; titel: string; text: string; bild: string
 export const STECKBRIEF: string[] = [
   "Für wen: ästhetische Privatpraxen und Selbstzahler-Praxen, also ästhetische Medizin, Schönheitsmedizin, Schönheitskliniken, plastische Chirurgie und Dermatologie mit Selbstzahlern.",
   `Preis je Nutzer und Monat, netto: Basis ${PREIS.basis}, Pro ${PREIS.pro} im Jahresabo; monatlich kündbar Basis ${PREIS.basisMonatlich}, Pro ${PREIS.proMonatlich}.`,
-  `Mindestbetrag: ${PREIS.mindest} je Praxis und Monat, netto. Keine Einrichtungsgebühr.`,
-  `Zusatzmodule: WhatsApp ${PREIS.whatsapp} je Praxis und Monat plus Verbrauch. KI-Telefon als Zusatz, nur zusammen mit der Software.`,
+  `Mindestbetrag: ${PREIS.mindest} je Praxis und Monat, netto. Keine Einrichtungsgebühr für die Software.`,
+  `Zusatzmodule: WhatsApp ${PREIS.whatsapp} je Praxis und Monat plus Verbrauch. Praxis-Website mit SEO und Google-Unternehmensprofil ${PREIS.homepage} je Praxis und Monat plus einmalig ${PREIS.homepageEinrichtung} Einrichtung. KI-Telefon als Zusatz, nur zusammen mit der Software.`,
   "Daten: Jede Praxis bekommt eine eigene Datenbank in Frankfurt am Main (EU). Keine gemeinsame Datenbank mit anderen Praxen.",
   "Technik: läuft im Browser auf Mac, Windows, iPad und Handy. Kein eigener Server nötig.",
   "Herkunft: entwickelt von MYHB und jeden Tag genutzt an 9 eigenen Standorten mit rund 5.300 Terminen im Monat.",
@@ -160,7 +165,7 @@ export const bildschirm = (id: string) => BILDSCHIRME.find((b) => b.id === id);
 /** Fragen, die zu jeder Seite passen (Preis, Daten, Kassenpraxis). */
 const FRAGE_PREIS: Frage = {
   frage: "Was kostet die MYHB Praxissoftware?",
-  antwort: `Im Jahresabo kostet Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto. Monatlich kündbar sind es ${PREIS.basisMonatlich} und ${PREIS.proMonatlich}. Je Praxis zahlst du mindestens ${PREIS.mindest} im Monat. Es gibt keine Einrichtungsgebühr. WhatsApp kostet ${PREIS.whatsapp} je Praxis und Monat plus Verbrauch. Das KI-Telefon gibt es als Zusatz, nur zusammen mit der Software.`,
+  antwort: `Im Jahresabo kostet Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat, netto. Monatlich kündbar sind es ${PREIS.basisMonatlich} und ${PREIS.proMonatlich}. Je Praxis zahlst du mindestens ${PREIS.mindest} im Monat. Für die Software gibt es keine Einrichtungsgebühr. WhatsApp kostet ${PREIS.whatsapp} je Praxis und Monat plus Verbrauch. Die Praxis-Website kostet ${PREIS.homepage} je Praxis und Monat und einmalig ${PREIS.homepageEinrichtung} für die Einrichtung. Das KI-Telefon gibt es als Zusatz, nur zusammen mit der Software.`,
 };
 const FRAGE_DATEN: Frage = {
   frage: "Wo liegen die Daten meiner Praxis?",
@@ -243,6 +248,14 @@ const HAUPTSEITE: SwSeite = {
       link: "online-terminbuchung",
     },
     {
+      eyebrow: "Praxis-Website",
+      titel: "Deine Website, schnell und ohne WordPress",
+      text: "Wir bauen deine Praxis-Website aus den Daten der Software: Behandlungen, Preise, Ärzte und Öffnungszeiten. Ändert sich ein Preis, stimmt er auch auf der Website.",
+      punkte: ["Online-Buchung auf jeder Seite", "SEO: Strukturdaten, Sitemap, kurze Ladezeit", "Google-Unternehmensprofil richten wir mit ein"],
+      visual: "mock-buchung",
+      hinweis: `Zusatzmodul: ${PREIS.homepage} im Monat, einmalig ${PREIS.homepageEinrichtung} Einrichtung, netto. Nur zusammen mit der Software.`,
+    },
+    {
       eyebrow: "Fragebogen und Einwilligung",
       titel: "Schluss mit dem Klemmbrett",
       text: "Kunden füllen den Fragebogen zu Hause aus. Kunde und Arzt unterschreiben am iPad.",
@@ -279,7 +292,7 @@ const HAUPTSEITE: SwSeite = {
   warum: [
     { titel: "Aus der Praxis, für die Praxis", text: "Wir nutzen die Software selbst, jeden Tag an 9 Standorten mit rund 5.300 Terminen im Monat." },
     { titel: "Deine Daten bleiben deine", text: "Jede Praxis bekommt eine eigene Datenbank in Frankfurt am Main." },
-    { titel: "Preise, die du sofort siehst", text: "Alle Preise stehen offen auf der Seite. Eine Einrichtungsgebühr gibt es nicht." },
+    { titel: "Preise, die du sofort siehst", text: "Alle Preise stehen offen auf der Seite. Für die Software gibt es keine Einrichtungsgebühr." },
   ],
   fakten: [`Funktionen: ${FUNKTIONEN.join(", ")}.`],
   abschnitte: [
@@ -391,6 +404,7 @@ const PREISSEITE: SwSeite = {
         ["KI-Telefon", "nur zusammen mit der Software, Preis im Angebot", "fertig"],
         ["WhatsApp", `${PREIS.whatsapp} plus Nachrichten`, "fertig"],
         ["KI-Chat für deine Website", `${PREIS.chatbot} plus Antworten`, "kommt noch"],
+        ["Praxis-Website mit SEO und Google-Unternehmensprofil", `${PREIS.homepage}, einmalig ${PREIS.homepageEinrichtung} Einrichtung`, "fertig"],
         ["Recall, Provisionen, Schulungen", "auf Anfrage", "fertig"],
       ],
     },
@@ -407,7 +421,7 @@ const PREISSEITE: SwSeite = {
     {
       titel: "Was es nicht gibt",
       liste: [
-        "Keine Einrichtungsgebühr",
+        "Keine Einrichtungsgebühr für die Software (nur die Praxis-Website hat eine eigene)",
         "Keine Pflicht zum Jahresabo: monatlich kündbar geht auch",
         "Keine Kosten für Updates",
         "Keine Gebühr je Termin oder je Buchung",
