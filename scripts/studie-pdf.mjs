@@ -64,6 +64,19 @@ ${d.geschlecht.map((g) => `<tr><td>${esc(g.merkmal)}</td><td>${esc(g.frauen)}</t
 ${d.stadtGeschlecht.map((s) => { const k = s.klein ? "*" : ""; return `<tr><td>${esc(s.stadt)}</td><td>${s.faltenF} %</td><td>${s.faltenM} %${k}</td><td>${s.hyaF} %</td><td>${s.hyaM} %${k}</td><td>${de(s.alterF)}</td><td>${de(s.alterM)}${k}</td></tr>`; }).join("")}
 </tbody></table>
 <p class="klein">Anteile = Anteil an allen Terminen der Gruppe. * weniger als 40 Männer mit Termin in dieser Stadt, Wert schwankt stark.</p>
+<h2>Tabelle 4: Die häufigsten Behandlungen</h2>
+<table><thead><tr><th>Behandlung</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead><tbody>
+${d.behandlungen.zeilen.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.alle)}</td><td>${esc(b.frauen)}</td><td>${esc(b.maenner)}</td></tr>`).join("")}
+</tbody></table>
+<p class="klein">Anteil an ${d.behandlungen.termine.toLocaleString("de-DE")} abgeschlossenen Terminen. Ein Termin kann mehrere Behandlungen enthalten.</p>
+<h2>Tabelle 5: Behandelte Zonen und Hyaluron-Bereiche</h2>
+<table><thead><tr><th>Zone (Faltenbehandlung mit Muskelrelaxans)</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead><tbody>
+${d.zonen.zeilen.map((z) => `<tr><td>${esc(z.name)}</td><td>${esc(z.alle)}</td><td>${esc(z.frauen)}</td><td>${esc(z.maenner)}</td></tr>`).join("")}
+</tbody></table>
+<p class="klein">Anteil an ${d.zonen.termine.toLocaleString("de-DE")} Terminen mit dokumentierten Zonen. Häufigste Kombinationen: ${esc(d.zonen.kombis.map((k) => `${k.name} (${k.anteil})`).join(", "))}.</p>
+<table><thead><tr><th>Hyaluron: Bereich</th><th>Anteil</th></tr></thead><tbody>
+${d.hyaluronOrte.map((h) => `<tr><td>${esc(h.ort)}</td><td>${esc(h.anteil)}</td></tr>`).join("")}
+</tbody></table>
 <h2>Methode</h2>
 ${d.methode.map((m) => `<p>${esc(m)}</p>`).join("")}
 <div class="quelle"><b>So zitieren Sie die Studie:</b> ${esc(d.zitat)}, ${esc(url)}<br>

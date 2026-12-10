@@ -100,13 +100,14 @@ test("Wortwahl: kein Franchise, kein Botox, nicht gegendert, MYHB-Schreibweise",
   assert.doesNotMatch(alles, /garantiert|heilt|schmerzfrei|risikofrei/i);
 });
 
-test("Ehrlich: Kasse, Datenimport, Anzahlung, DATEV und KI-Chat werden nicht als fertig beworben", () => {
+test("Ehrlich: Kasse und KI-Chat werden nicht als fertig beworben", () => {
   const start = findeSwSeite("")!;
   const status = Object.fromEntries((start.ehrlich ?? []).map((e) => [e.punkt, e.status]));
   assert.equal(status["Kasse mit TSE"], "noch nicht");
-  assert.equal(status["Datenimport aus der alten Software"], "noch nicht");
-  assert.equal(status["Anzahlung bei Online-Buchung"], "noch nicht");
-  assert.equal(status["DATEV-Export der Umsätze"], "noch nicht");
+  // Datenimport seit 10.12.2026 fertig (myhb-app/myhb-os#2455).
+  assert.equal(status["Datenimport aus der alten Software"], "ja");
+  assert.equal(status["Anzahlung bei Online-Buchung"], "ja"); // seit myhb-os #3699
+  assert.equal(status["DATEV-Export der Umsätze"], "ja"); // seit myhb-os #3700
   assert.match(JSON.stringify(findeSwSeite("kasse-goae-abrechnung")), /TSE.*in Arbeit/);
   assert.match(JSON.stringify(findeSwSeite("preise")), /KI-Chat für deine Website.*kommt noch/);
   assert.equal(preise.module.chatbot.status, "geplant");
