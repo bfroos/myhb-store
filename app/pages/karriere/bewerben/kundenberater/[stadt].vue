@@ -263,7 +263,7 @@ function weiter() {
     seite.value = "kontakt";
   }
   vorwaerts();
-  if (import.meta.client) window.scrollTo({ top: 0 });
+  seitenAnfang();
 }
 
 function zurueckIntern() {
@@ -272,11 +272,11 @@ function zurueckIntern() {
   seite.value = vorher.seite;
   frageIndex.value = vorher.frage;
   fehler.value = null;
-  if (import.meta.client) window.scrollTo({ top: 0 });
+  seitenAnfang();
 }
 
 // Browser-Zurueck fuehrt einen Schritt zurueck statt aus dem Funnel heraus.
-const { vorwaerts, zurueck } = useFunnelVerlauf(() => verlauf.length, zurueckIntern);
+const { vorwaerts, zurueck, nachOben: seitenAnfang } = useFunnelVerlauf(() => verlauf.length, zurueckIntern);
 
 /* Fehler sichtbar machen: Auf dem Handy lag die Meldung sonst oberhalb des Bildschirms. */
 async function zeigeFehler() {
