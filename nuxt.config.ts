@@ -260,6 +260,8 @@ export default defineNuxtConfig({
       "praxissoftware-aesthetische-medizin/[slug]": { en: false, tr: false, ar: false, fr: false, nl: false },
       // Kundenvideos (E24): die Videos sind deutsch, also nur /videos.
       videos: { en: false, tr: false, ar: false, fr: false, nl: false },
+      // Studienseite Ästhetik-Report (#389) nur auf Deutsch.
+      "studie/aesthetik-report-2026": { en: false, tr: false, ar: false, fr: false, nl: false },
       "videos/[slug]": { en: false, tr: false, ar: false, fr: false, nl: false },
       behandlungen: {
         en: "/treatments",

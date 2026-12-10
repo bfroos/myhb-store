@@ -1,0 +1,269 @@
+{
+  "titel": "Ästhetik-Report 2026",
+  "untertitel": "Wer lässt sich in welcher Stadt behandeln? Frauen und Männer, Alter und Behandlungen in neun deutschen Städten",
+  "pfad": "/studie/aesthetik-report-2026",
+  "pdf": "/studie/myhb-aesthetik-report-2026.pdf",
+  "stand": "Dezember 2026",
+  "kunden": 6765,
+  "staedte": [
+    {
+      "stadt": "Berlin",
+      "standort": "Gesundbrunnen-Center",
+      "kunden": 958,
+      "maenner": 15.7,
+      "median": 42,
+      "unter30": 14,
+      "ab50": 25
+    },
+    {
+      "stadt": "Köln",
+      "standort": "Köln Arcaden",
+      "kunden": 1037,
+      "maenner": 11.5,
+      "median": 41,
+      "unter30": 20,
+      "ab50": 27
+    },
+    {
+      "stadt": "Düsseldorf",
+      "standort": "Düsseldorf Arcaden",
+      "kunden": 784,
+      "maenner": 11.0,
+      "median": 40,
+      "unter30": 17,
+      "ab50": 23
+    },
+    {
+      "stadt": "Leipzig",
+      "standort": "Höfe am Brühl",
+      "kunden": 860,
+      "maenner": 10.0,
+      "median": 39,
+      "unter30": 25,
+      "ab50": 18
+    },
+    {
+      "stadt": "Kaiserslautern",
+      "standort": "K in Lautern",
+      "kunden": 723,
+      "maenner": 8.6,
+      "median": 39,
+      "unter30": 25,
+      "ab50": 19
+    },
+    {
+      "stadt": "Aachen",
+      "standort": "Aquis Plaza",
+      "kunden": 487,
+      "maenner": 7.9,
+      "median": 37.5,
+      "unter30": 33,
+      "ab50": 21
+    },
+    {
+      "stadt": "Duisburg",
+      "standort": "Forum",
+      "kunden": 532,
+      "maenner": 7.2,
+      "median": 40,
+      "unter30": 23,
+      "ab50": 23
+    },
+    {
+      "stadt": "Recklinghausen",
+      "standort": "Palais Vest",
+      "kunden": 606,
+      "maenner": 6.8,
+      "median": 42,
+      "unter30": 16,
+      "ab50": 28
+    },
+    {
+      "stadt": "Mönchengladbach",
+      "standort": "Minto",
+      "kunden": 778,
+      "maenner": 5.3,
+      "median": 41,
+      "unter30": 16,
+      "ab50": 27
+    }
+  ],
+  "gesamt": {
+    "maenner": 9.8,
+    "median": 40,
+    "unter30": 20,
+    "ab50": 24
+  },
+  "geschlecht": [
+    {
+      "merkmal": "Besuche im Jahr (Durchschnitt)",
+      "frauen": "2,1",
+      "maenner": "2,3"
+    },
+    {
+      "merkmal": "Anteil Faltenbehandlung mit Muskelrelaxans an den Terminen",
+      "frauen": "63 %",
+      "maenner": "65 %"
+    },
+    {
+      "merkmal": "Anteil Hyaluron (Lippen, Konturen)",
+      "frauen": "23 %",
+      "maenner": "8 %"
+    },
+    {
+      "merkmal": "Anteil Infusionen",
+      "frauen": "4 %",
+      "maenner": "12 %"
+    },
+    {
+      "merkmal": "Anteil Behandlung bei Haarausfall",
+      "frauen": "0,9 %",
+      "maenner": "6,5 %"
+    },
+    {
+      "merkmal": "Alter bei Hyaluron (Median)",
+      "frauen": "31",
+      "maenner": "40"
+    },
+    {
+      "merkmal": "Alter bei Faltenbehandlung (Median)",
+      "frauen": "43",
+      "maenner": "44"
+    },
+    {
+      "merkmal": "Alter bei Infusionen (Median)",
+      "frauen": "42",
+      "maenner": "36"
+    }
+  ],
+  "stadtGeschlecht": [
+    {
+      "stadt": "Aachen",
+      "faltenF": 51,
+      "faltenM": 46,
+      "hyaF": 39,
+      "hyaM": 18,
+      "alterF": 42,
+      "alterM": 42,
+      "klein": true
+    },
+    {
+      "stadt": "Berlin",
+      "faltenF": 67,
+      "faltenM": 66,
+      "hyaF": 19,
+      "hyaM": 8,
+      "alterF": 43,
+      "alterM": 44,
+      "klein": false
+    },
+    {
+      "stadt": "Duisburg",
+      "faltenF": 61,
+      "faltenM": 78,
+      "hyaF": 30,
+      "hyaM": 2,
+      "alterF": 42,
+      "alterM": 43,
+      "klein": true
+    },
+    {
+      "stadt": "Düsseldorf",
+      "faltenF": 68,
+      "faltenM": 70,
+      "hyaF": 17,
+      "hyaM": 5,
+      "alterF": 42.5,
+      "alterM": 43.5,
+      "klein": false
+    },
+    {
+      "stadt": "Kaiserslautern",
+      "faltenF": 63,
+      "faltenM": 67,
+      "hyaF": 21,
+      "hyaM": 9,
+      "alterF": 41,
+      "alterM": 48,
+      "klein": false
+    },
+    {
+      "stadt": "Köln",
+      "faltenF": 58,
+      "faltenM": 68,
+      "hyaF": 26,
+      "hyaM": 6,
+      "alterF": 43,
+      "alterM": 45,
+      "klein": false
+    },
+    {
+      "stadt": "Leipzig",
+      "faltenF": 56,
+      "faltenM": 49,
+      "hyaF": 27,
+      "hyaM": 14,
+      "alterF": 43,
+      "alterM": 40,
+      "klein": false
+    },
+    {
+      "stadt": "Mönchengladbach",
+      "faltenF": 70,
+      "faltenM": 61,
+      "hyaF": 19,
+      "hyaM": 2,
+      "alterF": 43,
+      "alterM": 47,
+      "klein": true
+    },
+    {
+      "stadt": "Recklinghausen",
+      "faltenF": 69,
+      "faltenM": 64,
+      "hyaF": 19,
+      "hyaM": 6,
+      "alterF": 43,
+      "alterM": 45,
+      "klein": true
+    }
+  ],
+  "ergebnisse": [
+    {
+      "zahl": "15,7 %",
+      "titel": "Berlin hat die meisten Männer",
+      "text": "Fast jeder sechste Kunde in Berlin ist ein Mann. In Mönchengladbach ist es nur jeder zwanzigste (5,3 %)."
+    },
+    {
+      "zahl": "33 %",
+      "titel": "Aachen ist am jüngsten",
+      "text": "Jeder dritte Kunde in Aachen ist unter 30. Auch in Leipzig und Kaiserslautern ist es jeder vierte."
+    },
+    {
+      "zahl": "28 %",
+      "titel": "Recklinghausen ist am reifsten",
+      "text": "Mehr als jeder vierte Kunde ist 50 oder älter, ebenso in Köln und Mönchengladbach (je 27 %)."
+    },
+    {
+      "zahl": "3 ×",
+      "titel": "Frauen wählen Hyaluron, Männer Infusionen",
+      "text": "Frauen wählen Hyaluron für Lippen und Konturen dreimal so oft wie Männer. Männer kommen dreimal so oft für eine Infusion."
+    },
+    {
+      "zahl": "31",
+      "titel": "Bei Hyaluron sind Frauen fast zehn Jahre jünger",
+      "text": "Frauen, die Hyaluron wählen, sind im Mittel 31 Jahre alt, Männer 40. Bei der Faltenbehandlung liegen beide bei Mitte 40."
+    }
+  ],
+  "methode": [
+    "Ausgewertet wurden die abgeschlossenen Termine in der Software von MY HEALTH & BEAUTY an neun Standorten: in Köln ab Januar 2026, an den übrigen Standorten ab August 2026, Stand Dezember 2026.",
+    "Jede Person zählt einmal, an dem Standort ihres ersten abgeschlossenen Termins. Das Alter ist das Alter an diesem Tag. Personen ohne Angabe zu Geschlecht oder Geburtsdatum (rund 20 %) sind nicht mitgezählt. Grundlage sind 6.765 Kunden.",
+    "Anteile der Behandlungen und Alter je Behandlung beruhen auf allen abgeschlossenen Terminen ohne kostenlose Beratung (rund 6.000 Termine von Frauen und 700 von Männern). Die Zahl der Besuche im Jahr stammt aus den Kassendaten der letzten zwölf Monate, Stichprobe von je 600 zufällig gewählten Kunden mit Angabe zum Geschlecht.",
+    "Alle Zahlen sind Summen. Es wurden keine Daten einzelner Personen weitergegeben. Werte für Männer in Städten mit weniger als 40 Männern mit Termin sind markiert, sie schwanken stark."
+  ],
+  "zitat": "Quelle: MY HEALTH & BEAUTY, Ästhetik-Report 2026",
+  "kontakt": {
+    "name": "Presse-Team MY HEALTH & BEAUTY",
+    "mail": "marketing@myhealthandbeauty.com"
+  }
+}

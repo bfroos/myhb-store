@@ -1,0 +1,217 @@
+<template>
+  <div class="pp studie">
+    <section class="pp__hero">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Studie · {{ R.stand }}</p>
+        <h1>{{ R.titel }}: Wer lässt sich in welcher Stadt behandeln?</h1>
+        <p class="pp__lead">
+          Frauen und Männer, Alter und Behandlungen: Wir haben die Termine von
+          {{ R.kunden.toLocaleString("de-DE") }} Kunden in neun deutschen Städten anonym ausgewertet.
+          Die Ergebnisse stehen hier frei zur Verfügung, für Redaktionen auch als PDF.
+        </p>
+        <div class="pp__knoepfe">
+          <a :href="R.pdf" class="pp__knopf" download @click="klick('pdf_hero')">Studie als PDF laden</a>
+          <a href="#zitieren" class="pp__knopf pp__knopf--rand">Für die Presse</a>
+        </div>
+        <ul class="pp__fakten" role="list">
+          <li><strong>{{ R.kunden.toLocaleString("de-DE") }}</strong><span>Kunden ausgewertet</span></li>
+          <li><strong>{{ R.staedte.length }}</strong><span>Städte</span></li>
+          <li><strong>{{ de(R.gesamt.maenner) }} %</strong><span>Männer insgesamt</span></li>
+          <li><strong>{{ R.gesamt.median }}</strong><span>Jahre beim ersten Termin (Median)</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Ergebnisse</p>
+        <h2>Die wichtigsten Ergebnisse</h2>
+        <ul class="pp__karten" role="list">
+          <li v-for="e in R.ergebnisse" :key="e.titel" class="pp__karte">
+            <span class="studie__zahl">{{ e.zahl }}</span>
+            <h3>{{ e.titel }}</h3>
+            <p>{{ e.text }}</p>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--hell">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Tabelle 1</p>
+        <h2>Kunden je Stadt</h2>
+        <div class="studie__scroll">
+          <table class="studie__tabelle">
+            <thead>
+              <tr><th>Stadt</th><th>Kunden</th><th>Männer</th><th>Alter (Median)</th><th>unter 30</th><th>ab 50</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="s in R.staedte" :key="s.stadt">
+                <td>{{ s.stadt }}</td><td>{{ s.kunden.toLocaleString("de-DE") }}</td><td>{{ de(s.maenner) }} %</td>
+                <td>{{ de(s.median) }}</td><td>{{ s.unter30 }} %</td><td>{{ s.ab50 }} %</td>
+              </tr>
+              <tr class="studie__summe">
+                <td>Alle</td><td>{{ R.kunden.toLocaleString("de-DE") }}</td><td>{{ de(R.gesamt.maenner) }} %</td>
+                <td>{{ R.gesamt.median }}</td><td>{{ R.gesamt.unter30 }} %</td><td>{{ R.gesamt.ab50 }} %</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Tabelle 2</p>
+        <h2>Frauen und Männer im Vergleich</h2>
+        <div class="studie__scroll">
+          <table class="studie__tabelle">
+            <thead><tr><th>Merkmal</th><th>Frauen</th><th>Männer</th></tr></thead>
+            <tbody>
+              <tr v-for="g in R.geschlecht" :key="g.merkmal"><td>{{ g.merkmal }}</td><td>{{ g.frauen }}</td><td>{{ g.maenner }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--hell">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Tabelle 3</p>
+        <h2>Frauen (F) und Männer (M) je Stadt</h2>
+        <div class="studie__scroll">
+          <table class="studie__tabelle">
+            <thead>
+              <tr><th>Stadt</th><th>Faltenbeh. F</th><th>M</th><th>Hyaluron F</th><th>M</th><th>Alter Faltenbeh. F</th><th>M</th></tr>
+            </thead>
+            <tbody>
+              <tr v-for="s in R.stadtGeschlecht" :key="s.stadt">
+                <td>{{ s.stadt }}</td>
+                <td>{{ s.faltenF }} %</td><td>{{ s.faltenM }} %{{ s.klein ? "*" : "" }}</td>
+                <td>{{ s.hyaF }} %</td><td>{{ s.hyaM }} %{{ s.klein ? "*" : "" }}</td>
+                <td>{{ de(s.alterF) }}</td><td>{{ de(s.alterM) }}{{ s.klein ? "*" : "" }}</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pp__hinweis">
+          Anteile = Anteil an allen Terminen der Gruppe. * weniger als 40 Männer mit Termin in dieser Stadt, Wert schwankt stark.
+        </p>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt">
+      <div class="pp__breite pp__zwei">
+        <div>
+          <p class="pp__eyebrow">Methode</p>
+          <h2>So haben wir gezählt</h2>
+        </div>
+        <div class="pp__text">
+          <p v-for="m in R.methode" :key="m">{{ m }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="zitieren" class="pp__abschnitt pp__abschnitt--dunkel">
+      <div class="pp__breite pp__zwei">
+        <div>
+          <p class="pp__eyebrow">Für Redaktionen</p>
+          <h2>Zahlen verwenden und zitieren</h2>
+          <p class="pp__text">
+            Alle Zahlen und Tabellen dürfen mit Quellenangabe frei verwendet werden. Wir freuen uns über
+            einen Link auf diese Seite.
+          </p>
+        </div>
+        <div>
+          <p class="studie__zitat">{{ R.zitat }}, {{ url }}</p>
+          <div class="pp__knoepfe">
+            <button type="button" class="pp__knopf pp__knopf--hell" @click="kopieren">{{ kopiert ? "Kopiert" : "Quellenangabe kopieren" }}</button>
+            <a :href="R.pdf" class="pp__knopf pp__knopf--hell" download @click="klick('pdf_presse')">PDF laden</a>
+          </div>
+          <p class="pp__text">
+            Rückfragen, weitere Auswertungen oder ein Gespräch mit einem unserer Ärzte:
+            <a :href="`mailto:${R.kontakt.mail}`" class="studie__link">{{ R.kontakt.mail }}</a>
+          </p>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script setup lang="ts">
+/**
+ * Studienseite Ästhetik-Report 2026 (bfroos/myhb-store#389): Quelle zum Zitieren
+ * für die Pressemails und Ziel für Backlinks. Zahlen fest im Code
+ * (shared/aesthetikReport2026.json), dieselbe Datei baut das PDF
+ * (scripts/studie-pdf.mjs). Nur Deutsch (nuxt.config i18n.pages).
+ * Wortwahl: „Faltenbehandlung“ statt Markenname, die eigene Website ist Werbung (§ 10 HWG).
+ */
+import R from "#shared/aesthetikReport2026.json";
+
+const SITE = "https://www.myhealthandbeauty.com";
+const url = `${SITE}${R.pfad}`;
+const de = (x: number) => String(x).replace(".", ",");
+const { trackEvent } = useGoogleAnalytics();
+const { isAdsMode } = useSiteModeFlags();
+const kopiert = ref(false);
+
+const TITEL = `${R.titel}: Frauen, Männer und Alter in neun Städten`;
+const BESCHREIBUNG =
+  "Anonyme Auswertung von 6.765 Kunden ästhetischer Medizin in neun Städten: Männeranteil, Alter und Behandlungen von Frauen und Männern. Mit PDF zum Download.";
+
+useHead({
+  title: TITEL,
+  link: [{ rel: "canonical", href: url }],
+  meta: [
+    { name: "description", content: BESCHREIBUNG },
+    { property: "og:title", content: TITEL },
+    { property: "og:description", content: BESCHREIBUNG },
+    { property: "og:url", content: url },
+    { property: "og:type", content: "article" },
+    ...(isAdsMode.value ? [{ name: "robots", content: "noindex, nofollow" }] : []),
+  ],
+});
+useSchemaOrg(
+  computed(() => ({
+    "@context": "https://schema.org",
+    "@type": "Dataset",
+    name: R.titel,
+    description: BESCHREIBUNG,
+    url,
+    creator: { "@type": "Organization", name: "MY HEALTH & BEAUTY", url: SITE },
+    temporalCoverage: "2026-01/2026-12",
+    spatialCoverage: R.staedte.map((s) => s.stadt).join(", "),
+    isAccessibleForFree: true,
+    distribution: [{ "@type": "DataDownload", encodingFormat: "application/pdf", contentUrl: `${SITE}${R.pdf}` }],
+  })),
+);
+
+function klick(wo: string) {
+  trackEvent("studie_pdf_download", { event_category: "engagement", position: wo });
+}
+
+async function kopieren() {
+  try {
+    await navigator.clipboard.writeText(`${R.zitat}, ${url}`);
+    kopiert.value = true;
+    trackEvent("studie_quelle_kopiert", { event_category: "engagement" });
+  } catch (e) {
+    console.warn("Kopieren nicht möglich", e);
+  }
+}
+</script>
+
+<style src="~/assets/css/partner-seite.css"></style>
+<style>
+.studie__zahl { display: block; font-size: 32px; font-weight: 700; line-height: 1.1; margin-bottom: 8px; }
+.studie__scroll { overflow-x: auto; }
+.studie__tabelle { width: 100%; border-collapse: collapse; font-size: 15px; min-width: 520px; }
+.studie__tabelle th, .studie__tabelle td { padding: 10px 12px; border-bottom: 1px solid rgba(0, 0, 0, .1); text-align: right; }
+.studie__tabelle th:first-child, .studie__tabelle td:first-child { text-align: left; }
+.studie__tabelle thead th { font-weight: 600; }
+.studie__summe td { font-weight: 700; }
+.studie__zitat { font-size: 18px; font-weight: 600; padding: 16px 20px; border-radius: 12px; background: rgba(255, 255, 255, .1); margin: 0 0 16px; }
+.studie__link { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
+.studie__zitat { overflow-wrap: anywhere; }
+.studie .pp__zwei > * { min-width: 0; }
+</style>
