@@ -195,6 +195,8 @@ export const ROUTE_MAP: Record<
   general: { base: "/p/[slug]" },
   // Partnerprogramm fuer Aerzte (E32): nur Deutsch, siehe i18n.pages.
   partnerpraxis: { base: "/partnerpraxis" },
+  // Studie Ästhetik-Report 2026 (#389), nur Deutsch.
+  studie: { base: "/studie/aesthetik-report" },
 };
 
 export type Locale = (typeof LOCALES)[number];
@@ -419,6 +421,7 @@ const SEGMENT_BUILDERS: Record<
       }
       if (locale === DEFAULT_LOCALE) {
         out.add("partnerpraxis", "static", locale, getLocalizedPath("partnerpraxis", locale));
+        out.add("studie", "static", locale, getLocalizedPath("studie", locale));
         // Ratgeber fuer Aerzte (E32, #435): feste Liste aus dem Code.
         for (const r of RATGEBER) {
           out.add("ratgeber", r.slug, locale, ratgeberPfad(r.slug));
