@@ -34,8 +34,9 @@ export const SW_STAND = preise.stand;
 /**
  * Link fuer den Knopf "Demo ansehen". Bleibt null, bis die Demo "Praxis
  * Muster" oeffentlich laeuft (myhb-app/myhb-os#3707: Vercel-Projekt
- * myhb-praxis-demo hat noch kein Deployment). Dann hier den Einstieg
- * eintragen; der Knopf erscheint auf allen Seiten von selbst.
+ * myhb-praxis-demo hat noch kein Deployment). Dann hier
+ * "https://myhb-praxis-demo.vercel.app/" eintragen (Rollenwahl Empfang/Arzt/
+ * Praxisleitung/Kunde, Versand gesperrt); der Knopf erscheint auf allen Seiten von selbst.
  */
 export const SW_DEMO_URL: string | null = null;
 
