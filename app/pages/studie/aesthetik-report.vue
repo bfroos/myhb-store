@@ -128,6 +128,52 @@
       </div>
     </section>
 
+    <section class="pp__abschnitt">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Tabelle 4</p>
+        <h2>Die häufigsten Behandlungen</h2>
+        <div class="studie__scroll">
+          <table class="studie__tabelle">
+            <thead><tr><th>Behandlung</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead>
+            <tbody>
+              <tr v-for="b in R.behandlungen.zeilen" :key="b.name"><td>{{ b.name }}</td><td>{{ b.alle }}</td><td>{{ b.frauen }}</td><td>{{ b.maenner }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pp__hinweis">
+          Anteil an {{ R.behandlungen.termine.toLocaleString("de-DE") }} abgeschlossenen Terminen. Ein Termin kann mehrere Behandlungen enthalten.
+        </p>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--hell">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Tabelle 5</p>
+        <h2>Welche Zonen behandelt werden</h2>
+        <div class="studie__scroll">
+          <table class="studie__tabelle">
+            <thead><tr><th>Zone (Faltenbehandlung mit Muskelrelaxans)</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead>
+            <tbody>
+              <tr v-for="z in R.zonen.zeilen" :key="z.name"><td>{{ z.name }}</td><td>{{ z.alle }}</td><td>{{ z.frauen }}</td><td>{{ z.maenner }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pp__hinweis">
+          Anteil an {{ R.zonen.termine.toLocaleString("de-DE") }} Terminen mit dokumentierten Zonen. Häufigste Kombinationen:
+          {{ R.zonen.kombis.map((k) => `${k.name} (${k.anteil})`).join(", ") }}.
+        </p>
+        <h3 class="studie__unter">Wo Hyaluron gespritzt wird</h3>
+        <div class="studie__scroll">
+          <table class="studie__tabelle">
+            <thead><tr><th>Bereich</th><th>Anteil der Hyaluron-Behandlungen</th></tr></thead>
+            <tbody>
+              <tr v-for="h in R.hyaluronOrte" :key="h.ort"><td>{{ h.ort }}</td><td>{{ h.anteil }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
     <section class="pp__abschnitt pp__abschnitt--puder">
       <div class="pp__breite pp__zwei">
         <div>
@@ -259,4 +305,7 @@ async function kopieren() {
 .studie__link { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
 .studie__zitat { overflow-wrap: anywhere; }
 .studie .pp__zwei > * { min-width: 0; }
+.pp h3.studie__unter {
+  margin-top: 2rem;
+}
 </style>

@@ -253,12 +253,23 @@
       "zahl": "31",
       "titel": "Bei Hyaluron sind Frauen fast zehn Jahre jünger",
       "text": "Frauen, die Hyaluron wählen, sind im Mittel 31 Jahre alt, Männer 40. Bei der Faltenbehandlung liegen beide bei Mitte 40."
+    },
+    {
+      "zahl": "76 %",
+      "titel": "Die Zornesfalte ist die Nummer eins",
+      "text": "Drei von vier Faltenbehandlungen mit Muskelrelaxans betreffen die Zornesfalte, zwei von drei die Stirn. Am häufigsten werden beide zusammen behandelt."
+    },
+    {
+      "zahl": "2 von 3",
+      "titel": "Hyaluron geht vor allem in die Lippen",
+      "text": "Zwei von drei Hyaluron-Behandlungen gelten den Lippen. Bei Frauen ist jeder fünfte Termin eine Lippenbehandlung, bei Männern nur jeder fünfzigste."
     }
   ],
   "methode": [
     "Ausgewertet wurden die abgeschlossenen Termine in der Software von MY HEALTH & BEAUTY an neun Standorten: in Köln ab Januar 2026, an den übrigen Standorten ab August 2026, Stand Dezember 2026.",
     "Jede Person zählt einmal, an dem Standort ihres ersten abgeschlossenen Termins. Das Alter ist das Alter an diesem Tag. Personen ohne Angabe zu Geschlecht oder Geburtsdatum (rund 20 %) sind nicht mitgezählt. Grundlage sind 6.765 Kunden.",
     "Anteile der Behandlungen und Alter je Behandlung beruhen auf allen abgeschlossenen Terminen ohne kostenlose Beratung (rund 6.000 Termine von Frauen und 700 von Männern). Die Zahl der Besuche im Jahr stammt aus den Kassendaten der letzten zwölf Monate, Stichprobe von je 600 zufällig gewählten Kunden mit Angabe zum Geschlecht.",
+    "Die Rangliste der Behandlungen beruht auf den abgerechneten Leistungen von 7.287 abgeschlossenen Terminen (Januar bis Dezember 2026, ohne kostenlose Nachbehandlungen); ein Termin kann mehrere Behandlungen enthalten. Die behandelten Zonen stammen aus 2.739 Terminen, bei denen der Arzt die Zonen im Foto markiert hat. Wo Hyaluron gespritzt wurde, ist aus dem verwendeten Präparat abgeleitet (Lippen-, Volumen- oder Faltenpräparat) und daher eine Näherung.",
     "Alle Zahlen sind Summen. Es wurden keine Daten einzelner Personen weitergegeben. Werte für Männer in Städten mit weniger als 40 Männern mit Termin sind markiert, sie schwanken stark."
   ],
   "zitat": "Quelle: MY HEALTH & BEAUTY, Ästhetik-Report 2026",
@@ -288,5 +299,149 @@
         ]
       }
     ]
-  }
+  },
+  "behandlungen": {
+    "termine": 7287,
+    "zeilen": [
+      {
+        "name": "Faltenbehandlung mit Muskelrelaxans, 2 Zonen",
+        "alle": "25 %",
+        "frauen": "25 %",
+        "maenner": "23 %"
+      },
+      {
+        "name": "Hyaluron an den Lippen",
+        "alle": "20 %",
+        "frauen": "22 %",
+        "maenner": "2 %"
+      },
+      {
+        "name": "Faltenbehandlung mit Muskelrelaxans, 3 Zonen",
+        "alle": "20 %",
+        "frauen": "20 %",
+        "maenner": "24 %"
+      },
+      {
+        "name": "Faltenbehandlung mit Muskelrelaxans, 1 Zone",
+        "alle": "13 %",
+        "frauen": "13 %",
+        "maenner": "11 %"
+      },
+      {
+        "name": "Hyaluron an Wangen, Kinn und Kontur",
+        "alle": "7 %",
+        "frauen": "6 %",
+        "maenner": "7 %"
+      },
+      {
+        "name": "Skinbooster",
+        "alle": "6 %",
+        "frauen": "6 %",
+        "maenner": "4 %"
+      },
+      {
+        "name": "Infusionen",
+        "alle": "5 %",
+        "frauen": "4 %",
+        "maenner": "14 %"
+      },
+      {
+        "name": "Hyaluron an Falten (Nasolabial, Mundfalten)",
+        "alle": "4 %",
+        "frauen": "4 %",
+        "maenner": "2 %"
+      },
+      {
+        "name": "Behandlung bei Haarausfall",
+        "alle": "2 %",
+        "frauen": "1 %",
+        "maenner": "8 %"
+      },
+      {
+        "name": "Behandlung bei starkem Schwitzen",
+        "alle": "unter 0,1 %",
+        "frauen": "0 %",
+        "maenner": "0,5 %"
+      }
+    ]
+  },
+  "zonen": {
+    "termine": 2739,
+    "zeilen": [
+      {
+        "name": "Zornesfalte",
+        "alle": "76 %",
+        "frauen": "75 %",
+        "maenner": "81 %"
+      },
+      {
+        "name": "Stirn",
+        "alle": "67 %",
+        "frauen": "66 %",
+        "maenner": "76 %"
+      },
+      {
+        "name": "Krähenfüße",
+        "alle": "44 %",
+        "frauen": "44 %",
+        "maenner": "45 %"
+      },
+      {
+        "name": "Oberlippe (Lip Flip)",
+        "alle": "5 %",
+        "frauen": "6 %",
+        "maenner": "2 %"
+      },
+      {
+        "name": "Mundwinkel",
+        "alle": "3 %",
+        "frauen": "3 %",
+        "maenner": "1 %"
+      },
+      {
+        "name": "Kinn",
+        "alle": "2 %",
+        "frauen": "3 %",
+        "maenner": "0 %"
+      },
+      {
+        "name": "Kaumuskel (Masseter)",
+        "alle": "2 %",
+        "frauen": "2 %",
+        "maenner": "2 %"
+      }
+    ],
+    "kombis": [
+      {
+        "name": "Zornesfalte und Stirn",
+        "anteil": "27 %"
+      },
+      {
+        "name": "Zornesfalte, Stirn und Krähenfüße",
+        "anteil": "25 %"
+      },
+      {
+        "name": "nur Zornesfalte",
+        "anteil": "13 %"
+      }
+    ]
+  },
+  "hyaluronOrte": [
+    {
+      "ort": "Lippen",
+      "anteil": "66 %"
+    },
+    {
+      "ort": "Wangen, Kinn und Kontur",
+      "anteil": "22 %"
+    },
+    {
+      "ort": "Falten (Nasolabial, Mundfalten)",
+      "anteil": "12 %"
+    },
+    {
+      "ort": "Augenringe",
+      "anteil": "unter 1 %"
+    }
+  ]
 }
