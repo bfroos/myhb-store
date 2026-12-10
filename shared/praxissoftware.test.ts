@@ -49,7 +49,7 @@ test("Rechner: Nutzer mal Stufe, Mindestbetrag je Praxis, Module je Praxis", () 
 
 test("Preise stehen nirgends von Hand: jeder Euro-Betrag der Texte kommt aus der Preisdatei oder ist ein belegter Wettbewerberpreis", () => {
   const unsere = new Set<string>([
-    PREIS.basis, PREIS.pro, PREIS.basisMonatlich, PREIS.proMonatlich, PREIS.mindest, PREIS.whatsapp, PREIS.chatbot,
+    PREIS.basis, PREIS.pro, PREIS.basisMonatlich, PREIS.proMonatlich, PREIS.mindest, PREIS.whatsapp, PREIS.chatbot, PREIS.homepage, PREIS.homepageEinrichtung,
     ...[1, 2, 3, 5, 10].flatMap((n) => (["jahr", "monat"] as const).flatMap((abo) => [
       euro(monatspreis("basis", n, [], abo).summe), euro(monatspreis("pro", n, [], abo).summe),
       euro(monatspreis("pro", n, ["whatsapp"], abo).summe), euro(n * nutzerpreis("basis", abo)),
@@ -198,4 +198,17 @@ test("Vergleich nur mit Ästhetik-Anbietern (NuvaFace, AesthOS, Pabau), nicht Pa
   const s = JSON.stringify(findeSwSeite("vergleich")) + JSON.stringify(SW_SEITEN);
   for (const n of ["NuvaFace", "AesthOS", "Pabau"]) assert.match(JSON.stringify(findeSwSeite("vergleich")), new RegExp(n));
   assert.doesNotMatch(s, /Patientify|Treatflow|CloudMedico/);
+});
+
+test("Praxis-Website (#3730): live, 99 € im Monat, 2.490 € Einrichtung nur für dieses Modul", () => {
+  assert.equal(preise.module.homepage.status, "live");
+  assert.equal(PREIS.homepage, euro(9900));
+  assert.equal(PREIS.homepageEinrichtung, euro(249000));
+  assert.equal(monatspreis("pro", 2, ["homepage"]).einrichtung, 249000);
+  assert.equal(monatspreis("pro", 2, ["whatsapp"]).einrichtung, 0);
+  assert.equal(monatspreis("pro", 2, ["homepage"]).module, 9900);
+  assert.match(JSON.stringify(findeSwSeite("preise")), /Praxis-Website mit SEO und Google-Unternehmensprofil/);
+  assert.match(STECKBRIEF.join(" "), /Praxis-Website.*Einrichtung/);
+  // "Keine Einrichtungsgebühr" nur noch für die Software, nicht pauschal
+  assert.doesNotMatch(STECKBRIEF.join(" "), /Keine Einrichtungsgebühr\.(?! für)/);
 });

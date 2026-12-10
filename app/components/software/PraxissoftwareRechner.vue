@@ -36,7 +36,7 @@
       <legend>Zusatzmodule je Praxis</legend>
       <label v-for="m in MODULE" :key="m.id" class="swr__haken">
         <input v-model="module" type="checkbox" :value="m.id">
-        <span>{{ m.name }} · {{ m.preis }} plus Verbrauch</span>
+        <span>{{ m.name }} · {{ m.preis }}{{ m.einrichtung ? `, einmalig ${m.einrichtung} Einrichtung` : "" }}{{ m.verbrauch ? " plus Verbrauch" : "" }}</span>
       </label>
       <p class="swr__klein">KI-Telefon gibt es als Zusatz, nur zusammen mit der Software. Den Preis nennen wir dir im Angebot.</p>
     </fieldset>
@@ -47,8 +47,10 @@
       <small>
         netto, zzgl. 19 % USt.
         <template v-if="ergebnis.mindestGreift"> Der Mindestbetrag von {{ PREIS.mindest }} je Praxis greift.</template>
-        <template v-if="module.length"> Plus Verbrauch für Minuten und Nachrichten.</template>
-        {{ abo === "jahr" ? "Im Jahresabo." : "Monatlich kündbar." }} Keine Einrichtungsgebühr.
+        <template v-if="module.some((k) => SW_PREISE.module[k].verbrauch)"> Plus Verbrauch für Minuten und Nachrichten.</template>
+        {{ abo === "jahr" ? "Im Jahresabo." : "Monatlich kündbar." }}
+        <template v-if="ergebnis.einrichtung"> Einmalig {{ euro(ergebnis.einrichtung) }} Einrichtung für die Praxis-Website.</template>
+        <template v-else> Keine Einrichtungsgebühr.</template>
       </small>
     </div>
   </div>
@@ -59,7 +61,8 @@
  * Preisrechner der Praxissoftware (E34). Rechnet mit monatspreis() aus
  * shared/praxissoftware.ts, Werte nur aus praxissoftwarePreise.json.
  * Nur fertige Module mit Betrag zum Ankreuzen (KI-Chat ist noch geplant,
- * KI-Telefon ohne oeffentlichen Grundbetrag).
+ * KI-Telefon ohne oeffentlichen Grundbetrag). Die Praxis-Website hat eine
+ * eigene einmalige Einrichtungsgebuehr (myhb-app/myhb-os#3730).
  */
 import { PREIS, SW_PREISE, euro, monatspreis, nutzerpreis, type Abo, type Modul, type Stufe } from "#shared/praxissoftware";
 
@@ -75,7 +78,10 @@ const STUFEN = (["basis", "pro"] as Stufe[]).map((id) => ({
 }));
 const MODULE = (Object.keys(SW_PREISE.module) as Modul[])
   .filter((id) => SW_PREISE.module[id].status === "live" && SW_PREISE.module[id].praxis_monat_cent != null)
-  .map((id) => ({ id, name: SW_PREISE.module[id].name, preis: euro(SW_PREISE.module[id].praxis_monat_cent as number) }));
+  .map((id) => {
+    const m = SW_PREISE.module[id] as { name: string; praxis_monat_cent: number; verbrauch: boolean; einrichtung_cent?: number };
+    return { id, name: m.name, preis: euro(m.praxis_monat_cent), verbrauch: m.verbrauch, einrichtung: m.einrichtung_cent ? euro(m.einrichtung_cent) : null };
+  });
 
 const nutzer = ref(3);
 const stufe = ref<Stufe>("pro");
