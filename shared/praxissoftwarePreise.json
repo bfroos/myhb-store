@@ -1,0 +1,27 @@
+{
+  "_hinweis": "Einzige Quelle fuer alle Preise der Praxissoftware auf der Website (Texte, Rechner, Strukturdaten, llms.txt). Abgeleitet aus saas/abo-preise.json in myhb-app/myhb-os (Startpreise 09.12.2026). Entwurf: oeffentlich erst, wenn Benjamin nach dem Termin mit Michael freigibt (dann freigegeben = true). Betraege in Cent, netto.",
+  "freigegeben": false,
+  "stand": "Dezember 2026",
+  "stand_iso": "2026-12-10",
+  "waehrung": "EUR",
+  "einrichtung_cent": 0,
+  "laufzeit_monate": 12,
+  "mindestbetrag_praxis_cent": 9900,
+  "stufen": {
+    "basis": {
+      "name": "Basis",
+      "nutzer_monat_cent": 4900,
+      "kurz": "Terminbuch, Online-Buchung, Erinnerungen, Kundenkartei, Fragebogen, Einwilligung, Fotodokumentation, Auswertungen"
+    },
+    "pro": {
+      "name": "Pro",
+      "nutzer_monat_cent": 8900,
+      "kurz": "alles aus Basis, dazu Warenwirtschaft mit Chargen und Materialeinkauf; Kasse mit TSE in Arbeit"
+    }
+  },
+  "module": {
+    "ki_telefon": { "name": "KI-Telefon", "praxis_monat_cent": 9900, "verbrauch": true, "status": "live" },
+    "whatsapp": { "name": "WhatsApp", "praxis_monat_cent": 4900, "verbrauch": true, "status": "live" },
+    "chatbot": { "name": "KI-Chat für deine Website", "praxis_monat_cent": 4900, "verbrauch": true, "status": "geplant" }
+  }
+}
