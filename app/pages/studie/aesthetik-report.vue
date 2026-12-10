@@ -2,15 +2,15 @@
   <div class="pp studie">
     <section class="pp__hero">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Studie · {{ R.stand }}</p>
-        <h1>{{ R.titel }}: Wer lässt sich in welcher Stadt behandeln?</h1>
+        <p class="pp__eyebrow">Studienreihe</p>
+        <h1>{{ R.reihe.name }}</h1>
         <p class="pp__lead">
-          Frauen und Männer, Alter und Behandlungen: Wir haben die Termine von
-          {{ R.kunden.toLocaleString("de-DE") }} Kunden in neun deutschen Städten anonym ausgewertet.
-          Die Ergebnisse stehen hier frei zur Verfügung, für Redaktionen auch als PDF.
+          {{ R.reihe.untertitel }}. Wer lässt sich in welcher Stadt behandeln? Frauen und Männer, Alter und
+          Behandlungen, ausgewertet aus echten Terminen. Neu: die Ausgabe {{ R.stand }} mit
+          {{ R.kunden.toLocaleString("de-DE") }} Kunden in neun Städten.
         </p>
         <div class="pp__knoepfe">
-          <a :href="R.pdf" class="pp__knopf" download @click="klick('pdf_hero')">Studie als PDF laden</a>
+          <a :href="R.pdf" class="pp__knopf" download @click="klick('pdf_hero')">Ausgabe 2026 als PDF</a>
           <a href="#zitieren" class="pp__knopf pp__knopf--rand">Für die Presse</a>
         </div>
         <ul class="pp__fakten" role="list">
@@ -23,9 +23,37 @@
     </section>
 
     <section class="pp__abschnitt">
+      <div class="pp__breite pp__zwei">
+        <div>
+          <p class="pp__eyebrow">Über die Studie</p>
+          <h2>Was ist der {{ R.reihe.name }}?</h2>
+        </div>
+        <div class="pp__text">
+          <p v-for="t in R.reihe.was" :key="t">{{ t }}</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="downloads" class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Ergebnisse</p>
-        <h2>Die wichtigsten Ergebnisse</h2>
+        <p class="pp__eyebrow">Downloads</p>
+        <h2>Alle Ausgaben</h2>
+        <div v-for="a in R.reihe.ausgaben" :key="a.jahr" class="studie__jahr">
+          <h3>{{ a.jahr }}</h3>
+          <ul class="studie__downloads" role="list">
+            <li v-for="e in a.eintraege" :key="e.pdf">
+              <span>{{ e.titel }}</span>
+              <a :href="e.pdf" download class="studie__link" @click="klick('pdf_liste')">Download (PDF)</a>
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Ausgabe {{ R.stand }}</p>
+        <h2>Die wichtigsten Ergebnisse 2026</h2>
         <ul class="pp__karten" role="list">
           <li v-for="e in R.ergebnisse" :key="e.titel" class="pp__karte">
             <span class="studie__zahl">{{ e.zahl }}</span>
@@ -100,6 +128,18 @@
       </div>
     </section>
 
+    <section class="pp__abschnitt pp__abschnitt--puder">
+      <div class="pp__breite pp__zwei">
+        <div>
+          <p class="pp__eyebrow">Hintergrund</p>
+          <h2>Warum es den {{ R.reihe.name }} gibt</h2>
+        </div>
+        <div class="pp__text">
+          <p v-for="t in R.reihe.hintergrund" :key="t">{{ t }}</p>
+        </div>
+      </div>
+    </section>
+
     <section class="pp__abschnitt">
       <div class="pp__breite pp__zwei">
         <div>
@@ -140,7 +180,9 @@
 
 <script setup lang="ts">
 /**
- * Studienseite Ästhetik-Report 2026 (bfroos/myhb-store#389): Quelle zum Zitieren
+ * Studienreihe Ästhetik-Report (bfroos/myhb-store#389), Aufbau wie die Fachkraft-2030-Seite
+ * von jobvalley: feste Adresse für die ganze Reihe, Downloads je Jahr, damit sich
+ * Links aller Ausgaben auf einer Seite sammeln. Studienseite: Quelle zum Zitieren
  * für die Pressemails und Ziel für Backlinks. Zahlen fest im Code
  * (shared/aesthetikReport2026.json), dieselbe Datei baut das PDF
  * (scripts/studie-pdf.mjs). Nur Deutsch (nuxt.config i18n.pages).
@@ -155,9 +197,9 @@ const { trackEvent } = useGoogleAnalytics();
 const { isAdsMode } = useSiteModeFlags();
 const kopiert = ref(false);
 
-const TITEL = `${R.titel}: Frauen, Männer und Alter in neun Städten`;
+const TITEL = `${R.reihe.name}: Studie zu Frauen, Männern und Alter in der ästhetischen Medizin`;
 const BESCHREIBUNG =
-  "Anonyme Auswertung von 6.765 Kunden ästhetischer Medizin in neun Städten: Männeranteil, Alter und Behandlungen von Frauen und Männern. Mit PDF zum Download.";
+  "Studienreihe zur ästhetischen Medizin: anonyme Auswertung von 6.765 Kunden in neun Städten. Männeranteil, Alter und Behandlungen von Frauen und Männern, mit PDF zum Download.";
 
 useHead({
   title: TITEL,
@@ -175,7 +217,7 @@ useSchemaOrg(
   computed(() => ({
     "@context": "https://schema.org",
     "@type": "Dataset",
-    name: R.titel,
+    name: R.reihe.name,
     description: BESCHREIBUNG,
     url,
     creator: { "@type": "Organization", name: "MY HEALTH & BEAUTY", url: SITE },
@@ -211,6 +253,9 @@ async function kopieren() {
 .studie__tabelle thead th { font-weight: 600; }
 .studie__summe td { font-weight: 700; }
 .studie__zitat { font-size: 18px; font-weight: 600; padding: 16px 20px; border-radius: 12px; background: rgba(255, 255, 255, .1); margin: 0 0 16px; }
+.studie__jahr h3 { margin: 24px 0 8px; }
+.studie__downloads { list-style: none; padding: 0; margin: 0; }
+.studie__downloads li { display: flex; flex-wrap: wrap; gap: 4px 16px; justify-content: space-between; padding: 12px 0; border-bottom: 1px solid rgba(0, 0, 0, .1); }
 .studie__link { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
 .studie__zitat { overflow-wrap: anywhere; }
 .studie .pp__zwei > * { min-width: 0; }

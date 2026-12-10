@@ -1,7 +1,7 @@
 {
   "titel": "Ästhetik-Report 2026",
   "untertitel": "Wer lässt sich in welcher Stadt behandeln? Frauen und Männer, Alter und Behandlungen in neun deutschen Städten",
-  "pfad": "/studie/aesthetik-report-2026",
+  "pfad": "/studie/aesthetik-report",
   "pdf": "/studie/myhb-aesthetik-report-2026.pdf",
   "stand": "Dezember 2026",
   "kunden": 6765,
@@ -265,5 +265,28 @@
   "kontakt": {
     "name": "Presse-Team MY HEALTH & BEAUTY",
     "mail": "marketing@myhealthandbeauty.com"
+  },
+  "reihe": {
+    "name": "Ästhetik-Report",
+    "untertitel": "Studienreihe zur ästhetischen Medizin in Deutschland",
+    "was": [
+      "Der Ästhetik-Report ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er zeigt anonym, wer sich in welcher Stadt für welche Behandlung entscheidet: Frauen und Männer, Alter, Behandlungen und die Unterschiede zwischen den Städten.",
+      "Grundlage sind echte Termine in den ärztlich geführten Praxen von MY HEALTH & BEAUTY, keine Umfrage. Die erste Ausgabe umfasst 6.765 Kunden in neun Städten. Der Report erscheint regelmäßig, dazu kommen Sonderauswertungen zu einzelnen Themen."
+    ],
+    "hintergrund": [
+      "Behandlungen wie Faltenbehandlung oder Hyaluron sind längst kein Nischenthema mehr. Trotzdem gibt es wenig Zahlen dazu, wer sich tatsächlich behandeln lässt. Umfragen erfassen meist, was Menschen vorhaben, nicht, was sie wirklich tun.",
+      "Der Ästhetik-Report setzt hier an und zählt echte Termine statt Absichten: Wie alt sind die Kunden wirklich? Wie viele Männer lassen sich behandeln? Und unterscheiden sich Berlin, Köln oder Leipzig? Jede Ausgabe beantwortet solche Fragen mit Zahlen je Stadt."
+    ],
+    "ausgaben": [
+      {
+        "jahr": "2026",
+        "eintraege": [
+          {
+            "titel": "Ästhetik-Report 2026: Frauen und Männer in neun Städten – Alter, Behandlungen, Männeranteil",
+            "pdf": "/studie/myhb-aesthetik-report-2026.pdf"
+          }
+        ]
+      }
+    ]
   }
 }
