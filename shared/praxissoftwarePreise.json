@@ -1,0 +1,32 @@
+{
+  "_hinweis": "Einzige Quelle fuer alle Preise der Praxissoftware auf der Website (Texte, Rechner, Strukturdaten, llms.txt). Abgeleitet aus saas/abo-preise.json in myhb-app/myhb-os (Startpreise 09.12.2026). Freigegeben von Benjamin am 10.12.2026 nach Absprache mit Michael: Seiten indexierbar, in Sitemap und llms.txt. Betraege in Cent, netto.",
+  "freigegeben": true,
+  "stand": "Dezember 2026",
+  "stand_iso": "2026-12-10",
+  "waehrung": "EUR",
+  "einrichtung_cent": 0,
+  "kuendigung": "monatlich",
+  "jahresabo_rabatt_prozent": 20,
+  "_laufzeit_hinweis": "Stand 10.12.2026 (myhb-app/myhb-os#3714, saas/abo-preise.json): nutzer_monat_cent = Jahresabo, nutzer_monat_cent_monatlich = monatlich kuendbar. KI-Telefon-Grundbetrag prueft Benjamin noch: praxis_monat_cent = null heisst, auf den Seiten ohne Betrag.",
+  "mindestbetrag_praxis_cent": 9900,
+  "stufen": {
+    "basis": {
+      "name": "Basis",
+      "nutzer_monat_cent": 4900,
+      "nutzer_monat_cent_monatlich": 6100,
+      "kurz": "Terminbuch, Online-Buchung, Erinnerungen, Kundenkartei, Fragebogen, Einwilligung, Fotodokumentation, Auswertungen"
+    },
+    "pro": {
+      "name": "Pro",
+      "nutzer_monat_cent": 8900,
+      "nutzer_monat_cent_monatlich": 11100,
+      "kurz": "alles aus Basis, dazu Warenwirtschaft mit Chargen und Materialeinkauf; Kasse mit TSE in Arbeit"
+    }
+  },
+  "module": {
+    "ki_telefon": { "name": "KI-Telefon", "praxis_monat_cent": null, "verbrauch": true, "status": "live" },
+    "whatsapp": { "name": "WhatsApp", "praxis_monat_cent": 4900, "verbrauch": true, "status": "live" },
+    "chatbot": { "name": "KI-Chat für deine Website", "praxis_monat_cent": 4900, "verbrauch": true, "status": "geplant" },
+    "homepage": { "name": "Praxis-Website mit SEO und Google-Unternehmensprofil", "praxis_monat_cent": 9900, "einrichtung_cent": 249000, "verbrauch": false, "status": "geplant", "_hinweis": "Betraege von Benjamin am 10.12.2026 bestaetigt (myhb-app/myhb-os#3730). Eigene Einrichtungsgebuehr, anders als die Software; nur zusammen mit der Software. Auf der Seite erst, wenn status live." }
+  }
+}
