@@ -10,7 +10,7 @@
  * - Preise NIE von Hand tippen: alles aus praxissoftwarePreise.json ueber
  *   euro()/PREIS. Dieselben Werte gehen in Rechner, Schema und llms.txt.
  * - Ehrlich: Was im Leistungsumfang "teilweise", "nein" oder "geplant" ist
- *   (Kasse ohne Shopify, Datenimport, Anzahlung bei Online-Buchung, DATEV,
+ *   (Kasse ohne Shopify, Anzahlung bei Online-Buchung, DATEV,
  *   KI-Chat, Buchungsfenster fuer fremde Websites), steht als solches da.
  * - "Aerzte", "Kunden", "Kundenberater", nie die weibliche Form. Kein
  *   "Franchise". "Botulinumtoxin" statt "Botox". Keine Heilversprechen,
@@ -312,7 +312,7 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "Umsatzsteuer", status: "teilweise", text: "Ästhetische Behandlungen werden mit 19 % abgerechnet. Eine steuerfreie Abrechnung von Heilbehandlungen ist nicht eingebaut.", kurz: "Steuerfreie Heilbehandlungen nicht eingebaut, alles mit 19 %." },
     { punkt: "Anzahlung bei Online-Buchung", status: "noch nicht", text: "Heute nur bei bestimmten Angeboten. Für alle Buchungen ist sie eingeplant.", kurz: "Heute bei einzelnen Angeboten, für alle eingeplant." },
     { punkt: "Kasse mit TSE", status: "noch nicht", text: "Unsere Kasse läuft heute über unser eigenes Kassensystem. Eine Kasse für deine Praxis ist in Arbeit.", kurz: "In Arbeit. Bis dahin Tageskasse und Bezahllink." },
-    { punkt: "Datenimport aus der alten Software", status: "noch nicht", text: "Ein Import ist in Planung. Bis dahin übernehmen wir nichts automatisch.", kurz: "In Planung, heute noch nicht automatisch." },
+    { punkt: "Datenimport aus der alten Software", status: "ja", text: "Kunden, Termine und frühere Behandlungen per CSV-Datei, mit Vorschau und Fehlerliste. Doppelte Kunden werden erkannt. Bei Kündigung lädst du alle Daten und Fotos als ein Paket herunter." },
     { punkt: "DATEV-Export der Umsätze", status: "noch nicht", text: "Eingeplant. Heute gibt es Exporte als CSV.", kurz: "Eingeplant. Heute Export als CSV." },
     { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "Daran arbeiten wir: An einigen Stellen steht heute noch MYHB.", kurz: "Teilweise, an manchen Stellen steht noch MYHB." },
   ],
@@ -339,7 +339,7 @@ const HAUPTSEITE: SwSeite = {
     {
       frage: "Kann ich meine Daten aus der alten Software mitnehmen?",
       antwort:
-        "Heute noch nicht automatisch. Ein Import ist in Planung. Umgekehrt bekommst du bei einer Kündigung alle deine Daten als Export.",
+        "Ja. Kunden, Termine und frühere Behandlungen übernimmst du selbst per CSV-Datei aus deiner alten Software. Du siehst vorher, was neu ist, was es schon gibt und welche Zeilen Fehler haben. Umgekehrt lädst du bei einer Kündigung alle deine Daten und Fotos als ein Paket herunter.",
     },
     {
       frage: "Gibt es eine Testphase?",
@@ -454,7 +454,7 @@ const VERGLEICH: SwSeite = {
     "NuvaFace Practice, AesthOS, Pabau und MYHB im Vergleich: Preise, Einrichtung, Laufzeit und Testphase laut den Preisseiten der Anbieter, Stand Dezember 2026.",
   einleitung:
     "Wir haben am 10. Dezember 2026 die Preisseiten von NuvaFace, AesthOS und Pabau gelesen und neben unsere gestellt. Wo andere weiter sind, steht das auch da.",
-  vorteile: ["Keine Einrichtungsgebühr, monatlich kündbar möglich", "Doku, Lager und Rechnung hängen zusammen", "Testphase und Datenimport gibt es bei anderen schon"],
+  vorteile: ["Keine Einrichtungsgebühr, monatlich kündbar möglich", "Doku, Lager und Rechnung hängen zusammen", "Datenimport ohne Gebühr, Testphase gibt es bei anderen schon"],
   heroVisual: "live-liste",
   abschnitte: [
     {
@@ -484,7 +484,6 @@ const VERGLEICH: SwSeite = {
       titel: "Wo andere heute weiter sind",
       liste: [
         "Testphase: NuvaFace bietet 30 Tage zum Testen. Wir zeigen die Software stattdessen in einer Demo.",
-        "Datenimport: NuvaFace bietet einen Import gegen Gebühr an. Bei uns ist der Import noch in Planung.",
         "Kasse: Unsere Kasse mit TSE für Abo-Praxen ist noch in Arbeit.",
       ],
     },
@@ -551,7 +550,7 @@ const DOCTOLIB: SwSeite = {
         "Buchungslink auf deine Website und dein Instagram setzen",
         "Kündigung bei Doctolib nach deinem Vertrag mit Doctolib",
       ],
-      absaetze: ["Ehrlich gesagt: Termine und Kundendaten aus Doctolib übernehmen wir heute noch nicht automatisch. Ein Import ist in Planung."],
+      absaetze: ["Kundendaten und Termine übernimmst du als CSV-Datei aus dem Export von Doctolib. Vor dem Import siehst du, was neu ist und welche Zeilen Fehler haben."],
     },
   ],
   bildschirme: ["online-buchung", "kalender", "termin-details"],
