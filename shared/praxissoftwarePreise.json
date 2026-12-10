@@ -1,6 +1,6 @@
 {
-  "_hinweis": "Einzige Quelle fuer alle Preise der Praxissoftware auf der Website (Texte, Rechner, Strukturdaten, llms.txt). Abgeleitet aus saas/abo-preise.json in myhb-app/myhb-os (Startpreise 09.12.2026). Entwurf: oeffentlich erst, wenn Benjamin nach dem Termin mit Michael freigibt (dann freigegeben = true). Betraege in Cent, netto.",
-  "freigegeben": false,
+  "_hinweis": "Einzige Quelle fuer alle Preise der Praxissoftware auf der Website (Texte, Rechner, Strukturdaten, llms.txt). Abgeleitet aus saas/abo-preise.json in myhb-app/myhb-os (Startpreise 09.12.2026). Freigegeben von Benjamin am 10.12.2026 nach Absprache mit Michael: Seiten indexierbar, in Sitemap und llms.txt. Betraege in Cent, netto.",
+  "freigegeben": true,
   "stand": "Dezember 2026",
   "stand_iso": "2026-12-10",
   "waehrung": "EUR",
