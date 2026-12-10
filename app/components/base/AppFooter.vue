@@ -138,6 +138,9 @@
                   <li v-if="locale === 'de'">
                     <NuxtLink :to="isAdsMode ? 'https://www.myhealthandbeauty.com/partnerpraxis' : '/partnerpraxis'">Partnerpraxis für Ärzte</NuxtLink>
                   </li>
+                  <li v-if="locale === 'de'">
+                    <NuxtLink :to="isAdsMode ? 'https://www.myhealthandbeauty.com/praxissoftware-aesthetische-medizin' : '/praxissoftware-aesthetische-medizin'">Praxissoftware für Ärzte</NuxtLink>
+                  </li>
                 </ul>
               </nav>
               <nav

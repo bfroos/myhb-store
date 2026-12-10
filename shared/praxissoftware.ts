@@ -98,7 +98,11 @@ export type Abschnitt = {
   /** erste Zeile = Kopf */
   tabelle?: string[][];
 };
-export type Ehrlich = { punkt: string; status: "ja" | "teilweise" | "noch nicht"; text: string };
+export type Ehrlich = { punkt: string; status: "ja" | "teilweise" | "noch nicht"; text: string; /** Kurzfassung fuer "Was noch kommt" */ kurz?: string };
+/** Was neben einem Text gezeigt wird: echtes Bildschirmfoto (id aus BILDSCHIRME) oder gezeichnete, vereinfachte Darstellung. */
+export type Visual = "kalender" | "termin-details" | "live-liste" | "online-buchung" | "mock-foto" | "mock-einwilligung" | "mock-charge" | "mock-telefon" | "mock-buchung" | "mock-rechnung";
+export type Spotlight = { eyebrow: string; titel: string; text: string; punkte: string[]; visual: Visual; hinweis?: string; /** Slug der Unterseite */ link?: string };
+export type Zahl = { zahl: string; text: string };
 export type Bildschirm = { id: string; titel: string; text: string; bild: string | null; alt: string };
 
 /** Die Fakten, die auf jeder Seite oben stehen: kurz, pruefbar, woertlich zitierbar. */
@@ -192,18 +196,92 @@ export type SwSeite = {
   quellen?: { titel: string; url: string }[];
   /** Interesse im Formular vorauswaehlen */
   interesse?: string[];
+  /** Bild oben rechts im Kopf */
+  heroVisual?: Visual;
+  /** 3 Nutzen als Haken unter der Einleitung */
+  vorteile?: string[];
+  /** Nutzen-Abschnitte mit Bild, abwechselnd links/rechts */
+  spotlights?: Spotlight[];
+  /** grosse Zahlen im dunklen Band */
+  zahlen?: Zahl[];
+  /** kurze Karten "Warum MYHB" */
+  warum?: { titel: string; text: string }[];
 };
 
 const HAUPTSEITE: SwSeite = {
   slug: "",
   kurz: "Praxissoftware",
   eyebrow: "Praxissoftware für ästhetische Medizin",
-  h1: "Praxissoftware für ästhetische Medizin – von Ärzten aus dem eigenen Praxisalltag",
+  h1: "Du behandelst. Den Papierkram macht die Software.",
   seoTitel: "Praxissoftware für ästhetische Medizin | MYHB",
   beschreibung:
     "Praxissoftware für Ästhetik, Schönheitsmedizin und Dermatologie: Online-Buchung, Fotodoku, Einwilligung, Chargen, GOÄ, KI-Telefon. Preise je Nutzer offen.",
   einleitung:
-    "Wir betreiben selbst 9 Standorte für ästhetische Medizin. Unsere Software haben wir dafür gebaut, und jeden Tag arbeiten Ärzte und Kundenberater damit. Jetzt kann deine Praxis sie im Abo nutzen: mit eigener Datenbank und offenen Preisen.",
+    "Termine, Fragebogen, Einwilligung, Fotos und Chargen in einer App. Gebaut und jeden Tag genutzt an unseren 9 eigenen Standorten für ästhetische Medizin.",
+  heroVisual: "kalender",
+  zahlen: [
+    { zahl: "3.651", text: "Fragebögen digital ausgefüllt" },
+    { zahl: "2.694", text: "Einwilligungen am iPad unterschrieben" },
+    { zahl: "15.000", text: "und mehr Nachrichten automatisch verschickt" },
+    { zahl: "216", text: "Termine über KI-Telefon und WhatsApp-KI" },
+  ],
+  spotlights: [
+    {
+      eyebrow: "KI-Telefon",
+      titel: "Die KI geht ran, du behandelst weiter",
+      text: "Die KI nimmt Anrufe an und bucht direkt in deinen Kalender, auch abends.",
+      punkte: ["Bucht direkt in den Kalender", "Verschiebt und sagt Termine ab", "Anrufer wissen: Hier spricht eine KI"],
+      visual: "mock-telefon",
+      hinweis: "Zusatzmodul, nur zusammen mit der Software.",
+      link: "ki-telefonassistent",
+    },
+    {
+      eyebrow: "Online-Buchung",
+      titel: "Kunden buchen selbst, auch nach Feierabend",
+      text: "Bei uns entstehen 58 % der Termine ohne Personal. Bestätigung und Erinnerung laufen von selbst.",
+      punkte: ["Buchungslinks für Website und Instagram", "Erinnerung 48 und 2 Stunden vorher", "Ausfall? Link zum Neubuchen geht raus"],
+      visual: "mock-buchung",
+      link: "online-terminbuchung",
+    },
+    {
+      eyebrow: "Fragebogen und Einwilligung",
+      titel: "Schluss mit dem Klemmbrett",
+      text: "Kunden füllen den Fragebogen zu Hause aus. Kunde und Arzt unterschreiben am iPad.",
+      punkte: ["Auffälligkeiten für den Arzt markiert", "Unterschrift am iPad oder per Link", "Kopie als PDF an den Kunden"],
+      visual: "mock-einwilligung",
+      link: "einwilligung-fragebogen",
+    },
+    {
+      eyebrow: "Fotodokumentation",
+      titel: "Fotodoku, die Ärzte wirklich nutzen",
+      text: "Foto im Termin machen, Zonen und Einheiten direkt einzeichnen, fertig. 13.971 Behandlungsfotos bei uns im November.",
+      punkte: ["Einheiten direkt aufs Foto", "Zwei Termine nebeneinander vergleichen", "Sicher in der Kundenakte"],
+      visual: "mock-foto",
+      link: "fotodokumentation",
+    },
+    {
+      eyebrow: "Chargen und Lager",
+      titel: "Etikett fotografieren, Charge dokumentiert",
+      text: "Die KI liest Charge und Verfallsdatum. Der Verbrauch bucht sich selbst vom Lager ab.",
+      punkte: ["Kein Abtippen mehr", "Übersicht: Was läuft bald ab?", "Inventur am Handy"],
+      visual: "mock-charge",
+      hinweis: "In der Stufe Pro.",
+      link: "chargendokumentation",
+    },
+    {
+      eyebrow: "Alles in einer App",
+      titel: "Eine App statt vieler Tools",
+      text: "Termin, Doku, Rechnung und Lager hängen zusammen. Die Doku erzeugt die Abrechnungspositionen.",
+      punkte: ["Live: Wer wartet, wer ist dran?", "GOÄ-Rechnung als PDF", "Dienstplan, Stempeluhr, Schulungen"],
+      visual: "live-liste",
+      link: "kasse-goae-abrechnung",
+    },
+  ],
+  warum: [
+    { titel: "Aus der Praxis, für die Praxis", text: "Wir nutzen die Software selbst, jeden Tag an 9 Standorten mit rund 5.300 Terminen im Monat." },
+    { titel: "Deine Daten bleiben deine", text: "Jede Praxis bekommt eine eigene Datenbank in Frankfurt am Main." },
+    { titel: "Preise, die du sofort siehst", text: "Alle Preise stehen offen auf der Seite. Eine Einrichtungsgebühr gibt es nicht." },
+  ],
   fakten: [`Funktionen: ${FUNKTIONEN.join(", ")}.`],
   abschnitte: [
     {
@@ -211,21 +289,6 @@ const HAUPTSEITE: SwSeite = {
       absaetze: [
         "Für Praxen, in denen Kunden selbst zahlen: ästhetische Medizin und Schönheitsmedizin mit Botulinumtoxin, Hyaluron, Skinboostern, Laser und Infusionen. Für Schönheitskliniken mit mehreren Ärzten und Räumen. Für Praxen der plastischen Chirurgie, die neben OPs auch Unterspritzungen anbieten. Und für die Dermatologie mit Selbstzahler-Leistungen.",
         "Ob du allein mit einem Kundenberater arbeitest oder mehrere Standorte führst: Die Software wächst mit. Bei uns steuert sie 9 Standorte mit 66 Mitarbeitern.",
-      ],
-    },
-    {
-      titel: "Was die Software anders macht",
-      liste: [
-        "Gebaut in einer echten Kette: rund 5.300 Termine im Monat an 9 Standorten, nicht im Labor.",
-        "Fotodokumentation, die Ärzte wirklich nutzen: 13.971 Behandlungsfotos im November 2026, Einstichpunkte und Einheiten direkt auf dem Foto.",
-        "Einwilligung mit Unterschrift am iPad oder per Link: 2.694 unterschriebene Aufklärungen im November, Kopie als PDF an den Kunden.",
-        "Fragebogen vor dem Termin, zu Hause oder am Praxis-iPad: 3.651 unterschriebene Fragebögen im November.",
-        "Online-Buchung rund um die Uhr: 58 % unserer Termine entstehen ohne Personal.",
-        "Erinnerungen laufen von selbst: über 15.000 Nachrichten per WhatsApp, SMS und Mail im November.",
-        "Termin, Doku, Kasse und Lager hängen zusammen: Die Doku bucht den Materialverbrauch ab und erzeugt die Abrechnungspositionen.",
-        "KI-Telefon, das wirklich bucht: Termine landen direkt im Kalender, nicht als Notiz.",
-        "Team im Griff: Dienstplan, Stempeluhr, Pflichtschulungen und Provisionen in derselben App.",
-        "Eine Praxis, eine eigene Datenbank in Frankfurt.",
       ],
     },
     {
@@ -247,14 +310,14 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "GOÄ-Rechnung", status: "ja", text: "Honorarvereinbarung und Rechnung als PDF mit Ziffer, Faktor und Punktwert." },
     { punkt: "Mehrere Standorte", status: "ja", text: "Bei uns laufen 9 Standorte in einer Software." },
     { punkt: "Mac und iPad", status: "ja", text: "Läuft im Browser, kein eigener Server." },
-    { punkt: "Umsatzsteuer", status: "teilweise", text: "Ästhetische Behandlungen werden mit 19 % abgerechnet. Eine steuerfreie Abrechnung von Heilbehandlungen ist nicht eingebaut." },
-    { punkt: "Anzahlung bei Online-Buchung", status: "noch nicht", text: "Heute nur bei bestimmten Angeboten. Für alle Buchungen ist sie eingeplant." },
-    { punkt: "Kasse mit TSE", status: "noch nicht", text: "Unsere Kasse läuft heute über unser eigenes Kassensystem. Eine Kasse für deine Praxis ist in Arbeit." },
-    { punkt: "Datenimport aus der alten Software", status: "noch nicht", text: "Ein Import ist in Planung. Bis dahin übernehmen wir nichts automatisch." },
-    { punkt: "DATEV-Export der Umsätze", status: "noch nicht", text: "Eingeplant. Heute gibt es Exporte als CSV." },
-    { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "Daran arbeiten wir: An einigen Stellen steht heute noch MYHB." },
+    { punkt: "Umsatzsteuer", status: "teilweise", text: "Ästhetische Behandlungen werden mit 19 % abgerechnet. Eine steuerfreie Abrechnung von Heilbehandlungen ist nicht eingebaut.", kurz: "Steuerfreie Heilbehandlungen nicht eingebaut, alles mit 19 %." },
+    { punkt: "Anzahlung bei Online-Buchung", status: "noch nicht", text: "Heute nur bei bestimmten Angeboten. Für alle Buchungen ist sie eingeplant.", kurz: "Heute bei einzelnen Angeboten, für alle eingeplant." },
+    { punkt: "Kasse mit TSE", status: "noch nicht", text: "Unsere Kasse läuft heute über unser eigenes Kassensystem. Eine Kasse für deine Praxis ist in Arbeit.", kurz: "In Arbeit. Bis dahin Tageskasse und Bezahllink." },
+    { punkt: "Datenimport aus der alten Software", status: "noch nicht", text: "Ein Import ist in Planung. Bis dahin übernehmen wir nichts automatisch.", kurz: "In Planung, heute noch nicht automatisch." },
+    { punkt: "DATEV-Export der Umsätze", status: "noch nicht", text: "Eingeplant. Heute gibt es Exporte als CSV.", kurz: "Eingeplant. Heute Export als CSV." },
+    { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "Daran arbeiten wir: An einigen Stellen steht heute noch MYHB.", kurz: "Teilweise, an manchen Stellen steht noch MYHB." },
   ],
-  bildschirme: ["kalender", "termin-details", "live-liste", "online-buchung", "foto-markieren", "charge-foto"],
+  bildschirme: ["kalender", "termin-details", "live-liste"],
   fragen: [
     {
       frage: "Welche Praxissoftware passt für ästhetische Medizin?",
@@ -291,11 +354,13 @@ const PREISSEITE: SwSeite = {
   slug: "preise",
   kurz: "Preise",
   eyebrow: `Preise · Stand ${SW_STAND}`,
-  h1: "Was kostet unsere Praxissoftware?",
+  h1: "Offene Preise. Du zahlst je Nutzer.",
   seoTitel: "Praxissoftware Kosten: Preise je Nutzer | MYHB",
   beschreibung: `Praxissoftware für ästhetische Medizin: Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat netto im Jahresabo, mindestens ${PREIS.mindest} je Praxis. Keine Einrichtungsgebühr.`,
   einleitung:
-    "Du zahlst je Nutzer, also je Person mit eigenem Zugang. Kunden zählen nicht. Rechne hier aus, was deine Praxis im Monat kostet.",
+    `Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat im Jahresabo, netto. Kunden zählen nicht als Nutzer, und eine Einrichtungsgebühr gibt es nicht.`,
+  vorteile: [`Monatlich kündbar: ${PREIS.basisMonatlich} oder ${PREIS.proMonatlich} je Nutzer`, `Mindestens ${PREIS.mindest} je Praxis und Monat`, "Updates und eigene Datenbank inklusive"],
+  heroVisual: "kalender",
   fakten: [
     "Nutzer: jede Person mit eigenem Zugang, also Ärzte, Kundenberater und Verwaltung. Kunden zählen nicht.",
     "Im Preis enthalten: Updates und die eigene Datenbank in Frankfurt.",
@@ -384,12 +449,14 @@ const VERGLEICH: SwSeite = {
   slug: "vergleich",
   kurz: "Vergleich",
   eyebrow: "Vergleich · Stand 10. Dezember 2026",
-  h1: "Praxissoftware für ästhetische Medizin im Vergleich (Stand Dezember 2026)",
+  h1: "Praxissoftware im Vergleich: Preise offen nebeneinander",
   seoTitel: "Praxissoftware ästhetische Medizin im Vergleich | MYHB",
   beschreibung:
     "NuvaFace Practice, AesthOS, Pabau und MYHB im Vergleich: Preise, Einrichtung, Laufzeit und Testphase laut den Preisseiten der Anbieter, Stand Dezember 2026.",
   einleitung:
-    "Wir haben die Preisseiten der bekannten Anbieter für ästhetische Praxen am 10. Dezember 2026 gelesen und die Angaben hier zusammengetragen. Jeder Anbieter rechnet anders ab, deshalb steht das Modell mit dabei. Bitte prüf die aktuellen Preise immer beim Anbieter selbst.",
+    "Wir haben am 10. Dezember 2026 die Preisseiten von NuvaFace, AesthOS und Pabau gelesen und neben unsere gestellt. Wo andere weiter sind, steht das auch da.",
+  vorteile: ["Keine Einrichtungsgebühr, monatlich kündbar möglich", "Doku, Lager und Rechnung hängen zusammen", "Testphase und Datenimport gibt es bei anderen schon"],
+  heroVisual: "live-liste",
   abschnitte: [
     {
       titel: "Preise laut Anbieter (netto, sofern angegeben)",
@@ -449,11 +516,13 @@ const DOCTOLIB: SwSeite = {
   slug: "doctolib-alternative",
   kurz: "Doctolib-Alternative",
   eyebrow: "Doctolib-Alternative",
-  h1: "Doctolib-Alternative für ästhetische Privatpraxen",
+  h1: "Mehr als Online-Buchung: die Doctolib-Alternative",
   seoTitel: "Doctolib-Alternative für ästhetische Praxen | MYHB",
   beschreibung: `Doctolib-Alternative für ästhetische Privatpraxen: Online-Buchung plus Fotodoku, Einwilligung, Chargen und GOÄ. Ab ${PREIS.basis} je Nutzer, Preise offen.`,
   einleitung:
-    "Doctolib ist für viele Praxen der Einstieg in die Online-Buchung. Ästhetische Privatpraxen brauchen danach mehr: Fotodokumentation, Einwilligung, Chargen und eine GOÄ-Rechnung. Unsere Software hat das alles in einer App, und die Preise stehen offen auf der Seite.",
+    "Doctolib bringt dir Termine. Ästhetische Praxen brauchen danach Fotodoku, Einwilligung und GOÄ-Rechnung, bei uns in einer App mit offenen Preisen.",
+  vorteile: ["Kunden buchen über deine Website und Instagram", "Fotodoku und Einwilligung schon in Basis", "Kein Portal und noch kein Import aus Doctolib"],
+  heroVisual: "mock-buchung",
   fakten: ["Doctolib nennt auf seiner Preisseite keine Beträge (abgerufen 10. Dezember 2026)."],
   abschnitte: [
     {
@@ -513,11 +582,13 @@ const KI_TELEFON: SwSeite = {
   slug: "ki-telefonassistent",
   kurz: "KI-Telefon",
   eyebrow: "KI-Telefonassistent",
-  h1: "KI-Telefonassistent für deine Praxis: bucht Termine, auch nachts",
+  h1: "KI-Telefon: Die KI geht ran, du behandelst weiter",
   seoTitel: "KI-Telefonassistent für die Arztpraxis | MYHB",
   beschreibung: "KI-Telefonassistent für ästhetische Praxen: nimmt Anrufe an und bucht direkt im Kalender, auch nachts. Als Zusatz zur MYHB Praxissoftware.",
   einleitung:
-    "Das Telefon klingelt, während du behandelst. Unser KI-Telefon nimmt den Anruf an, findet einen freien Termin und trägt ihn direkt in deinen Kalender ein. Auch abends und am Wochenende.",
+    "Unser KI-Telefon nimmt Anrufe an und bucht Termine direkt in deinen Kalender, auch abends und am Wochenende. Anrufer hören zu Beginn, dass sie mit einer KI sprechen.",
+  vorteile: ["Bucht, verschiebt und sagt Termine ab, direkt im Kalender", "Keine medizinische Beratung: Die bleibt beim Arzt", "216 Termine bei uns im November, über Telefon und WhatsApp"],
+  heroVisual: "mock-telefon",
   fakten: [
     "Zusatzmodul: nur zusammen mit der MYHB Praxissoftware, nicht einzeln. Den Preis nennen wir dir im Angebot.",
     "Anrufer hören zu Beginn, dass sie mit einer KI sprechen.",
@@ -570,12 +641,14 @@ const KASSE: SwSeite = {
   slug: "kasse-goae-abrechnung",
   kurz: "Kasse & GOÄ",
   eyebrow: "Kasse und GOÄ-Abrechnung",
-  h1: "Kasse und GOÄ-Abrechnung für Selbstzahler-Praxen",
+  h1: "GOÄ-Rechnung direkt aus der Doku",
   seoTitel: "Kassensystem für die Arztpraxis mit GOÄ | MYHB",
   beschreibung:
     "GOÄ-Honorarvereinbarung und GOÄ-Rechnung als PDF, Abrechnungsprüfung und Tageskasse für ästhetische Praxen. Die Kasse mit TSE für Abo-Praxen ist in Arbeit.",
   einleitung:
-    "Bei Selbstzahlern muss die Abrechnung schnell gehen und trotzdem stimmen. In unserer Software entsteht die Rechnung aus der Behandlungsdoku. Was heute schon fertig ist und was noch kommt, steht hier offen.",
+    "Du dokumentierst die Behandlung, die Software macht daraus Honorarvereinbarung und GOÄ-Rechnung. Die eigene Kasse mit TSE ist noch in Arbeit.",
+  vorteile: ["GOÄ-Rechnung als PDF mit Ziffer, Faktor und Punktwert", "Abrechnungsprüfung findet Lücken zwischen Doku und Rechnung", "Tageskasse mit Alarm bei Differenzen"],
+  heroVisual: "mock-rechnung",
   fakten: [
     "GOÄ-Honorarvereinbarung nach § 2 GOÄ zum Unterschreiben, vor der Behandlung.",
     "GOÄ-Rechnung als PDF mit Ziffer, Faktor und Punktwert, im Kundenkonto abrufbar.",
@@ -630,12 +703,14 @@ const CHARGEN: SwSeite = {
   slug: "chargendokumentation",
   kurz: "Chargen & Lager",
   eyebrow: "Chargendokumentation",
-  h1: "Chargen und Lager für Botulinumtoxin und Filler",
+  h1: "Chargen fotografieren statt abtippen",
   seoTitel: "Chargendokumentation für Botulinumtoxin & Filler | MYHB",
   beschreibung:
     "Chargendokumentation je Behandlung per Foto vom Etikett, Verfallsdaten, Inventur und Lager für Botulinumtoxin und Filler. In der MYHB Praxissoftware, Stufe Pro.",
   einleitung:
-    "Welche Charge hat welcher Kunde bekommen, und was läuft bald ab? Bei uns fotografiert der Arzt das Etikett, die KI liest Charge und Verfallsdatum, und der Verbrauch bucht sich aus der Behandlung vom Lager ab.",
+    "Du fotografierst das Etikett, die KI liest Charge und Verfallsdatum. Ruft ein Hersteller eine Charge zurück, findest du schnell, welcher Kunde betroffen ist.",
+  vorteile: ["Verbrauch bucht sich aus der Behandlung ab", "Du siehst, was in den nächsten 60 Tagen abläuft", "Inventur und Bestellvorschlag am Handy"],
+  heroVisual: "mock-charge",
   fakten: [
     `Teil der Stufe Pro: ${PREIS.pro} je Nutzer und Monat im Jahresabo, netto (monatlich kündbar ${PREIS.proMonatlich}).`,
     "Charge und Verfallsdatum je Behandlung, per Foto vom Etikett.",
@@ -681,12 +756,14 @@ const FOTODOKU: SwSeite = {
   slug: "fotodokumentation",
   kurz: "Fotodokumentation",
   eyebrow: "Fotodokumentation",
-  h1: "Fotodokumentation je Behandlung, sicher in der Kundenakte",
+  h1: "Fotodokumentation mit Einheiten direkt in der Akte",
   seoTitel: "Fotodokumentation für ästhetische Praxen | MYHB",
   beschreibung:
     "Fotodokumentation für ästhetische Praxen: Fotos je Behandlung, Vergleich nebeneinander, Zonen und Einheiten direkt auf dem Foto. Sicher in der Kundenakte.",
   einleitung:
-    "Fotos sind in der ästhetischen Medizin Teil der Dokumentation. In unserer Software macht der Arzt sie direkt beim Termin, markiert Einstichpunkte und Einheiten und vergleicht beim nächsten Besuch nebeneinander.",
+    "Der Arzt fotografiert im Termin und setzt Zonen und Einheiten direkt aufs Foto. Beim nächsten Besuch liegen beide Termine nebeneinander.",
+  vorteile: ["13.971 Behandlungsfotos bei uns im November", "Gespeichert in der Datenbank deiner Praxis in Frankfurt", "Freigabe für Werbung getrennt von der Doku"],
+  heroVisual: "mock-foto",
   fakten: [
     "Fotos je Behandlung in der Kundenakte, Vergleich nebeneinander.",
     "Zonen, Einstichpunkte und Einheiten direkt auf dem Foto markieren.",
@@ -733,12 +810,14 @@ const EINWILLIGUNG: SwSeite = {
   slug: "einwilligung-fragebogen",
   kurz: "Einwilligung & Fragebogen",
   eyebrow: "Digitale Anamnese und Einwilligung",
-  h1: "Fragebogen, Aufklärung und Einwilligung am Tablet",
+  h1: "Fragebogen und Einwilligung ohne Klemmbrett",
   seoTitel: "Digitale Anamnese & Einwilligung für Ästhetik | MYHB",
   beschreibung:
     "Digitale Anamnese vor dem Termin und Einwilligung mit Unterschrift am iPad oder per Link. Wortlaut gespeichert, PDF an den Kunden. Für ästhetische Praxen.",
   einleitung:
-    "Kein Klemmbrett mehr im Wartebereich. Deine Kunden füllen den Gesundheitsfragebogen zu Hause aus, Auffälligkeiten sieht der Arzt markiert. Aufklärung und Einwilligung unterschreiben Kunde und Arzt am iPad oder per Link.",
+    "Kunden füllen den Fragebogen zu Hause aus, der Arzt sieht Auffälligkeiten markiert. Aufklärung und Einwilligung unterschreiben Kunde und Arzt am iPad oder per Link.",
+  vorteile: ["Der Wortlaut wird beim Unterschreiben gespeichert", "Kopie als PDF an den Kunden", "Kiosk-iPad für alle, die es zu Hause vergessen"],
+  heroVisual: "mock-einwilligung",
   fakten: [
     "Fragebogen vor dem Termin, zu Hause oder am Praxis-iPad.",
     "Einwilligung mit Unterschrift von Kunde und Arzt, am iPad oder per Link.",
@@ -786,12 +865,14 @@ const ONLINE_BUCHUNG: SwSeite = {
   slug: "online-terminbuchung",
   kurz: "Online-Buchung & Erinnerung",
   eyebrow: "Online-Terminbuchung",
-  h1: "Online-Buchung, Erinnerung und Recall in einem",
+  h1: "Online-Buchung: Kunden buchen selbst, auch nach Feierabend",
   seoTitel: "Online-Terminbuchung für ästhetische Praxen | MYHB",
   beschreibung:
     "Online-Terminbuchung für ästhetische Praxen mit Erinnerung per WhatsApp, SMS und Mail, Terminbestätigung, Recall und Rückholung. Teil der MYHB Praxissoftware.",
   einleitung:
-    "Deine Kunden buchen dann, wenn sie Zeit haben, oft abends. Danach läuft alles von selbst: Bestätigung, Erinnerung, Fragebogen und nach der Behandlung die Erinnerung an den nächsten Termin.",
+    "Bei uns entstehen 58 % der Termine ohne Personal. Bestätigung, Erinnerung und Fragebogen verschickt die Software danach von selbst.",
+  vorteile: ["Erinnerung 48 und 2 Stunden vorher", "Unbestätigte Termine fallen sofort auf", "Nach einem Ausfall: Link zum Neubuchen"],
+  heroVisual: "mock-buchung",
   fakten: [
     "Online-Buchung rund um die Uhr, über Buchungslinks für Website, Instagram und Mails.",
     "Erinnerung 48 und 2 Stunden vor dem Termin per WhatsApp, SMS oder Mail.",
