@@ -27,7 +27,7 @@
       <legend>Stufe</legend>
       <label v-for="s in STUFEN" :key="s.id" class="swr__wahl" :class="{ 'swr__wahl--an': stufe === s.id }">
         <input v-model="stufe" type="radio" name="swr-stufe" :value="s.id">
-        <span><strong>{{ s.name }}</strong> · {{ euro(nutzerpreis(s.id, abo)) }} je Nutzer</span>
+        <span><strong>{{ s.name }}</strong> · {{ euro(nutzerpreis(s.id, abo)) }} je Nutzer<em v-if="s.id === 'pro'" class="swr__empfohlen">Empfohlen</em></span>
         <small>{{ s.kurz }}</small>
       </label>
     </fieldset>
@@ -113,11 +113,13 @@ watch([nutzer, stufe, module, abo], () => {
 .swr__wahl { display: grid; grid-template-columns: auto 1fr; gap: 2px 10px; align-items: center; padding: 12px 14px; border: 1px solid var(--pp-linie, #e8dcd4); border-radius: 14px; cursor: pointer; }
 .swr__wahl--an { border-color: #111; background: var(--pp-hell, #faf7f4); }
 .swr__wahl small { grid-column: 2; color: var(--pp-leise, #666); line-height: 1.4; }
-.swr__wahl input, .swr__haken input { accent-color: #111; width: 18px; height: 18px; }
+.swr__wahl input, .swr__haken input { accent-color: #111; width: 20px; height: 20px; flex: none; margin: 0; }
 .swr__abo { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .swr__wahl--klein { padding: 10px 12px; }
 .swr__klein { margin: 2px 0 0; color: var(--pp-leise, #666); font-size: 14px; line-height: 1.4; }
-.swr__haken { display: flex; gap: 10px; align-items: center; cursor: pointer; }
+.swr__haken { display: flex; gap: 12px; align-items: flex-start; cursor: pointer; line-height: 1.4; }
+.swr__haken input { margin-top: 1px; }
+.swr__empfohlen { margin-left: 8px; font-style: normal; font-size: 12px; font-weight: 700; background: #111; color: #fff; border-radius: 999px; padding: 2px 8px; vertical-align: 2px; }
 .swr__ergebnis { display: grid; gap: 4px; background: #111; color: #fff; border-radius: 16px; padding: 18px 20px; }
 .swr__ergebnis strong { font-size: clamp(32px, 5vw, 44px); line-height: 1.1; }
 .swr__ergebnis small { color: #ddd; line-height: 1.5; }

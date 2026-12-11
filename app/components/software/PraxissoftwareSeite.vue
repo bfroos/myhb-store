@@ -20,8 +20,8 @@
           <div class="pp__knoepfe">
             <a v-if="SW_DEMO_URL" :href="SW_DEMO_URL" class="pp__knopf" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'kopf')">Demo ansehen</a>
             <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'kopf')">Demo-Termin buchen</a>
-            <NuxtLink v-if="seite.slug !== 'preise' && seite.slug !== 'vergleich'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise ansehen</NuxtLink>
-            <a v-else href="#rechner" class="pp__knopf pp__knopf--rand">{{ seite.slug === 'vergleich' ? 'Preise vergleichen' : 'Preis berechnen' }}</a>
+            <NuxtLink v-if="seite.slug !== 'preise' && seite.slug !== 'vergleich'" :to="swPfad('preise')" class="sws__textlink">Preise ansehen →</NuxtLink>
+            <a v-else href="#rechner" class="sws__textlink">{{ seite.slug === 'vergleich' ? 'Preise vergleichen' : 'Preis berechnen' }} →</a>
           </div>
         </div>
         <SoftwareVisual :visual="seite.heroVisual ?? 'kalender'" kippen :lazy="false" />
@@ -96,11 +96,11 @@
     <section v-else class="pp__abschnitt sws__preise">
       <div class="pp__breite">
         <p class="pp__eyebrow">Preise</p>
-        <h2>Offene Preise, keine Einrichtungsgebühr</h2>
+        <h2>Offene Preise, Software ohne Einrichtungsgebühr</h2>
         <p class="pp__text pp__text--schmal">Je Nutzer und Monat im Jahresabo, netto. Mindestens {{ PREIS.mindest }} je Praxis. Kunden zählen nicht als Nutzer.</p>
         <div class="sws__preisKarten">
           <div v-for="st in STUFEN" :key="st.name" class="sws__preisKarte" :class="{ 'sws__preisKarte--pro': st.pro }">
-            <p class="sws__preisName">{{ st.name }}</p>
+            <p class="sws__preisName">{{ st.name }}<span v-if="st.pro" class="sws__empfohlen">Empfohlen</span></p>
             <p class="sws__preis"><strong>{{ st.preis }}</strong> <span>je Nutzer / Monat</span></p>
             <p class="sws__preisMonat">monatlich kündbar {{ st.monatlich }}</p>
             <p class="sws__preisKurz">{{ st.kurz }}</p>
@@ -207,7 +207,7 @@
               <dd>{{ f.text }}</dd>
             </div>
           </dl>
-          <p class="sws__stand">Stand: {{ SW_STAND }}. Alle Preise netto, zzgl. 19 % USt.</p>
+          <p class="sws__stand">Alle Preise netto, zzgl. 19 % USt.</p>
         </details>
         <div v-if="seite.quellen?.length" class="sws__quellen">
           <h3>Quellen (abgerufen im Dezember 2026)</h3>
@@ -246,7 +246,7 @@
     <!-- Am Handy: feste Leiste, sobald der Kopf weg ist und bis das Formular kommt -->
     <div class="sws__leiste" :class="{ 'sws__leiste--an': leisteAn }">
       <a v-if="SW_DEMO_URL" :href="SW_DEMO_URL" class="pp__knopf" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'leiste')">Demo ansehen</a>
-      <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'leiste')">Demo-Termin buchen</a>
+      <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'leiste')">Termin buchen</a>
       <NuxtLink v-if="!SW_DEMO_URL && seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise</NuxtLink>
     </div>
   </div>
@@ -275,7 +275,6 @@ import {
   SW_PREISE,
   SW_SEITEN,
   SW_SITE,
-  SW_STAND,
   swPfad,
   swRobots,
   swSchema,
@@ -313,7 +312,7 @@ const kennzahlen = computed(() =>
     : [
         { zahl: "9 Standorte", text: "nutzen die Software jeden Tag" },
         { zahl: `ab ${PREIS.basis}`, text: "je Nutzer und Monat im Jahresabo" },
-        { zahl: "Ohne Einrichtungs­gebühr", text: PREIS.laufzeit },
+        { zahl: "0 € Einrichtung", text: PREIS.laufzeit },
         { zahl: "Frankfurt", text: "eigene Datenbank je Praxis" },
       ],
 );
@@ -390,7 +389,8 @@ function frageGeoeffnet(e: Event, frage: string) {
 <style>
 .sws__pfad { font-size: 14px; margin-bottom: 18px; color: var(--pp-text); }
 .sws__pfad a { color: inherit; text-decoration: underline; }
-.sws h1 { max-width: none; font-size: clamp(34px, 4.2vw, 56px); text-wrap: balance; }
+.sws h1 { max-width: none; font-size: clamp(34px, 4.2vw, 56px); text-wrap: balance; hyphens: auto; -webkit-hyphens: auto; overflow-wrap: break-word; }
+.sws__textlink { align-self: center; font-weight: 700; color: inherit; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; padding: 8px 4px; }
 .sws__hero .pp__breite { max-width: 1280px; }
 .sws .pp__lead { margin-top: 20px; }
 .sws .pp__knoepfe { margin-top: 28px; }
@@ -458,6 +458,7 @@ function frageGeoeffnet(e: Event, frage: string) {
 /* Abschnitte */
 .sws__absaetze { max-width: 68ch; }
 .sws__punkte { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 12px; grid-template-columns: minmax(0, 1fr); max-width: 1000px; }
+@media (min-width: 760px) { .sws__punkte > li:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 @media (min-width: 760px) { .sws__punkte { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 .sws__punkte li { position: relative; background: #fff; border: 1px solid var(--pp-linie); border-radius: 16px; padding: 16px 18px 16px 50px; line-height: 1.5; color: var(--pp-text); }
 .sws__punkte li::before { content: "✓"; position: absolute; left: 16px; top: 16px; width: 22px; height: 22px; border-radius: 50%; background: var(--pp-akzent); color: #fff; font-size: 12px; font-weight: 700; display: grid; place-items: center; }
@@ -470,8 +471,11 @@ function frageGeoeffnet(e: Event, frage: string) {
 @media (max-width: 600px) {
   .sws__tabelle table { font-size: 14px; }
   .sws__tabelle thead { display: none; }
-  .sws__tabelle tr { display: grid; padding: 10px 0; border-bottom: 1px solid var(--pp-linie); }
-  .sws__tabelle td { border: 0; padding: 3px 14px; display: grid; grid-template-columns: 7.5em 1fr; gap: 8px; }
+  .sws__tabelle tr { display: grid; grid-template-columns: 1fr 1fr; padding: 10px 0; border-bottom: 1px solid var(--pp-linie); }
+  .sws__tabelle td { border: 0; padding: 3px 14px; display: grid; gap: 2px; }
+  .sws__tabelle td:first-child { grid-column: 1 / -1; font-weight: 700; }
+  .sws__tabelle td:first-child::before { content: none; }
+  .sws__tabelle td:nth-child(2):last-child { grid-column: 1 / -1; }
   .sws__tabelle td::before { content: attr(data-l); font-weight: 700; color: var(--pp-leise); font-size: 13px; }
   .sws__tabelle td:empty { display: none; }
 }
@@ -505,6 +509,7 @@ function frageGeoeffnet(e: Event, frage: string) {
 .sws__fakten div { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--pp-linie); }
 .sws__fakten dt { font-size: 13px; font-weight: 700; color: var(--pp-akzent); }
 .sws__fakten dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--pp-text); }
+.sws__empfohlen { margin-left: 12px; font-size: 13px; font-weight: 800; background: #fff; color: #111; border-radius: 999px; padding: 3px 10px; vertical-align: 3px; letter-spacing: 0; text-transform: none; }
 .sws__stand { margin: 14px 0 0; font-size: 14px; color: var(--pp-leise); }
 .sws__quellen { margin-top: 32px; font-size: 14px; }
 .sws__quellen h3 { font-size: 16px; }
@@ -524,7 +529,7 @@ function frageGeoeffnet(e: Event, frage: string) {
     transform: translateY(110%); transition: transform .25s ease;
   }
   .sws__leiste--an { transform: none; }
-  .sws__leiste .pp__knopf { flex: 1; min-height: 48px; padding: 0 16px; }
+  .sws__leiste .pp__knopf { flex: 1; min-height: 48px; padding: 0 12px; white-space: nowrap; font-size: 15px; }
 }
 @media (prefers-reduced-motion: reduce) { .sws__leiste, .sws__kachel { transition: none; } }
 </style>

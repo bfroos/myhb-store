@@ -184,7 +184,7 @@ const unterschrift = computed(() =>
 .swv__unterschriften path { fill: none; stroke: #1f2a44; stroke-width: 2.2; stroke-linecap: round; }
 .swv__unterschriften span { font-size: 12px; color: #1d5b2c; font-weight: 700; }
 .swv__marke { position: absolute; right: -10px; bottom: -14px; background: #9a7b6c; color: #fff; font-weight: 700; font-size: 13px; padding: 8px 14px; border-radius: 999px; box-shadow: 0 10px 20px -10px rgba(0,0,0,.4); }
-.swv__marke--klein { position: static; display: inline-block; justify-self: start; width: max-content; max-width: 100%; font-size: 12px; padding: 4px 10px; box-shadow: none; }
+.swv__marke--klein { position: static; display: inline-block; justify-self: start; width: max-content; max-width: 100%; font-size: 12px; padding: 4px 10px; box-shadow: none; background: #4a3328; color: #fff; }
 
 .swv__tablet--foto { display: grid; grid-template-columns: 1.2fr 1fr; gap: 10px; }
 .swv__foto { position: relative; background: linear-gradient(160deg, #f6ede7, #ead9ce); border-radius: 16px; padding: 12px; }

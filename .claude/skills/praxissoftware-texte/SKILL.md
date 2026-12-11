@@ -16,8 +16,8 @@ Maßstab ist `docs/praxissoftware-auftritt.md`. Erst lesen, dann prüfen.
    `app/components/software/*.vue` und `shared/praxissoftwareVergleich.ts`.
 3. Jeden Satz gegen diese Fragen halten. Ein Treffer = Fundstelle:
    - Redet der Satz uns klein (Schwäche-Abschnitt, „haben wir nicht“, „geht noch
-     nicht“ in einer Überschrift oder als eigener Punkt)? → umdrehen: was bieten
-     wir stattdessen? Steht es nur bei der Funktion als „in Arbeit“, ist es ok.
+     nicht“, „in Arbeit“, „Stand“)? → umdrehen (was bieten wir stattdessen?) oder
+     das Unfertige ganz weglassen.
    - Spricht der Satz über uns oder unsere Arbeit statt über den Nutzen für die
      Praxis („Wir haben gelesen…“, „steht das auch da“)? → streichen oder Nutzen.
    - Ist er schwer zu verstehen, zu lang (über ~20 Wörter), Fachjargon,
@@ -36,4 +36,13 @@ Maßstab ist `docs/praxissoftware-auftritt.md`. Erst lesen, dann prüfen.
 - Kein Portal → „Neue Kunden finden dich über deine eigene Website mit SEO und
   Google-Profil. Die bauen wir dir auf Wunsch mit.“
 - Keine Testphase → „Klick dich durch eine fertige Demo-Praxis, ohne Anmeldung.“
-- Bargeld → bei der Kasse: „Kartenzahlung über SumUp. Bargeld mit TSE ist in Arbeit.“
+- Bargeld, KI-Chat und alles andere Unfertige → gar nicht erwähnen. Kein „Stand“,
+  kein „fertig“/„in Arbeit“ auf der Seite.
+
+## Wie ein Mensch lesen
+
+Texte allein reichen nicht. Von jeder Seite Screenshots machen (Desktop 1440 px und
+Handy 390 px, ganze Seite, auch geöffnete Rechner-Zustände) und jedes Bild ansehen:
+Was ist kaputt, gequetscht, doppelt, verschachtelt, ungleich groß, leer, sinnlos
+(„Preis auf Anfrage“ in einem Vergleich), widersprüchlich? Skript dafür:
+`node scripts/praxissoftware-screenshots.mjs <basis-url> <ordner>`.

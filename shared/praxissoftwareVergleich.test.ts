@@ -32,10 +32,8 @@ test("AesthOS: 499 € mit 3 Ärzten, 119 € je weiteren, 2.900 € Einrichtung
   assert.equal(finde(vergleiche({ aerzte: 1, helfer: 0, buero: 0 }), "aesthos").erstesJahr, 12 * 49900 + 290000);
 });
 
-test("Pabau ohne Betrag, nichts geschätzt", () => {
-  const p = finde(vergleiche({ aerzte: 1, helfer: 1, buero: 1 }), "pabau");
-  assert.equal(p.monat, null);
-  assert.equal(p.erstesJahr, null);
+test("Nur Anbieter mit Preisen: kein Pabau im Rechner", () => {
+  assert.deepEqual(vergleiche({ aerzte: 1, helfer: 1, buero: 1 }).map((x) => x.id), ["myhb", "nuvaface", "aesthos"]);
 });
 
 test("Ersparnis nur, wenn MYHB wirklich günstiger ist", () => {

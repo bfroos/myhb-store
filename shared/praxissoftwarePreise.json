@@ -14,13 +14,13 @@
       "name": "Basis",
       "nutzer_monat_cent": 4900,
       "nutzer_monat_cent_monatlich": 6100,
-      "kurz": "Terminbuch, Online-Buchung, Erinnerungen, Kundenkartei, Fragebogen, Einwilligung, Fotodokumentation, Auswertungen"
+      "kurz": "Alles für den Praxisalltag: Terminbuch, Online-Buchung, Erinnerungen, Kundenkartei, Fragebogen, Einwilligung, Fotodokumentation, GOÄ-Rechnung, Dienstplan, Auswertungen"
     },
     "pro": {
       "name": "Pro",
       "nutzer_monat_cent": 8900,
       "nutzer_monat_cent_monatlich": 11100,
-      "kurz": "alles aus Basis, dazu Warenwirtschaft mit Chargen, Materialeinkauf und Kasse mit Kartenzahlung (Bargeld mit TSE in Arbeit)"
+      "kurz": "Alles aus Basis, dazu Kasse mit Kartenzahlung, Warenwirtschaft mit Chargen, Materialeinkauf, Recall, Provisionen und Schulungen"
     }
   },
   "module": {

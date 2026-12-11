@@ -1,6 +1,7 @@
 /**
  * Vergleichsrechner der Praxissoftware (E34): Was kostet meine Praxis bei MYHB,
- * NuvaFace Practice, AesthOS und Pabau?
+ * NuvaFace Practice und AesthOS? Nur Anbieter mit Preisen auf der Preisseite
+ * (Pabau nennt keine, darum nicht im Rechner).
  *
  * Eingabe ist die Aufstellung der Praxis (Ärzte, Arzthelfer, Bürokräfte).
  * Wettbewerberpreise nur von deren Preisseiten (Abruf 11.12.2026, Quellen in
@@ -13,7 +14,7 @@ import { monatspreis, type Abo, type Stufe } from "./praxissoftware.ts";
 export type Aufstellung = { aerzte: number; helfer: number; buero: number };
 
 export type Angebot = {
-  id: "myhb" | "nuvaface" | "aesthos" | "pabau";
+  id: "myhb" | "nuvaface" | "aesthos";
   name: string;
   /** Tarif, der zur Aufstellung passt */
   tarif: string;
@@ -31,7 +32,6 @@ export type Angebot = {
 export const QUELLEN_VERGLEICH = [
   { titel: "NuvaFace Practice: Preise", url: "https://nuvaface.com/preise/" },
   { titel: "AesthOS: Preise", url: "https://aesthos.de/preise" },
-  { titel: "Pabau: Preise", url: "https://pabau.com/de/preise/" },
 ];
 export const VERGLEICH_STAND = "11. Dezember 2026";
 
@@ -61,7 +61,7 @@ function myhb(a: Aufstellung, stufe: Stufe, abo: Abo): Angebot {
     ab: false,
     laufzeit: abo === "jahr" ? "Jahresabo" : "monatlich kündbar",
     hinweise: [
-      "Keine Einrichtungsgebühr, Datenimport ohne Aufpreis.",
+      "Datenimport ohne Aufpreis.",
       ...(p.mindestGreift ? ["Mindestbetrag je Praxis greift."] : []),
     ],
   };
@@ -86,7 +86,7 @@ function nuvaface(a: Aufstellung): Angebot {
     hinweise: [
       "Einrichtung 499 € plus 999 € Datenimport.",
       ...(ab ? [`Enthalten sind ${tarif.helfer} Sprechstundenhilfen; den Preis für weitere nennt die Preisseite nicht.`] : []),
-      ...(a.buero > 0 ? ["Bürokräfte rechnen wir wie Sprechstundenhilfen."] : []),
+      ...(a.buero > 0 ? ["Bürokräfte zählen hier wie Sprechstundenhilfen."] : []),
     ],
   };
 }
@@ -97,34 +97,20 @@ function aesthos(a: Aufstellung): Angebot {
   return {
     id: "aesthos",
     name: "AesthOS",
-    tarif: `Cloud mit ${Math.max(a.aerzte, w.aerzte)} Ärzten`,
+    tarif: a.aerzte > w.aerzte ? `Cloud mit ${a.aerzte} Ärzten` : `Cloud, bis ${w.aerzte} Ärzte`,
     monat,
     einrichtung: w.einrichtung,
     erstesJahr: 12 * monat + w.einrichtung,
     ab: false,
     laufzeit: "monatlich kündbar",
-    hinweise: ["Einrichtung einmalig 2.900 €.", "Mit eigenem Server: 349 € mit 3 Ärzten, dazu dein Server."],
-  };
-}
-
-function pabau(): Angebot {
-  return {
-    id: "pabau",
-    name: "Pabau",
-    tarif: "Stufe nach Nutzerzahl",
-    monat: null,
-    einrichtung: null,
-    erstesJahr: null,
-    ab: false,
-    laufzeit: "monatlich oder jährlich",
-    hinweise: ["Die Preisseite nennt keine Beträge, nur auf Anfrage."],
+    hinweise: ["Mit eigenem Server statt Cloud: 349 € im Monat mit 3 Ärzten, dazu dein Server."],
   };
 }
 
 /** Alle Angebote für eine Aufstellung, MYHB zuerst. */
 export function vergleiche(eingabe: Aufstellung, stufe: Stufe = "pro", abo: Abo = "jahr"): Angebot[] {
   const a = { aerzte: ganz(eingabe.aerzte, 1), helfer: ganz(eingabe.helfer), buero: ganz(eingabe.buero) };
-  return [myhb(a, stufe, abo), nuvaface(a), aesthos(a), pabau()];
+  return [myhb(a, stufe, abo), nuvaface(a), aesthos(a)];
 }
 
 /**
