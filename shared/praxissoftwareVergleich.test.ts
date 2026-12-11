@@ -2,7 +2,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { ersparnis, vergleiche } from "./praxissoftwareVergleich.ts";
-import { monatspreis } from "./praxissoftware.ts";
+import { SW_SEITEN, STECKBRIEF, monatspreis } from "./praxissoftware.ts";
+import { readFileSync } from "node:fs";
 
 const finde = (l: ReturnType<typeof vergleiche>, id: string) => l.find((x) => x.id === id)!;
 
@@ -47,4 +48,9 @@ test("Ersparnis nur, wenn MYHB wirklich günstiger ist", () => {
 test("Unsinnige Eingaben: mindestens 1 Arzt, keine negativen Zahlen", () => {
   const l = vergleiche({ aerzte: 0, helfer: -3, buero: NaN });
   assert.equal(finde(l, "myhb").monat, monatspreis("pro", 1).summe);
+});
+
+test("Keine pauschale Behauptung, MYHB sei immer günstiger (stimmt bei großen Teams nicht)", () => {
+  const texte = JSON.stringify(SW_SEITEN) + JSON.stringify(STECKBRIEF) + readFileSync(new URL("../app/components/software/PraxissoftwareSeite.vue", import.meta.url), "utf8");
+  assert.doesNotMatch(texte, /immer günstig|weniger Geld|weniger Kosten|günstiger als|am günstigsten|billiger/i);
 });

@@ -58,3 +58,7 @@ Festgelegt am 11.12.2026 nach Benjamins Rückmeldung zur Vergleichsseite.
   oder „ab“, nie eine geschätzte Zahl.
 - Ist MYHB für eine Aufstellung teurer, zeigt der Rechner das ehrlich. Die
   Botschaft „weniger Geld“ steht nur da, wo die Rechnung sie trägt.
+- Keine pauschale Preisbehauptung in Überschriften oder Texten („weniger Geld“,
+  „immer günstiger“, „günstiger als …“): MYHB berechnet jede Person, AesthOS nur
+  Ärzte. Ab etwa 6 Personen ist Pro teurer. Die Ersparnis nennt nur der Rechner,
+  passend zur eingegebenen Aufstellung (Benjamin 11.12.2026: Preise bleiben so).
