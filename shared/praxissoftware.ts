@@ -462,7 +462,7 @@ const VERGLEICH: SwSeite = {
   slug: "vergleich",
   kurz: "Vergleich",
   eyebrow: "Praxissoftware im Vergleich",
-  h1: "Mehr Leistung für weniger Geld: MYHB im Vergleich",
+  h1: "Praxissoftware im Vergleich: Was kostet deine Praxis wirklich?",
   seoTitel: "Praxissoftware ästhetische Medizin im Vergleich | MYHB",
   beschreibung:
     "MYHB, NuvaFace Practice, AesthOS und Pabau im Vergleich: Gib Ärzte, Arzthelfer und Bürokräfte ein und sieh die Kosten im ersten Jahr, mit Einrichtung.",

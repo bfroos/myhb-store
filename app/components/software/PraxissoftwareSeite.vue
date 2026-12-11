@@ -89,7 +89,7 @@
     <section v-else-if="seite.slug === 'vergleich'" id="rechner" class="pp__abschnitt pp__abschnitt--puder">
       <div class="pp__breite">
         <p class="pp__eyebrow">Dein Vergleich</p>
-        <h2>Mehr Leistung, weniger Kosten: rechne es mit deinem Team nach</h2>
+        <h2>Rechne mit deinem Team: Was kostet deine Praxis im ersten Jahr?</h2>
         <PraxissoftwareVergleich />
       </div>
     </section>
