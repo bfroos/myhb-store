@@ -20,9 +20,9 @@ test("Berliner Datum kippt um Mitternacht Berlin, nicht UTC", () => {
 
 test("Texte: 'ab' vor dem Preis, 'oder', kein Markenname, kein Streichpreis", () => {
   for (const a of STANDORT_AKTIONEN) {
-    const t = `${a.headline} ${a.text}`;
+    const t = `${a.eyebrow ?? ""} ${a.headline} ${a.preis ?? ""} ${a.text}`;
     assert.match(t, /ab 99,99 €/);
-    assert.match(a.text, / oder /);
+    assert.match(a.headline, / oder /);
     assert.doesNotMatch(t, /botox|botulinum|statt|regulär/i);
   }
 });

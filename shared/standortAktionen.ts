@@ -21,7 +21,11 @@ export type StandortAktion = {
   /** Erster und letzter Tag, an dem der Hinweis erscheint (Berliner Datum, inklusiv). */
   zeigenVon: string;
   zeigenBis: string;
+  /** Kleine Zeile über der Überschrift, z. B. „Eröffnungs-Aktion · 15.–31. Dezember“. */
+  eyebrow?: string;
   headline: string;
+  /** Preis groß neben/unter der Überschrift, z. B. „ab 99,99 €“. */
+  preis?: string;
   text: string;
 };
 
@@ -31,9 +35,10 @@ export const STANDORT_AKTIONEN: readonly StandortAktion[] = [
     standort: "muenchen/douglas-flagship",
     zeigenVon: "2026-12-08",
     zeigenBis: "2026-12-31",
-    headline: "Eröffnungs-Aktion in München: ab 99,99 €",
+    eyebrow: "Eröffnungs-Aktion München · 15.–31. Dezember",
+    headline: "1 Zone Faltenbehandlung oder 1 ml Hyaluron (ALIAXIN)",
+    preis: "ab 99,99 €",
     text:
-      "1 Zone Faltenbehandlung oder 1 ml Hyaluron (ALIAXIN) ab 99,99 €. " +
       "Gilt für Behandlungen vom 15. bis 31. Dezember 2026, solange der Vorrat reicht. " +
       "Nicht mit anderen Rabatten kombinierbar.",
   },
