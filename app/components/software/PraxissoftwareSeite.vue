@@ -20,8 +20,8 @@
           <div class="pp__knoepfe">
             <a v-if="SW_DEMO_URL" :href="SW_DEMO_URL" class="pp__knopf" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'kopf')">Demo ansehen</a>
             <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'kopf')">Demo-Termin buchen</a>
-            <NuxtLink v-if="seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise ansehen</NuxtLink>
-            <a v-else href="#rechner" class="pp__knopf pp__knopf--rand">Preis berechnen</a>
+            <NuxtLink v-if="seite.slug !== 'preise' && seite.slug !== 'vergleich'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise ansehen</NuxtLink>
+            <a v-else href="#rechner" class="pp__knopf pp__knopf--rand">{{ seite.slug === 'vergleich' ? 'Preise vergleichen' : 'Preis berechnen' }}</a>
           </div>
         </div>
         <SoftwareVisual :visual="seite.heroVisual ?? 'kalender'" kippen :lazy="false" />
@@ -84,6 +84,13 @@
           <p class="pp__text">Netto, mindestens {{ PREIS.mindest }} je Praxis und Monat. {{ gross(PREIS.einrichtung) }}. Monatlich kündbar: Basis {{ PREIS.basisMonatlich }}, Pro {{ PREIS.proMonatlich }} je Nutzer.</p>
         </div>
         <PraxissoftwareRechner />
+      </div>
+    </section>
+    <section v-else-if="seite.slug === 'vergleich'" id="rechner" class="pp__abschnitt pp__abschnitt--puder">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Dein Vergleich</p>
+        <h2>Mehr Leistung, weniger Kosten: rechne es mit deinem Team nach</h2>
+        <PraxissoftwareVergleich />
       </div>
     </section>
     <section v-else class="pp__abschnitt sws__preise">
@@ -203,7 +210,7 @@
           <p class="sws__stand">Stand: {{ SW_STAND }}. Alle Preise netto, zzgl. 19 % USt.</p>
         </details>
         <div v-if="seite.quellen?.length" class="sws__quellen">
-          <h3>Quellen (abgerufen am 10. Dezember 2026)</h3>
+          <h3>Quellen (abgerufen im Dezember 2026)</h3>
           <ul>
             <li v-for="q in seite.quellen" :key="q.url">
               <a :href="q.url" target="_blank" rel="noopener nofollow">{{ q.titel }}</a>
@@ -278,6 +285,7 @@ import {
 import { findeRatgeber, ratgeberPfad } from "#shared/partnerRatgeber";
 import { BILDER } from "#shared/partnerProgramm";
 import PraxissoftwareRechner from "./PraxissoftwareRechner.vue";
+import PraxissoftwareVergleich from "./PraxissoftwareVergleich.vue";
 import SoftwareAnfrage from "./SoftwareAnfrage.vue";
 import SoftwareVisual from "./SoftwareVisual.vue";
 
