@@ -266,7 +266,7 @@ const HAUPTSEITE: SwSeite = {
     {
       eyebrow: "Fotodokumentation",
       titel: "Fotodoku, die Ärzte wirklich nutzen",
-      text: "Foto im Termin machen, Zonen und Einheiten direkt einzeichnen, fertig. 13.971 Behandlungsfotos bei uns im November.",
+      text: "Foto im Termin machen, Zonen und Einheiten direkt einzeichnen. Bei uns 13.971 Behandlungsfotos allein im November.",
       punkte: ["Einheiten direkt aufs Foto", "Zwei Termine nebeneinander vergleichen", "Sicher in der Kundenakte"],
       visual: "mock-foto",
       link: "fotodokumentation",
@@ -370,7 +370,7 @@ const PREISSEITE: SwSeite = {
   beschreibung: `Praxissoftware für ästhetische Medizin: Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat netto im Jahresabo, mindestens ${PREIS.mindest} je Praxis. Keine Einrichtungsgebühr.`,
   einleitung:
     `Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat im Jahresabo, netto. Kunden zählen nicht als Nutzer, und eine Einrichtungsgebühr gibt es nicht.`,
-  vorteile: [`Monatlich kündbar: ${PREIS.basisMonatlich} oder ${PREIS.proMonatlich} je Nutzer`, `Mindestens ${PREIS.mindest} je Praxis und Monat`, "Updates und eigene Datenbank inklusive"],
+  vorteile: [`Ab ${PREIS.basis} je Nutzer, Software ohne Einrichtungsgebühr`, `Monatlich kündbar: ${PREIS.basisMonatlich} oder ${PREIS.proMonatlich} je Nutzer`, `Mindestens ${PREIS.mindest} je Praxis und Monat`, "Updates und eigene Datenbank inklusive"],
   heroVisual: "kalender",
   fakten: [
     "Nutzer: jede Person mit eigenem Zugang, also Ärzte, Kundenberater und Verwaltung. Kunden zählen nicht.",
@@ -394,6 +394,7 @@ const PREISSEITE: SwSeite = {
         ["Warenwirtschaft, Chargen, Inventur", "–", "✓"],
         ["Materialeinkauf beim Lieferanten", "–", "✓"],
         ["Kasse mit Kartenzahlung (SumUp)", "–", "✓"],
+        ["Recall, Provisionen, Schulungen mit Quiz", "–", "✓"],
       ],
     },
     {
@@ -401,9 +402,8 @@ const PREISSEITE: SwSeite = {
       tabelle: [
         ["Modul", "Preis je Praxis und Monat, netto"],
         ["KI-Telefon", "nur zusammen mit der Software, Preis im Angebot"],
-        ["WhatsApp", `${PREIS.whatsapp} plus Nachrichten`],
+        ["WhatsApp", `${PREIS.whatsapp} plus Verbrauch`],
         ["Praxis-Website mit SEO und Google-Unternehmensprofil", `${PREIS.homepage}, einmalig ${PREIS.homepageEinrichtung} Einrichtung`],
-        ["Recall, Provisionen, Schulungen", "auf Anfrage"],
       ],
     },
     {
@@ -412,7 +412,7 @@ const PREISSEITE: SwSeite = {
         ["Praxis", "Stufe", "Rechnung im Jahresabo", "Im Monat, netto", "Monatlich kündbar"],
         ["1 Arzt und 1 Kundenberater", "Basis", `2 × ${PREIS.basis} = ${euro(2 * preise.stufen.basis.nutzer_monat_cent)}, Mindestbetrag greift`, euro(monatspreis("basis", 2).summe), euro(monatspreis("basis", 2, [], "monat").summe)],
         ["2 Ärzte, 2 Kundenberater, 1 Verwaltung", "Pro", `5 × ${PREIS.pro}`, euro(monatspreis("pro", 5).summe), euro(monatspreis("pro", 5, [], "monat").summe)],
-        ["dieselbe Praxis mit WhatsApp", "Pro", `5 × ${PREIS.pro} + ${PREIS.whatsapp}`, `${euro(monatspreis("pro", 5, ["whatsapp"]).summe)} plus Nachrichten`, `${euro(monatspreis("pro", 5, ["whatsapp"], "monat").summe)} plus Nachrichten`],
+        ["dieselbe Praxis mit WhatsApp", "Pro", `5 × ${PREIS.pro} + ${PREIS.whatsapp}`, `${euro(monatspreis("pro", 5, ["whatsapp"]).summe)} plus Verbrauch`, `${euro(monatspreis("pro", 5, ["whatsapp"], "monat").summe)} plus Nachrichten`],
         ["Klinik mit 10 Nutzern", "Pro", `10 × ${PREIS.pro}`, euro(monatspreis("pro", 10).summe), euro(monatspreis("pro", 10, [], "monat").summe)],
       ],
     },
@@ -450,7 +450,7 @@ const PREISSEITE: SwSeite = {
 };
 
 const QUELLEN_WETTBEWERB = [
-  { titel: "NuvaFace Practice: Preise (Stand 07/2026)", url: "https://nuvaface.com/preise/" },
+  { titel: "NuvaFace Practice: Preise", url: "https://nuvaface.com/preise/" },
   { titel: "AesthOS: Preise", url: "https://aesthos.de/preise" },
 ];
 
@@ -473,7 +473,7 @@ const VERGLEICH: SwSeite = {
         "Aus dem eigenen Betrieb: Wir führen selbst 9 Standorte für ästhetische Medizin und arbeiten dort jeden Tag mit der Software.",
         "Alles hängt zusammen: Die Behandlungsdoku bucht das Material ab und erzeugt die Abrechnungspositionen.",
         "Fotos mit Zonen und Einheiten, nicht nur eine Bildablage.",
-        "Team eingebaut: Dienstplan, Stempeluhr, Schulungen mit Quiz und Provisionen.",
+        "Team eingebaut: Dienstplan und Stempeluhr, in Pro dazu Schulungen mit Quiz und Provisionen.",
         "Neue Kunden ohne Portal: Praxis-Website mit SEO und Google-Unternehmensprofil, WhatsApp und KI-Telefon als Zusatz.",
         "Eigene Datenbank für jede Praxis, gespeichert in Frankfurt.",
       ],
@@ -521,15 +521,15 @@ const DOCTOLIB: SwSeite = {
         "Digitale Einwilligung und Fragebogen mit Unterschrift",
         "Chargendokumentation und Lager für Botulinumtoxin und Filler",
         "GOÄ-Honorarvereinbarung und GOÄ-Rechnung",
-        "Recall für Folgebehandlungen",
-        "Dienstplan, Stempeluhr und Schulungen für dein Team",
+        "Recall für Folgebehandlungen (in Pro)",
+        "Dienstplan und Stempeluhr, in Pro dazu Schulungen für dein Team",
       ],
     },
     {
       titel: "Neue Kunden, ohne Portal dazwischen",
       absaetze: [
         "Mit MYHB finden neue Kunden dich direkt: über deine eigene Praxis-Website mit SEO und Google-Unternehmensprofil, die wir dir auf Wunsch bauen. Dazu buchen sie über Instagram, WhatsApp, deinen Buchungslink oder das KI-Telefon.",
-        "Die Kunden gehören dir, nicht einem Portal. Und die Software ist für Selbstzahler-Praxen gemacht: GOÄ-Rechnung, Fotodoku, Einwilligung und Chargen sind schon dabei.",
+        "Kunden buchen über deine eigenen Kanäle. Und die Software ist für Selbstzahler-Praxen gemacht: GOÄ-Rechnung, Fotodoku, Einwilligung und Chargen sind schon dabei.",
       ],
     },
     {
@@ -539,7 +539,7 @@ const DOCTOLIB: SwSeite = {
         "Wir richten deine eigene Datenbank in Frankfurt ein",
         "Du legst Behandlungen, Preise und Mitarbeiter an",
         "Buchungslink auf deine Website und dein Instagram setzen",
-        "Kündigung bei Doctolib nach deinem Vertrag mit Doctolib",
+        "Doctolib kündigst du nach den Fristen in deinem Vertrag",
       ],
       absaetze: ["Kundendaten und Termine übernimmst du als CSV-Datei aus dem Export von Doctolib. Vor dem Import siehst du, was neu ist und welche Zeilen Fehler haben."],
     },
@@ -873,7 +873,7 @@ const ONLINE_BUCHUNG: SwSeite = {
         "Erinnerung 48 und 2 Stunden vorher",
         "Kunde verschiebt oder sagt selbst ab, per Link",
         "Nach einem Ausfall automatisch eine Nachricht mit Link zum Neubuchen",
-        "Recall: Erinnerung, bevor die nächste Behandlung laut Plan fällig ist (Zusatzmodul)",
+        "Recall: Erinnerung, bevor die nächste Behandlung laut Plan fällig ist (in Pro)",
         "Abgleich mit dem Google-Kalender",
         "Buchungsfenster für deine eigene Website, mit deinem Logo und deinen Farben",
       ],

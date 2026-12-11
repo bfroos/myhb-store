@@ -86,7 +86,7 @@ function nuvaface(a: Aufstellung): Angebot {
     hinweise: [
       "Einrichtung 499 € plus 999 € Datenimport.",
       ...(ab ? [`Enthalten sind ${tarif.helfer} Sprechstundenhilfen; den Preis für weitere nennt die Preisseite nicht.`] : []),
-      ...(a.buero > 0 ? ["Bürokräfte rechnen wir wie Sprechstundenhilfen."] : []),
+      ...(a.buero > 0 ? ["Bürokräfte zählen hier wie Sprechstundenhilfen."] : []),
     ],
   };
 }
@@ -97,7 +97,7 @@ function aesthos(a: Aufstellung): Angebot {
   return {
     id: "aesthos",
     name: "AesthOS",
-    tarif: `Cloud mit ${Math.max(a.aerzte, w.aerzte)} Ärzten`,
+    tarif: a.aerzte > w.aerzte ? `Cloud mit ${a.aerzte} Ärzten` : `Cloud, bis ${w.aerzte} Ärzte`,
     monat,
     einrichtung: w.einrichtung,
     erstesJahr: 12 * monat + w.einrichtung,

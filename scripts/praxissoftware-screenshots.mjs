@@ -22,7 +22,8 @@ for (const g of GERAETE) {
   const page = await ctx.newPage();
   for (const s of SEITEN) {
     const name = s || "start";
-    await page.goto(`${basis}/praxissoftware-aesthetische-medizin${s ? "/" + s : ""}`, { waitUntil: "networkidle", timeout: 60000 });
+    await page.goto(`${basis}/praxissoftware-aesthetische-medizin${s ? "/" + s : ""}`, { waitUntil: "load", timeout: 90000 }).catch((e) => console.log("langsam:", name, e.message.split("\n")[0]));
+    await page.waitForTimeout(2500);
     // Cookie-Banner wegklicken, Lazy-Bilder laden
     await page.getByRole("button", { name: /nur notwendige|ablehnen|alle ablehnen/i }).first().click({ timeout: 3000 }).catch(() => {});
     await page.evaluate(async () => { for (const i of document.images) i.loading = "eager"; window.scrollTo(0, document.body.scrollHeight); await new Promise((r) => setTimeout(r, 1500)); window.scrollTo(0, 0); });
