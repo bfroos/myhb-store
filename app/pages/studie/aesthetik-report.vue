@@ -174,6 +174,28 @@
       </div>
     </section>
 
+    <section class="pp__abschnitt">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Tabelle 6</p>
+        <h2>Im Vergleich mit anderen Erhebungen</h2>
+        <p class="studie__einleitung">{{ R.einordnung.text }}</p>
+        <div class="studie__scroll">
+          <table class="studie__tabelle studie__tabelle--text">
+            <thead><tr><th>Thema</th><th>Andere Erhebungen</th><th>{{ R.reihe.name }}</th></tr></thead>
+            <tbody>
+              <tr v-for="z in R.einordnung.zeilen" :key="z.thema"><td>{{ z.thema }}</td><td>{{ z.andere }}</td><td>{{ z.wir }}</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <h3 class="studie__unter">Quellen</h3>
+        <ol class="studie__quellen">
+          <li v-for="q in R.einordnung.quellen" :key="q.url">
+            {{ q.name }}. <a class="studie__link" :href="q.url" target="_blank" rel="noopener">{{ q.url.replace(/^https:\/\//, "") }}</a>
+          </li>
+        </ol>
+      </div>
+    </section>
+
     <section class="pp__abschnitt pp__abschnitt--puder">
       <div class="pp__breite pp__zwei">
         <div>
@@ -305,6 +327,31 @@ async function kopieren() {
 .studie__link { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
 .studie__zitat { overflow-wrap: anywhere; }
 .studie .pp__zwei > * { min-width: 0; }
+.studie__einleitung {
+  max-width: 46rem;
+  margin: 0 0 1.5rem;
+}
+.studie__tabelle--text td {
+  text-align: left;
+  vertical-align: top;
+  white-space: normal;
+  min-width: 12rem;
+}
+.studie__tabelle--text td:first-child {
+  min-width: 8rem;
+  font-weight: 600;
+}
+.studie__tabelle--text th {
+  text-align: left;
+}
+.studie__quellen {
+  font-size: 0.9rem;
+  padding-left: 1.2rem;
+}
+.studie__quellen li {
+  margin-bottom: 0.5rem;
+  overflow-wrap: anywhere;
+}
 .pp h3.studie__unter {
   margin-top: 2rem;
 }

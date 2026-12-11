@@ -37,6 +37,8 @@ th{background:#f4efe9;font-weight:600}
 .klein{font-size:8.5pt;color:#666}
 .quelle{background:#f4efe9;border-radius:3mm;padding:4mm;margin-top:6mm}
 .seite{break-before:page}
+table.text td{text-align:left;vertical-align:top}
+table.text th{text-align:left}
 </style></head><body>
 <div class="marke">MY HEALTH &amp; BEAUTY</div>
 <h1>${esc(d.titel)}</h1>
@@ -77,6 +79,12 @@ ${d.zonen.zeilen.map((z) => `<tr><td>${esc(z.name)}</td><td>${esc(z.alle)}</td><
 <table><thead><tr><th>Hyaluron: Bereich</th><th>Anteil</th></tr></thead><tbody>
 ${d.hyaluronOrte.map((h) => `<tr><td>${esc(h.ort)}</td><td>${esc(h.anteil)}</td></tr>`).join("")}
 </tbody></table>
+<h2>Tabelle 6: Im Vergleich mit anderen Erhebungen</h2>
+<p>${esc(d.einordnung.text)}</p>
+<table class="text"><thead><tr><th>Thema</th><th>Andere Erhebungen</th><th>${esc(d.reihe.name)}</th></tr></thead><tbody>
+${d.einordnung.zeilen.map((z) => `<tr><td><b>${esc(z.thema)}</b></td><td>${esc(z.andere)}</td><td>${esc(z.wir)}</td></tr>`).join("")}
+</tbody></table>
+<p class="klein"><b>Quellen:</b> ${d.einordnung.quellen.map((q, i) => `(${i + 1}) ${esc(q.name)}, ${esc(q.url)}`).join("<br>")}</p>
 <h2>Methode</h2>
 ${d.methode.map((m) => `<p>${esc(m)}</p>`).join("")}
 <div class="quelle"><b>So zitieren Sie die Studie:</b> ${esc(d.zitat)}, ${esc(url)}<br>
