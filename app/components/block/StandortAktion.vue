@@ -5,7 +5,7 @@
         <p v-if="aktion.eyebrow" class="standort-aktion__eyebrow">
           {{ aktion.eyebrow }}
         </p>
-        <strong class="standort-aktion__titel">{{ aktion.headline }}</strong>
+        <strong class="standort-aktion__titel">{{ titel }}</strong>
         <p class="standort-aktion__text">{{ aktion.text }}</p>
       </div>
       <p v-if="aktion.preis" class="standort-aktion__preis">
@@ -22,6 +22,13 @@ import { standortAktionFuer } from "#shared/standortAktionen";
 const props = defineProps<{ citySlug?: string | null; locationSlug?: string | null }>();
 
 const aktion = computed(() => standortAktionFuer(props.citySlug, props.locationSlug));
+// www darf „Botox®“ nennen, go. nicht (shared/adsTerms.ts).
+const { isAdsMode } = useSiteModeFlags();
+const titel = computed(() =>
+  !isAdsMode.value && aktion.value?.headlineWww
+    ? aktion.value.headlineWww
+    : aktion.value?.headline,
+);
 </script>
 
 <style scoped>

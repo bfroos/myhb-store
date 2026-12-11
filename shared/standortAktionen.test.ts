@@ -18,6 +18,14 @@ test("Berliner Datum kippt um Mitternacht Berlin, nicht UTC", () => {
   assert.equal(berlinerDatum(new Date("2026-12-31T23:30:00Z")), "2027-01-01");
 });
 
+test("www darf Botox® nennen, go.-Überschrift nicht", () => {
+  for (const a of STANDORT_AKTIONEN) {
+    if (a.headlineWww) assert.match(a.headlineWww, / oder /);
+  }
+  const m = STANDORT_AKTIONEN.find((a) => a.id === "dezember-2026-muenchen");
+  assert.match(m?.headlineWww ?? "", /Botox®/);
+});
+
 test("Texte: 'ab' vor dem Preis, 'oder', kein Markenname, kein Streichpreis", () => {
   for (const a of STANDORT_AKTIONEN) {
     const t = `${a.eyebrow ?? ""} ${a.headline} ${a.preis ?? ""} ${a.text}`;
