@@ -263,6 +263,16 @@
       "zahl": "2 von 3",
       "titel": "Hyaluron geht vor allem in die Lippen",
       "text": "Zwei von drei Hyaluron-Behandlungen gelten den Lippen. Bei Frauen ist jeder fünfte Termin eine Lippenbehandlung, bei Männern nur jeder fünfzigste."
+    },
+    {
+      "zahl": "22 %",
+      "titel": "Der Lippen-Trend ist nicht vorbei",
+      "text": "Die Fachgesellschaft DGÄPC sieht den Trend zu vollen Lippen abebben. In unseren Praxen ist Hyaluron an den Lippen dagegen die zweithäufigste Behandlung: gut jeder fünfte Termin von Frauen (22 %)."
+    },
+    {
+      "zahl": "16 %",
+      "titel": "Viele schwitzen zu stark, kaum jemand lässt es behandeln",
+      "text": "16 % der Erwachsenen berichten von übermäßigem Schwitzen, Männer öfter als Frauen (UKE Hamburg). Behandelt wird es selten: bei uns in weniger als 0,1 % der Termine."
     }
   ],
   "methode": [
@@ -443,5 +453,53 @@
       "ort": "Augenringe",
       "anteil": "unter 1 %"
     }
-  ]
+  ],
+  "einordnung": {
+    "text": "Unsere Zahlen stammen aus echten Terminen, nicht aus einer Umfrage. Andere Erhebungen zählen anders: Die DGÄPC befragt Patienten bei Fachärzten für Plastische und Ästhetische Chirurgie, die VDÄPC ihre Mitglieder, die Studien zum Schwitzen Erwachsene allgemein. Die Werte sind darum nicht eins zu eins vergleichbar, zeigen aber, wo unsere Praxen dem Trend folgen und wo nicht.",
+    "zeilen": [
+      {
+        "thema": "Häufigste Behandlung",
+        "andere": "Faltenbehandlung mit Muskelrelaxans ist Platz 1, Hyaluron Platz 2 (VDÄPC 2025). Bei der DGÄPC liegt sie mit 13,8 % der Behandlungswünsche ebenfalls vorn.",
+        "wir": "Faltenbehandlung mit Muskelrelaxans in 58 % der Termine (1, 2 oder 3 Zonen), Hyaluron an den Lippen 20 %"
+      },
+      {
+        "thema": "Anteil Männer",
+        "andere": "11,4 %, höchster Stand seit fünf Jahren (DGÄPC 2025); rund 10 % (VDÄPC 2025)",
+        "wir": "9,8 %, in Berlin 15,7 %"
+      },
+      {
+        "thema": "Lippen",
+        "andere": "Lippenvergrößerungen 2,9 % der Behandlungswünsche, Trend „ebbt spürbar ab“ (DGÄPC 2025)",
+        "wir": "Hyaluron an den Lippen in 22 % der Termine von Frauen, 2 von 3 Hyaluron-Behandlungen"
+      },
+      {
+        "thema": "Junge Kunden",
+        "andere": "Vor allem 18- bis 30-Jährige lassen sich minimalinvasiv behandeln (VDÄPC 2025)",
+        "wir": "20 % unter 30, in Aachen 33 %"
+      },
+      {
+        "thema": "Starkes Schwitzen",
+        "andere": "16 % der Erwachsenen berichten davon, 6 % stark (UKE Hamburg 2013). Nur 0,7 % haben eine Diagnose, davon bekommen 0,8 % eine Spritzen-Behandlung (Krankenkassendaten, UKE Hamburg 2024)",
+        "wir": "unter 0,1 % der Termine"
+      }
+    ],
+    "quellen": [
+      {
+        "name": "DGÄPC-Statistik 2025: Patientenbefragung bei Fachärzten für Plastische und Ästhetische Chirurgie, 4.548 Teilnehmer, Oktober 2024 bis Oktober 2025",
+        "url": "https://www.dgaepc.de/wp-content/uploads/2025/11/DGAECP-Statistik-2025-Web.pdf"
+      },
+      {
+        "name": "VDÄPC-Mitgliederbefragung 2025 unter 100 Ärzten, vorgestellt am 13.03.2026 (Bericht der Pharmazeutischen Zeitung)",
+        "url": "https://www.pharmazeutische-zeitung.de/minimalinvasive-eingriffe-immer-gefragter-163649/"
+      },
+      {
+        "name": "Augustin M. u. a.: Prevalence and disease burden of hyperhidrosis in the adult population. Dermatology 2013; 14.336 Beschäftigte",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/23988406/"
+      },
+      {
+        "name": "Hagenström K. u. a.: Epidemiology and health care of hyperhidrosis in Germany: claims data analysis. BMJ Open 2024",
+        "url": "https://pubmed.ncbi.nlm.nih.gov/39134433/"
+      }
+    ]
+  }
 }
