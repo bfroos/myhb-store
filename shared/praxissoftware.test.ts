@@ -100,7 +100,7 @@ test("Wortwahl: kein Franchise, kein Botox, nicht gegendert, MYHB-Schreibweise",
   assert.doesNotMatch(alles, /garantiert|heilt|schmerzfrei|risikofrei/i);
 });
 
-test("Ehrlich: Bargeld-Kasse und KI-Chat werden nicht als fertig beworben", () => {
+test("Unfertiges (Bargeld-Kasse, KI-Chat) steht nicht auf der Seite, kein Stand", () => {
   const start = findeSwSeite("")!;
   const status = Object.fromEntries((start.ehrlich ?? []).map((e) => [e.punkt, e.status]));
   // #3698: Kasse mit Karte ist fertig, Bargeld in der App noch nicht.
@@ -109,11 +109,8 @@ test("Ehrlich: Bargeld-Kasse und KI-Chat werden nicht als fertig beworben", () =
   assert.equal(status["Datenimport aus der alten Software"], "ja");
   assert.equal(status["Anzahlung bei Online-Buchung"], "ja"); // seit myhb-os #3699
   assert.equal(status["DATEV-Export der Umsätze"], "ja"); // seit myhb-os #3700
-  // Bargeld steht bei der Kasse als "in Arbeit", nie als fertig (docs/praxissoftware-auftritt.md).
-  const kasse = JSON.stringify(findeSwSeite("kasse-goae-abrechnung"));
-  assert.match(kasse, /Bargeld mit TSE ist in Arbeit/);
-  for (const m of alles.matchAll(/[^."]*Bargeld[^."]*/g)) assert.match(m[0], /in Arbeit/, m[0]);
-  assert.match(JSON.stringify(findeSwSeite("preise")), /KI-Chat für deine Website.*in Arbeit/);
+  // Unfertiges steht gar nicht auf der Seite, und es gibt keine Stand-Angaben (docs/praxissoftware-auftritt.md).
+  assert.doesNotMatch(alles, /Bargeld|KI-Chat|in Arbeit|in Planung|geplant|kommt bald|Stand:|"fertig"/);
   // Keine Schwaeche-Abschnitte als eigene Ueberschrift
   for (const s of SW_SEITEN) for (const ab of s.abschnitte) assert.doesNotMatch(ab.titel, /Was (noch )?(kommt|fehlt)|Was es nicht gibt|nicht haben|haben wir nicht/, `${s.slug}: ${ab.titel}`);
   assert.equal(preise.module.chatbot.status, "geplant");
@@ -201,9 +198,9 @@ test("Freigabe-Schalter: vorher noindex und nicht in llms.txt, danach drin", () 
   assert.doesNotMatch(zeilen.join("\n"), /Botox/);
 });
 
-test("Vergleich nur mit Ästhetik-Anbietern (NuvaFace, AesthOS, Pabau), nicht Patientify oder Treatflow", () => {
+test("Vergleich nur mit Ästhetik-Anbietern mit offenen Preisen (NuvaFace, AesthOS), nicht Patientify oder Treatflow", () => {
   const s = JSON.stringify(findeSwSeite("vergleich")) + JSON.stringify(SW_SEITEN);
-  for (const n of ["NuvaFace", "AesthOS", "Pabau"]) assert.match(JSON.stringify(findeSwSeite("vergleich")), new RegExp(n));
+  for (const n of ["NuvaFace", "AesthOS"]) assert.match(JSON.stringify(findeSwSeite("vergleich")), new RegExp(n));
   assert.doesNotMatch(s, /Patientify|Treatflow|CloudMedico/);
 });
 

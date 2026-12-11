@@ -100,7 +100,7 @@
         <p class="pp__text pp__text--schmal">Je Nutzer und Monat im Jahresabo, netto. Mindestens {{ PREIS.mindest }} je Praxis. Kunden zählen nicht als Nutzer.</p>
         <div class="sws__preisKarten">
           <div v-for="st in STUFEN" :key="st.name" class="sws__preisKarte" :class="{ 'sws__preisKarte--pro': st.pro }">
-            <p class="sws__preisName">{{ st.name }}</p>
+            <p class="sws__preisName">{{ st.name }}<span v-if="st.pro" class="sws__empfohlen">Empfohlen</span></p>
             <p class="sws__preis"><strong>{{ st.preis }}</strong> <span>je Nutzer / Monat</span></p>
             <p class="sws__preisMonat">monatlich kündbar {{ st.monatlich }}</p>
             <p class="sws__preisKurz">{{ st.kurz }}</p>
@@ -207,7 +207,7 @@
               <dd>{{ f.text }}</dd>
             </div>
           </dl>
-          <p class="sws__stand">Stand: {{ SW_STAND }}. Alle Preise netto, zzgl. 19 % USt.</p>
+          <p class="sws__stand">Alle Preise netto, zzgl. 19 % USt.</p>
         </details>
         <div v-if="seite.quellen?.length" class="sws__quellen">
           <h3>Quellen (abgerufen im Dezember 2026)</h3>
@@ -275,7 +275,6 @@ import {
   SW_PREISE,
   SW_SEITEN,
   SW_SITE,
-  SW_STAND,
   swPfad,
   swRobots,
   swSchema,
@@ -505,6 +504,7 @@ function frageGeoeffnet(e: Event, frage: string) {
 .sws__fakten div { display: grid; gap: 2px; padding-top: 10px; border-top: 1px solid var(--pp-linie); }
 .sws__fakten dt { font-size: 13px; font-weight: 700; color: var(--pp-akzent); }
 .sws__fakten dd { margin: 0; font-size: 15px; line-height: 1.55; color: var(--pp-text); }
+.sws__empfohlen { margin-left: 10px; font-size: 12px; font-weight: 700; background: #111; color: #fff; border-radius: 999px; padding: 3px 10px; vertical-align: 3px; letter-spacing: 0; text-transform: none; }
 .sws__stand { margin: 14px 0 0; font-size: 14px; color: var(--pp-leise); }
 .sws__quellen { margin-top: 32px; font-size: 14px; }
 .sws__quellen h3 { font-size: 16px; }

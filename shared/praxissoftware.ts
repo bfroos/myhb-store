@@ -10,8 +10,8 @@
  * - Preise NIE von Hand tippen: alles aus praxissoftwarePreise.json ueber
  *   euro()/PREIS. Dieselben Werte gehen in Rechner, Schema und llms.txt.
  * - Auftritt: docs/praxissoftware-auftritt.md. Keine Schwaeche-Abschnitte;
- *   was noch nicht fertig ist (Bargeld mit TSE, KI-Chat), steht knapp als
- *   "in Arbeit" bei der Funktion selbst, nie als fertig beworben.
+ *   was noch nicht fertig ist (Bargeld mit TSE, KI-Chat), steht gar nicht auf
+ *   der Seite. Kein "Stand", kein "fertig"/"in Arbeit" (Benjamin 11.12.2026).
  * - "Aerzte", "Kunden", "Kundenberater", nie die weibliche Form. Kein
  *   "Franchise". "Botulinumtoxin" statt "Botox". Keine Heilversprechen,
  *   keine Vorher-Nachher-Bilder. KI-Telefon immer mit dem Hinweis, dass
@@ -324,10 +324,9 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "Mac und iPad", status: "ja", text: "Läuft im Browser, kein eigener Server." },
     { punkt: "Umsatzsteuer", status: "ja", text: "Je Behandlung einstellbar: 19 % für ästhetische Behandlungen oder steuerfrei als Heilbehandlung. Rechnung und Kassenbeleg weisen den Satz je Position aus." },
     { punkt: "Anzahlung bei Online-Buchung", status: "ja", text: "Du stellst je Behandlung eine Anzahlung ein, als festen Betrag oder in Prozent. Deine Kunden zahlen beim Buchen online, an der Kasse wird sie verrechnet. Bei Absage oder Nichterscheinen gilt deine Regel.", kurz: "Je Behandlung, mit deiner Storno-Regel." },
-    { punkt: "Kasse (Kartenzahlung)", status: "ja", text: "Kassieren in der App mit Kartenzahlung über dein SumUp-Kartenlesegerät, mit Beleg, Storno, Tagesabschluss und Export für den Steuerberater. Bargeld mit TSE ist in Arbeit. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle." },
+    { punkt: "Kasse (Kartenzahlung)", status: "ja", text: "Kassieren in der App mit Kartenzahlung über dein SumUp-Kartenlesegerät, mit Beleg, Storno, Tagesabschluss und Export für den Steuerberater. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle." },
     { punkt: "Datenimport aus der alten Software", status: "ja", text: "Kunden, Termine und frühere Behandlungen per CSV-Datei, mit Vorschau und Fehlerliste. Doppelte Kunden werden erkannt. Bei Kündigung lädst du alle Daten und Fotos als ein Paket herunter." },
     { punkt: "DATEV-Export der Umsätze", status: "ja", text: "Buchungsstapel je Monat für deinen Steuerberater, mit Zahlart und Steuersatz. Konten nach SKR03 oder SKR04 frei einstellbar." },
-    { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "App-Texte, Fragebogen und Buchungsfenster zeigen schon deine Praxis. Die übrigen Stellen sind in Arbeit.", kurz: "In Arbeit." },
   ],
   bildschirme: ["kalender", "termin-details", "live-liste"],
   fragen: [
@@ -365,7 +364,7 @@ const HAUPTSEITE: SwSeite = {
 const PREISSEITE: SwSeite = {
   slug: "preise",
   kurz: "Preise",
-  eyebrow: `Preise · Stand ${SW_STAND}`,
+  eyebrow: "Preise",
   h1: "Offene Preise. Du zahlst je Nutzer.",
   seoTitel: "Praxissoftware Kosten: Preise je Nutzer | MYHB",
   beschreibung: `Praxissoftware für ästhetische Medizin: Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat netto im Jahresabo, mindestens ${PREIS.mindest} je Praxis. Keine Einrichtungsgebühr.`,
@@ -400,12 +399,11 @@ const PREISSEITE: SwSeite = {
     {
       titel: "Zusatzmodule",
       tabelle: [
-        ["Modul", "Preis je Praxis und Monat, netto", "Stand"],
-        ["KI-Telefon", "nur zusammen mit der Software, Preis im Angebot", "fertig"],
-        ["WhatsApp", `${PREIS.whatsapp} plus Nachrichten`, "fertig"],
-        ["KI-Chat für deine Website", `${PREIS.chatbot} plus Antworten`, "in Arbeit"],
-        ["Praxis-Website mit SEO und Google-Unternehmensprofil", `${PREIS.homepage}, einmalig ${PREIS.homepageEinrichtung} Einrichtung`, "fertig"],
-        ["Recall, Provisionen, Schulungen", "auf Anfrage", "fertig"],
+        ["Modul", "Preis je Praxis und Monat, netto"],
+        ["KI-Telefon", "nur zusammen mit der Software, Preis im Angebot"],
+        ["WhatsApp", `${PREIS.whatsapp} plus Nachrichten`],
+        ["Praxis-Website mit SEO und Google-Unternehmensprofil", `${PREIS.homepage}, einmalig ${PREIS.homepageEinrichtung} Einrichtung`],
+        ["Recall, Provisionen, Schulungen", "auf Anfrage"],
       ],
     },
     {
@@ -454,8 +452,6 @@ const PREISSEITE: SwSeite = {
 const QUELLEN_WETTBEWERB = [
   { titel: "NuvaFace Practice: Preise (Stand 07/2026)", url: "https://nuvaface.com/preise/" },
   { titel: "AesthOS: Preise", url: "https://aesthos.de/preise" },
-  { titel: "Pabau: Preise", url: "https://pabau.com/de/preise/" },
-  { titel: "Doctolib: Preis", url: "https://info.doctolib.de/preis/" },
 ];
 
 const VERGLEICH: SwSeite = {
@@ -465,7 +461,7 @@ const VERGLEICH: SwSeite = {
   h1: "Praxissoftware im Vergleich: Was kostet deine Praxis wirklich?",
   seoTitel: "Praxissoftware ästhetische Medizin im Vergleich | MYHB",
   beschreibung:
-    "MYHB, NuvaFace Practice, AesthOS und Pabau im Vergleich: Gib Ärzte, Arzthelfer und Bürokräfte ein und sieh die Kosten im ersten Jahr, mit Einrichtung.",
+    "MYHB, NuvaFace Practice und AesthOS im Vergleich: Gib Ärzte, Arzthelfer und Bürokräfte ein und sieh die Kosten im ersten Jahr, mit Einrichtung.",
   einleitung:
     "Gib ein, wie viele Ärzte, Arzthelfer und Bürokräfte du hast. Der Rechner zeigt dir, was deine Praxis bei jedem Anbieter im ersten Jahr kostet, mit Einrichtung.",
   vorteile: ["Keine Einrichtungsgebühr, kein Aufpreis für den Datenimport", "Termin, Fotodoku, Chargen und Rechnung in einer App", "Praxis-Website mit SEO und KI-Telefon aus einer Hand"],
@@ -645,7 +641,7 @@ const KASSE: SwSeite = {
   fakten: [
     "GOÄ-Honorarvereinbarung nach § 2 GOÄ zum Unterschreiben, vor der Behandlung.",
     "GOÄ-Rechnung als PDF mit Ziffer, Faktor und Punktwert, im Kundenkonto abrufbar.",
-    "Kasse mit Kartenzahlung über SumUp: Beleg, Storno, Tagesabschluss und CSV für den Steuerberater. Bargeld mit TSE ist in Arbeit.",
+    "Kasse mit Kartenzahlung über SumUp: Beleg, Storno, Tagesabschluss und CSV für den Steuerberater.",
   ],
   abschnitte: [
     {
@@ -658,7 +654,7 @@ const KASSE: SwSeite = {
         "Tageskasse mit Soll und Ist und Alarm bei Differenzen",
         "Bezahllink für offene Beträge",
         "DATEV-Export der Umsätze als Buchungsstapel je Monat, Konten nach SKR03 oder SKR04",
-        "Kassieren mit Karte am SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss (Z-Bon). Bargeld mit TSE ist in Arbeit",
+        "Kassieren mit Karte am SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss (Z-Bon)",
         "Schnittstelle für Praxen, die ihre eigene Kasse behalten",
       ],
     },
@@ -677,7 +673,7 @@ const KASSE: SwSeite = {
     },
     {
       frage: "Hat die Software eine Kasse?",
-      antwort: "Ja. Du kassierst in der App mit Karte über dein SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle. Bargeld mit TSE ist in Arbeit. Ob reine Kartenzahlung für deine Praxis reicht, klärst du am besten kurz mit deinem Steuerberater.",
+      antwort: "Ja. Du kassierst in der App mit Karte über dein SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle. Ob reine Kartenzahlung für deine Praxis reicht, klärst du am besten kurz mit deinem Steuerberater.",
     },
     {
       frage: "Wie trennt die Software steuerfreie und steuerpflichtige Leistungen?",
