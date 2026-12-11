@@ -9,9 +9,9 @@
  * Regeln fuer die Texte:
  * - Preise NIE von Hand tippen: alles aus praxissoftwarePreise.json ueber
  *   euro()/PREIS. Dieselben Werte gehen in Rechner, Schema und llms.txt.
- * - Ehrlich: Was im Leistungsumfang "teilweise", "nein" oder "geplant" ist
- *   (Bargeld in der App,
- *   KI-Chat, Buchungsfenster fuer fremde Websites), steht als solches da.
+ * - Auftritt: docs/praxissoftware-auftritt.md. Keine Schwaeche-Abschnitte;
+ *   was noch nicht fertig ist (Bargeld mit TSE, KI-Chat), steht knapp als
+ *   "in Arbeit" bei der Funktion selbst, nie als fertig beworben.
  * - "Aerzte", "Kunden", "Kundenberater", nie die weibliche Form. Kein
  *   "Franchise". "Botulinumtoxin" statt "Botox". Keine Heilversprechen,
  *   keine Vorher-Nachher-Bilder. KI-Telefon immer mit dem Hinweis, dass
@@ -102,7 +102,7 @@ export type Abschnitt = {
   /** erste Zeile = Kopf */
   tabelle?: string[][];
 };
-export type Ehrlich = { punkt: string; status: "ja" | "teilweise" | "noch nicht"; text: string; /** Kurzfassung fuer "Was noch kommt" */ kurz?: string };
+export type Ehrlich = { punkt: string; status: "ja" | "teilweise" | "noch nicht"; text: string; /** Kurzfassung */ kurz?: string };
 /** Was neben einem Text gezeigt wird: echtes Bildschirmfoto (id aus BILDSCHIRME) oder gezeichnete, vereinfachte Darstellung. */
 export type Visual = "kalender" | "termin-details" | "live-liste" | "online-buchung" | "mock-foto" | "mock-einwilligung" | "mock-charge" | "mock-telefon" | "mock-buchung" | "mock-rechnung";
 export type Spotlight = { eyebrow: string; titel: string; text: string; punkte: string[]; visual: Visual; hinweis?: string; /** Slug der Unterseite */ link?: string };
@@ -170,7 +170,7 @@ const FRAGE_PREIS: Frage = {
 const FRAGE_DATEN: Frage = {
   frage: "Wo liegen die Daten meiner Praxis?",
   antwort:
-    "Jede Praxis bekommt eine eigene Datenbank in Frankfurt am Main (EU), getrennt von allen anderen Praxen. Ein Vertrag zur Auftragsverarbeitung (AV-Vertrag) gehört dazu. Eine Ausnahme nennen wir offen: Wenn du Sprachnotizen abschreiben lässt, läuft die Abschrift über OpenAI in den USA. Die Funktion ist freiwillig.",
+    "Jede Praxis bekommt eine eigene Datenbank in Frankfurt am Main (EU), getrennt von allen anderen Praxen. Ein Vertrag zur Auftragsverarbeitung (AV-Vertrag) gehört dazu. Einzige Ausnahme: Lässt du Sprachnotizen abschreiben, läuft die Abschrift über OpenAI in den USA. Diese Funktion ist freiwillig.",
 };
 const FRAGE_KASSENPRAXIS: Frage = {
   frage: "Ist die Software auch für Kassenpraxen geeignet?",
@@ -324,22 +324,22 @@ const HAUPTSEITE: SwSeite = {
     { punkt: "Mac und iPad", status: "ja", text: "Läuft im Browser, kein eigener Server." },
     { punkt: "Umsatzsteuer", status: "ja", text: "Je Behandlung einstellbar: 19 % für ästhetische Behandlungen oder steuerfrei als Heilbehandlung. Rechnung und Kassenbeleg weisen den Satz je Position aus." },
     { punkt: "Anzahlung bei Online-Buchung", status: "ja", text: "Du stellst je Behandlung eine Anzahlung ein, als festen Betrag oder in Prozent. Deine Kunden zahlen beim Buchen online, an der Kasse wird sie verrechnet. Bei Absage oder Nichterscheinen gilt deine Regel.", kurz: "Je Behandlung, mit deiner Storno-Regel." },
-    { punkt: "Kasse (Kartenzahlung)", status: "ja", text: "Kassieren in der App mit Kartenzahlung über dein SumUp-Kartenlesegerät, mit Beleg, Storno, Tagesabschluss und Export für den Steuerberater. Bargeld in der App gibt es noch nicht. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle." },
+    { punkt: "Kasse (Kartenzahlung)", status: "ja", text: "Kassieren in der App mit Kartenzahlung über dein SumUp-Kartenlesegerät, mit Beleg, Storno, Tagesabschluss und Export für den Steuerberater. Bargeld mit TSE ist in Arbeit. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle." },
     { punkt: "Datenimport aus der alten Software", status: "ja", text: "Kunden, Termine und frühere Behandlungen per CSV-Datei, mit Vorschau und Fehlerliste. Doppelte Kunden werden erkannt. Bei Kündigung lädst du alle Daten und Fotos als ein Paket herunter." },
     { punkt: "DATEV-Export der Umsätze", status: "ja", text: "Buchungsstapel je Monat für deinen Steuerberater, mit Zahlart und Steuersatz. Konten nach SKR03 oder SKR04 frei einstellbar." },
-    { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "Daran arbeiten wir: An einigen Stellen steht heute noch MYHB.", kurz: "Teilweise, an manchen Stellen steht noch MYHB." },
+    { punkt: "Name und Logo deiner Praxis überall", status: "teilweise", text: "App-Texte, Fragebogen und Buchungsfenster zeigen schon deine Praxis. Die übrigen Stellen sind in Arbeit.", kurz: "In Arbeit." },
   ],
   bildschirme: ["kalender", "termin-details", "live-liste"],
   fragen: [
     {
       frage: "Welche Praxissoftware passt für ästhetische Medizin?",
       antwort:
-        "Eine Software für ästhetische Medizin braucht mehr als ein Terminbuch: Fotodokumentation je Behandlung, Chargendokumentation für Botulinumtoxin und Filler, digitale Einwilligung, GOÄ-Rechnung und Erinnerungen für Folgebehandlungen. Die MYHB Praxissoftware kann all das und wird jeden Tag an 9 eigenen Standorten genutzt.",
+        "Eine Software für ästhetische Medizin braucht mehr als ein Terminbuch. Dazu gehören Fotodokumentation, Chargen für Botulinumtoxin und Filler, digitale Einwilligung, GOÄ-Rechnung und Erinnerungen für Folgebehandlungen. Die MYHB Praxissoftware kann all das. Wir nutzen sie selbst jeden Tag an 9 eigenen Standorten.",
     },
     {
       frage: "Eignet sich die Software für eine Schönheitsklinik oder plastische Chirurgie?",
       antwort:
-        "Ja, für den Teil mit Selbstzahlern. Mehrere Ärzte, Räume und Standorte sind kein Problem. OP-Planung mit Narkose und stationären Betten deckt die Software nicht ab.",
+        "Ja, für alles rund um Selbstzahler. Mehrere Ärzte, Räume und Standorte sind kein Problem. Für OP-Planung mit Narkose und stationären Betten behältst du dein Klinik-System.",
     },
     {
       frage: "Passt die Software für die Dermatologie?",
@@ -356,7 +356,7 @@ const HAUPTSEITE: SwSeite = {
     },
     {
       frage: "Gibt es eine Testphase?",
-      antwort: "Eine kostenlose Testphase gibt es derzeit nicht. Wir zeigen dir die Software gern in einer Demo, mit erfundenen Beispieldaten.",
+      antwort: "Statt einer Testphase klickst du dich ohne Anmeldung durch eine fertige Demo-Praxis mit erfundenen Daten. Oder wir zeigen dir die Software in 30 Minuten online.",
     },
   ],
   ratgeber: "praxissoftware-privatpraxis",
@@ -403,7 +403,7 @@ const PREISSEITE: SwSeite = {
         ["Modul", "Preis je Praxis und Monat, netto", "Stand"],
         ["KI-Telefon", "nur zusammen mit der Software, Preis im Angebot", "fertig"],
         ["WhatsApp", `${PREIS.whatsapp} plus Nachrichten`, "fertig"],
-        ["KI-Chat für deine Website", `${PREIS.chatbot} plus Antworten`, "kommt noch"],
+        ["KI-Chat für deine Website", `${PREIS.chatbot} plus Antworten`, "in Arbeit"],
         ["Praxis-Website mit SEO und Google-Unternehmensprofil", `${PREIS.homepage}, einmalig ${PREIS.homepageEinrichtung} Einrichtung`, "fertig"],
         ["Recall, Provisionen, Schulungen", "auf Anfrage", "fertig"],
       ],
@@ -419,13 +419,13 @@ const PREISSEITE: SwSeite = {
       ],
     },
     {
-      titel: "Was es nicht gibt",
+      titel: "Was du nicht extra zahlst",
       liste: [
-        "Keine Einrichtungsgebühr für die Software (nur die Praxis-Website hat eine eigene)",
-        "Keine Pflicht zum Jahresabo: monatlich kündbar geht auch",
-        "Keine Kosten für Updates",
-        "Keine Gebühr je Termin oder je Buchung",
-        "Keine kostenlose Testphase: Wir zeigen dir die Software stattdessen in einer Demo",
+        "Einrichtung der Software: kostenlos. Nur die Praxis-Website hat eine eigene Einrichtung",
+        "Laufzeit: Jahresabo oder monatlich kündbar, du wählst",
+        "Updates: immer im Preis enthalten",
+        "Termine und Buchungen: keine Gebühr je Termin",
+        "Datenimport: Kunden, Termine und Behandlungen aus deiner alten Software ohne Aufpreis",
       ],
     },
   ],
@@ -461,44 +461,25 @@ const QUELLEN_WETTBEWERB = [
 const VERGLEICH: SwSeite = {
   slug: "vergleich",
   kurz: "Vergleich",
-  eyebrow: "Vergleich · Stand 10. Dezember 2026",
-  h1: "Praxissoftware im Vergleich: Preise offen nebeneinander",
+  eyebrow: "Praxissoftware im Vergleich",
+  h1: "Mehr Leistung für weniger Geld: MYHB im Vergleich",
   seoTitel: "Praxissoftware ästhetische Medizin im Vergleich | MYHB",
   beschreibung:
-    "NuvaFace Practice, AesthOS, Pabau und MYHB im Vergleich: Preise, Einrichtung, Laufzeit und Testphase laut den Preisseiten der Anbieter, Stand Dezember 2026.",
+    "MYHB, NuvaFace Practice, AesthOS und Pabau im Vergleich: Gib Ärzte, Arzthelfer und Bürokräfte ein und sieh die Kosten im ersten Jahr, mit Einrichtung.",
   einleitung:
-    "Wir haben am 10. Dezember 2026 die Preisseiten von NuvaFace, AesthOS und Pabau gelesen und neben unsere gestellt. Wo andere weiter sind, steht das auch da.",
-  vorteile: ["Keine Einrichtungsgebühr, monatlich kündbar möglich", "Doku, Lager und Rechnung hängen zusammen", "Datenimport ohne Gebühr, Testphase gibt es bei anderen schon"],
+    "Gib ein, wie viele Ärzte, Arzthelfer und Bürokräfte du hast. Der Rechner zeigt dir, was deine Praxis bei jedem Anbieter im ersten Jahr kostet, mit Einrichtung.",
+  vorteile: ["Keine Einrichtungsgebühr, kein Aufpreis für den Datenimport", "Termin, Fotodoku, Chargen und Rechnung in einer App", "Praxis-Website mit SEO und KI-Telefon aus einer Hand"],
   heroVisual: "live-liste",
   abschnitte: [
     {
-      titel: "Preise laut Anbieter (netto, sofern angegeben)",
-      tabelle: [
-        ["Anbieter", "Preis laut Preisseite", "Abrechnung", "Einrichtung", "Laufzeit", "Testphase"],
-        ["MYHB", `Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer im Jahresabo (monatlich kündbar ${PREIS.basisMonatlich} / ${PREIS.proMonatlich}); mindestens ${PREIS.mindest} je Praxis`, "je Nutzer", "keine", PREIS.laufzeit, "keine, Demo"],
-        ["NuvaFace Practice", "Newbie 199 € (1 Arzt); Basis 299 € (1 Arzt, 2 Helfer); Premium 399 € (2 Ärzte, 3 Helfer); plus 79 € je weiteren Behandler", "je Behandler", "Newbie keine; Basis und Premium 499 € plus 999 € Datenimport", "12 Monate", "30 Tage"],
-        ["AesthOS", "Cloud 499 € mit 3 Ärzten, plus 119 € je weiteren Arzt; eigener Server 349 € mit 3 Ärzten, plus 99 € je Arzt", "je Arzt", "2.900 € einmalig", "monatlich kündbar", "nicht genannt"],
-        ["Pabau", "keine Beträge auf der Preisseite; Stufen nach Nutzerzahl", "je Standort", "nicht genannt", "„keine Bindung“", "nur Zusatzmodule, 30 Tage"],
-      ],
-      absaetze: [
-        "Wir vergleichen hier nur Anbieter, die sich wie wir an ästhetische Praxen richten. Clinicminds haben wir nicht aufgenommen: Die Seite ließ sich am 10. Dezember 2026 nicht abrufen.",
-      ],
-    },
-    {
-      titel: "Worin sich MYHB unterscheidet",
+      titel: "Was bei MYHB drin ist",
       liste: [
-        "Wir betreiben selbst 9 Standorte für ästhetische Medizin und nutzen die Software dort jeden Tag.",
-        "Termin, Doku, Lager und Abrechnung hängen zusammen: Die Behandlungsdoku bucht Material ab und erzeugt die Abrechnungspositionen.",
-        "Fotos mit Markierungen von Zonen und Einheiten statt einer reinen Bildablage.",
-        "Teamführung eingebaut: Dienstplan, Stempeluhr, Schulungen mit Quiz, Provisionen.",
-        "Jede Praxis bekommt eine eigene Datenbank in Frankfurt.",
-      ],
-    },
-    {
-      titel: "Wo andere heute weiter sind",
-      liste: [
-        "Testphase: NuvaFace bietet 30 Tage zum Testen. Wir zeigen die Software stattdessen in einer Demo.",
-        "Kasse: Bei uns kassierst du in der App mit Karte. Bargeld in der App geht noch nicht.",
+        "Aus dem eigenen Betrieb: Wir führen selbst 9 Standorte für ästhetische Medizin und arbeiten dort jeden Tag mit der Software.",
+        "Alles hängt zusammen: Die Behandlungsdoku bucht das Material ab und erzeugt die Abrechnungspositionen.",
+        "Fotos mit Zonen und Einheiten, nicht nur eine Bildablage.",
+        "Team eingebaut: Dienstplan, Stempeluhr, Schulungen mit Quiz und Provisionen.",
+        "Neue Kunden ohne Portal: Praxis-Website mit SEO und Google-Unternehmensprofil, WhatsApp und KI-Telefon als Zusatz.",
+        "Eigene Datenbank für jede Praxis, gespeichert in Frankfurt.",
       ],
     },
   ],
@@ -506,13 +487,13 @@ const VERGLEICH: SwSeite = {
     {
       frage: "Welche Praxissoftware ist die günstigste für ästhetische Medizin?",
       antwort:
-        "Das hängt von der Größe der Praxis ab. Laut den Preisseiten startet NuvaFace Practice bei 199 € im Monat für einen Arzt, AesthOS bei 349 € mit 3 Ärzten plus 2.900 € Einrichtung. MYHB kostet mindestens " +
-        `${PREIS.mindest} je Praxis, ohne Einrichtungsgebühr und mit Warenwirtschaft in Pro. Rechne immer mit deiner Zahl an Ärzten und Mitarbeitern.`,
+        "Das hängt von deinem Team ab. Laut Preisseite kostet NuvaFace Practice 299 € im Monat für einen Arzt und zwei Helfer, im Einsteigertarif „Newbie“ 199 €. AesthOS kostet in der Cloud 499 € im Monat mit 3 Ärzten, plus 2.900 € Einrichtung. MYHB kostet mindestens " +
+        `${PREIS.mindest} je Praxis, ohne Einrichtungsgebühr. Gib im Rechner oben deine Ärzte, Arzthelfer und Bürokräfte ein, dann siehst du den Unterschied.`,
     },
     {
       frage: "Welche Anbieter von Praxissoftware für ästhetische Medizin gibt es?",
       antwort:
-        "Für ästhetische Praxen bekannt sind NuvaFace Practice, AesthOS, Clinicminds und international Pabau. MYHB ist die Software einer Kette mit 9 eigenen Standorten.",
+        "Für ästhetische Praxen bekannt sind NuvaFace Practice, AesthOS, Clinicminds und international Pabau. MYHB kommt aus der Praxis: Wir nutzen die Software selbst an 9 eigenen Standorten.",
     },
     {
       frage: "Worauf sollte ich beim Vergleich achten?",
@@ -532,10 +513,10 @@ const DOCTOLIB: SwSeite = {
   seoTitel: "Doctolib-Alternative für ästhetische Praxen | MYHB",
   beschreibung: `Doctolib-Alternative für ästhetische Privatpraxen: Online-Buchung plus Fotodoku, Einwilligung, Chargen und GOÄ. Ab ${PREIS.basis} je Nutzer, Preise offen.`,
   einleitung:
-    "Doctolib bringt dir Termine. Ästhetische Praxen brauchen danach Fotodoku, Einwilligung und GOÄ-Rechnung, bei uns in einer App mit offenen Preisen.",
-  vorteile: ["Kunden buchen über deine Website und Instagram", "Fotodoku und Einwilligung schon in Basis", "Kein Portal und noch kein Import aus Doctolib"],
+    "Online-Buchung ist der Anfang. Ästhetische Praxen brauchen dazu Fotodoku, Einwilligung, Chargen und GOÄ-Rechnung. Bei MYHB ist alles in einer App, mit offenen Preisen.",
+  vorteile: ["Kunden buchen über deine Website und Instagram", "Fotodoku und Einwilligung schon in Basis", "Neue Kunden über deine eigene Website mit SEO und Google-Profil"],
   heroVisual: "mock-buchung",
-  fakten: ["Doctolib nennt auf seiner Preisseite keine Beträge (abgerufen 10. Dezember 2026)."],
+  fakten: ["Preise: Bei MYHB stehen sie offen auf der Seite. Doctolib nennt seine Preise auf Anfrage."],
   abschnitte: [
     {
       titel: "Was du bei uns zusätzlich zur Online-Buchung bekommst",
@@ -549,10 +530,10 @@ const DOCTOLIB: SwSeite = {
       ],
     },
     {
-      titel: "Was Doctolib hat und wir nicht",
+      titel: "Neue Kunden, ohne Portal dazwischen",
       absaetze: [
-        "Doctolib ist ein großes Portal, auf dem Patienten nach Ärzten suchen. Ein solches Portal bieten wir nicht: Deine Kunden buchen bei dir über deine Website, deinen Buchungslink, Instagram, WhatsApp oder das KI-Telefon.",
-        "Doctolib arbeitet auch für Kassenpraxen. Unsere Software ist nur für Selbstzahler-Praxen gemacht.",
+        "Mit MYHB finden neue Kunden dich direkt: über deine eigene Praxis-Website mit SEO und Google-Unternehmensprofil, die wir dir auf Wunsch bauen. Dazu buchen sie über Instagram, WhatsApp, deinen Buchungslink oder das KI-Telefon.",
+        "Die Kunden gehören dir, nicht einem Portal. Und die Software ist für Selbstzahler-Praxen gemacht: GOÄ-Rechnung, Fotodoku, Einwilligung und Chargen sind schon dabei.",
       ],
     },
     {
@@ -572,18 +553,18 @@ const DOCTOLIB: SwSeite = {
     {
       frage: "Was kostet Doctolib?",
       antwort:
-        "Doctolib nennt auf seiner Preisseite keine Beträge, die Preise gibt es auf Anfrage (Stand 10. Dezember 2026). Unsere Preise stehen offen auf der Seite: " +
+        "Doctolib nennt auf seiner Preisseite keine Beträge, die Preise gibt es auf Anfrage. Unsere Preise stehen offen auf der Seite: " +
         `Basis ${PREIS.basis}, Pro ${PREIS.pro} je Nutzer und Monat im Jahresabo, netto, mindestens ${PREIS.mindest} je Praxis.`,
     },
     {
-      frage: "Ist MYHB eine gute Doctolib-Alternative für jede Praxis?",
+      frage: "Für welche Praxen ist MYHB eine gute Doctolib-Alternative?",
       antwort:
-        "Nein. Für Kassenpraxen passt sie nicht. Für ästhetische Privatpraxen und Schönheitskliniken passt sie gut, weil Buchung, Doku, Einwilligung, Lager und Abrechnung zusammenhängen.",
+        "Für ästhetische Privatpraxen und Schönheitskliniken. Dort hängen Buchung, Doku, Einwilligung, Lager und Abrechnung zusammen, und genau dafür ist MYHB gebaut. Für Kassenpraxen ist die Software nicht gemacht.",
     },
     {
       frage: "Finden mich neue Kunden ohne Doctolib?",
       antwort:
-        "Über ein Portal nicht, das bieten wir nicht an. Neue Kunden buchen über deine Website, Google, Instagram und Werbung mit deinem Buchungslink. Bei uns entstehen 58 % der Termine online ohne Personal.",
+        "Ja, über deine eigenen Kanäle. Auf Wunsch bauen wir dir eine Praxis-Website mit SEO und Google-Unternehmensprofil. Dazu buchen Kunden über Instagram, WhatsApp und Werbung mit deinem Buchungslink. Bei uns entstehen 58 % der Termine online ohne Personal.",
     },
     FRAGE_PREIS,
   ],
@@ -664,11 +645,11 @@ const KASSE: SwSeite = {
   fakten: [
     "GOÄ-Honorarvereinbarung nach § 2 GOÄ zum Unterschreiben, vor der Behandlung.",
     "GOÄ-Rechnung als PDF mit Ziffer, Faktor und Punktwert, im Kundenkonto abrufbar.",
-    "Kasse mit Kartenzahlung über SumUp: Beleg, Storno, Tagesabschluss und CSV für den Steuerberater. Bargeld in der App geht noch nicht.",
+    "Kasse mit Kartenzahlung über SumUp: Beleg, Storno, Tagesabschluss und CSV für den Steuerberater. Bargeld mit TSE ist in Arbeit.",
   ],
   abschnitte: [
     {
-      titel: "Was heute fertig ist",
+      titel: "Was dazugehört",
       liste: [
         "Honorarvereinbarung nach § 2 GOÄ mit Betrag, vom Kunden unterschrieben",
         "GOÄ-Rechnung als PDF mit Ziffer, Faktor und Punktwert",
@@ -677,14 +658,8 @@ const KASSE: SwSeite = {
         "Tageskasse mit Soll und Ist und Alarm bei Differenzen",
         "Bezahllink für offene Beträge",
         "DATEV-Export der Umsätze als Buchungsstapel je Monat, Konten nach SKR03 oder SKR04",
-        "Kassieren mit Karte am SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss (Z-Bon)",
+        "Kassieren mit Karte am SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss (Z-Bon). Bargeld mit TSE ist in Arbeit",
         "Schnittstelle für Praxen, die ihre eigene Kasse behalten",
-      ],
-    },
-    {
-      titel: "Was noch kommt",
-      liste: [
-        "Bargeld in der App mit TSE. Heute kassierst du in der App nur mit Karte.",
       ],
     },
     {
@@ -702,7 +677,7 @@ const KASSE: SwSeite = {
     },
     {
       frage: "Hat die Software eine Kasse?",
-      antwort: "Ja, für Kartenzahlung. Du kassierst in der App mit deinem SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss. Bargeld in der App geht noch nicht, dafür fehlt noch die TSE. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle. Ob reine Kartenzahlung für deine Praxis reicht, klärst du am besten kurz mit deinem Steuerberater.",
+      antwort: "Ja. Du kassierst in der App mit Karte über dein SumUp-Kartenlesegerät, mit Beleg, Storno und Tagesabschluss. Hast du schon eine Kasse, holt sie sich die Zahlungen über eine Schnittstelle. Bargeld mit TSE ist in Arbeit. Ob reine Kartenzahlung für deine Praxis reicht, klärst du am besten kurz mit deinem Steuerberater.",
     },
     {
       frage: "Wie trennt die Software steuerfreie und steuerpflichtige Leistungen?",
@@ -798,7 +773,7 @@ const FOTODOKU: SwSeite = {
     {
       titel: "Fotos für die Doku, nicht für Werbung",
       absaetze: [
-        "Die Fotos bleiben in der Kundenakte. Für Werbung mit Behandlungsfotos gelten in Deutschland enge Grenzen. Darum zeigen wir auf dieser Seite auch keine Vorher-Nachher-Bilder.",
+        "Die Fotos bleiben in der Kundenakte. Für Werbung mit Behandlungsfotos gelten in Deutschland enge Grenzen. Darum holt die Software dafür eine eigene Freigabe des Kunden ein.",
       ],
     },
   ],
@@ -904,12 +879,7 @@ const ONLINE_BUCHUNG: SwSeite = {
         "Nach einem Ausfall automatisch eine Nachricht mit Link zum Neubuchen",
         "Recall: Erinnerung, bevor die nächste Behandlung laut Plan fällig ist (Zusatzmodul)",
         "Abgleich mit dem Google-Kalender",
-      ],
-    },
-    {
-      titel: "Was noch fehlt",
-      liste: [
-        "Buchungsfenster zum Einbetten auf deiner eigenen Website: in Planung. Bis dahin verlinkst du die Buchung per Knopf",
+        "Buchungsfenster für deine eigene Website, mit deinem Logo und deinen Farben",
       ],
     },
   ],

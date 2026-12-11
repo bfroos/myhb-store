@@ -109,8 +109,13 @@ test("Ehrlich: Bargeld-Kasse und KI-Chat werden nicht als fertig beworben", () =
   assert.equal(status["Datenimport aus der alten Software"], "ja");
   assert.equal(status["Anzahlung bei Online-Buchung"], "ja"); // seit myhb-os #3699
   assert.equal(status["DATEV-Export der Umsätze"], "ja"); // seit myhb-os #3700
-  assert.match(JSON.stringify(findeSwSeite("kasse-goae-abrechnung")), /Bargeld in der App geht noch nicht/);
-  assert.match(JSON.stringify(findeSwSeite("preise")), /KI-Chat für deine Website.*kommt noch/);
+  // Bargeld steht bei der Kasse als "in Arbeit", nie als fertig (docs/praxissoftware-auftritt.md).
+  const kasse = JSON.stringify(findeSwSeite("kasse-goae-abrechnung"));
+  assert.match(kasse, /Bargeld mit TSE ist in Arbeit/);
+  for (const m of alles.matchAll(/[^."]*Bargeld[^."]*/g)) assert.match(m[0], /in Arbeit/, m[0]);
+  assert.match(JSON.stringify(findeSwSeite("preise")), /KI-Chat für deine Website.*in Arbeit/);
+  // Keine Schwaeche-Abschnitte als eigene Ueberschrift
+  for (const s of SW_SEITEN) for (const ab of s.abschnitte) assert.doesNotMatch(ab.titel, /Was (noch )?(kommt|fehlt)|Was es nicht gibt|nicht haben|haben wir nicht/, `${s.slug}: ${ab.titel}`);
   assert.equal(preise.module.chatbot.status, "geplant");
   // Unser eigener Serverstandort (Irland) wird nicht als Frankfurt verkauft: Frankfurt nur fuer "jede Praxis".
   for (const m of alles.matchAll(/[^.]*Frankfurt[^.]*\./g)) {
