@@ -65,6 +65,14 @@
                 Rechnung entfallen dort; Sternchen und regulaerer Preis stehen
                 in der Fussnotenzeile am Seitenende (BlockAdsPriceFootnote).
               -->
+              <p
+                v-if="announcementBadgeText && !isAdsMode"
+                class="hero__badge"
+                data-hero-badge
+              >
+                <span class="hero__badge-dot" aria-hidden="true" />
+                {{ announcementBadgeText }}
+              </p>
               <p v-if="eyebrow && !isAdsMode" class="hero__eyebrow">
                 {{ eyebrow }}
               </p>
@@ -416,6 +424,12 @@ const props = withDefaults(
       v2HeadlineLines?: string[] | null;
       /** Prototyp: Google-Note fuers Badge, z. B. { rating: "4,9", count: "190 Bewertungen" }. */
       v2Rating?: { rating: string; count: string } | null;
+      /**
+       * Standortseite (München, 11.12.2026): Eröffnungshinweis als ruhiges
+       * Etikett über der H1 statt als Laufband, das „ab 15.12.2026“ zwei
+       * Dutzend Mal wiederholt.
+       */
+      announcementBadge?: boolean;
     }
   >(),
   {
@@ -435,6 +449,7 @@ const props = withDefaults(
     v2Eyebrow: null,
     v2HeadlineLines: null,
     v2Rating: null,
+    announcementBadge: false,
   },
 );
 
@@ -577,7 +592,12 @@ onMounted(() => {
 });
 
 const hasMarquee = computed(
-  () => (props.announcementText ?? "").trim().length > 0,
+  () =>
+    !props.announcementBadge &&
+    (props.announcementText ?? "").trim().length > 0,
+);
+const announcementBadgeText = computed(() =>
+  props.announcementBadge ? (props.announcementText ?? "").trim() : "",
 );
 
 const marqueeItems = computed(() => {
@@ -730,6 +750,28 @@ const discountLabel = computed(() => {
 
 .hero__title-suffix {
   margin-top: var(--space-400);
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  margin: 0;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-page-bg, #fff);
+  font-size: var(--font-sm);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.02em;
+}
+
+.hero__badge-dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #3ecf6e;
+  box-shadow: 0 0 0 3px rgb(62 207 110 / 0.25);
 }
 
 .hero__eyebrow {

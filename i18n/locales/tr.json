@@ -257,6 +257,8 @@
         }
       },
       "openingHoursOpenNewToday": "Bugün yeni açılış",
+      "openingBadgeOpenSoon": "{date} tarihinde açılış",
+      "openingBadgeOpenNewToday": "Bugün açılış",
       "openingHoursOpenSoon": "{date} tarihinden itibaren",
       "openingHoursComingSoon": "Yakında",
       "openingHoursTemporarilyClosed": "Geçici olarak kapalı",
@@ -413,6 +415,8 @@
     },
     "locationContact": {
       "openingHours": "Çalışma saatleri",
+      "specialOpeningHours": "Özel çalışma saatleri",
+      "regularOpeningHours": "Normal çalışma saatleri",
       "openingHoursDescription": "Şu anda açık, {hours} saatine kadar",
       "openingHoursToday": "Bugün {opens} - {closes} saatleri arasında açık",
       "openingHoursNext": "{day} günü {time} saatinde açılacak",

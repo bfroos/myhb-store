@@ -18,6 +18,29 @@ import {
   replacePlaceholderRichtext,
 } from "~/utils/placeholder";
 
+/** Reihenfolge der Kategorien auf Standortseiten, Rest alphabetisch dahinter. */
+const KATEGORIE_REIHENFOLGE = [
+  "botox",
+  "hyaluron",
+  "skinbooster",
+  "fettwegspritze",
+  "infusion",
+  "haar",
+];
+
+export function kategorieRang(kategorie: string): number {
+  const k = kategorie.toLowerCase();
+  const i = KATEGORIE_REIHENFOLGE.findIndex((teil) => k.includes(teil));
+  return i === -1 ? KATEGORIE_REIHENFOLGE.length : i;
+}
+
+function istKategorieUebersicht(
+  name: string | null | undefined,
+  kategorie: string,
+): boolean {
+  return (name ?? "").trim().toLowerCase() === kategorie.trim().toLowerCase();
+}
+
 export function mapLocationFixedBlocks(
   location: LocationDto,
   locationOpenStatus: LocationOpenStatus,
@@ -68,13 +91,15 @@ export function mapLocationFixedBlocks(
         } as SharedButtonDto)
       : undefined);
 
+    // Steht als Etikett über der H1 (announcementBadge), nicht als
+    // Laufband: deshalb ein ganzer Satz statt nur „ab 15.12.2026“.
     const announcementText = {
       [LocationOpenStatus.OPEN]: undefined,
       [LocationOpenStatus.OPEN_NEW_TODAY]: t(
-        "locations.location.openingHoursOpenNewToday",
+        "locations.location.openingBadgeOpenNewToday",
       ),
       [LocationOpenStatus.OPEN_SOON]: t(
-        "locations.location.openingHoursOpenSoon",
+        "locations.location.openingBadgeOpenSoon",
         {
           date: formatDate(location?.newOpeningDate, dateLocale),
         },
@@ -93,6 +118,7 @@ export function mapLocationFixedBlocks(
     // betrifft nur den Buchungsknopf.
     return {
       announcementText: announcementText[locationOpenStatus],
+      announcementBadge: true,
       headline: location?.name,
       headlinePrefix: `${brandName} · ${location?.city?.name}`,
       cover: location?.buildingImage,
@@ -217,7 +243,9 @@ export function mapLocationFixedBlocks(
       mediaItemAlignment: MediaBentoMediaItemAlignment.HORIZONTAL,
       links: [link],
       layout: MediaBentoLayout.MEDIA_LEFT,
-      showReviewsBadge: true,
+      // Google-Siegel steht schon im Hero und in der Leiste; ein drittes
+      // Mal wirkt billig (München, 11.12.2026).
+      showReviewsBadge: false,
     };
   }
 
@@ -279,24 +307,30 @@ export function mapLocationFixedBlocks(
     const headline = headlines[location?.type as LocationType];
 
     const collator = new Intl.Collator(sortLocale);
+    const topCategoryOf = (page: TreatmentPageDto) =>
+      page.topCategory?.name ??
+      page.topCategory?.slug ??
+      page.ancestorSlugs?.[0] ??
+      page.slug ??
+      "";
+    // Falten und Hyaluron zuerst (das, wonach gesucht und wofür geworben
+    // wird), nicht alphabetisch mit Anti-Haarausfall vorn; innerhalb einer
+    // Kategorie die Übersichtsseite der Kategorie zuerst.
     const sortedTreatmentPages = [...treatmentPages].sort((a, b) => {
-      const aTopCategory =
-        a.topCategory?.name ??
-        a.topCategory?.slug ??
-        a.ancestorSlugs?.[0] ??
-        a.slug ??
-        "";
-      const bTopCategory =
-        b.topCategory?.name ??
-        b.topCategory?.slug ??
-        b.ancestorSlugs?.[0] ??
-        b.slug ??
-        "";
-      const categoryCompare = collator.compare(aTopCategory, bTopCategory);
+      const aTopCategory = topCategoryOf(a);
+      const bTopCategory = topCategoryOf(b);
+      const rankCompare =
+        kategorieRang(aTopCategory) - kategorieRang(bTopCategory);
+      if (rankCompare !== 0) return rankCompare;
 
+      const categoryCompare = collator.compare(aTopCategory, bTopCategory);
       if (categoryCompare !== 0) {
         return categoryCompare;
       }
+
+      const aIsOverview = istKategorieUebersicht(a.name, aTopCategory);
+      const bIsOverview = istKategorieUebersicht(b.name, bTopCategory);
+      if (aIsOverview !== bIsOverview) return aIsOverview ? -1 : 1;
 
       return collator.compare(a.name ?? "", b.name ?? "");
     });
@@ -308,6 +342,7 @@ export function mapLocationFixedBlocks(
       // go.: wenig Text (Inhaber) - nur Titel, Kurzzeile, Preis.
       showDescriptions: !isAdsMode,
       showTopCategoryFilters: true,
+      keepCategoryOrder: true,
       ...(isAdsMode
         ? {
             treatmentAdsPages: sortedTreatmentPages as any,

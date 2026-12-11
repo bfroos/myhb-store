@@ -257,6 +257,8 @@
         }
       },
       "openingHoursOpenNewToday": "افتتاح جديد اليوم",
+      "openingBadgeOpenSoon": "الافتتاح في {date}",
+      "openingBadgeOpenNewToday": "الافتتاح اليوم",
       "openingHoursOpenSoon": "من {date}",
       "openingHoursComingSoon": "قريباً",
       "openingHoursTemporarilyClosed": "مغلق مؤقتاً",
@@ -413,6 +415,8 @@
     },
     "locationContact": {
       "openingHours": "ساعات العمل",
+      "specialOpeningHours": "ساعات عمل خاصة",
+      "regularOpeningHours": "ساعات العمل المعتادة",
       "openingHoursDescription": "مفتوح الآن حتى {hours}",
       "openingHoursToday": "مفتوح اليوم من {opens} إلى {closes}",
       "openingHoursNext": "يفتح يوم {day} في {time}",

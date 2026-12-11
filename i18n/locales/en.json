@@ -275,6 +275,8 @@
         }
       },
       "openingHoursOpenNewToday": "New opening today",
+      "openingBadgeOpenSoon": "Grand opening on {date}",
+      "openingBadgeOpenNewToday": "Grand opening today",
       "openingHoursOpenSoon": "from {date}",
       "openingHoursComingSoon": "Coming Soon",
       "openingHoursTemporarilyClosed": "Temporarily closed",
@@ -445,6 +447,8 @@
     },
     "locationContact": {
       "openingHours": "Opening Hours",
+      "specialOpeningHours": "Special opening hours",
+      "regularOpeningHours": "Regular opening hours",
       "openingHoursDescription": "Open now until {hours}",
       "openingHoursToday": "Open today from {opens} to {closes}",
       "openingHoursNext": "Opens on {day} at {time}",

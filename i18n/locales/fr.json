@@ -261,6 +261,8 @@
         }
       },
       "openingHoursOpenNewToday": "Nouvelle ouverture aujourd'hui",
+      "openingBadgeOpenSoon": "Ouverture le {date}",
+      "openingBadgeOpenNewToday": "Ouverture aujourd'hui",
       "openingHoursOpenSoon": "dès le {date}",
       "openingHoursComingSoon": "Prochainement",
       "openingHoursTemporarilyClosed": "Temporairement fermé",
@@ -427,6 +429,8 @@
     },
     "locationContact": {
       "openingHours": "Heures d'ouverture",
+      "specialOpeningHours": "Horaires exceptionnels",
+      "regularOpeningHours": "Horaires habituels",
       "openingHoursDescription": "Ouvert maintenant jusqu'à {hours} h",
       "openingHoursToday": "Ouvert aujourd'hui de {opens} à {closes} h",
       "openingHoursNext": "Ouvre le {day} à {time} h",

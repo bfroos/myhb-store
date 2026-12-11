@@ -138,9 +138,9 @@
         "lounge": "Behandlungen in unserer Lounge in {city}",
         "center": "Behandlungen in unserer Lounge in {city}",
         "clinic": "Behandlungen in unserer Privatklinik in {city}",
-        "loungeFuture": "Zukünftige Behandlungen in unserer Lounge in {city}",
-        "centerFuture": "Zukünftige Behandlungen in unserer Lounge in {city}",
-        "clinicFuture": "Zukünftige Behandlungen in unserer Privatklinik in {city}"
+        "loungeFuture": "Behandlungen in unserer neuen Lounge in {city}",
+        "centerFuture": "Behandlungen in unserer neuen Lounge in {city}",
+        "clinicFuture": "Behandlungen in unserer neuen Privatklinik in {city}"
       }
     },
     "jobTeasers": {
@@ -267,6 +267,8 @@
         }
       },
       "openingHoursOpenNewToday": "Neueröffnung heute",
+      "openingBadgeOpenSoon": "Neueröffnung am {date}",
+      "openingBadgeOpenNewToday": "Heute Neueröffnung",
       "openingHoursOpenSoon": "ab {date}",
       "openingHoursComingSoon": "Coming Soon",
       "openingHoursTemporarilyClosed": "Vorübergehend geschlossen",
@@ -434,6 +436,8 @@
     },
     "locationContact": {
       "openingHours": "Öffnungszeiten",
+      "specialOpeningHours": "Besondere Öffnungszeiten",
+      "regularOpeningHours": "Reguläre Öffnungszeiten",
       "openingHoursDescription": "Jetzt geöffnet bis {hours} Uhr",
       "openingHoursToday": "Heute geöffnet von {opens} bis {closes} Uhr",
       "openingHoursNext": "Öffnet am {day} um {time} Uhr",

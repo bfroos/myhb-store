@@ -261,6 +261,8 @@
         }
       },
       "openingHoursOpenNewToday": "Vandaag nieuw geopend",
+      "openingBadgeOpenSoon": "Opening op {date}",
+      "openingBadgeOpenNewToday": "Vandaag geopend",
       "openingHoursOpenSoon": "vanaf {date}",
       "openingHoursComingSoon": "Binnenkort",
       "openingHoursTemporarilyClosed": "Tijdelijk gesloten",
@@ -427,6 +429,8 @@
     },
     "locationContact": {
       "openingHours": "Openingstijden",
+      "specialOpeningHours": "Afwijkende openingstijden",
+      "regularOpeningHours": "Reguliere openingstijden",
       "openingHoursDescription": "Nu geopend tot {hours} uur",
       "openingHoursToday": "Vandaag geopend van {opens} tot {closes} uur",
       "openingHoursNext": "Opent op {day} om {time} uur",

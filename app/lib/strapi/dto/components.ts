@@ -343,6 +343,8 @@ export type BlockTreatmentTeasersDto = {
   showPrices: boolean;
   showDescriptions: boolean;
   showTopCategoryFilters?: boolean;
+  /** Filter in der Reihenfolge der Kacheln statt alphabetisch (Standortseiten). */
+  keepCategoryOrder?: boolean;
   treatmentPages?: TreatmentPageDto[];
   treatmentAdsPages?: TreatmentAdsPageDto[];
   locationPathKey?: string;
