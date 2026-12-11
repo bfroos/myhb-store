@@ -46,6 +46,7 @@
                 fullWidth
               >
                 {{ item.label }}
+                <span v-if="item.srText" class="sr-only">{{ item.srText }}</span>
               </UiAtomBaseButton>
             </div>
           </div>
@@ -328,6 +329,8 @@ type ActionItem = {
   target?: string;
   rel?: string;
   id?: string;
+  /** Nur für Screenreader, z. B. die Telefonnummer hinter „Jetzt anrufen“. */
+  srText?: string;
 };
 
 const actionItems = computed((): ActionItem[] => {
@@ -347,7 +350,11 @@ const actionItems = computed((): ActionItem[] => {
       key: "phone",
       icon: IconPhone,
       href: `tel:${phoneNumber.value}`,
-      label: props.contact.phoneNumber,
+      // Knopf statt sichtbarer Nummer, wie beim WhatsApp-Knopf (München:
+      // eigene HiDesk-Nummer mit Kölner Vorwahl wirkte falsch, 11.12.2026).
+      // Die Nummer bleibt im tel:-Link, für Screenreader und im Schema.
+      label: t("blocks.locationContact.callNow"),
+      srText: `: ${props.contact.phoneNumber}`,
     });
   }
   if (props.contact?.whatsAppNumber) {

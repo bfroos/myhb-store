@@ -460,6 +460,7 @@
       "directions": "Directions",
       "phone": "Phone",
       "whatsapp": "WhatsApp Chat",
+      "callNow": "Call now",
       "address": "Location address"
     },
     "locationFinder": {
