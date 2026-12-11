@@ -19,7 +19,7 @@
           </ul>
           <div class="pp__knoepfe">
             <a v-if="SW_DEMO_URL" :href="SW_DEMO_URL" class="pp__knopf" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'kopf')">Demo ansehen</a>
-            <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'kopf')">Demo anfragen</a>
+            <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'kopf')">Demo-Termin buchen</a>
             <NuxtLink v-if="seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise ansehen</NuxtLink>
             <a v-else href="#rechner" class="pp__knopf pp__knopf--rand">Preis berechnen</a>
           </div>
@@ -224,8 +224,8 @@
         </div>
         <div>
           <SoftwareAnfrage
-            titel="Demo anfragen"
-            text="Erzähl uns kurz von deiner Praxis. Wir melden uns und zeigen dir die Software."
+            titel="Demo-Termin buchen"
+            text="Erzähl uns kurz von deiner Praxis und such dir einen Termin aus. In 30 Minuten zeigen wir dir die Software online."
             :interesse="seite.interesse ?? []"
           />
           <p v-if="SW_DEMO_URL" class="sws__demo">
@@ -239,7 +239,7 @@
     <!-- Am Handy: feste Leiste, sobald der Kopf weg ist und bis das Formular kommt -->
     <div class="sws__leiste" :class="{ 'sws__leiste--an': leisteAn }">
       <a v-if="SW_DEMO_URL" :href="SW_DEMO_URL" class="pp__knopf" target="_blank" rel="noopener" @click="klick('demo_ansehen', 'leiste')">Demo ansehen</a>
-      <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'leiste')">Demo anfragen</a>
+      <a href="#anfrage" class="pp__knopf" :class="{ 'pp__knopf--rand': SW_DEMO_URL }" @click="klick('demo_anfragen', 'leiste')">Demo-Termin buchen</a>
       <NuxtLink v-if="!SW_DEMO_URL && seite.slug !== 'preise'" :to="swPfad('preise')" class="pp__knopf pp__knopf--rand">Preise</NuxtLink>
     </div>
   </div>
