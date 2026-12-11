@@ -147,18 +147,18 @@ export const FUNKTIONEN: string[] = [
  * mit erfundenen Daten, nie aus unserer Produktion (echte Kunden).
  */
 export const BILDSCHIRME: Bildschirm[] = [
-  { id: "arzt-tag", titel: "Arzt: mein Tag", text: "Alle Termine des Tages, der nächste Kunde oben.", bild: null, alt: "Tagesansicht für Ärzte in der MYHB Praxissoftware" },
-  { id: "foto-markieren", titel: "Foto markieren", text: "Zonen und Einheiten direkt aufs Foto setzen.", bild: null, alt: "Fotodokumentation mit Markierungen in der MYHB Praxissoftware" },
-  { id: "charge-foto", titel: "Charge per Foto", text: "Etikett fotografieren, die KI liest Charge und Verfall.", bild: null, alt: "Charge per Foto erfassen in der MYHB Praxissoftware" },
+  { id: "arzt-tag", titel: "Arzt: mein Tag", text: "Alle Termine des Tages, der nächste Kunde oben.", bild: "/praxissoftware/arzt-tag.jpg", alt: "Tagesansicht für Ärzte in der MYHB Praxissoftware" },
+  { id: "foto-markieren", titel: "Foto markieren", text: "Zonen und Einheiten direkt aufs Foto setzen.", bild: "/praxissoftware/foto-markieren.jpg", alt: "Fotodokumentation mit Markierungen in der MYHB Praxissoftware" },
+  { id: "charge-foto", titel: "Chargen", text: "Etikett fotografieren, die KI liest Charge und Verfall. Jede Charge steht im Lager.", bild: "/praxissoftware/charge-foto.jpg", alt: "Charge per Foto erfassen in der MYHB Praxissoftware" },
   { id: "kalender", titel: "Kalender", text: "Tagesansicht mit Ärzten, Räumen und Kundenberatern.", bild: "/praxissoftware/kalender.jpg", alt: "Terminkalender der MYHB Praxissoftware" },
   { id: "termin-details", titel: "Heute", text: "Wer ist jetzt dran, wer zahlt noch, welcher Arzt ist frei.", bild: "/praxissoftware/termin-details.jpg", alt: "Tagesübersicht für den Empfang in der MYHB Praxissoftware" },
   { id: "live-liste", titel: "Live-Liste", text: "Wer ist da, wer wartet, wer ist in Behandlung.", bild: "/praxissoftware/live-liste.jpg", alt: "Live-Liste des Tages in der MYHB Praxissoftware" },
-  { id: "kundenkartei", titel: "Kundenkartei", text: "Termine, Fotos, Dokumente und Zahlungen an einem Ort.", bild: null, alt: "Kundenkartei der MYHB Praxissoftware" },
+  { id: "kundenkartei", titel: "Kundenkartei", text: "Termine, Fotos, Dokumente und Zahlungen an einem Ort.", bild: "/praxissoftware/kundenkartei.jpg", alt: "Kundenkartei der MYHB Praxissoftware" },
   { id: "anfragen", titel: "Anfragen", text: "Anfragen von Website und Werbung als Liste mit Status.", bild: null, alt: "Anfragen-Board der MYHB Praxissoftware" },
-  { id: "inhaber-start", titel: "Start für Inhaber", text: "Kennzahlen je Standort und Arzt.", bild: null, alt: "Kennzahlen für Praxisinhaber in der MYHB Praxissoftware" },
+  { id: "inhaber-start", titel: "Kennzahlen", text: "Werbeausgaben, Umsatz und neue Kunden je Kanal.", bild: "/praxissoftware/inhaber-start.jpg", alt: "Kennzahlen für Praxisinhaber in der MYHB Praxissoftware" },
   { id: "schulungen", titel: "Schulungen", text: "Pflichtschulungen mit Video, Quiz und Unterschrift.", bild: null, alt: "Schulungen mit Quiz in der MYHB Praxissoftware" },
-  { id: "online-buchung", titel: "Online-Buchung", text: "Kunden wählen Behandlung und Zeit selbst.", bild: null, alt: "Online-Buchung für Kunden in der MYHB Praxissoftware" },
-  { id: "einwilligung", titel: "Einwilligung am iPad", text: "Kunde und Arzt unterschreiben am Tablet.", bild: null, alt: "Einwilligung mit Unterschrift am iPad in der MYHB Praxissoftware" },
+  { id: "online-buchung", titel: "Online-Buchung", text: "Kunden wählen Behandlung und Zeit selbst.", bild: "/praxissoftware/online-buchung.jpg", alt: "Online-Buchung für Kunden in der MYHB Praxissoftware" },
+  { id: "einwilligung", titel: "Einwilligung am iPad", text: "Kunde und Arzt unterschreiben am Tablet.", bild: "/praxissoftware/einwilligung.jpg", alt: "Einwilligung mit Unterschrift am iPad in der MYHB Praxissoftware" },
 ];
 export const bildschirm = (id: string) => BILDSCHIRME.find((b) => b.id === id);
 
