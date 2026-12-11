@@ -442,6 +442,7 @@
       "directions": "Routebeschrijving",
       "phone": "Telefoon",
       "whatsapp": "WhatsApp Chat",
+      "callNow": "Nu bellen",
       "address": "Locatieadres"
     },
     "locationFinder": {

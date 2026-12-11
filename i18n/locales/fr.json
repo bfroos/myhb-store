@@ -442,6 +442,7 @@
       "directions": "Itinéraire",
       "phone": "Téléphone",
       "whatsapp": "Chat WhatsApp",
+      "callNow": "Appeler",
       "address": "Adresse du lieu"
     },
     "locationFinder": {
