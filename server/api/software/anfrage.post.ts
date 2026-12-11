@@ -5,7 +5,8 @@
  * die Edge Function `partner-anfrage` speichert in `partner_anfragen`, hier mit
  * `weg = "software"`, und schickt Benjamin eine Mail. Geschuetzt mit
  * `x-lead-secret`, deshalb geht das Formular hierher und nicht direkt an
- * Supabase. Keine Mail an den Interessenten.
+ * Supabase. Mit `demo_termin` bucht die Function direkt einen Demo-Termin
+ * (#3708) und antwortet mit dem gebuchten Zeitpunkt oder 409.
  *
  * Keine Personendaten in Logs, nur Fehlercodes.
  */
@@ -55,8 +56,13 @@ export default defineEventHandler(async (event) => {
       body: pruefung.anfrage,
       timeout: 10_000,
     });
-    return { status: "ok" as const, id: (antwort._data as any)?.id ?? null };
+    const daten = antwort._data as any;
+    return { status: "ok" as const, id: daten?.id ?? null, demo_termin: (daten?.demo_termin as string | null) ?? null };
   } catch (error: any) {
+    // Demo-Termin inzwischen vergeben (#3708): das Formular laedt die Zeiten neu.
+    if (error?.statusCode === 409) {
+      throw createError({ statusCode: 409, statusMessage: "Dieser Termin wurde gerade vergeben. Bitte wähl eine andere Zeit." });
+    }
     console.error("[software-anfrage] Weiterleitung fehlgeschlagen", error?.statusCode ?? error?.name ?? "unbekannt");
     throw createError({
       statusCode: 502,

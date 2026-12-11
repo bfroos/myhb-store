@@ -40,3 +40,32 @@ test("Name wird in Vor- und Nachname geteilt", () => {
   assert.deepEqual(teileName("Dr. Anna Maria Beispiel"), { vorname: "Dr. Anna Maria", nachname: "Beispiel" });
   assert.deepEqual(teileName("Anna"), { vorname: "Anna", nachname: "–" });
 });
+
+// Demo-Termin (myhb-app/myhb-os#3708)
+import { demoIcs, demoSlotsNachTag, demoTagKurz, demoTerminText } from "./softwareAnfrage.ts";
+
+test("demo_termin geht nur bei Demo-Termin und gültigem Zeitpunkt mit", () => {
+  const basis = { name: "Lena Graf", praxis: "P", email: "l@p.de", telefon: "0301234567", stadt: "Berlin", datenschutz: true };
+  const a = pruefeSoftwareEingabe({ ...basis, wunsch: "Demo-Termin", demo_termin: "2026-12-15T09:30:00.000Z" });
+  assert.ok(a.ok && a.anfrage.demo_termin === "2026-12-15T09:30:00.000Z");
+  const b = pruefeSoftwareEingabe({ ...basis, wunsch: "Rückruf", demo_termin: "2026-12-15T09:30:00.000Z" });
+  assert.ok(b.ok && b.anfrage.demo_termin === "");
+  const c = pruefeSoftwareEingabe({ ...basis, wunsch: "Demo-Termin", demo_termin: "morgen" });
+  assert.ok(c.ok && c.anfrage.demo_termin === "");
+});
+
+test("Demo-Zeiten: Tage, Text, Kalenderdatei", () => {
+  const slots = [
+    { start: "2026-12-14T09:00:00.000Z", datum: "2026-12-14", uhrzeit: "10:00" },
+    { start: "2026-12-14T09:30:00.000Z", datum: "2026-12-14", uhrzeit: "10:30" },
+    { start: "2026-12-15T13:00:00.000Z", datum: "2026-12-15", uhrzeit: "14:00" },
+  ];
+  const tage = demoSlotsNachTag(slots);
+  assert.deepEqual(tage.map((t) => [t.datum, t.slots.length]), [["2026-12-14", 2], ["2026-12-15", 1]]);
+  assert.equal(demoTagKurz("2026-12-14"), "Mo, 14.12.");
+  assert.equal(demoTerminText(slots[2]!), "Dienstag, 15.12.2026, 14:00 Uhr");
+  const ics = demoIcs(slots[0]!);
+  assert.match(ics, /DTSTART:20261214T090000Z/);
+  assert.match(ics, /DTEND:20261214T093000Z/);
+  assert.doesNotMatch(ics, /MYHB/);
+});
