@@ -79,8 +79,9 @@ test("doppelte Attribute: der erste Wert zaehlt", () => {
 });
 
 test("sanitizeIconDataDeep: nur iconData, unveraenderte Teile bleiben dieselben Objekte", () => {
-  const clean = { title: "<b>bleibt</b>", icon: { iconData: (icons as string[])[0] } };
-  const input = {
+  type Block = { title?: string; icon: { iconName?: string; iconData?: string } };
+  const clean: Block = { title: "<b>bleibt</b>", icon: { iconData: (icons as string[])[0] } };
+  const input: { data: { blocks: Block[] } } = {
     data: {
       blocks: [
         clean,
