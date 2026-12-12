@@ -36,7 +36,6 @@
             'hero--ads-compact': isAdsMode,
             'hero--ads-long-title': isAdsMode && (headline?.length ?? 0) > 26,
             'hero--v2': templateV2,
-            'hero--ci': templateV2 && (v2Design === 'ci' || v2Design === 'ci-hell'),
             'hero--desk': templateV2 && v2Desktop,
             'hero--preis': templateV2 && v2Design === 'ci-preis',
             'hero--edit': templateV2 && v2Editorial,
@@ -274,7 +273,7 @@
 
   <Teleport to="body" v-if="showFloatingCta && isMounted">
     <Transition name="floating-cta">
-      <div v-show="showFloatingBanner" class="floating-cta" :class="{ 'floating-cta--ads-mode': isAdsMode, 'floating-cta--v2': templateV2, 'floating-cta--ci': templateV2 && (v2Design === 'ci' || v2Design === 'ci-hell'), 'floating-cta--preis': templateV2 && v2Design === 'ci-preis', 'floating-cta--edit': templateV2 && v2Editorial }">
+      <div v-show="showFloatingBanner" class="floating-cta" :class="{ 'floating-cta--ads-mode': isAdsMode, 'floating-cta--v2': templateV2, 'floating-cta--preis': templateV2 && v2Design === 'ci-preis', 'floating-cta--edit': templateV2 && v2Editorial }">
         <div class="floating-cta__content">
           <div class="floating-cta__text">
             <strong
@@ -407,10 +406,8 @@ const props = withDefaults(
       v2StickyPrice?: string | null;
       /**
        * go.-Vorlage v2: Gestaltung (shared/adsTemplateV2.ts, adsV2Design).
-       * "ci"/"ci-hell": Preiszeile schwarz statt rot; rot nur die Leiste.
-       * "ci-rot": Preiszeile rot wie heute.
        */
-      v2Design?: "v2" | "ci" | "ci-hell" | "ci-rot" | "ci-preis";
+      v2Design?: "v2" | "ci-preis";
       /**
        * go.-Vorlage v2: Desktop-Layout ab 1024 px (shared/adsTemplateV2.ts,
        * isAdsV2DesktopLayout): Text linksbuendig, Hero nicht bildschirmhoch.
@@ -1465,22 +1462,6 @@ const discountLabel = computed(() => {
     display: flex;
   }
 }
-/* go.-Vorlage v2, Gestaltung "ci"/"ci-hell" (Feedback 02.10.2026): Preis
-   schwarz, Rabatt-Zusatz grau; Knopf schwarz wie auf www. Rot bleibt nur
-   der Buchungsknopf der mitlaufenden Leiste (#dc2626, weiss darauf 4,8:1). */
-.hero--ci .hero__price {
-  color: var(--color-text);
-}
-
-.hero--ci .hero__price-extra {
-  color: var(--color-text-light);
-  font-weight: var(--font-regular);
-}
-
-.floating-cta--ci .floating-cta__price--offer {
-  color: var(--color-text);
-}
-
 /* go.-Vorlage v2, Desktop-Layout ab 1024 px (Feedback 02.10.2026): Text
    linksbuendig mit grossem Titel, Hero nicht mehr bildschirmhoch, damit
    darunter der naechste Abschnitt anschaut. Mobil unveraendert. */

@@ -16,7 +16,7 @@
     Umschaltung: shared/adsTemplateV2.ts (ADS_TEMPLATE_V2_PAGES); Inhalte je
     Behandlung: shared/adsTemplateV2Content.ts.
   -->
-  <div class="v2" :class="{ 'v2--edit': editorial, 'v2--ci': design !== 'v2', 'v2--ci-hell': design === 'ci-hell', 'v2--rot': design === 'ci-rot', 'v2--preis': design === 'ci-preis', 'v2--desk': desktopLayout, 'v2--b': isB }">
+  <div class="v2" :class="{ 'v2--edit': editorial, 'v2--ci': design !== 'v2', 'v2--preis': design === 'ci-preis', 'v2--desk': desktopLayout, 'v2--b': isB }">
     <BlockTreatmentHero
       v-bind="hero"
       :subline="editorialSubline ?? terms?.subline ?? hero.subline"
@@ -735,8 +735,8 @@ function W<T>(x: T): T {
 }
 
 // Gestaltung je Seite (shared/adsTemplateV2.ts, ADS_TEMPLATE_V2_DESIGN):
-// "v2" = heutige Gestaltung; "ci"/"ci-hell" = an die bisherigen Strapi-Seiten
-// angelehnt (Feedback Benjamin, 02.10.2026). Aendert nur Klassen, keine
+// "v2" = Gestaltung ohne Treffer (Rueckfall); "ci-preis" = an die bisherigen
+// Strapi-Seiten angelehnt, Neukundenpreis rot (Feedback Benjamin, 02.10.2026). Aendert nur Klassen, keine
 // Inhalte, Reihenfolge, Knoepfe oder Tracking.
 const design = computed(() =>
   props.bundesweit
@@ -754,24 +754,14 @@ type AdsV2Section =
   | "lounge" | "consult" | "reviews" | "objections" | "location" | "faq" | "final";
 /**
  * Flaechen wie auf www (UiLayoutCardSurface: theme-light/-soft/-neutral/
- * -strong). Option 1 "ci": weisse und schwarze Abschnitte im Wechsel;
- * Option 2 "ci-hell": nur die beiden Aufrufe schwarz.
+ * -strong). CI-Gestaltung ("ci-preis"): weisse und schwarze Abschnitte im
+ * Wechsel.
  */
-const TONES: Record<"ci" | "ci-hell", Record<AdsV2Section, AdsV2Tone>> = {
-  ci: {
-    clips: "light", facts: "strong", how: "light", mid: "strong", steps: "soft",
-    prices: "light", zones: "light", doctors: "neutral", lounge: "light", consult: "light",
-    reviews: "light", objections: "light", location: "strong", faq: "soft", final: "strong",
-  },
-  "ci-hell": {
-    clips: "light", facts: "light", how: "light", mid: "strong", steps: "soft",
-    prices: "light", zones: "light", doctors: "soft", lounge: "light", consult: "light",
-    reviews: "light", objections: "light", location: "light", faq: "soft", final: "strong",
-  },
+const CI_TONES: Record<AdsV2Section, AdsV2Tone> = {
+  clips: "light", facts: "strong", how: "light", mid: "strong", steps: "soft",
+  prices: "light", zones: "light", doctors: "neutral", lounge: "light", consult: "light",
+  reviews: "light", objections: "light", location: "strong", faq: "soft", final: "strong",
 };
-/** Klassen der Abschnittskarte; in "v2" die bisherigen Modifier.
- *  "ci-rot" (Option R2) nutzt die Flaechen von "ci", nur mit den roten
- *  Akzenten von heute. */
 /** Prototyp "editorial": helle Flaechen, nur der Schlussaufruf dunkel. */
 // Prototyp editorial: Shooting-Bilder aus Strapi in den Textabschnitten
 // (Benjamin 05.10.2026). Keine Aerztin im Gesicht, keine Nadel.
@@ -822,9 +812,8 @@ function tone(section: AdsV2Section, v2Class = ""): string {
     const t = EDITORIAL_TONES[section];
     return `theme-${t} v2-card--${t}`;
   }
-  const d = design.value;
-  if (d === "v2") return v2Class;
-  const t = TONES[d === "ci-rot" || d === "ci-preis" ? "ci" : d][section];
+  if (design.value === "v2") return v2Class;
+  const t = CI_TONES[section];
   return `theme-${t} v2-card--${t}`;
 }
 
@@ -2431,7 +2420,7 @@ const routeHref = computed(() => {
   }
 }
 /* =====================================================================
-   Gestaltung "ci" / "ci-hell" (Feedback Benjamin, 02.10.2026): an die
+   CI-Gestaltung (Feedback Benjamin, 02.10.2026): an die
    bisherigen Strapi-Seiten angelehnt. Flaechen ueber die globalen
    theme-*-Klassen (weiss, hellgrau #e8e7e8, dunkelgrau #46454a, schwarz
    #0d0d0e), Inter 500 fuer Ueberschriften, Icons und Preise schwarz-weiss,
@@ -2822,56 +2811,6 @@ const routeHref = computed(() => {
     margin-top: 0;
   }
 }
-/* =====================================================================
-   Option R2 ("ci-rot"): Flaechen wie "ci", Rot-Akzente wie heute live
-   (Neukundenpreis, Icons im Blick-Raster, Zeitachse, Preise). Auf
-   schwarzen/dunkelgrauen Flaechen helleres Rot #f87171 (Kontrast), sonst
-   #b91c1c. Knoepfe bleiben schwarz bzw. weiss auf Schwarz.
-   ===================================================================== */
-.v2--rot {
-  --v2-accent: #b91c1c;
-}
-
-.v2--rot .theme-strong,
-.v2--rot .theme-neutral,
-.v2--rot .v2-objection {
-  --v2-accent: #f87171;
-}
-
-.v2--ci.v2--rot .v2-trust__icon,
-.v2--ci.v2--rot .v2-facts__icon,
-.v2--ci.v2--rot .v2-pay__icon,
-.v2--ci.v2--rot .v2-objection__icon,
-.v2--ci.v2--rot .v2-facts__row--price dd,
-.v2--ci.v2--rot .v2-price__offer,
-.v2--ci.v2--rot .v2-final__price,
-.v2--ci.v2--rot .v2-timeline__when {
-  color: var(--v2-accent);
-}
-
-.v2--ci.v2--rot .v2-timeline__item::before {
-  background: var(--v2-accent);
-}
-
-.v2--ci.v2--rot .v2-timeline {
-  border-color: #f1c9c9;
-}
-
-.v2--ci.v2--rot .v2-trust__icon--star,
-.v2--ci.v2--rot .v2-star,
-.v2--ci.v2--rot .v2-review__stars {
-  color: #f5a623;
-}
-
-.v2--ci.v2--rot .v2-how__img,
-.v2--ci.v2--rot .v2-zone__img {
-  filter: none;
-}
-
-.v2--ci.v2--rot .v2-price--package {
-  box-shadow: inset 0 0 0 2px var(--v2-accent);
-}
-
 /* Lounge-Galerie: mobil Wischreihe (wie die Zonen), ab 1024 px Raster */
 .v2-lounge {
   display: flex;
@@ -3201,8 +3140,7 @@ const routeHref = computed(() => {
   border-radius: var(--border-radius-500);
 }
 
-.v2--ci .v2-objection__icon,
-.v2--ci.v2--rot .v2-objection__icon {
+.v2--ci .v2-objection__icon {
   color: currentColor;
 }
 
@@ -3249,7 +3187,7 @@ const routeHref = computed(() => {
   }
 }
 /* Zeitachse ohne Rot: auch die waagerechte Linie (Desktop) grau */
-.v2--ci:not(.v2--rot) .v2-timeline {
+.v2--ci .v2-timeline {
   border-color: var(--color-gray-400);
 }
 /* =====================================================================
