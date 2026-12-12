@@ -16,7 +16,15 @@ import {
 } from "#shared/recruitingFunnel";
 import { bewerbungUrl } from "#shared/bewerbungApp";
 
+/** Grobe Drossel je Instanz: hoechstens 5 Bewerbungen je IP in 10 Minuten (server/utils/formGuard.ts). */
+const drossel = erstelleDrossel({ fensterMs: 10 * 60 * 1000, max: 5 });
+
 export default defineEventHandler(async (event) => {
+  const ip = getRequestIP(event, { xForwardedFor: true }) ?? "unbekannt";
+  if (drossel.gedrosselt(ip)) {
+    throw createError({ statusCode: 429, statusMessage: "Zu viele Anfragen. Bitte versuche es später noch einmal." });
+  }
+
   const body = (await readBody(event).catch(() => null)) as Record<string, any> | null;
   if (!body || typeof body !== "object") {
     throw createError({ statusCode: 400, statusMessage: "Formulardaten fehlen" });
