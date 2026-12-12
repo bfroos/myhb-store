@@ -32,5 +32,5 @@ test("Eintraege ohne Namen fallen raus, auch bei den Kindern", () => {
   ];
   const out = cleanMenuTree(items);
   assert.equal(out.length, 1);
-  assert.deepEqual(out[0].children?.map((c) => c.name), ["Lip Flip"]);
+  assert.deepEqual(out[0]?.children?.map((c) => c.name), ["Lip Flip"]);
 });

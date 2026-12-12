@@ -271,6 +271,7 @@ const isCurrentlyOpen = computed(() => {
   )
     return false;
   const { opens, closes } = todayOpeningHours.value;
+  if (opens == null || closes == null) return false;
   const current = currentTime.value;
   return current >= opens && current < closes;
 });

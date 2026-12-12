@@ -254,7 +254,7 @@ const phonePlaceholderByLocale: Record<string, string> = {
   fr: "+33 …",
   nl: "+31 …",
 };
-const phoneErrorByLocale: Record<string, string> = {
+const phoneErrorByLocale: Record<string, string> & { de: string } = {
   de: "Bitte gib deine Handynummer ein.",
   en: "Please enter your phone number.",
   tr: "Lütfen telefon numaranızı girin.",
@@ -378,7 +378,8 @@ const termine = ref<FreierTermin[]>([]);
 const gesichert = ref(false);
 let nachAnmeldung: BookingDialogOptions = {};
 
-const schritt2Text: Record<string, { gesichert: string; naechste: string; anderer: string; spaeter: string; whatsapp: string }> = {
+type Schritt2Text = { gesichert: string; naechste: string; anderer: string; spaeter: string; whatsapp: string };
+const schritt2Text: Record<string, Schritt2Text> & { de: Schritt2Text } = {
   de: { gesichert: "✓ Dein 20-%-Gutschein ist gesichert. Den Code schicken wir dir per E-Mail.", naechste: "Nächste freie Termine:", anderer: "Anderen Termin wählen", spaeter: "Später buchen", whatsapp: "Code jetzt auch per WhatsApp holen" },
   en: { gesichert: "✓ Your 20% voucher is saved. We'll email you the code.", naechste: "Next available times:", anderer: "Choose another time", spaeter: "Book later", whatsapp: "Get the code on WhatsApp now" },
   tr: { gesichert: "✓ %20 kuponun kaydedildi. Kodu e-posta ile gönderiyoruz.", naechste: "En yakın boş randevular:", anderer: "Başka bir zaman seç", spaeter: "Daha sonra", whatsapp: "Kodu şimdi WhatsApp ile al" },

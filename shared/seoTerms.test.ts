@@ -19,8 +19,8 @@ test("Adressen und Kennungen bleiben", () => {
   assert.equal(out.title, "Lipflip mit Botox");
   assert.equal(out.video.url, "/uploads/BTX_clip.mp4");
   assert.equal(out.video.name, "BTX clip");
-  assert.equal(out.faqs[0].question, "Wann wirkt Botox?");
-  assert.equal(out.faqs[0].answer, "/standorte/BTX");
+  assert.equal(out.faqs[0]?.question, "Wann wirkt Botox?");
+  assert.equal(out.faqs[0]?.answer, "/standorte/BTX");
 });
 
 test("Promise wird abgewartet statt zu {} zu werden", async () => {

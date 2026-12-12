@@ -14,7 +14,7 @@ export function mediaToLegacyImage(
 
   return {
     src,
-    alt: media.alternativeText ?? media.caption ?? undefined,
+    alt: media?.alternativeText ?? media?.caption ?? undefined,
   };
 }
 
