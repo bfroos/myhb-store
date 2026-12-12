@@ -7,7 +7,7 @@
  *
  * Was hier trotzdem passieren muss: den `gtag`-Stub sofort bereitstellen.
  * Einige Stellen rufen `window.gtag('event', ...)` noch direkt auf
- * (useNewsletterSignup, StrapiLandingPage) und wuerden
+ * (useNewsletterSignup) und wuerden
  * das Event stillschweigend verwerfen, wenn es die Funktion noch nicht gibt.
  * GTM haengt hinter dem Cookiebot-Banner und laedt entsprechend spaet. Der
  * Stub schiebt die Aufrufe in dieselbe `dataLayer`, aus der GTM sie beim
