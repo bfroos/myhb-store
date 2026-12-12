@@ -16,6 +16,12 @@ import {
 } from "#shared/newCustomerOffer";
 import { ADS_NO_DISCOUNT } from "#shared/adsOfferVariant";
 import { stripCalendlyDeep } from "#shared/noCalendly";
+import { sanitizeIconDataDeep } from "#shared/svgSanitize";
+import {
+  matchStrapiProxyRoute,
+  normalizeStrapiQuery,
+  strapiQueryCacheKey,
+} from "#shared/strapiProxyPolicy";
 
 const TEXT_CORRECTIONS = textCorrections as TextCorrection[];
 
@@ -25,6 +31,21 @@ const TEXT_CORRECTIONS = textCorrections as TextCorrection[];
 const FALLBACK_LOCALE = 'de';
 
 const NO_FALLBACK_PATHS = [/^\/menu(?:\/|$)/];
+
+// #3859: Nur Pfade und Parameter, die das Frontend nutzt (shared/
+// strapiProxyPolicy.ts). Unbekannte Parameter werden verworfen, bevor sie
+// Strapi, die Verarbeitung oder den Cache-Key erreichen.
+function proxyRestPath(event: any): string {
+  return getRequestURL(event).pathname.replace(/^\/api\/strapi/, '');
+}
+
+function proxyQuery(event: any): URLSearchParams {
+  const route = matchStrapiProxyRoute(proxyRestPath(event));
+  if (!route) {
+    throw createError({ statusCode: 404, statusMessage: 'Not Found' });
+  }
+  return normalizeStrapiQuery(route, getRequestURL(event).searchParams);
+}
 
 function isPreviewRequest(event: any): boolean {
   // Ohne gueltiges Bypass-Cookie kaeme ein Entwurf in den oeffentlichen
@@ -182,7 +203,18 @@ function mergeFallback(target: any, fallback: any): any {
 // Autor:innen, Test-Aerzt:innen raus - www und go., inklusive JSON-LD und
 // Nuxt-Payload. Laeuft zuletzt, damit auch nachgeladene Rezensionen
 // (go.-Standortseite) erfasst sind.
+// #3859: CMS-Icons (iconData) werden per v-html gerendert. Als letzter
+// Schritt, bevor die Antwort in den Cache geht, auf reine SVG-Zeichnung
+// reduziert (shared/svgSanitize.ts).
 async function fetchFromStrapi(
+  event: any,
+  preview: boolean,
+  previewStatus: 'draft' | 'published',
+) {
+  return sanitizeIconDataDeep(await fetchFromStrapiProcessed(event, preview, previewStatus));
+}
+
+async function fetchFromStrapiProcessed(
   event: any,
   preview: boolean,
   previewStatus: 'draft' | 'published',
@@ -220,7 +252,7 @@ async function fetchFromStrapiByMode(
   // E24: auf www "Botox" statt "BTX" (shared/seoTerms.ts).
   if (siteMode !== 'ads') return btxToBotoxDeep(await rewriteRedirectedLinks(raw));
   const url = getRequestURL(event);
-  const locale = url.searchParams.get('locale');
+  const locale = proxyQuery(event).get('locale');
   // go.-Standortseite: Behandlungskacheln und Bewertungen zurueck (Inhaber,
   // 30.09.2026). Vor der Bereinigung, damit auch diese Texte sie durchlaufen.
   const result = await withAdsLocationExtras(event, url.pathname, raw, locale);
@@ -360,7 +392,7 @@ async function fetchFromStrapiRaw(
   const restPath = incoming.pathname.replace(/^\/api\/strapi/, '');
   const strapiBase = config.public.strapiUrl.replace(/\/+$/, '');
 
-  const params = new URLSearchParams(incoming.search);
+  const params = proxyQuery(event);
   if (preview) {
     params.set('status', previewStatus);
   }
@@ -441,22 +473,24 @@ const cachedProxy = defineCachedEventHandler(
     maxAge: process.env.NODE_ENV === 'production' ? 60 : 0,
     staleMaxAge: process.env.NODE_ENV === 'production' ? 240 : 0,
     getKey: (event) => {
-      const url = getRequestURL(event);
-      const path = url.pathname.replace(/^\/api\/strapi/, '');
-
-      const params = new URLSearchParams(url.search);
-      params.sort();
+      const path = proxyRestPath(event);
+      const query = strapiQueryCacheKey(proxyQuery(event));
 
       const config = useRuntimeConfig(event);
       const siteMode = config.siteMode || config.public.siteMode || 'default';
 
-      return `strapi:${path}:${params.toString()}:${siteMode}:published`;
+      return `strapi:${path}:${query}:${siteMode}:published`;
     },
     shouldInvalidateCache: () => false,
   },
 );
 
 export default defineEventHandler((event) => {
+  // Unbekannte Pfade gar nicht erst an Strapi oder in den Cache.
+  if (!matchStrapiProxyRoute(proxyRestPath(event))) {
+    throw createError({ statusCode: 404, statusMessage: 'Not Found' });
+  }
+
   if (!isPreviewRequest(event)) {
     return cachedProxy(event);
   }
