@@ -89,7 +89,23 @@ async function isEmailDeliverable(email: string): Promise<boolean> {
   }
 }
 
+// Drosseln (server/utils/formGuard.ts, myhb-app/myhb-os#3855): je IP und je
+// Adresse, damit niemand per Skript viele Anmeldungen (und damit
+// Neukundencodes) erzeugt. Grob je Instanz, siehe formGuard.
+const drosselIp = erstelleDrossel({ fensterMs: 10 * 60 * 1000, max: 10 });
+const drosselAdresse = erstelleDrossel({ fensterMs: 60 * 60 * 1000, max: 3 });
+
+const zuVieleAnfragen = () =>
+  createError({
+    statusCode: 429,
+    statusMessage: "rate_limited",
+    data: { errorCode: "rate_limited" },
+  });
+
 export default defineEventHandler(async (event) => {
+  const ip = getRequestIP(event, { xForwardedFor: true }) ?? "unbekannt";
+  if (drosselIp.gedrosselt(ip)) throw zuVieleAnfragen();
+
   const { mailchimpApiKey, mailchimpServerPrefix, mailchimpAudienceId } =
     useRuntimeConfig(event);
 
@@ -121,6 +137,8 @@ export default defineEventHandler(async (event) => {
       data: { errorCode: "invalid_email" },
     });
   }
+
+  if (drosselAdresse.gedrosselt(email)) throw zuVieleAnfragen();
 
   if (!(await isEmailDeliverable(email))) {
     throw createError({
@@ -183,7 +201,7 @@ export default defineEventHandler(async (event) => {
   });
 
   try {
-    const res = await mailchimp.lists.addListMember(mailchimpAudienceId, {
+    await mailchimp.lists.addListMember(mailchimpAudienceId, {
       email_address: email,
       status: "subscribed",
       ...(source || whatsapp
@@ -194,7 +212,8 @@ export default defineEventHandler(async (event) => {
 
     await notifyN8n();
 
-    return { ok: true, response: res };
+    // Nur die Bestaetigung, keine Mailchimp-Daten an den Browser (#3855).
+    return { ok: true };
   } catch (err: any) {
     const status = err?.status || err?.statusCode || 500;
     const errorBody = err?.response?.body || err?.data || {};
@@ -268,8 +287,10 @@ export default defineEventHandler(async (event) => {
 
     const errorCode = isInvalidEmail ? "invalid_email" : "generic";
 
+    // Nur der eigene Fehlercode geht an den Browser, keine Mailchimp-Interna.
+    console.error("[newsletter] Mailchimp-Anmeldung fehlgeschlagen", status, errorTitle ?? "unbekannt");
     throw createError({
-      statusCode: status,
+      statusCode: errorCode === "invalid_email" ? 400 : 502,
       statusMessage: errorCode,
       data: { errorCode },
     });

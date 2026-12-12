@@ -5,7 +5,15 @@ type NewsletterRequestBody = {
 
 const isValidEmail = (value: string) => /\S+@\S+\.\S+/.test(value);
 
+/** Grobe Drossel je Instanz (server/utils/formGuard.ts). */
+const drossel = erstelleDrossel({ fensterMs: 10 * 60 * 1000, max: 10 });
+
 export default defineEventHandler(async (event) => {
+  const ip = getRequestIP(event, { xForwardedFor: true }) ?? "unbekannt";
+  if (drossel.gedrosselt(ip)) {
+    throw createError({ statusCode: 429, statusMessage: "Zu viele Anfragen" });
+  }
+
   const config = useRuntimeConfig();
   const apiKey = (config as any).mailchimpApiKey as string | undefined;
   const listId = (config as any).mailchimpListId as string | undefined;
@@ -82,9 +90,11 @@ export default defineEventHandler(async (event) => {
       return { status: "exists" };
     }
 
+    // Mailchimp-Details nur ins Log, nicht an den Browser.
+    console.error("[newsletter] Mailchimp-Fehler", error?.statusCode ?? "unbekannt");
     throw createError({
       statusCode: 502,
-      statusMessage: `Mailchimp API error${detail ? `: ${detail}` : ""}`,
+      statusMessage: "Mailchimp API error",
     });
   }
 
