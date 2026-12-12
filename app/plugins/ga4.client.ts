@@ -29,7 +29,8 @@ export default defineNuxtPlugin(() => {
   window.dataLayer = window.dataLayer || [];
   // Kanonische Google-Form: der Google-Tag erwartet beim Nachverarbeiten das
   // `arguments`-Objekt, ein normales Array verhaelt sich anders.
-  function gtag() {
+  // Die Parameter stehen nur fuer den Typ da; gepusht wird `arguments`.
+  function gtag(..._args: unknown[]) {
     // eslint-disable-next-line prefer-rest-params
     (window as any).dataLayer.push(arguments);
   }

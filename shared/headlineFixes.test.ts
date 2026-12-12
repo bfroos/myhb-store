@@ -14,8 +14,8 @@ test("ersetzt nur exakte Treffer, auch tief im Baum", () => {
     "Ab welchem Alter macht Botox Sinn?": "Ab welchem Alter ist Botox sinnvoll?",
   });
   assert.equal(out.treatmentDetails.headline, "Alles zum Lip Flip mit Botox in Köln");
-  assert.equal(out.faq.faqs[0].question, "Ab welchem Alter ist Botox sinnvoll?");
-  assert.equal(out.faq.faqs[0].answer[0].text, "macht Botox Sinn");
+  assert.equal(out.faq.faqs[0]?.question, "Ab welchem Alter ist Botox sinnvoll?");
+  assert.equal(out.faq.faqs[0]?.answer[0]?.text, "macht Botox Sinn");
   assert.equal(out.n, 3);
   assert.equal(applyHeadlineFixes(blocks, null), blocks);
 });

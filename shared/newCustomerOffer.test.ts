@@ -231,13 +231,13 @@ test("Strapi-Antwort: Texte umgestellt, URLs/Zahlen/OPs unberuehrt", () => {
   assert.equal(tp.seo.metaTitle, "Stirnfalte ab 119,99 €*");
   assert.equal(tp.seo.canonicalUrl, "https://x/149,99€");
   assert.equal(tp.treatment.priceInEuroCent, 14999);
-  assert.equal(tp.about.content[0].children[0].text, "2-Zonen  159,99 €*");
+  assert.equal(tp.about.content[0]?.children[0]?.text, "2-Zonen  159,99 €*");
   assert.equal(
-    tp.relatedTreatments.treatmentAdsPages[0].hero.headlineSuffix,
+    tp.relatedTreatments.treatmentAdsPages[0]?.hero.headlineSuffix,
     "ab 159,99 €*",
   );
   assert.equal(
-    tp.relatedTreatments.treatmentAdsPages[1].hero.headlineSuffix,
+    tp.relatedTreatments.treatmentAdsPages[1]?.hero.headlineSuffix,
     "ab 3.999€",
   );
 });
