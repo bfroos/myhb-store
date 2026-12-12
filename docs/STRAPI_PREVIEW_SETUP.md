@@ -179,25 +179,9 @@ vercel --prod
 
 ## 🧪 Testing
 
-### 1. Check Preview Debug Endpoint
+### 1. Preview-Konfiguration
 
-Visit: https://www.myhealthandbeauty.com/api/preview-debug
-
-Expected output:
-
-```json
-{
-  "preview": {
-    "active": false,
-    "status": "not set",
-    "cookie": "missing"
-  },
-  "environment": {
-    "previewSecret": "[set]",
-    "webhookSecret": "[set]"
-  }
-}
-```
+Den frueheren Diagnose-Endpunkt `/api/preview-debug` gibt es nicht mehr (myhb-os#3856). Ohne gesetztes `PREVIEW_SECRET` antwortet `/api/preview` immer mit 401; `url` muss ein relativer Pfad sein (`/…`, kein `//`, kein `\`).
 
 ### 2. Enter Preview Mode
 
@@ -308,8 +292,7 @@ curl -X POST https://www.myhealthandbeauty.com/api/revalidate \
 
 ## 🆘 Still stuck?
 
-Check `/api/preview-debug` for diagnostics, or contact support with:
+Contact support with:
 
-1. Output from `/api/preview-debug`
-2. Browser console logs (with `[strapi-preview]` prefix)
-3. Strapi webhook delivery logs (Settings > Webhooks > Trigger History)
+1. Browser console logs (with `[strapi-preview]` prefix)
+2. Strapi webhook delivery logs (Settings > Webhooks > Trigger History)
