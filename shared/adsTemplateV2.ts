@@ -195,22 +195,20 @@ export function isAdsTemplateV2Excluded(
  * AI-maessig" - rote Icons und Preise, rosa Flaechen, Bento-Kacheln, keine
  * schwarzen Abschnitte wie auf den bisherigen Strapi-Seiten).
  *
- * - "v2":      heutige Gestaltung (Standard)
- * - "ci":      Option 1 - CI der bisherigen Seiten: weisse und schwarze
- *              Abschnitte im Wechsel, Icons/Preise schwarz-weiss, Rot nur
- *              auf dem Buchungsknopf
- * - "ci-hell": Option 2 - wie "ci", aber nur die beiden Aufrufe schwarz
- * - "ci-preis": (Benjamin, 02.10.2026 abends) wie "ci" (R1), nur der
- *              Neukundenpreis bleibt rot (Hero, Steckbrief, Preise, Aufrufe)
- * - "ci-rot":  Option R2 (02.10.2026) - Flaechen wie "ci", Rot-Akzente wie
- *              heute live (Neukundenpreis, Icons, Zeitachse, Leiste);
- *              "ci" ist Option R1 (Rot nur auf dem Knopf der Leiste)
+ * - "v2":       urspruengliche Gestaltung (Rueckfall ohne Treffer)
+ * - "ci-preis": (Benjamin, 02.10.2026 abends) CI der bisherigen Seiten:
+ *               weisse und schwarze Abschnitte im Wechsel, Icons schwarz-
+ *               weiss, nur der Neukundenpreis bleibt rot (Hero, Steckbrief,
+ *               Preise, Aufrufe)
+ *
+ * Die verworfenen Entwuerfe "ci", "ci-hell" und "ci-rot" sind seit
+ * 12.12.2026 entfernt (myhb-app/myhb-os#3860).
  *
  * Nur Gestaltung: Inhalte, Reihenfolge, Tracking und A/B-Weiche bleiben.
  * Schluessel wie ADS_TEMPLATE_V2_PAGES ("stadt/standort/pathKey", "*" je
  * Segment erlaubt); der erste Treffer gilt. Ausrollen = Eintrag "*\/*\/*".
  */
-export type AdsV2Design = "v2" | "ci" | "ci-hell" | "ci-rot" | "ci-preis";
+export type AdsV2Design = "v2" | "ci-preis";
 
 export const ADS_TEMPLATE_V2_DESIGN: ReadonlyArray<readonly [string, AdsV2Design]> = [
   // Benjamin, 02.10.2026 abends: R1, nur der Neukundenpreis rot. Erst Lippen
