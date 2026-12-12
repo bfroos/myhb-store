@@ -485,7 +485,21 @@ export default defineNuxtConfig({
   // das 12 Stunden.
   // VERCEL_BYPASS_TOKEN muss in den Vercel-Projekt-Einstellungen gesetzt sein,
   // fuer Build UND Runtime, sonst weist Vercel den Header ab.
+  // Typpruefung (npm run typecheck, vue-tsc): Tests und shared/ importieren mit
+  // .ts-Endung, weil `node --experimental-strip-types` die Endung braucht. Mit
+  // noEmit (setzt Nuxt in allen tsconfigs) ist das erlaubt, muss aber in jeder
+  // erzeugten tsconfig freigeschaltet werden. Wirkt nur auf tsc, nicht auf den
+  // Vite-/Nitro-Build.
+  typescript: {
+    tsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+    sharedTsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+    nodeTsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+  },
+
   nitro: {
+    typescript: {
+      tsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+    },
     vercel: {
       config: {
         bypassToken: process.env.VERCEL_BYPASS_TOKEN,

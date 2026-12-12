@@ -1,7 +1,8 @@
 # Baut jeden PR und jeden Push auf main einmal komplett durch, bevor Vercel
 # es tut. Faengt Typ- und Template-Fehler in .vue/.ts, kaputte Imports und
-# fehlende Locale-Keys. Das Repo hat keinen vue-tsc und keine ESLint-Config,
-# der Nuxt-Build ist deshalb die einzige Pruefung, die alles anfasst.
+# fehlende Locale-Keys. Dazu laeuft vue-tsc mit Baseline (npm run typecheck,
+# scripts/typecheck-baseline.mjs): neue Typfehler lassen den Check scheitern,
+# die Baseline darf nur sinken. ESLint gibt es weiterhin nicht.
 name: CI
 
 on:
@@ -27,4 +28,5 @@ jobs:
           cache: npm
       - run: npm ci
       - run: npm run test:unit
+      - run: npm run typecheck
       - run: npx nuxt build
