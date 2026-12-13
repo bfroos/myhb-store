@@ -1,6 +1,8 @@
 #!/usr/bin/env node
 // Baut das PDF zum Ästhetik-Report 2026 (bfroos/myhb-store#389) aus
 // shared/aesthetikReport2026.json, damit Seite und PDF dieselben Zahlen zeigen.
+// Die Diagramme kommen aus shared/aesthetikReportDiagramme.ts (dieselben wie auf
+// der Seite; Node lädt die .ts-Datei per Type-Stripping, ab Node 23.6).
 // Aufruf: node scripts/studie-pdf.mjs  (braucht Google Chrome unter macOS
 // oder CHROME=/pfad/zu/chrome). Ergebnis: public/studie/myhb-aesthetik-report-2026.pdf
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from "node:fs";
@@ -8,87 +10,159 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
+import { alleDiagramme, FARBEN } from "../shared/aesthetikReportDiagramme.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const d = JSON.parse(readFileSync(join(root, "shared/aesthetikReport2026.json"), "utf8"));
+const G = alleDiagramme(d);
 const de = (x) => String(x).replace(".", ",");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const url = `https://www.myhealthandbeauty.com${d.pfad}`;
+const F = FARBEN;
+
+const grafik = (g, note = "") =>
+  `<figure class="grafik"><h3>${esc(g.titel)}</h3><p class="unter">${esc(g.unter)}</p>${g.svg}${note ? `<figcaption>${esc(note)}</figcaption>` : ""}</figure>`;
+const kopf = (eyebrow, titel) => `<p class="eyebrow">${esc(eyebrow)}</p><h2>${esc(titel)}</h2>`;
+const kombis = d.zonen.kombis.map((k) => `${k.name} (${k.anteil})`).join(", ");
 
 const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${esc(d.titel)}</title>
 <style>
-@page{size:A4;margin:18mm 16mm 20mm}
-body{font:10.5pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:#1d1d1f;margin:0}
-.marke{font-weight:700;letter-spacing:.08em;font-size:9pt;color:#6b5a4e}
-h1{font-size:28pt;line-height:1.1;margin:6mm 0 3mm}
-h2{font-size:15pt;margin:9mm 0 3mm;break-after:avoid}
-.lead{font-size:12pt;color:#444;margin:0 0 6mm}
-.fakten{display:flex;gap:4mm;margin:0 0 6mm}
-.fakten div{flex:1;background:#f4efe9;border-radius:3mm;padding:3mm 4mm}
-.fakten b{display:block;font-size:16pt}
-.ergebnis{display:flex;gap:4mm;border-top:1px solid #ddd;padding:3mm 0;break-inside:avoid}
-.ergebnis b{font-size:18pt;min-width:24mm;color:#6b5a4e}
-.ergebnis h3{margin:0 0 1mm;font-size:11pt}
-.ergebnis p{margin:0}
-table{width:100%;border-collapse:collapse;font-size:9.5pt;break-inside:avoid}
-th,td{padding:1.6mm 2mm;border-bottom:1px solid #e3e3e3;text-align:right}
+@page{size:A4;margin:16mm 15mm 18mm}
+@page :first{margin:0}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-sizing:border-box}
+body{font:10pt/1.5 -apple-system,"Helvetica Neue",Arial,sans-serif;color:${F.dunkel};margin:0}
+svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+/* Titelseite */
+.titel{height:297mm;background:${F.hell};padding:26mm 22mm 20mm;display:flex;flex-direction:column;break-after:page}
+.marke{font-weight:700;letter-spacing:.14em;font-size:9pt}
+.titel .eyebrow{margin-top:38mm}
+.titel h1{font-size:44pt;line-height:1.02;letter-spacing:-1.5pt;margin:4mm 0 6mm;max-width:150mm}
+.titel .lead{font-size:13pt;line-height:1.45;color:${F.text};max-width:140mm;margin:0}
+.titel .luft{flex:1}
+.kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:7mm;margin-bottom:14mm}
+.kpis div{border-top:1.2mm solid ${F.akzent};padding-top:4mm}
+.kpis b{display:block;font-size:26pt;line-height:1;letter-spacing:-.8pt;margin-bottom:2mm}
+.kpis span{font-size:9pt;color:${F.text};line-height:1.35;display:block}
+.titel .klein{font-size:8.5pt;color:${F.text};border-top:.3mm solid ${F.sanft};padding-top:4mm;margin:0}
+/* Inhalt */
+.eyebrow{font-size:8pt;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:${F.akzent};margin:0 0 2mm}
+h2{font-size:20pt;line-height:1.15;letter-spacing:-.4pt;margin:0 0 5mm;break-after:avoid}
+.abschnitt{break-before:page}
+.text{max-width:170mm;color:${F.text}}
+.ergebnisse{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
+.ergebnis{border-top:1mm solid ${F.akzent};background:#faf7f4;padding:3.5mm 4mm 4mm;break-inside:avoid}
+.ergebnis b{display:block;font-size:20pt;line-height:1.05;color:${F.akzent};letter-spacing:-.4pt;margin-bottom:1.5mm}
+.ergebnis h3{font-size:10pt;line-height:1.3;margin:0 0 1.5mm}
+.ergebnis p{margin:0;font-size:8.6pt;line-height:1.45;color:${F.text}}
+.raster{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
+.spalte{display:grid;gap:6mm}
+.grafik{margin:0;border:.3mm solid #e6ddd5;border-radius:3mm;padding:4.5mm 4.5mm 4mm;break-inside:avoid}
+.grafik h3{font-size:11pt;margin:0 0 .5mm}
+.grafik .unter{font-size:8pt;color:#7a7080;margin:0 0 3mm}
+.grafik svg{display:block;width:100%;height:auto;overflow:visible}
+figcaption{font-size:7.8pt;color:#7a7080;margin-top:2.5mm;line-height:1.4}
+.mt{margin-top:6mm}
+table{width:100%;border-collapse:collapse;font-size:8.6pt;break-inside:avoid;margin-bottom:2mm}
+th,td{padding:1.4mm 2mm;border-bottom:.25mm solid #e3dcd6;text-align:right}
 th:first-child,td:first-child{text-align:left}
-th{background:#f4efe9;font-weight:600}
-.klein{font-size:8.5pt;color:#666}
-.quelle{background:#f4efe9;border-radius:3mm;padding:4mm;margin-top:6mm}
-.seite{break-before:page}
-table.text td{text-align:left;vertical-align:top}
-table.text th{text-align:left}
+thead th{background:${F.hell};font-weight:700}
+tr.summe td{font-weight:700;border-top:.4mm solid ${F.dunkel}}
+table.text td,table.text th{text-align:left;vertical-align:top}
+h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
+.klein{font-size:8pt;color:#6a6070}
+.quelle{background:${F.hell};border-left:1.2mm solid ${F.akzent};padding:4mm 5mm;margin-top:6mm;break-inside:avoid}
+.quellen{overflow-wrap:anywhere;line-height:1.45}
+.methode p{margin:0 0 2.5mm;color:${F.text}}
 </style></head><body>
+
+<section class="titel">
 <div class="marke">MY HEALTH &amp; BEAUTY</div>
+<p class="eyebrow">Studienreihe · Ausgabe ${esc(d.stand)}</p>
 <h1>${esc(d.titel)}</h1>
-<p class="lead">${esc(d.untertitel)}. Stand: ${esc(d.stand)}.</p>
-<div class="fakten">
-<div><b>${d.kunden.toLocaleString("de-DE")}</b>Kunden ausgewertet</div>
-<div><b>${d.staedte.length}</b>Städte</div>
-<div><b>${de(d.gesamt.maenner)} %</b>Männer insgesamt</div>
-<div><b>${d.gesamt.median}</b>Jahre Einstiegsalter (Median)</div>
+<p class="lead">${esc(d.untertitel)}.</p>
+<div class="luft"></div>
+<div class="kpis">
+<div><b>${d.kunden.toLocaleString("de-DE")}</b><span>Kunden ausgewertet</span></div>
+<div><b>${d.staedte.length}</b><span>Städte</span></div>
+<div><b>${de(d.gesamt.maenner)} %</b><span>Männer insgesamt</span></div>
+<div><b>${d.gesamt.median}</b><span>Jahre beim ersten Termin (Median)</span></div>
 </div>
-<h2>Die wichtigsten Ergebnisse</h2>
-${d.ergebnisse.map((e) => `<div class="ergebnis"><b>${esc(e.zahl)}</b><div><h3>${esc(e.titel)}</h3><p>${esc(e.text)}</p></div></div>`).join("")}
-<h2>Tabelle 1: Kunden je Stadt</h2>
+<p class="klein">Anonyme Auswertung echter Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY, keine Umfrage. ${esc(d.zitat)}, ${esc(url)}</p>
+</section>
+
+<section>
+${kopf("Über die Studie", "Die wichtigsten Ergebnisse 2026")}
+<p class="text">${esc(d.reihe.was[1])}</p>
+<div class="ergebnisse">
+${d.ergebnisse.map((e) => `<div class="ergebnis"><b>${esc(e.zahl)}</b><h3>${esc(e.titel)}</h3><p>${esc(e.text)}</p></div>`).join("")}
+</div>
+</section>
+
+<section class="abschnitt">
+${kopf("Die Städte", "Männeranteil und Alter je Stadt")}
+<div class="raster">${grafik(G.maenner)}${grafik(G.alter)}</div>
+<div class="mt">${kopf("Frauen und Männer", "Frauen und Männer im Vergleich")}</div>
+<div class="raster">${grafik(G.fm)}${grafik(G.alterBeh)}</div>
+</section>
+
+<section class="abschnitt">
+${kopf("Behandlungen", "Was behandelt wird")}
+<div class="raster">
+${grafik(G.behandlungen, `Anteil an ${d.behandlungen.termine.toLocaleString("de-DE")} abgeschlossenen Terminen. Ein Termin kann mehrere Behandlungen enthalten.`)}
+<div class="spalte">
+${grafik(G.zonen, `Anteil an ${d.zonen.termine.toLocaleString("de-DE")} Terminen mit dokumentierten Zonen. Häufigste Kombinationen: ${kombis}.`)}
+${grafik(G.hyaluron, "Aus dem verwendeten Präparat abgeleitet, daher eine Näherung.")}
+</div>
+</div>
+</section>
+
+<section class="abschnitt">
+${kopf("Einordnung", "Im Vergleich mit anderen Erhebungen")}
+<div class="raster">${grafik(G.vergleich)}<div><p class="text">${esc(d.einordnung.text)}</p>
+<p class="klein quellen"><b>Quellen:</b><br>${d.einordnung.quellen.map((q, i) => `(${i + 1}) ${esc(q.name)}, ${esc(q.url)}`).join("<br>")}</p></div></div>
+<table class="text mt"><thead><tr><th style="width:22%">Thema</th><th style="width:44%">Andere Erhebungen</th><th>${esc(d.reihe.name)}</th></tr></thead><tbody>
+${d.einordnung.zeilen.map((z) => `<tr><td><b>${esc(z.thema)}</b></td><td>${esc(z.andere)}</td><td>${esc(z.wir)}</td></tr>`).join("")}
+</tbody></table>
+</section>
+
+<section class="abschnitt">
+${kopf("Anhang", "Alle Zahlen als Tabellen")}
+<h4>Tabelle 1: Kunden je Stadt</h4>
 <table><thead><tr><th>Stadt</th><th>Kunden</th><th>Männer</th><th>Alter (Median)</th><th>unter 30</th><th>ab 50</th></tr></thead><tbody>
 ${d.staedte.map((s) => `<tr><td>${esc(s.stadt)}</td><td>${s.kunden.toLocaleString("de-DE")}</td><td>${de(s.maenner)} %</td><td>${de(s.median)}</td><td>${s.unter30} %</td><td>${s.ab50} %</td></tr>`).join("")}
-<tr><th>Alle</th><th>${d.kunden.toLocaleString("de-DE")}</th><th>${de(d.gesamt.maenner)} %</th><th>${d.gesamt.median}</th><th>${d.gesamt.unter30} %</th><th>${d.gesamt.ab50} %</th></tr>
+<tr class="summe"><td>Alle</td><td>${d.kunden.toLocaleString("de-DE")}</td><td>${de(d.gesamt.maenner)} %</td><td>${d.gesamt.median}</td><td>${d.gesamt.unter30} %</td><td>${d.gesamt.ab50} %</td></tr>
 </tbody></table>
-<div class="seite"></div>
-<h2>Tabelle 2: Frauen und Männer im Vergleich</h2>
+<h4>Tabelle 2: Frauen und Männer im Vergleich</h4>
 <table><thead><tr><th>Merkmal</th><th>Frauen</th><th>Männer</th></tr></thead><tbody>
 ${d.geschlecht.map((g) => `<tr><td>${esc(g.merkmal)}</td><td>${esc(g.frauen)}</td><td>${esc(g.maenner)}</td></tr>`).join("")}
 </tbody></table>
-<h2>Tabelle 3: Frauen (F) und Männer (M) je Stadt</h2>
+<h4>Tabelle 3: Frauen (F) und Männer (M) je Stadt</h4>
 <table><thead><tr><th>Stadt</th><th>Faltenbeh. F</th><th>M</th><th>Hyaluron F</th><th>M</th><th>Alter Faltenbeh. F</th><th>M</th></tr></thead><tbody>
 ${d.stadtGeschlecht.map((s) => { const k = s.klein ? "*" : ""; return `<tr><td>${esc(s.stadt)}</td><td>${s.faltenF} %</td><td>${s.faltenM} %${k}</td><td>${s.hyaF} %</td><td>${s.hyaM} %${k}</td><td>${de(s.alterF)}</td><td>${de(s.alterM)}${k}</td></tr>`; }).join("")}
 </tbody></table>
 <p class="klein">Anteile = Anteil an allen Terminen der Gruppe. * weniger als 40 Männer mit Termin in dieser Stadt, Wert schwankt stark.</p>
-<h2>Tabelle 4: Die häufigsten Behandlungen</h2>
+<h4>Tabelle 4: Die häufigsten Behandlungen</h4>
 <table><thead><tr><th>Behandlung</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead><tbody>
 ${d.behandlungen.zeilen.map((b) => `<tr><td>${esc(b.name)}</td><td>${esc(b.alle)}</td><td>${esc(b.frauen)}</td><td>${esc(b.maenner)}</td></tr>`).join("")}
 </tbody></table>
 <p class="klein">Anteil an ${d.behandlungen.termine.toLocaleString("de-DE")} abgeschlossenen Terminen. Ein Termin kann mehrere Behandlungen enthalten.</p>
-<h2>Tabelle 5: Behandelte Zonen und Hyaluron-Bereiche</h2>
+<h4>Tabelle 5: Behandelte Zonen und Hyaluron-Bereiche</h4>
 <table><thead><tr><th>Zone (Faltenbehandlung mit Muskelrelaxans)</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead><tbody>
 ${d.zonen.zeilen.map((z) => `<tr><td>${esc(z.name)}</td><td>${esc(z.alle)}</td><td>${esc(z.frauen)}</td><td>${esc(z.maenner)}</td></tr>`).join("")}
 </tbody></table>
-<p class="klein">Anteil an ${d.zonen.termine.toLocaleString("de-DE")} Terminen mit dokumentierten Zonen. Häufigste Kombinationen: ${esc(d.zonen.kombis.map((k) => `${k.name} (${k.anteil})`).join(", "))}.</p>
+<p class="klein">Anteil an ${d.zonen.termine.toLocaleString("de-DE")} Terminen mit dokumentierten Zonen. Häufigste Kombinationen: ${esc(kombis)}.</p>
 <table><thead><tr><th>Hyaluron: Bereich</th><th>Anteil</th></tr></thead><tbody>
 ${d.hyaluronOrte.map((h) => `<tr><td>${esc(h.ort)}</td><td>${esc(h.anteil)}</td></tr>`).join("")}
 </tbody></table>
-<h2>Tabelle 6: Im Vergleich mit anderen Erhebungen</h2>
-<p>${esc(d.einordnung.text)}</p>
-<table class="text"><thead><tr><th>Thema</th><th>Andere Erhebungen</th><th>${esc(d.reihe.name)}</th></tr></thead><tbody>
-${d.einordnung.zeilen.map((z) => `<tr><td><b>${esc(z.thema)}</b></td><td>${esc(z.andere)}</td><td>${esc(z.wir)}</td></tr>`).join("")}
-</tbody></table>
-<p class="klein"><b>Quellen:</b> ${d.einordnung.quellen.map((q, i) => `(${i + 1}) ${esc(q.name)}, ${esc(q.url)}`).join("<br>")}</p>
-<h2>Methode</h2>
+</section>
+
+<section class="abschnitt methode">
+${kopf("Methode", "So haben wir gezählt")}
 ${d.methode.map((m) => `<p>${esc(m)}</p>`).join("")}
 <div class="quelle"><b>So zitieren Sie die Studie:</b> ${esc(d.zitat)}, ${esc(url)}<br>
+Alle Zahlen und Tabellen dürfen mit Quellenangabe frei verwendet werden.<br>
 Pressekontakt: ${esc(d.kontakt.name)}, ${esc(d.kontakt.mail)}</div>
+</section>
 </body></html>`;
 
 const tmp = mkdtempSync(join(tmpdir(), "studie-"));
@@ -98,4 +172,4 @@ mkdirSync(join(root, "public/studie"), { recursive: true });
 const out = join(root, "public", d.pdf);
 const chrome = process.env.CHROME || "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome";
 execFileSync(chrome, ["--headless=new", "--disable-gpu", "--no-pdf-header-footer", `--print-to-pdf=${out}`, `file://${htmlPfad}`], { stdio: "inherit" });
-console.log("PDF geschrieben:", out);
+console.log("PDF geschrieben:", out, "| HTML:", htmlPfad);
