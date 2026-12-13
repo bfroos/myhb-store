@@ -3,7 +3,7 @@
     <section class="pp__hero">
       <div class="pp__breite">
         <p class="pp__eyebrow">Studienreihe</p>
-        <h1>{{ R.reihe.name }}</h1>
+        <h1>{{ R.titel }}</h1>
         <p class="pp__lead">
           {{ R.reihe.untertitel }}. Wer lässt sich in welcher Stadt behandeln? Frauen und Männer, Alter und
           Behandlungen, ausgewertet aus echten Terminen. Neu: die Ausgabe {{ R.stand }} mit
@@ -23,6 +23,23 @@
     </section>
 
     <section class="pp__abschnitt">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Glow-Index</p>
+        <h2>Die Städte im Glow-Index</h2>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.glow" />
+          <div class="pp__text">
+            <p>
+              Platz 1 im Glow-Index: <strong>{{ platz1.stadt }}</strong> mit {{ platz1.wert }} von 100 Punkten.
+              Der Index zeigt, wo junge Kunden, Männer und Hyaluron-Behandlungen am stärksten vertreten sind.
+            </p>
+            <p>{{ glowFormel }}</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite pp__zwei">
         <div>
           <p class="pp__eyebrow">Über die Studie</p>
@@ -34,7 +51,7 @@
       </div>
     </section>
 
-    <section id="downloads" class="pp__abschnitt pp__abschnitt--hell">
+    <section id="downloads" class="pp__abschnitt">
       <div class="pp__breite">
         <p class="pp__eyebrow">Downloads</p>
         <h2>Alle Ausgaben</h2>
@@ -50,7 +67,7 @@
       </div>
     </section>
 
-    <section class="pp__abschnitt">
+    <section class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite">
         <p class="pp__eyebrow">Ausgabe {{ R.stand }}</p>
         <h2>Die wichtigsten Ergebnisse 2026</h2>
@@ -64,7 +81,7 @@
       </div>
     </section>
 
-    <section class="pp__abschnitt pp__abschnitt--hell">
+    <section class="pp__abschnitt">
       <div class="pp__breite">
         <p class="pp__eyebrow">Die Städte</p>
         <h2>Männeranteil und Alter je Stadt</h2>
@@ -95,7 +112,7 @@
       </div>
     </section>
 
-    <section class="pp__abschnitt">
+    <section class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite">
         <p class="pp__eyebrow">Frauen und Männer</p>
         <h2>Frauen und Männer im Vergleich</h2>
@@ -138,7 +155,7 @@
       </div>
     </section>
 
-    <section class="pp__abschnitt pp__abschnitt--hell">
+    <section class="pp__abschnitt">
       <div class="pp__breite">
         <p class="pp__eyebrow">Behandlungen</p>
         <h2>Was behandelt wird</h2>
@@ -196,7 +213,7 @@
       </div>
     </section>
 
-    <section class="pp__abschnitt">
+    <section class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite">
         <p class="pp__eyebrow">Einordnung</p>
         <h2>Im Vergleich mit anderen Erhebungen</h2>
@@ -278,28 +295,30 @@
 
 <script setup lang="ts">
 /**
- * Studienreihe Ästhetik-Report (bfroos/myhb-store#389), Aufbau wie die Fachkraft-2030-Seite
+ * Studienreihe (bfroos/myhb-store#389), Name nur in der JSON (titel, reihe.name). Aufbau wie die Fachkraft-2030-Seite
  * von jobvalley: feste Adresse für die ganze Reihe, Downloads je Jahr, damit sich
  * Links aller Ausgaben auf einer Seite sammeln. Studienseite: Quelle zum Zitieren
  * für die Pressemails und Ziel für Backlinks. Zahlen fest im Code
- * (shared/aesthetikReport2026.json), dieselbe Datei baut das PDF
+ * (shared/studie2026.json), dieselbe Datei baut das PDF
  * (scripts/studie-pdf.mjs). Nur Deutsch (nuxt.config i18n.pages).
  * Wortwahl: „Faltenbehandlung“ statt Markenname, die eigene Website ist Werbung (§ 10 HWG).
  */
-import R from "#shared/aesthetikReport2026.json";
-import { alleDiagramme } from "#shared/aesthetikReportDiagramme";
+import R from "#shared/studie2026.json";
+import { alleDiagramme } from "#shared/studieDiagramme";
 
 const SITE = "https://www.myhealthandbeauty.com";
 const url = `${SITE}${R.pfad}`;
 const de = (x: number) => String(x).replace(".", ",");
 const G = alleDiagramme(R);
+const platz1 = R.glowIndex[0]!;
+const glowFormel = R.methode.find((m) => m.startsWith("Der Glow-Index ist"))?.split(". ")[0] + ".";
 const { trackEvent } = useGoogleAnalytics();
 const { isAdsMode } = useSiteModeFlags();
 const kopiert = ref(false);
 
-const TITEL = `${R.reihe.name}: Studie zu Frauen, Männern und Alter in der ästhetischen Medizin`;
+const TITEL = `${R.titel}: Glow-Index der Städte, Frauen, Männer und Alter`;
 const BESCHREIBUNG =
-  "Studienreihe zur ästhetischen Medizin: anonyme Auswertung von 6.765 Kunden in neun Städten. Männeranteil, Alter und Behandlungen von Frauen und Männern, mit PDF zum Download.";
+  `Studie zur ästhetischen Medizin mit Glow-Index der Städte: anonyme Auswertung von ${R.kunden.toLocaleString("de-DE")} Kunden in neun Städten. Männeranteil, Alter und Behandlungen von Frauen und Männern, mit PDF zum Download.`;
 
 useHead({
   title: TITEL,

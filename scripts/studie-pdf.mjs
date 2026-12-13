@@ -1,19 +1,20 @@
 #!/usr/bin/env node
-// Baut das PDF zum Ästhetik-Report 2026 (bfroos/myhb-store#389) aus
-// shared/aesthetikReport2026.json, damit Seite und PDF dieselben Zahlen zeigen.
-// Die Diagramme kommen aus shared/aesthetikReportDiagramme.ts (dieselben wie auf
+// Baut das PDF zur Studie (bfroos/myhb-store#389) aus shared/studie2026.json,
+// damit Seite und PDF dieselben Zahlen zeigen. Name und Dateiname stehen nur in
+// der JSON (titel, reihe.name, pdf).
+// Die Diagramme kommen aus shared/studieDiagramme.ts (dieselben wie auf
 // der Seite; Node lädt die .ts-Datei per Type-Stripping, ab Node 23.6).
 // Aufruf: node scripts/studie-pdf.mjs  (braucht Google Chrome unter macOS
-// oder CHROME=/pfad/zu/chrome). Ergebnis: public/studie/myhb-aesthetik-report-2026.pdf
+// oder CHROME=/pfad/zu/chrome). Ergebnis: public + pdf aus der JSON
 import { readFileSync, writeFileSync, mkdirSync, mkdtempSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { alleDiagramme, FARBEN } from "../shared/aesthetikReportDiagramme.ts";
+import { alleDiagramme, FARBEN } from "../shared/studieDiagramme.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const d = JSON.parse(readFileSync(join(root, "shared/aesthetikReport2026.json"), "utf8"));
+const d = JSON.parse(readFileSync(join(root, "shared/studie2026.json"), "utf8"));
 const G = alleDiagramme(d);
 const de = (x) => String(x).replace(".", ",");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
@@ -49,11 +50,11 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 h2{font-size:20pt;line-height:1.15;letter-spacing:-.4pt;margin:0 0 5mm;break-after:avoid}
 .abschnitt{break-before:page}
 .text{max-width:170mm;color:${F.text}}
-.ergebnisse{display:grid;grid-template-columns:repeat(3,1fr);gap:5mm}
-.ergebnis{border-top:1mm solid ${F.akzent};background:#faf7f4;padding:3.5mm 4mm 4mm;break-inside:avoid}
-.ergebnis b{display:block;font-size:20pt;line-height:1.05;color:${F.akzent};letter-spacing:-.4pt;margin-bottom:1.5mm}
-.ergebnis h3{font-size:10pt;line-height:1.3;margin:0 0 1.5mm}
-.ergebnis p{margin:0;font-size:8.6pt;line-height:1.45;color:${F.text}}
+.ergebnisse{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
+.ergebnis{border-top:1mm solid ${F.akzent};background:#faf7f4;padding:3mm 3.5mm 3.5mm;break-inside:avoid}
+.ergebnis b{display:block;font-size:17pt;line-height:1.05;color:${F.akzent};letter-spacing:-.4pt;margin-bottom:1.5mm}
+.ergebnis h3{font-size:9.5pt;line-height:1.28;margin:0 0 1.2mm}
+.ergebnis p{margin:0;font-size:8.1pt;line-height:1.4;color:${F.text}}
 .raster{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
 .spalte{display:grid;gap:6mm}
 .grafik{margin:0;border:.3mm solid #e6ddd5;border-radius:3mm;padding:4.5mm 4.5mm 4mm;break-inside:avoid}
@@ -92,16 +93,21 @@ h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 
 <section>
 ${kopf("Über die Studie", "Die wichtigsten Ergebnisse 2026")}
-<p class="text">${esc(d.reihe.was[1])}</p>
 <div class="ergebnisse">
 ${d.ergebnisse.map((e) => `<div class="ergebnis"><b>${esc(e.zahl)}</b><h3>${esc(e.titel)}</h3><p>${esc(e.text)}</p></div>`).join("")}
 </div>
 </section>
 
 <section class="abschnitt">
-${kopf("Die Städte", "Männeranteil und Alter je Stadt")}
+${kopf("Glow-Index", "Die Städte im Glow-Index")}
+<div class="raster">${grafik(G.glow)}<div><p class="text">Platz 1 im Glow-Index: <b>${esc(d.glowIndex[0].stadt)}</b> mit ${d.glowIndex[0].wert} von 100 Punkten. Der Index zeigt, wo junge Kunden, Männer und Hyaluron-Behandlungen am stärksten vertreten sind.</p>
+<p class="text">${esc(d.methode.find((m) => m.startsWith("Der Glow-Index ist")))}</p></div></div>
+<div class="mt">${kopf("Die Städte", "Männeranteil und Alter je Stadt")}</div>
 <div class="raster">${grafik(G.maenner)}${grafik(G.alter)}</div>
-<div class="mt">${kopf("Frauen und Männer", "Frauen und Männer im Vergleich")}</div>
+</section>
+
+<section class="abschnitt">
+${kopf("Frauen und Männer", "Frauen und Männer im Vergleich")}
 <div class="raster">${grafik(G.fm)}${grafik(G.alterBeh)}</div>
 </section>
 
