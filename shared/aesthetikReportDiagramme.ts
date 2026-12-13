@@ -34,7 +34,7 @@ export function prozent(s: string | number): number {
   if (typeof s === "number") return s;
   const m = String(s).match(/(\d+(?:,\d+)?)/);
   if (!m) return 0;
-  const v = parseFloat(m[1].replace(",", "."));
+  const v = parseFloat((m[1] ?? "0").replace(",", "."));
   return /unter/.test(s) ? v / 2 : v;
 }
 
@@ -70,7 +70,8 @@ export function maennerJeStadt(d: Bericht): Diagramm {
   const staedte = [...d.staedte].sort((a: any, b: any) => b.maenner - a.maenner);
   const L = 126, top = 4, row = 30, max = 16.5;
   const sk = (W - L - 52) / max;
-  const zeilen = [...staedte.map((st: any, i: number) => ({ name: st.stadt, v: st.maenner, farbe: i === 0 ? F.akzent : F.sanft, y: top + i * row })),
+  type Zeile = { name: string; v: number; farbe: string; y: number; fett?: boolean };
+  const zeilen: Zeile[] = [...staedte.map((st: any, i: number) => ({ name: st.stadt, v: st.maenner, farbe: i === 0 ? F.akzent : F.sanft, y: top + i * row })),
     { name: "Alle Städte", v: d.gesamt.maenner, farbe: F.dunkel, y: top + staedte.length * row + 10, fett: true }];
   let s = "";
   for (const z of zeilen) {
@@ -80,7 +81,7 @@ export function maennerJeStadt(d: Bericht): Diagramm {
   }
   const trenn = top + staedte.length * row + 5;
   s += `<line x1="0" y1="${trenn}" x2="${W}" y2="${trenn}" stroke="${F.linie}" stroke-width="1"/>`;
-  const unten = zeilen[zeilen.length - 1].y + row;
+  const unten = top + staedte.length * row + 10 + row;
   const beschreibung = `Anteil Männer an den Kunden je Stadt: ${staedte.map((x: any) => `${x.stadt} ${de(x.maenner)} %`).join(", ")}. Schnitt aller Städte ${de(d.gesamt.maenner)} %.`;
   const titel = "Anteil Männer je Stadt";
   return { id, titel, unter: "Anteil an allen Kunden der Stadt", beschreibung, svg: rahmen(id, unten + 6, titel, beschreibung, s) };
@@ -113,7 +114,7 @@ export function alterJeStadt(d: Bericht): Diagramm {
     .map((x: any) => `${x.stadt} ${x.unter30} % unter 30, ${x.ab50} % ab 50, Median ${de(x.median)} Jahre`)
     .join("; ")}. Alle Städte: ${d.gesamt.unter30} % unter 30, ${d.gesamt.ab50} % ab 50, Median ${d.gesamt.median} Jahre.`;
   const titel = "Wie alt die Kunden sind";
-  return { id, titel, unter: "Alter beim ersten Termin, je Stadt", beschreibung, svg: rahmen(id, zeilen[zeilen.length - 1].y + row + 6, titel, beschreibung, s) };
+  return { id, titel, unter: "Alter beim ersten Termin, je Stadt", beschreibung, svg: rahmen(id, top + staedte.length * row + 10 + row + 6, titel, beschreibung, s) };
 }
 
 const merkmalName = (m: string) => {
