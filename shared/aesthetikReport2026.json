@@ -483,6 +483,61 @@
         "wir": "unter 0,1 % der Termine"
       }
     ],
+    "diagramm": [
+      {
+        "titel": "Anteil Männer",
+        "balken": [
+          {
+            "name": "DGÄPC 2025 (Patientenbefragung)",
+            "wert": 11.4
+          },
+          {
+            "name": "VDÄPC 2025 (Mitgliederbefragung)",
+            "wert": 10,
+            "text": "rund 10 %"
+          },
+          {
+            "name": "Ästhetik-Report, alle Städte",
+            "wert": 9.8,
+            "wir": true
+          },
+          {
+            "name": "Ästhetik-Report, Berlin",
+            "wert": 15.7,
+            "wir": true
+          }
+        ]
+      },
+      {
+        "titel": "Lippen",
+        "balken": [
+          {
+            "name": "DGÄPC 2025: Lippenvergrößerung (Behandlungswünsche)",
+            "wert": 2.9
+          },
+          {
+            "name": "Ästhetik-Report: Hyaluron Lippen (Termine von Frauen)",
+            "wert": 22,
+            "wir": true
+          }
+        ]
+      },
+      {
+        "titel": "Starkes Schwitzen",
+        "balken": [
+          {
+            "name": "Erwachsene, die davon berichten (UKE Hamburg 2013)",
+            "wert": 16
+          },
+          {
+            "name": "Ästhetik-Report: Anteil der Termine",
+            "wert": 0.05,
+            "text": "unter 0,1 %",
+            "wir": true
+          }
+        ]
+      }
+    ],
     "quellen": [
       {
         "name": "DGÄPC-Statistik 2025: Patientenbefragung bei Fachärzten für Plastische und Ästhetische Chirurgie, 4.548 Teilnehmer, Oktober 2024 bis Oktober 2025",

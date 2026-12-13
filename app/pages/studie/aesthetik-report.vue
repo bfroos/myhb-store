@@ -13,7 +13,7 @@
           <a :href="R.pdf" class="pp__knopf" download @click="klick('pdf_hero')">Ausgabe 2026 als PDF</a>
           <a href="#zitieren" class="pp__knopf pp__knopf--rand">Für die Presse</a>
         </div>
-        <ul class="pp__fakten" role="list">
+        <ul class="studie__kpis" role="list">
           <li><strong>{{ R.kunden.toLocaleString("de-DE") }}</strong><span>Kunden ausgewertet</span></li>
           <li><strong>{{ R.staedte.length }}</strong><span>Städte</span></li>
           <li><strong>{{ de(R.gesamt.maenner) }} %</strong><span>Männer insgesamt</span></li>
@@ -54,7 +54,7 @@
       <div class="pp__breite">
         <p class="pp__eyebrow">Ausgabe {{ R.stand }}</p>
         <h2>Die wichtigsten Ergebnisse 2026</h2>
-        <ul class="pp__karten" role="list">
+        <ul class="pp__karten pp__karten--drei studie__ergebnisse" role="list">
           <li v-for="e in R.ergebnisse" :key="e.titel" class="pp__karte">
             <span class="studie__zahl">{{ e.zahl }}</span>
             <h3>{{ e.titel }}</h3>
@@ -66,127 +66,157 @@
 
     <section class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Tabelle 1</p>
-        <h2>Kunden je Stadt</h2>
-        <div class="studie__scroll">
-          <table class="studie__tabelle">
-            <thead>
-              <tr><th>Stadt</th><th>Kunden</th><th>Männer</th><th>Alter (Median)</th><th>unter 30</th><th>ab 50</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="s in R.staedte" :key="s.stadt">
-                <td>{{ s.stadt }}</td><td>{{ s.kunden.toLocaleString("de-DE") }}</td><td>{{ de(s.maenner) }} %</td>
-                <td>{{ de(s.median) }}</td><td>{{ s.unter30 }} %</td><td>{{ s.ab50 }} %</td>
-              </tr>
-              <tr class="studie__summe">
-                <td>Alle</td><td>{{ R.kunden.toLocaleString("de-DE") }}</td><td>{{ de(R.gesamt.maenner) }} %</td>
-                <td>{{ R.gesamt.median }}</td><td>{{ R.gesamt.unter30 }} %</td><td>{{ R.gesamt.ab50 }} %</td>
-              </tr>
-            </tbody>
-          </table>
+        <p class="pp__eyebrow">Die Städte</p>
+        <h2>Männeranteil und Alter je Stadt</h2>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.maenner" />
+          <StudieGrafik :d="G.alter" />
         </div>
+        <details class="studie__details">
+          <summary>Tabelle 1: Kunden je Stadt</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle">
+              <thead>
+                <tr><th>Stadt</th><th>Kunden</th><th>Männer</th><th>Alter (Median)</th><th>unter 30</th><th>ab 50</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="s in R.staedte" :key="s.stadt">
+                  <td>{{ s.stadt }}</td><td>{{ s.kunden.toLocaleString("de-DE") }}</td><td>{{ de(s.maenner) }} %</td>
+                  <td>{{ de(s.median) }}</td><td>{{ s.unter30 }} %</td><td>{{ s.ab50 }} %</td>
+                </tr>
+                <tr class="studie__summe">
+                  <td>Alle</td><td>{{ R.kunden.toLocaleString("de-DE") }}</td><td>{{ de(R.gesamt.maenner) }} %</td>
+                  <td>{{ R.gesamt.median }}</td><td>{{ R.gesamt.unter30 }} %</td><td>{{ R.gesamt.ab50 }} %</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="pp__abschnitt">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Tabelle 2</p>
+        <p class="pp__eyebrow">Frauen und Männer</p>
         <h2>Frauen und Männer im Vergleich</h2>
-        <div class="studie__scroll">
-          <table class="studie__tabelle">
-            <thead><tr><th>Merkmal</th><th>Frauen</th><th>Männer</th></tr></thead>
-            <tbody>
-              <tr v-for="g in R.geschlecht" :key="g.merkmal"><td>{{ g.merkmal }}</td><td>{{ g.frauen }}</td><td>{{ g.maenner }}</td></tr>
-            </tbody>
-          </table>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.fm" />
+          <StudieGrafik :d="G.alterBeh" />
         </div>
+        <details class="studie__details">
+          <summary>Tabelle 2: Frauen und Männer im Vergleich</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle">
+              <thead><tr><th>Merkmal</th><th>Frauen</th><th>Männer</th></tr></thead>
+              <tbody>
+                <tr v-for="g in R.geschlecht" :key="g.merkmal"><td>{{ g.merkmal }}</td><td>{{ g.frauen }}</td><td>{{ g.maenner }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
+        <details class="studie__details">
+          <summary>Tabelle 3: Frauen (F) und Männer (M) je Stadt</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle">
+              <thead>
+                <tr><th>Stadt</th><th>Faltenbeh. F</th><th>M</th><th>Hyaluron F</th><th>M</th><th>Alter Faltenbeh. F</th><th>M</th></tr>
+              </thead>
+              <tbody>
+                <tr v-for="s in R.stadtGeschlecht" :key="s.stadt">
+                  <td>{{ s.stadt }}</td>
+                  <td>{{ s.faltenF }} %</td><td>{{ s.faltenM }} %{{ s.klein ? "*" : "" }}</td>
+                  <td>{{ s.hyaF }} %</td><td>{{ s.hyaM }} %{{ s.klein ? "*" : "" }}</td>
+                  <td>{{ de(s.alterF) }}</td><td>{{ de(s.alterM) }}{{ s.klein ? "*" : "" }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pp__hinweis">
+            Anteile = Anteil an allen Terminen der Gruppe. * weniger als 40 Männer mit Termin in dieser Stadt, Wert schwankt stark.
+          </p>
+        </details>
       </div>
     </section>
 
     <section class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Tabelle 3</p>
-        <h2>Frauen (F) und Männer (M) je Stadt</h2>
-        <div class="studie__scroll">
-          <table class="studie__tabelle">
-            <thead>
-              <tr><th>Stadt</th><th>Faltenbeh. F</th><th>M</th><th>Hyaluron F</th><th>M</th><th>Alter Faltenbeh. F</th><th>M</th></tr>
-            </thead>
-            <tbody>
-              <tr v-for="s in R.stadtGeschlecht" :key="s.stadt">
-                <td>{{ s.stadt }}</td>
-                <td>{{ s.faltenF }} %</td><td>{{ s.faltenM }} %{{ s.klein ? "*" : "" }}</td>
-                <td>{{ s.hyaF }} %</td><td>{{ s.hyaM }} %{{ s.klein ? "*" : "" }}</td>
-                <td>{{ de(s.alterF) }}</td><td>{{ de(s.alterM) }}{{ s.klein ? "*" : "" }}</td>
-              </tr>
-            </tbody>
-          </table>
+        <p class="pp__eyebrow">Behandlungen</p>
+        <h2>Was behandelt wird</h2>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.behandlungen" class="studie__hoch">
+            Anteil an {{ R.behandlungen.termine.toLocaleString("de-DE") }} abgeschlossenen Terminen. Ein Termin kann mehrere Behandlungen enthalten.
+          </StudieGrafik>
+          <div class="studie__spalte">
+            <StudieGrafik :d="G.zonen">
+              Anteil an {{ R.zonen.termine.toLocaleString("de-DE") }} Terminen mit dokumentierten Zonen. Häufigste Kombinationen:
+              {{ R.zonen.kombis.map((k) => `${k.name} (${k.anteil})`).join(", ") }}.
+            </StudieGrafik>
+            <StudieGrafik :d="G.hyaluron">
+              Aus dem verwendeten Präparat abgeleitet, daher eine Näherung.
+            </StudieGrafik>
+          </div>
         </div>
-        <p class="pp__hinweis">
-          Anteile = Anteil an allen Terminen der Gruppe. * weniger als 40 Männer mit Termin in dieser Stadt, Wert schwankt stark.
-        </p>
+        <details class="studie__details">
+          <summary>Tabelle 4: Die häufigsten Behandlungen</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle">
+              <thead><tr><th>Behandlung</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead>
+              <tbody>
+                <tr v-for="b in R.behandlungen.zeilen" :key="b.name"><td>{{ b.name }}</td><td>{{ b.alle }}</td><td>{{ b.frauen }}</td><td>{{ b.maenner }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pp__hinweis">
+            Anteil an {{ R.behandlungen.termine.toLocaleString("de-DE") }} abgeschlossenen Terminen. Ein Termin kann mehrere Behandlungen enthalten.
+          </p>
+        </details>
+        <details class="studie__details">
+          <summary>Tabelle 5: Behandelte Zonen und Hyaluron-Bereiche</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle">
+              <thead><tr><th>Zone (Faltenbehandlung mit Muskelrelaxans)</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead>
+              <tbody>
+                <tr v-for="z in R.zonen.zeilen" :key="z.name"><td>{{ z.name }}</td><td>{{ z.alle }}</td><td>{{ z.frauen }}</td><td>{{ z.maenner }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pp__hinweis">
+            Anteil an {{ R.zonen.termine.toLocaleString("de-DE") }} Terminen mit dokumentierten Zonen. Häufigste Kombinationen:
+            {{ R.zonen.kombis.map((k) => `${k.name} (${k.anteil})`).join(", ") }}.
+          </p>
+          <div class="studie__scroll">
+            <table class="studie__tabelle">
+              <thead><tr><th>Bereich</th><th>Anteil der Hyaluron-Behandlungen</th></tr></thead>
+              <tbody>
+                <tr v-for="h in R.hyaluronOrte" :key="h.ort"><td>{{ h.ort }}</td><td>{{ h.anteil }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
     <section class="pp__abschnitt">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Tabelle 4</p>
-        <h2>Die häufigsten Behandlungen</h2>
-        <div class="studie__scroll">
-          <table class="studie__tabelle">
-            <thead><tr><th>Behandlung</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead>
-            <tbody>
-              <tr v-for="b in R.behandlungen.zeilen" :key="b.name"><td>{{ b.name }}</td><td>{{ b.alle }}</td><td>{{ b.frauen }}</td><td>{{ b.maenner }}</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="pp__hinweis">
-          Anteil an {{ R.behandlungen.termine.toLocaleString("de-DE") }} abgeschlossenen Terminen. Ein Termin kann mehrere Behandlungen enthalten.
-        </p>
-      </div>
-    </section>
-
-    <section class="pp__abschnitt pp__abschnitt--hell">
-      <div class="pp__breite">
-        <p class="pp__eyebrow">Tabelle 5</p>
-        <h2>Welche Zonen behandelt werden</h2>
-        <div class="studie__scroll">
-          <table class="studie__tabelle">
-            <thead><tr><th>Zone (Faltenbehandlung mit Muskelrelaxans)</th><th>alle</th><th>Frauen</th><th>Männer</th></tr></thead>
-            <tbody>
-              <tr v-for="z in R.zonen.zeilen" :key="z.name"><td>{{ z.name }}</td><td>{{ z.alle }}</td><td>{{ z.frauen }}</td><td>{{ z.maenner }}</td></tr>
-            </tbody>
-          </table>
-        </div>
-        <p class="pp__hinweis">
-          Anteil an {{ R.zonen.termine.toLocaleString("de-DE") }} Terminen mit dokumentierten Zonen. Häufigste Kombinationen:
-          {{ R.zonen.kombis.map((k) => `${k.name} (${k.anteil})`).join(", ") }}.
-        </p>
-        <h3 class="studie__unter">Wo Hyaluron gespritzt wird</h3>
-        <div class="studie__scroll">
-          <table class="studie__tabelle">
-            <thead><tr><th>Bereich</th><th>Anteil der Hyaluron-Behandlungen</th></tr></thead>
-            <tbody>
-              <tr v-for="h in R.hyaluronOrte" :key="h.ort"><td>{{ h.ort }}</td><td>{{ h.anteil }}</td></tr>
-            </tbody>
-          </table>
-        </div>
-      </div>
-    </section>
-
-    <section class="pp__abschnitt">
-      <div class="pp__breite">
-        <p class="pp__eyebrow">Tabelle 6</p>
+        <p class="pp__eyebrow">Einordnung</p>
         <h2>Im Vergleich mit anderen Erhebungen</h2>
-        <p class="studie__einleitung">{{ R.einordnung.text }}</p>
-        <div class="studie__scroll">
-          <table class="studie__tabelle studie__tabelle--text">
-            <thead><tr><th>Thema</th><th>Andere Erhebungen</th><th>{{ R.reihe.name }}</th></tr></thead>
-            <tbody>
-              <tr v-for="z in R.einordnung.zeilen" :key="z.thema"><td>{{ z.thema }}</td><td>{{ z.andere }}</td><td>{{ z.wir }}</td></tr>
-            </tbody>
-          </table>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.vergleich" />
+          <div class="pp__text">
+            <p>{{ R.einordnung.text }}</p>
+          </div>
         </div>
+        <details class="studie__details" open>
+          <summary>Tabelle 6: Im Vergleich mit anderen Erhebungen</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle studie__tabelle--text">
+              <thead><tr><th>Thema</th><th>Andere Erhebungen</th><th>{{ R.reihe.name }}</th></tr></thead>
+              <tbody>
+                <tr v-for="z in R.einordnung.zeilen" :key="z.thema"><td>{{ z.thema }}</td><td>{{ z.andere }}</td><td>{{ z.wir }}</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
         <h3 class="studie__unter">Quellen</h3>
         <ol class="studie__quellen">
           <li v-for="q in R.einordnung.quellen" :key="q.url">
@@ -257,10 +287,12 @@
  * Wortwahl: „Faltenbehandlung“ statt Markenname, die eigene Website ist Werbung (§ 10 HWG).
  */
 import R from "#shared/aesthetikReport2026.json";
+import { alleDiagramme } from "#shared/aesthetikReportDiagramme";
 
 const SITE = "https://www.myhealthandbeauty.com";
 const url = `${SITE}${R.pfad}`;
 const de = (x: number) => String(x).replace(".", ",");
+const G = alleDiagramme(R);
 const { trackEvent } = useGoogleAnalytics();
 const { isAdsMode } = useSiteModeFlags();
 const kopiert = ref(false);
@@ -354,5 +386,58 @@ async function kopieren() {
 }
 .pp h3.studie__unter {
   margin-top: 2rem;
+}
+
+/* Diagramme im Stil des Investoren-Decks (Rost #A8522F, Puder, Aubergine) */
+.studie { --st-akzent: #a8522f; --st-dunkel: #1e1b2e; }
+.studie__kpis {
+  list-style: none;
+  margin: 8px 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 28px 24px;
+}
+.studie__kpis li { border-top: 4px solid var(--st-akzent); padding-top: 16px; display: grid; gap: 6px; }
+.studie__kpis strong { font-size: clamp(32px, 4.4vw, 52px); line-height: 1; letter-spacing: -1px; color: var(--st-dunkel); }
+.studie__kpis span { font-size: 14px; line-height: 1.4; color: var(--pp-leise); }
+.studie__ergebnisse .pp__karte { border-top: 4px solid var(--st-akzent); border-radius: 0 0 20px 20px; }
+.studie .studie__zahl { color: var(--st-akzent); font-size: 40px; letter-spacing: -1px; }
+.studie__raster { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: 8px; }
+.studie__spalte { display: grid; gap: 20px; min-width: 0; }
+.studie__grafik {
+  margin: 0;
+  min-width: 0;
+  background: #fff;
+  border: 1px solid var(--pp-linie);
+  border-radius: 20px;
+  padding: 24px 20px 20px;
+}
+.pp h3.studie__gtitel { margin: 0 0 4px; font-size: 19px; }
+.studie__gunter { margin: 0 0 18px; font-size: 14px; color: var(--pp-leise); }
+.studie__svg svg { display: block; width: 100%; height: auto; overflow: visible; }
+.studie__svg text { font-family: inherit; }
+.studie__gnote { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--pp-leise); }
+.studie__raster > .pp__text { align-self: center; }
+.studie__details { margin-top: 20px; border-top: 1px solid var(--pp-linie); }
+.studie__details + .studie__details { margin-top: 0; }
+.studie__details:last-of-type { border-bottom: 1px solid var(--pp-linie); }
+.studie__details summary {
+  cursor: pointer;
+  list-style: none;
+  position: relative;
+  padding: 18px 36px 18px 0;
+  font-weight: 700;
+  font-size: 16px;
+}
+.studie__details summary::-webkit-details-marker { display: none; }
+.studie__details summary::after { content: "+"; position: absolute; right: 4px; top: 14px; font-size: 22px; font-weight: 400; }
+.studie__details[open] summary::after { content: "–"; }
+.studie__details > .studie__scroll { margin-bottom: 16px; }
+.studie__details > .pp__hinweis { margin: 0 0 20px; }
+@media (min-width: 760px) {
+  .studie__kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .studie__raster { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; }
+  .studie__grafik { padding: 28px 28px 24px; }
 }
 </style>
