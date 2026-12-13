@@ -1,8 +1,8 @@
 {
-  "titel": "Ästhetik-Report 2026",
+  "titel": "Schönheitsatlas Deutschland 2026",
   "untertitel": "Wer lässt sich in welcher Stadt behandeln? Frauen und Männer, Alter und Behandlungen in neun deutschen Städten",
-  "pfad": "/studie/aesthetik-report",
-  "pdf": "/studie/myhb-aesthetik-report-2026.pdf",
+  "pfad": "/studie/schoenheitsatlas",
+  "pdf": "/studie/myhb-schoenheitsatlas-2026.pdf",
   "stand": "Dezember 2026",
   "kunden": 6765,
   "staedte": [
@@ -86,6 +86,53 @@
       "median": 41,
       "unter30": 16,
       "ab50": 27
+    }
+  ],
+  "glowIndex": [
+    {
+      "stadt": "Aachen",
+      "wert": 75,
+      "platz": 1
+    },
+    {
+      "stadt": "Leipzig",
+      "wert": 50,
+      "platz": 2
+    },
+    {
+      "stadt": "Köln",
+      "wert": 44,
+      "platz": 3
+    },
+    {
+      "stadt": "Duisburg",
+      "wert": 42,
+      "platz": 4
+    },
+    {
+      "stadt": "Berlin",
+      "wert": 36,
+      "platz": 5
+    },
+    {
+      "stadt": "Kaiserslautern",
+      "wert": 36,
+      "platz": 5
+    },
+    {
+      "stadt": "Düsseldorf",
+      "wert": 24,
+      "platz": 7
+    },
+    {
+      "stadt": "Recklinghausen",
+      "wert": 11,
+      "platz": 8
+    },
+    {
+      "stadt": "Mönchengladbach",
+      "wert": 7,
+      "platz": 9
     }
   ],
   "gesamt": {
@@ -230,6 +277,11 @@
   ],
   "ergebnisse": [
     {
+      "zahl": "75",
+      "titel": "Platz 1 im Glow-Index: Aachen",
+      "text": "Aachen hat die jüngsten Kunden und den höchsten Hyaluron-Anteil bei Frauen (39 %). Dahinter folgen Leipzig (50) und Köln (44), am Ende Mönchengladbach (7)."
+    },
+    {
       "zahl": "15,7 %",
       "titel": "Berlin hat die meisten Männer",
       "text": "Fast jeder sechste Kunde in Berlin ist ein Mann. In Mönchengladbach ist es nur jeder zwanzigste (5,3 %)."
@@ -280,31 +332,32 @@
     "Jede Person zählt einmal, an dem Standort ihres ersten abgeschlossenen Termins. Das Alter ist das Alter an diesem Tag. Personen ohne Angabe zu Geschlecht oder Geburtsdatum (rund 20 %) sind nicht mitgezählt. Grundlage sind 6.765 Kunden.",
     "Anteile der Behandlungen und Alter je Behandlung beruhen auf allen abgeschlossenen Terminen ohne kostenlose Beratung (rund 6.000 Termine von Frauen und 700 von Männern). Die Zahl der Besuche im Jahr stammt aus den Kassendaten der letzten zwölf Monate, Stichprobe von je 600 zufällig gewählten Kunden mit Angabe zum Geschlecht.",
     "Die Rangliste der Behandlungen beruht auf den abgerechneten Leistungen von 7.287 abgeschlossenen Terminen (Januar bis Dezember 2026, ohne kostenlose Nachbehandlungen); ein Termin kann mehrere Behandlungen enthalten. Die behandelten Zonen stammen aus 2.739 Terminen, bei denen der Arzt die Zonen im Foto markiert hat. Wo Hyaluron gespritzt wurde, ist aus dem verwendeten Präparat abgeleitet (Lippen-, Volumen- oder Faltenpräparat) und daher eine Näherung.",
+    "Der Glow-Index ist der Mittelwert aus drei Anteilen je Stadt: Männeranteil, Anteil der Kunden unter 30 und Hyaluron-Anteil an den Terminen von Frauen, jeweils auf 0 (niedrigster Wert der neun Städte) bis 100 (höchster Wert) umgerechnet. Er beruht bewusst nur auf Anteilen und nicht auf Kundenzahlen, weil die Standorte unterschiedlich lange erfasst sind (Köln ab Januar, die übrigen ab August). Werte, die nur Männer betreffen, gehen nicht ein; der Hinweis auf kleine Männerzahlen betrifft ihn daher nicht.",
     "Alle Zahlen sind Summen. Es wurden keine Daten einzelner Personen weitergegeben. Werte für Männer in Städten mit weniger als 40 Männern mit Termin sind markiert, sie schwanken stark."
   ],
-  "zitat": "Quelle: MY HEALTH & BEAUTY, Ästhetik-Report 2026",
+  "zitat": "Quelle: MY HEALTH & BEAUTY, Schönheitsatlas Deutschland 2026",
   "kontakt": {
     "name": "Presse-Team MY HEALTH & BEAUTY",
     "mail": "marketing@myhealthandbeauty.com"
   },
   "reihe": {
-    "name": "Ästhetik-Report",
+    "name": "Schönheitsatlas",
     "untertitel": "Studienreihe zur ästhetischen Medizin in Deutschland",
     "was": [
-      "Der Ästhetik-Report ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er zeigt anonym, wer sich in welcher Stadt für welche Behandlung entscheidet: Frauen und Männer, Alter, Behandlungen und die Unterschiede zwischen den Städten.",
-      "Grundlage sind echte Termine in den ärztlich geführten Praxen von MY HEALTH & BEAUTY, keine Umfrage. Die erste Ausgabe umfasst 6.765 Kunden in neun Städten. Der Report erscheint regelmäßig, dazu kommen Sonderauswertungen zu einzelnen Themen."
+      "Der Schönheitsatlas ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er zeigt anonym, wer sich in welcher Stadt für welche Behandlung entscheidet: Frauen und Männer, Alter, Behandlungen und die Unterschiede zwischen den Städten.",
+      "Grundlage sind echte Termine in den ärztlich geführten Praxen von MY HEALTH & BEAUTY, keine Umfrage. Die erste Ausgabe umfasst 6.765 Kunden in neun Städten. Die Studie erscheint regelmäßig, dazu kommen Sonderauswertungen zu einzelnen Themen."
     ],
     "hintergrund": [
       "Behandlungen wie Faltenbehandlung oder Hyaluron sind längst kein Nischenthema mehr. Trotzdem gibt es wenig Zahlen dazu, wer sich tatsächlich behandeln lässt. Umfragen erfassen meist, was Menschen vorhaben, nicht, was sie wirklich tun.",
-      "Der Ästhetik-Report setzt hier an und zählt echte Termine statt Absichten: Wie alt sind die Kunden wirklich? Wie viele Männer lassen sich behandeln? Und unterscheiden sich Berlin, Köln oder Leipzig? Jede Ausgabe beantwortet solche Fragen mit Zahlen je Stadt."
+      "Der Schönheitsatlas setzt hier an und zählt echte Termine statt Absichten: Wie alt sind die Kunden wirklich? Wie viele Männer lassen sich behandeln? Und unterscheiden sich Berlin, Köln oder Leipzig? Jede Ausgabe beantwortet solche Fragen mit Zahlen je Stadt."
     ],
     "ausgaben": [
       {
         "jahr": "2026",
         "eintraege": [
           {
-            "titel": "Ästhetik-Report 2026: Frauen und Männer in neun Städten – Alter, Behandlungen, Männeranteil",
-            "pdf": "/studie/myhb-aesthetik-report-2026.pdf"
+            "titel": "Schönheitsatlas Deutschland 2026: Glow-Index der Städte, Frauen und Männer in neun Städten – Alter, Behandlungen, Männeranteil",
+            "pdf": "/studie/myhb-schoenheitsatlas-2026.pdf"
           }
         ]
       }
@@ -497,12 +550,12 @@
             "text": "rund 10 %"
           },
           {
-            "name": "Ästhetik-Report, alle Städte",
+            "name": "alle Städte",
             "wert": 9.8,
             "wir": true
           },
           {
-            "name": "Ästhetik-Report, Berlin",
+            "name": "Berlin",
             "wert": 15.7,
             "wir": true
           }
@@ -516,7 +569,7 @@
             "wert": 2.9
           },
           {
-            "name": "Ästhetik-Report: Hyaluron Lippen (Termine von Frauen)",
+            "name": "Hyaluron Lippen (Termine von Frauen)",
             "wert": 22,
             "wir": true
           }
@@ -530,7 +583,7 @@
             "wert": 16
           },
           {
-            "name": "Ästhetik-Report: Anteil der Termine",
+            "name": "Anteil der Termine",
             "wert": 0.05,
             "text": "unter 0,1 %",
             "wir": true

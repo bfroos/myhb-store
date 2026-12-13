@@ -30,6 +30,16 @@
   "rewrites": [],
   "redirects": [
     {
+      "source": "/studie/aesthetik-report",
+      "destination": "/studie/schoenheitsatlas",
+      "statusCode": 301
+    },
+    {
+      "source": "/studie/myhb-aesthetik-report-2026.pdf",
+      "destination": "/studie/myhb-schoenheitsatlas-2026.pdf",
+      "statusCode": 301
+    },
+    {
       "source": "/",
       "has": [
         {

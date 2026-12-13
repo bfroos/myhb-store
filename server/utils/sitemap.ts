@@ -195,8 +195,8 @@ export const ROUTE_MAP: Record<
   general: { base: "/p/[slug]" },
   // Partnerprogramm fuer Aerzte (E32): nur Deutsch, siehe i18n.pages.
   partnerpraxis: { base: "/partnerpraxis" },
-  // Studie Ästhetik-Report 2026 (#389), nur Deutsch.
-  studie: { base: "/studie/aesthetik-report" },
+  // Studie (#389), nur Deutsch; alter Pfad /studie/aesthetik-report leitet um.
+  studie: { base: "/studie/schoenheitsatlas" },
 };
 
 export type Locale = (typeof LOCALES)[number];

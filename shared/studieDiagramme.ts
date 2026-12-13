@@ -1,8 +1,9 @@
 /**
- * Diagramme zum Ästhetik-Report (bfroos/myhb-store#389) als SVG-Text.
+ * Diagramme zur Studie (bfroos/myhb-store#389) als SVG-Text. Der Name der Studie
+ * steht nur in der JSON (titel, reihe.name), nie hier.
  * Dieselben Funktionen bauen die Grafiken auf der Studienseite (v-html) und im
  * PDF (scripts/studie-pdf.mjs), damit beide gleich aussehen und dieselben Zahlen
- * zeigen. Zahlen kommen ausschließlich aus shared/aesthetikReport2026.json.
+ * zeigen. Zahlen kommen ausschließlich aus shared/studie2026.json.
  *
  * Schmale viewBox (400 breit), damit die Schrift auch auf 375 px lesbar bleibt.
  * Jede Grafik hat <title> und <desc> mit allen Werten als Textalternative.
@@ -285,7 +286,8 @@ export function hyaluronDonut(d: Bericht): Diagramm {
 export function vergleich(d: Bericht): Diagramm {
   const id = "dia-vergleich";
   const gruppen = d.einordnung.diagramm;
-  let s = legende(12, [[F.grau, "Andere Erhebungen"], [F.akzent, "Ästhetik-Report"]]);
+  const name = (b: any) => (b.wir ? `${d.reihe.name}: ${b.name}` : b.name);
+  let s = legende(12, [[F.grau, "Andere Erhebungen"], [F.akzent, d.reihe.name]]);
   let y = 34;
   for (const g of gruppen) {
     s += t(0, y + 14, g.titel, { size: 15, weight: 700 });
@@ -293,7 +295,7 @@ export function vergleich(d: Bericht): Diagramm {
     const max = Math.max(...g.balken.map((b: any) => b.wert));
     const sk = (W - 70) / max;
     for (const b of g.balken) {
-      s += t(0, y + 13, b.name, { size: 12.5, fill: F.text });
+      s += t(0, y + 13, name(b), { size: 12.5, fill: F.text });
       s += balken(0, y + 19, b.wert * sk, 14, b.wir ? F.akzent : F.grau, 3);
       s += t(Math.max(b.wert * sk, 2) + 6, y + 31, b.text ?? `${de(b.wert)} %`, { size: 13, weight: 700 });
       y += 40;
@@ -301,14 +303,36 @@ export function vergleich(d: Bericht): Diagramm {
     y += 14;
   }
   const beschreibung = gruppen
-    .map((g: any) => `${g.titel}: ${g.balken.map((b: any) => `${b.name} ${b.text ?? `${de(b.wert)} %`}`).join(", ")}`)
+    .map((g: any) => `${g.titel}: ${g.balken.map((b: any) => `${name(b)} ${b.text ?? `${de(b.wert)} %`}`).join(", ")}`)
     .join(". ") + ". Die Erhebungen zählen unterschiedlich und sind nicht eins zu eins vergleichbar.";
   const titel = "Drei Werte im Vergleich";
   return { id, titel, unter: "Unterschiedliche Grundlagen, siehe Tabelle", beschreibung, svg: rahmen(id, y - 10, titel, beschreibung, s) };
 }
 
+/** Glow-Index: Rangliste der Städte, 0 bis 100 (Formel in der Methode). */
+export function glowIndex(d: Bericht): Diagramm {
+  const id = "dia-glow";
+  const zeilen = d.glowIndex;
+  const L = 162, row = 32, top = 4;
+  const sk = (W - L - 40) / 100;
+  let s = "";
+  zeilen.forEach((z: any, i: number) => {
+    const y = top + i * row;
+    s += t(0, y + 20, `${z.platz}.`, { weight: 700, fill: F.text });
+    s += t(L - 8, y + 20, z.stadt, { anchor: "end", weight: z.platz === 1 ? 700 : 400, fill: z.platz === 1 ? F.dunkel : F.text });
+    s += `<rect x="${L}" y="${y + 7}" width="${100 * sk}" height="20" rx="4" fill="${F.hell}"/>`;
+    s += balken(L, y + 7, z.wert * sk, 20, z.platz === 1 ? F.akzent : z.platz <= 3 ? "#C98B6E" : F.sanft);
+    s += t(W, y + 22, z.wert, { size: 15, weight: 700, anchor: "end" });
+  });
+  const h = top + zeilen.length * row + 4;
+  const beschreibung = `Glow-Index von 0 bis 100 je Stadt: ${zeilen.map((z: any) => `Platz ${z.platz} ${z.stadt} ${z.wert}`).join(", ")}. Mittelwert aus Männeranteil, Anteil unter 30 und Hyaluron-Anteil an den Terminen von Frauen, jeweils auf 0 bis 100 umgerechnet.`;
+  const titel = "Glow-Index der Städte";
+  return { id, titel, unter: "0 bis 100, aus drei Anteilen je Stadt", beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+}
+
 export function alleDiagramme(d: Bericht) {
   return {
+    glow: glowIndex(d),
     maenner: maennerJeStadt(d),
     alter: alterJeStadt(d),
     fm: frauenMaenner(d),
