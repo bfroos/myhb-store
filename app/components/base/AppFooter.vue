@@ -151,10 +151,13 @@
                   {{ $t("navigation.footer.prices") }}
                 </h2>
                 <ul>
-                  <li v-for="category in productCategories" :key="category.id">
+                  <li v-for="category in footerPriceCategories" :key="category.id">
                     <NuxtLinkLocale :to="priceCategoryLink(category)">
                       {{ category.name }}
                     </NuxtLinkLocale>
+                  </li>
+                  <li>
+                    <NuxtLinkLocale to="/preise">Alle Preise</NuxtLinkLocale>
                   </li>
                 </ul>
               </nav>
@@ -379,6 +382,13 @@ const PRICE_LINK_OVERRIDES: Record<string, string> = {
 function priceCategoryLink(category: { slug: string }) {
   return PRICE_LINK_OVERRIDES[category.slug] ?? `/preise#${category.slug}`;
 }
+
+// Linkkraft: Kategorien ohne eigene Kostenseite zeigten alle auf /preise#<slug>,
+// fuer Google also fuenfmal derselbe Link (plus "RABATT", Werbe-Stopp 08.12.).
+// Im Footer nur die eigenen Kostenseiten, dazu einmal "Alle Preise".
+const footerPriceCategories = computed(() =>
+  (productCategories.value ?? []).filter((c: { slug: string }) => PRICE_LINK_OVERRIDES[c.slug]),
+);
 </script>
 <style scoped>
 .appFooter a:not(.button) {
