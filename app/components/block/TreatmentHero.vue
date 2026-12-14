@@ -245,11 +245,11 @@
                     <ImageWdrLogo style="height: 18px" />
                   </a>
                 </li>
-                <!-- The U.S. Sun, 10.01.2023: Carboxy-Behandlung von Cathy Lugner bei Dr. Reith in Berlin (Link stand so auf der alten Shopify-Seite) -->
+                <!-- Ohne Link seit 14.12.2026 (Artikeltitel unvorteilhaft, Benjamin). The U.S. Sun, 10.01.2023: Carboxy-Behandlung von Cathy Lugner bei Dr. Reith in Berlin (Link stand so auf der alten Shopify-Seite) -->
                 <li class="hero__logo">
-                  <a href="https://www.the-sun.com/lifestyle/7099784/controversial-surgery-dark-eye-bags-face-blew-up/" target="_blank" rel="noopener nofollow" aria-label="The Sun, Bericht vom 10.01.2023">
+                  <span role="img" aria-label="The Sun, Bericht vom 10.01.2023">
                     <ImageTheSunLogo style="height: 20px" />
-                  </a>
+                  </span>
                 </li>
                 <!-- Promiflash, 10.01.2023: Cathy Lugner, Carboxy-Behandlung (Link von der alten Shopify-Seite) -->
                 <li class="hero__logo hero__logo--wide-only">
@@ -257,11 +257,11 @@
                     <ImagePromiflashLogo style="height: 18px" />
                   </a>
                 </li>
-                <!-- heute.at, 10.01.2023: Cathy Lugner, Carboxy-Behandlung bei Dr. Reith in Berlin (Link von der alten Shopify-Seite) -->
+                <!-- Ohne Link seit 14.12.2026 (Artikeltitel unvorteilhaft, Benjamin). heute.at, 10.01.2023: Cathy Lugner, Carboxy-Behandlung bei Dr. Reith in Berlin (Link von der alten Shopify-Seite) -->
                 <li class="hero__logo hero__logo--wide-only">
-                  <a href="https://www.heute.at/s/schock-fotos-cathy-lugner-33-kaum-mehr-zu-erkennen-100248351" target="_blank" rel="noopener nofollow" aria-label="heute.at, Bericht vom 10.01.2023">
+                  <span role="img" aria-label="heute.at, Bericht vom 10.01.2023">
                     <ImageHeuteLogo style="height: 20px" />
-                  </a>
+                  </span>
                 </li>
               </ul>
             </div>
@@ -1073,7 +1073,8 @@ const discountLabel = computed(() => {
   align-items: center;
 }
 
-.hero__logo a {
+.hero__logo a,
+.hero__logo > span {
   display: flex;
   align-items: center;
   color: inherit;
