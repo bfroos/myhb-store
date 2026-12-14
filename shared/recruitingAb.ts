@@ -27,6 +27,13 @@ export type AbArm = (typeof AB_ARME)[number];
 /** Anteil, der auf die eigene Seite geht. */
 export const AB_ANTEIL_EIGEN = 0.5;
 
+/**
+ * Test pausiert (14.12.2026): Die eigene Seite wird vor dem Start noch einmal
+ * abgenommen. Solange `true`, geht jeder Besucher zu Perspective, auch wer
+ * schon im Arm `eigen` gelost war. `?ab=eigen` funktioniert weiter zum Prüfen.
+ */
+export const AB_PAUSIERT = true;
+
 export const AB_COOKIE = "myhb_rec_ab";
 
 export const PERSPECTIVE_ARZT_URL = "https://recruiting.myhealthandbeauty.com/docs1/";
@@ -39,8 +46,10 @@ export function waehleArm(
   erzwungen: unknown,
   cookie: unknown,
   zufall: number,
+  pausiert: boolean = AB_PAUSIERT,
 ): { arm: AbArm; neu: boolean } {
   if (istArm(erzwungen)) return { arm: erzwungen, neu: erzwungen !== cookie };
+  if (pausiert) return { arm: "perspective", neu: cookie !== "perspective" };
   if (istArm(cookie)) return { arm: cookie, neu: false };
   return { arm: zufall < AB_ANTEIL_EIGEN ? "eigen" : "perspective", neu: true };
 }
