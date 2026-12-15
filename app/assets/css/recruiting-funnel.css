@@ -404,3 +404,64 @@
 @media (min-width: 900px) {
   .rf__bewertung { justify-content: flex-start; }
 }
+
+/* ---------- Auflockerung: Fotos auf Antworten, Icons an Vorteilen und Aufgaben ---------- */
+.rf .rf__option--foto {
+  justify-content: flex-start;
+  gap: 0;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+}
+.rf__optionBild {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  object-position: center 25%;
+}
+.rf__option--foto span {
+  display: grid;
+  place-items: center;
+  flex: 1;
+  width: 100%;
+  min-height: 76px;
+  padding: 12px 6px;
+  hyphens: manual;
+}
+.rf__option--mehrfach .rf__optionIcon { width: 26px; height: 26px; color: var(--pp-akzent); }
+
+.rf__kachelIcon {
+  display: inline-grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  margin-bottom: 14px;
+  border-radius: 16px;
+  background: var(--pp-puder);
+  color: var(--pp-schwarz);
+}
+.rf .rf__aufgaben li { grid-template-columns: 28px minmax(0, 1fr); gap: 16px; }
+.rf__aufgabeIcon { color: var(--pp-akzent); margin-top: 2px; }
+.rf__aufgaben div { display: grid; gap: 4px; }
+.rf__bildpaar {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 16px;
+}
+.rf__bildpaar img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border-radius: 20px;
+}
+.rf .pp__knopf { gap: 8px; line-height: 1.25; text-align: center; }
+/* Am Handy steht der Knopf in der festen Leiste; ein zweiter daneben waere doppelt. */
+@media (max-width: 759px) {
+  .rf .rf__nurGross { display: none; }
+  .rf .rf__leiste .pp__knopf { padding: 0 12px; }
+}
