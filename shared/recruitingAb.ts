@@ -28,11 +28,11 @@ export type AbArm = (typeof AB_ARME)[number];
 export const AB_ANTEIL_EIGEN = 0.5;
 
 /**
- * Test pausiert (14.12.2026): Die eigene Seite wird vor dem Start noch einmal
- * abgenommen. Solange `true`, geht jeder Besucher zu Perspective, auch wer
- * schon im Arm `eigen` gelost war. `?ab=eigen` funktioniert weiter zum Prüfen.
+ * Test läuft seit 15.12.2026 (eigene Seite von Benjamin abgenommen). Auf `true`
+ * gesetzt, geht jeder Besucher zu Perspective, auch wer schon im Arm `eigen`
+ * gelost war. `?ab=eigen` funktioniert dann weiter zum Prüfen.
  */
-export const AB_PAUSIERT = true;
+export const AB_PAUSIERT: boolean = false;
 
 export const AB_COOKIE = "myhb_rec_ab";
 
