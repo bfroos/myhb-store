@@ -47,14 +47,14 @@ export interface Kachel {
 }
 
 export const VORTEILE_START: Kachel[] = [
-  { titel: "Höchste Qualitätsstandards", text: "Wir verwenden nur premium Produkte und modernste Behandlungsmethoden, damit unsere Kunden strahlend zufrieden unsere Lounges verlassen." },
+  { titel: "Höchste Qualitätsstandards", text: "Wir verwenden nur Premium-Produkte und modernste Behandlungsmethoden, damit unsere Kunden strahlend zufrieden unsere Lounges verlassen." },
   { titel: "Arbeite in unseren modernen Lounges", text: "Unsere stilvoll eingerichteten Lounges in deutschen Großstädten bieten ein professionelles und angenehmes Arbeitsumfeld." },
   { titel: "Modernste Ausstattung", text: "Wir stellen dir erstklassige medizinische Geräte und hochwertige Behandlungsprodukte zur Verfügung." },
   { titel: "Kontinuierliche Weiterbildung", text: "Regelmäßige Schulungen zu neuen Behandlungsmethoden und Techniken halten dich auf dem neuesten Stand der Ästhetik." },
   { titel: "Attraktives Vergütungspaket", text: "Festes Gehalt plus leistungsabhängige Provisionen – deine Expertise wird fair belohnt." },
   { titel: "Eigenverantwortliches Arbeiten", text: "Du übernimmst Verantwortung für deine Kunden und gestaltest deren Behandlungserlebnis eigenständig mit." },
   { titel: "Professionelles Team", text: "Arbeite mit qualifizierten Kollegen zusammen, die deine Leidenschaft für Ästhetik und Kundenzufriedenheit teilen." },
-  { titel: "Flexible Arbeitszeiten", text: "Unser Walk-in-Konzept ermöglicht eine abwechslungsreiche Tagesgestaltung mit verschiedenen Behandlungen und Kunden." },
+  { titel: "Abwechslungsreiche Tage", text: "Unser Walk-in-Konzept ermöglicht eine abwechslungsreiche Tagesgestaltung mit verschiedenen Behandlungen und Kunden." },
   { titel: "Team-Events", text: "Regelmäßige Schulungsveranstaltungen und Team-Events stärken den Zusammenhalt und den fachlichen Austausch." },
 ];
 
@@ -73,7 +73,7 @@ export const VORTEILE_WARUM: Kachel[] = [
   { titel: "Modernste Medizintechnik", text: "Arbeite mit modernster Ausstattung für ästhetische Behandlungen – von Botox und Hyaluronfillern bis hin zu Mesotherapie und Vitamininfusionen – in erstklassigen Behandlungsräumen." },
   { titel: "Fortbildung & Entwicklung", text: "Regelmäßige Schulungen in neuesten Behandlungsmethoden und Zertifizierungen halten dich an der Spitze der ästhetischen Medizin." },
   { titel: "Attraktive Vergütung", text: "Wettbewerbsfähiges Gehalt plus erfolgsabhängige Boni und Mitarbeiterrabatte auf alle Behandlungen für dich und deine Familie." },
-  { titel: "Professionelle Autonomie", text: "Du arbeitest eigenverantwortlich mit direktem Patientenkontakt und kannst deine medizinische Expertise voll entfalten." },
+  { titel: "Professionelle Autonomie", text: "Du arbeitest eigenverantwortlich mit direktem Kundenkontakt und kannst deine medizinische Expertise voll entfalten." },
   { titel: "Herzliches Team", text: "Unser Motto: Professionell, zugänglich und menschlich. Wir schaffen eine Atmosphäre, in der sich sowohl Team als auch Kunden wohlfühlen." },
   { titel: "Team Events", text: "Regelmäßige Fortbildungen und Teamevents stärken unseren Zusammenhalt und erweitern dein berufliches Netzwerk." },
 ];
@@ -88,7 +88,7 @@ export const AUFGABEN: string[] = [
 ];
 
 export const PROFIL: string[] = [
-  "Du hast eine medizinische Ausbildung und Leidenschaft für ästhetische Medizin und Wellness.",
+  "Du bist approbierte Ärztin oder approbierter Arzt und hast Lust auf ästhetische Medizin.",
   "Du kommunizierst einfühlsam mit Kunden und schaffst Vertrauen durch deine professionelle, zugängliche Art.",
   "Du arbeitest gerne eigenständig und kannst flexibel auf spontane Walk-in-Kunden eingehen.",
   "Du erkennst individuelle Bedürfnisse und findest innovative Lösungen für Schönheits- und Wellness-Ziele.",
