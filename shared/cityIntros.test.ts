@@ -21,7 +21,7 @@ test("genug Text und Links nur auf Standortseiten der eigenen Stadt", () => {
     assert.ok(wordCount(i.paragraphs.join(" ")) >= 150, `${i.citySlug}: zu wenig Text`);
     const paths = [...text(i).matchAll(/\]\((\/[^)\s]*)\)/g)].map((m) => m[1]);
     assert.ok(paths.length >= 6, `${i.citySlug}: zu wenige Links`);
-    for (const p of paths) assert.ok(p.startsWith(`/standorte/${i.citySlug}/`), `${i.citySlug}: ${p}`);
+    for (const p of paths) assert.ok(p?.startsWith(`/standorte/${i.citySlug}/`), `${i.citySlug}: ${p}`);
   }
 });
 
@@ -35,6 +35,6 @@ test("Texte halten die Regeln ein", () => {
 test("drei Textbloecke, Links als Liste", () => {
   const b = cityIntroBlocks(all[0]);
   assert.equal(b.length, 3);
-  assert.equal(b[1].content[0].type, "list");
+  assert.equal(b[1]?.content[0].type, "list");
   assert.deepEqual(cityIntroBlocks(null), []);
 });

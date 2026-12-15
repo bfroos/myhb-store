@@ -36,7 +36,6 @@
             'hero--ads-compact': isAdsMode,
             'hero--ads-long-title': isAdsMode && (headline?.length ?? 0) > 26,
             'hero--v2': templateV2,
-            'hero--ci': templateV2 && (v2Design === 'ci' || v2Design === 'ci-hell'),
             'hero--desk': templateV2 && v2Desktop,
             'hero--preis': templateV2 && v2Design === 'ci-preis',
             'hero--edit': templateV2 && v2Editorial,
@@ -65,6 +64,14 @@
                 Rechnung entfallen dort; Sternchen und regulaerer Preis stehen
                 in der Fussnotenzeile am Seitenende (BlockAdsPriceFootnote).
               -->
+              <p
+                v-if="announcementBadgeText && !isAdsMode"
+                class="hero__badge"
+                data-hero-badge
+              >
+                <span class="hero__badge-dot" aria-hidden="true" />
+                {{ announcementBadgeText }}
+              </p>
               <p v-if="eyebrow && !isAdsMode" class="hero__eyebrow">
                 {{ eyebrow }}
               </p>
@@ -165,6 +172,18 @@
                      Preiszeile; "20 % Rabatt sichern" gibt es weiter unten
                      (Preise, Schlussaufruf). -->
               </div>
+              <p v-if="templateV2 && v2ExtraCta" class="hero__v2-extra-cta" data-track-placement="hero_mehrzonen">
+                <SharedButton
+                  :button="v2ExtraCta"
+                  :data="{
+                    appBookingUrl: appBookingUrl,
+                    locationSlug: locationSlug,
+                    appTreatmentSlug: appTreatmentSlug,
+                    treatmentType: treatment?.type,
+                  }"
+                  :button-props="{ size: 'sm', variant: 'secondary' }"
+                />
+              </p>
               <!-- Naechster freier Termin live aus der App (08.10.2026) -->
               <p v-if="templateV2 && v2NextSlot" class="hero__v2-next">
                 <span class="hero__v2-next-dot" aria-hidden="true" /> {{ v2NextSlot }}
@@ -226,7 +245,7 @@
                     <ImageWdrLogo style="height: 18px" />
                   </a>
                 </li>
-                <!-- The U.S. Sun, 10.01.2023: Carboxy-Behandlung von Cathy Lugner bei Dr. Reith in Berlin (Link stand so auf der alten Shopify-Seite) -->
+                <!-- Link bleibt (Benjamin, 15.12.2026): reisserischer Titel, inhaltlich unsere Carboxy-Behandlung. The U.S. Sun, 10.01.2023: Carboxy-Behandlung von Cathy Lugner bei Dr. Reith in Berlin (Link stand so auf der alten Shopify-Seite) -->
                 <li class="hero__logo">
                   <a href="https://www.the-sun.com/lifestyle/7099784/controversial-surgery-dark-eye-bags-face-blew-up/" target="_blank" rel="noopener nofollow" aria-label="The Sun, Bericht vom 10.01.2023">
                     <ImageTheSunLogo style="height: 20px" />
@@ -238,7 +257,7 @@
                     <ImagePromiflashLogo style="height: 18px" />
                   </a>
                 </li>
-                <!-- heute.at, 10.01.2023: Cathy Lugner, Carboxy-Behandlung bei Dr. Reith in Berlin (Link von der alten Shopify-Seite) -->
+                <!-- Link bleibt (Benjamin, 15.12.2026), siehe The Sun. heute.at, 10.01.2023: Cathy Lugner, Carboxy-Behandlung bei Dr. Reith in Berlin (Link von der alten Shopify-Seite) -->
                 <li class="hero__logo hero__logo--wide-only">
                   <a href="https://www.heute.at/s/schock-fotos-cathy-lugner-33-kaum-mehr-zu-erkennen-100248351" target="_blank" rel="noopener nofollow" aria-label="heute.at, Bericht vom 10.01.2023">
                     <ImageHeuteLogo style="height: 20px" />
@@ -254,7 +273,7 @@
 
   <Teleport to="body" v-if="showFloatingCta && isMounted">
     <Transition name="floating-cta">
-      <div v-show="showFloatingBanner" class="floating-cta" :class="{ 'floating-cta--ads-mode': isAdsMode, 'floating-cta--v2': templateV2, 'floating-cta--ci': templateV2 && (v2Design === 'ci' || v2Design === 'ci-hell'), 'floating-cta--preis': templateV2 && v2Design === 'ci-preis', 'floating-cta--edit': templateV2 && v2Editorial }">
+      <div v-show="showFloatingBanner" class="floating-cta" :class="{ 'floating-cta--ads-mode': isAdsMode, 'floating-cta--v2': templateV2, 'floating-cta--preis': templateV2 && v2Design === 'ci-preis', 'floating-cta--edit': templateV2 && v2Editorial }">
         <div class="floating-cta__content">
           <div class="floating-cta__text">
             <strong
@@ -375,6 +394,11 @@ const props = withDefaults(
        * { main: "Ab 119,99 €*", extra: "– mit 20 % Neukundenrabatt" }.
        */
       v2PriceLine?: { main: string; extra?: string | null } | null;
+      /**
+       * v2: kleine Zeile mit Knopf unter dem Hauptknopf (Dezember-Aktion auf
+       * Zonen-Seiten: "Ab 2 Zonen: 20 % Neukundenrabatt sichern").
+       */
+      v2ExtraCta?: SharedButtonDto | null;
       /** go.-Vorlage v2: kleine Zeile unter dem Knopf (Vertrauen). */
       v2Note?: string | null;
       v2NextSlot?: string | null;
@@ -382,10 +406,8 @@ const props = withDefaults(
       v2StickyPrice?: string | null;
       /**
        * go.-Vorlage v2: Gestaltung (shared/adsTemplateV2.ts, adsV2Design).
-       * "ci"/"ci-hell": Preiszeile schwarz statt rot; rot nur die Leiste.
-       * "ci-rot": Preiszeile rot wie heute.
        */
-      v2Design?: "v2" | "ci" | "ci-hell" | "ci-rot" | "ci-preis";
+      v2Design?: "v2" | "ci-preis";
       /**
        * go.-Vorlage v2: Desktop-Layout ab 1024 px (shared/adsTemplateV2.ts,
        * isAdsV2DesktopLayout): Text linksbuendig, Hero nicht bildschirmhoch.
@@ -399,6 +421,12 @@ const props = withDefaults(
       v2HeadlineLines?: string[] | null;
       /** Prototyp: Google-Note fuers Badge, z. B. { rating: "4,9", count: "190 Bewertungen" }. */
       v2Rating?: { rating: string; count: string } | null;
+      /**
+       * Standortseite (München, 11.12.2026): Eröffnungshinweis als ruhiges
+       * Etikett über der H1 statt als Laufband, das „ab 15.12.2026“ zwei
+       * Dutzend Mal wiederholt.
+       */
+      announcementBadge?: boolean;
     }
   >(),
   {
@@ -408,6 +436,7 @@ const props = withDefaults(
     heroClip: null,
     stickyCtaLabel: null,
     v2PriceLine: null,
+    v2ExtraCta: null,
     v2Note: null,
     v2NextSlot: null,
     v2StickyPrice: null,
@@ -417,6 +446,7 @@ const props = withDefaults(
     v2Eyebrow: null,
     v2HeadlineLines: null,
     v2Rating: null,
+    announcementBadge: false,
   },
 );
 
@@ -559,7 +589,12 @@ onMounted(() => {
 });
 
 const hasMarquee = computed(
-  () => (props.announcementText ?? "").trim().length > 0,
+  () =>
+    !props.announcementBadge &&
+    (props.announcementText ?? "").trim().length > 0,
+);
+const announcementBadgeText = computed(() =>
+  props.announcementBadge ? (props.announcementText ?? "").trim() : "",
 );
 
 const marqueeItems = computed(() => {
@@ -712,6 +747,28 @@ const discountLabel = computed(() => {
 
 .hero__title-suffix {
   margin-top: var(--space-400);
+}
+
+.hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-200);
+  margin: 0;
+  padding: 0.35em 0.9em;
+  border-radius: 999px;
+  background: var(--color-text);
+  color: var(--color-page-bg, #fff);
+  font-size: var(--font-sm);
+  font-weight: var(--font-bold);
+  letter-spacing: 0.02em;
+}
+
+.hero__badge-dot {
+  width: 0.5em;
+  height: 0.5em;
+  border-radius: 50%;
+  background: #3ecf6e;
+  box-shadow: 0 0 0 3px rgb(62 207 110 / 0.25);
 }
 
 .hero__eyebrow {
@@ -898,6 +955,12 @@ const discountLabel = computed(() => {
 .hero__price-extra {
   font-size: var(--font-md, 1rem);
   line-height: 1.3;
+}
+
+.hero__v2-extra-cta {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-200) 0 0;
 }
 
 .hero__v2-next {
@@ -1399,22 +1462,6 @@ const discountLabel = computed(() => {
     display: flex;
   }
 }
-/* go.-Vorlage v2, Gestaltung "ci"/"ci-hell" (Feedback 02.10.2026): Preis
-   schwarz, Rabatt-Zusatz grau; Knopf schwarz wie auf www. Rot bleibt nur
-   der Buchungsknopf der mitlaufenden Leiste (#dc2626, weiss darauf 4,8:1). */
-.hero--ci .hero__price {
-  color: var(--color-text);
-}
-
-.hero--ci .hero__price-extra {
-  color: var(--color-text-light);
-  font-weight: var(--font-regular);
-}
-
-.floating-cta--ci .floating-cta__price--offer {
-  color: var(--color-text);
-}
-
 /* go.-Vorlage v2, Desktop-Layout ab 1024 px (Feedback 02.10.2026): Text
    linksbuendig mit grossem Titel, Hero nicht mehr bildschirmhoch, damit
    darunter der naechste Abschnitt anschaut. Mobil unveraendert. */
@@ -1461,6 +1508,10 @@ const discountLabel = computed(() => {
   }
 
   .hero--desk .hero__cta {
+    justify-content: flex-start;
+  }
+
+  .hero--desk .hero__v2-extra-cta {
     justify-content: flex-start;
   }
 

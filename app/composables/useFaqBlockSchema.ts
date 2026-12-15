@@ -1,6 +1,7 @@
 import { shallowReactive, getCurrentScope, onScopeDispose, type Ref, type ComputedRef } from "vue";
 import { buildFaqPageSchema } from "~/utils/schemaFaq";
 import type { FaqDto } from "~/lib/strapi/dto/collections";
+import { jsonLdString } from "#shared/jsonLd";
 
 type SchemaSource =
   | Ref<Record<string, unknown> | null>
@@ -76,7 +77,7 @@ export function useFaqBlockSchema(faqs: () => FaqDto[]): void {
         {
           key: "schema-faqpage-blocks",
           type: "application/ld+json",
-          innerHTML: JSON.stringify(schema),
+          innerHTML: jsonLdString(schema),
         },
       ],
     };

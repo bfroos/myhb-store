@@ -35,6 +35,6 @@ export function stempelGueltig(roh: string | undefined | null): string | null {
  * ohne Domain-Angabe, damit der Browser das Cookie nicht verwirft.
  */
 export function stempelDomain(host: string | undefined | null): string | undefined {
-  const h = String(host || "").toLowerCase().split(":")[0];
+  const h = String(host || "").toLowerCase().split(":")[0] ?? "";
   return h === EIGENE_DOMAIN || h.endsWith("." + EIGENE_DOMAIN) ? "." + EIGENE_DOMAIN : undefined;
 }

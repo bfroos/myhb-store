@@ -20,11 +20,19 @@
     <h1 tabindex="-1" data-rf-fokus>{{ titel }}</h1>
     <p class="pp__text">Unser Recruiting ruft dich an. Dafür brauchen wir nur noch das:</p>
 
-    <Message v-if="meldung" ref="meldungEl" severity="error" class="pp__meldung" role="alert">
-      {{ meldung }}
-    </Message>
-
-    <div class="pp__reihe rf__reihe--name">
+    <div v-if="einNamensfeld" class="pp__feld">
+      <label :for="`${id}-name`">Dein vollständiger Name</label>
+      <InputText
+        :id="`${id}-name`"
+        v-model="form.name"
+        autocomplete="name"
+        :invalid="!!fehler.name"
+        :aria-describedby="fehler.name ? `${id}-name-fehler` : undefined"
+        @input="fehler.name = undefined"
+      />
+      <p v-if="fehler.name" :id="`${id}-name-fehler`" class="rf__feldFehler">{{ fehler.name }}</p>
+    </div>
+    <div v-else class="pp__reihe rf__reihe--name">
       <div class="pp__feld">
         <label :for="`${id}-vorname`">Vorname</label>
         <InputText
@@ -113,6 +121,11 @@
       </p>
     </div>
 
+    <!-- Meldung am Knopf: weiter oben lag sie auf dem Handy ausserhalb des Bildschirms. -->
+    <Message v-if="meldung" ref="meldungEl" severity="error" class="pp__meldung" role="alert">
+      {{ meldung }}
+    </Message>
+
     <button type="submit" class="pp__knopf" :disabled="laedt">
       {{ laedt ? "Wird gesendet …" : "Bewerbung absenden" }}
     </button>
@@ -138,6 +151,7 @@ import {
   type FunnelStadt,
   type KurzbewerbungFeld,
 } from "#shared/recruitingFunnel";
+import { teileName } from "#shared/softwareAnfrage";
 import type { Kachel } from "#shared/recruitingFunnelInhalt";
 import type { FunnelKontaktForm } from "~/composables/useRecruitingFunnel";
 
@@ -150,10 +164,12 @@ const props = withDefaults(
     tracking: Record<string, string>;
     erfolg: boolean;
     titel?: string;
+    /** Ein Namensfeld statt Vor- und Nachname (Aerzte, wie bei Perspective). */
+    einNamensfeld?: boolean;
     /** Was nach der Bewerbung passiert, fuer die Danke-Seite. */
     naechsteSchritte?: Kachel[];
   }>(),
-  { titel: "Fast geschafft: Wie erreichen wir dich?", naechsteSchritte: () => [] },
+  { titel: "Fast geschafft: Wie erreichen wir dich?", naechsteSchritte: () => [], einNamensfeld: false },
 );
 
 const emit = defineEmits<{
@@ -171,9 +187,10 @@ const form = props.form;
 const laedt = ref(false);
 const meldung = ref<string | null>(null);
 const meldungEl = ref<{ $el?: HTMLElement } | null>(null);
-const fehler = reactive<Partial<Record<KurzbewerbungFeld, string | undefined>>>({});
+const fehler = reactive<Partial<Record<KurzbewerbungFeld | "name", string | undefined>>>({});
 
-const FOKUS_REIHENFOLGE: readonly KurzbewerbungFeld[] = [
+const FOKUS_REIHENFOLGE: readonly (KurzbewerbungFeld | "name")[] = [
+  "name",
   "vorname",
   "nachname",
   "telefon",
@@ -188,8 +205,19 @@ function zeigeMeldung(text: string) {
 
 async function absenden() {
   meldung.value = null;
-  const gefunden = fehlerKurzbewerbung({ ...form, antworten: props.antworten }, props.rolle);
-  for (const feld of Object.keys(fehler) as KurzbewerbungFeld[]) fehler[feld] = undefined;
+  if (props.einNamensfeld) {
+    Object.assign(form, form.name.trim() ? teileName(form.name) : { vorname: "", nachname: "" });
+  }
+  const gefunden: Partial<Record<KurzbewerbungFeld | "name", string>> = fehlerKurzbewerbung(
+    { ...form, antworten: props.antworten },
+    props.rolle,
+  );
+  if (props.einNamensfeld && (gefunden.vorname || gefunden.nachname)) {
+    delete gefunden.vorname;
+    delete gefunden.nachname;
+    gefunden.name = "Bitte trag deinen Namen ein.";
+  }
+  for (const feld of Object.keys(fehler) as (keyof typeof fehler)[]) fehler[feld] = undefined;
   Object.assign(fehler, gefunden);
 
   if (gefunden.antworten) {

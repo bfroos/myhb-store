@@ -255,8 +255,14 @@ export default defineNuxtConfig({
       // Partnerprogramm fuer Aerzte (E32) nur auf Deutsch: Zielgruppe sind Aerzte in Deutschland.
       partnerpraxis: { en: false, tr: false, ar: false, fr: false, nl: false },
       "partnerpraxis/[slug]": { en: false, tr: false, ar: false, fr: false, nl: false },
+      // Praxissoftware im Abo (E34) nur auf Deutsch: Zielgruppe sind Praxen in Deutschland.
+      "praxissoftware-aesthetische-medizin": { en: false, tr: false, ar: false, fr: false, nl: false },
+      "praxissoftware-aesthetische-medizin/[slug]": { en: false, tr: false, ar: false, fr: false, nl: false },
       // Kundenvideos (E24): die Videos sind deutsch, also nur /videos.
       videos: { en: false, tr: false, ar: false, fr: false, nl: false },
+      // Studienseite (#389) nur auf Deutsch. Alter Pfad /studie/aesthetik-report
+      // leitet per 301 hierher (vercel.json).
+      "studie/schoenheitsatlas": { en: false, tr: false, ar: false, fr: false, nl: false },
       "videos/[slug]": { en: false, tr: false, ar: false, fr: false, nl: false },
       behandlungen: {
         en: "/treatments",
@@ -480,7 +486,21 @@ export default defineNuxtConfig({
   // das 12 Stunden.
   // VERCEL_BYPASS_TOKEN muss in den Vercel-Projekt-Einstellungen gesetzt sein,
   // fuer Build UND Runtime, sonst weist Vercel den Header ab.
+  // Typpruefung (npm run typecheck, vue-tsc): Tests und shared/ importieren mit
+  // .ts-Endung, weil `node --experimental-strip-types` die Endung braucht. Mit
+  // noEmit (setzt Nuxt in allen tsconfigs) ist das erlaubt, muss aber in jeder
+  // erzeugten tsconfig freigeschaltet werden. Wirkt nur auf tsc, nicht auf den
+  // Vite-/Nitro-Build.
+  typescript: {
+    tsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+    sharedTsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+    nodeTsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+  },
+
   nitro: {
+    typescript: {
+      tsConfig: { compilerOptions: { allowImportingTsExtensions: true } },
+    },
     vercel: {
       config: {
         bypassToken: process.env.VERCEL_BYPASS_TOKEN,
@@ -528,6 +548,15 @@ export default defineNuxtConfig({
               "cache-control": "public, max-age=0, s-maxage=60, stale-while-revalidate=120",
               "cdn-cache-control": "public, s-maxage=60, stale-while-revalidate=120",
               "vercel-cdn-cache-control": "public, s-maxage=60, stale-while-revalidate=120",
+            },
+          },
+          // A/B-Weiche Recruiting (myhb-os#1462): jeder Aufruf muss neu losen.
+          "/karriere/ab/**": {
+            isr: false,
+            headers: {
+              "cache-control": "private, no-store",
+              "cdn-cache-control": "no-store",
+              "vercel-cdn-cache-control": "no-store",
             },
           },
           "/api/**": {

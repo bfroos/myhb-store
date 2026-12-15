@@ -26,7 +26,8 @@ export function freieTermine(antwort: unknown, max = 3): FreierTermin[] {
   return out;
 }
 
-const WOERTER: Record<string, { heute: string; morgen: string; uhr: string; locale: string }> = {
+type Woerter = { heute: string; morgen: string; uhr: string; locale: string };
+const WOERTER: Record<string, Woerter> & { de: Woerter } = {
   de: { heute: "Heute", morgen: "Morgen", uhr: " Uhr", locale: "de-DE" },
   en: { heute: "Today", morgen: "Tomorrow", uhr: "", locale: "en-GB" },
   tr: { heute: "Bugün", morgen: "Yarın", uhr: "", locale: "tr-TR" },

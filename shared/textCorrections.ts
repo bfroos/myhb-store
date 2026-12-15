@@ -27,7 +27,7 @@ export type TextCorrection = {
 export function correctionTarget(strapiPath: string): { pathKey: string; scope: string } | null {
   const m = /^\/treatment-pages\/(.+?)\/?$/.exec(strapiPath);
   if (!m) return null;
-  const parts = m[1].split("/");
+  const parts = (m[1] ?? "").split("/");
   if (parts[0] === "by-path") return { pathKey: parts.slice(1).join("/"), scope: "behandlungen" };
   if (parts.length < 3) return null;
   return { pathKey: parts.slice(2).join("/"), scope: `${parts[0]}/${parts[1]}` };
@@ -47,7 +47,7 @@ function setAt(root: any, pfad: string, fn: (v: string) => string): boolean {
     if (o == null) return false;
   }
   const last = parts[parts.length - 1];
-  if (typeof o?.[last] !== "string") return false;
+  if (last === undefined || typeof o?.[last] !== "string") return false;
   o[last] = fn(o[last]);
   return true;
 }

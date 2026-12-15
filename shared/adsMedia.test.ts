@@ -24,8 +24,8 @@ test("Video wird durch Poster ersetzt, ohne Poster entfernt", () => {
   });
   assert.deepEqual(out.about.mediaItems.map((m: any) => m.id), [10, 9]);
   assert.equal(out.benefits.media, null);
-  assert.equal(out.stories[0].video, null);
-  assert.equal(out.stories[1].video.id, 4);
+  assert.equal(out.stories[0]?.video, null);
+  assert.equal(out.stories[1]?.video.id, 4);
 });
 
 test("Poster mit dem Begriff im Dateinamen faellt weg", () => {

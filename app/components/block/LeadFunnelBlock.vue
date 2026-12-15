@@ -8,7 +8,7 @@
       </span>
     </div>
 
-    <section :class="istHero ? ['lp-hero', 'theme-strong', { 'lp-hero--ohne-bild': !heroImage && !ersatzBild }] : 'lp-plain'">
+    <section :class="istHero ? ['lp-hero', 'theme-strong', { 'lp-hero--ohne-bild': !heroImage && !ersatzBild, 'lp-hero--funnel-oben': funnelOben }] : 'lp-plain'">
       <!-- Hero-Text links -->
       <div v-if="istHero" class="lp-hero__text">
         <p v-if="eyebrow" class="lp-hero__eyebrow">{{ eyebrow }}</p>
@@ -221,6 +221,12 @@ const props = defineProps<{
    * Maenner-Fragen aus /lp/haartransplantation-maenner (#shared/haarFunnel).
    */
   geschlechtWeiche?: boolean | null;
+  /**
+   * Handy: Formular direkt unter der Ueberschrift statt unter Text und
+   * Haekchen, damit die erste Frage ohne Scrollen sichtbar ist
+   * (/lp/lidstraffung, /lp/brust-op; UX-Check #1462).
+   */
+  funnelOben?: boolean | null;
 }>();
 
 // Rueckruf per Anruf ist der Standard (Besprechung 21.10.2026).
@@ -381,6 +387,15 @@ async function absenden() {
   mask-image: linear-gradient(to bottom, #000 82%, transparent);
 }
 .lp-hero__bild :deep(img) { width: 100%; height: auto; display: block; }
+@media (max-width: 1023px) {
+  .lp-hero--funnel-oben .lp-hero__text { display: contents; }
+  .lp-hero--funnel-oben .lp-hero__eyebrow { order: 0; }
+  .lp-hero--funnel-oben .lp-hero__headline { order: 1; }
+  .lp-hero--funnel-oben .lp-hero__side { order: 2; }
+  .lp-hero--funnel-oben .lp-hero__lead { order: 3; }
+  .lp-hero--funnel-oben .lp-hero__checks { order: 4; }
+  .lp-hero--funnel-oben { row-gap: var(--space-500, 20px); }
+}
 @media (min-width: 1024px) {
   .lp-hero {
     grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);

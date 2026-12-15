@@ -21,7 +21,7 @@ test("Kategorieseite: allgemeine Artikel vor Spezialthemen", () => {
 
 test("Lippen: Lippen-Artikel vorn", () => {
   const hy = ["haengebaeckchen-ohne-op", "lippen-aufspritzen-schmerzen", "jawline-kinnaufbau-masseter-botox"].map(a);
-  assert.equal(sortRelatedArticles(hy, "hyaluron/lippen-aufspritzen", "hyaluron")[0].slug, "lippen-aufspritzen-schmerzen");
+  assert.equal(sortRelatedArticles(hy, "hyaluron/lippen-aufspritzen", "hyaluron")[0]?.slug, "lippen-aufspritzen-schmerzen");
 });
 
 test("leer bleibt leer", () => {

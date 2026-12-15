@@ -39,6 +39,7 @@ import { withAncestorPathKeys } from "#shared/sitemapPathKeys";
 import { istIndexierbarerGeplanterStandort } from "#shared/geplanteStandorte";
 import { VIDEOS_PATH } from "#shared/storyVideos";
 import { RATGEBER, ratgeberPfad } from "#shared/partnerRatgeber";
+import { SW_FREIGEGEBEN, SW_SEITEN, swPfad } from "#shared/praxissoftware";
 import { fetchStoryVideos } from "./storyVideos";
 
 type StrapiPagination = {
@@ -194,6 +195,8 @@ export const ROUTE_MAP: Record<
   general: { base: "/p/[slug]" },
   // Partnerprogramm fuer Aerzte (E32): nur Deutsch, siehe i18n.pages.
   partnerpraxis: { base: "/partnerpraxis" },
+  // Studie (#389), nur Deutsch; alter Pfad /studie/aesthetik-report leitet um.
+  studie: { base: "/studie/schoenheitsatlas" },
 };
 
 export type Locale = (typeof LOCALES)[number];
@@ -418,9 +421,16 @@ const SEGMENT_BUILDERS: Record<
       }
       if (locale === DEFAULT_LOCALE) {
         out.add("partnerpraxis", "static", locale, getLocalizedPath("partnerpraxis", locale));
+        out.add("studie", "static", locale, getLocalizedPath("studie", locale));
         // Ratgeber fuer Aerzte (E32, #435): feste Liste aus dem Code.
         for (const r of RATGEBER) {
           out.add("ratgeber", r.slug, locale, ratgeberPfad(r.slug));
+        }
+        // Praxissoftware (E34): erst nach Freigabe der Preise (praxissoftwarePreise.json).
+        if (SW_FREIGEGEBEN) {
+          for (const s of SW_SEITEN) {
+            out.add("praxissoftware", s.slug || "start", locale, swPfad(s.slug));
+          }
         }
       }
 

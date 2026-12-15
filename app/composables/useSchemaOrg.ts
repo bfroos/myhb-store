@@ -1,5 +1,6 @@
 import type { Ref, ComputedRef } from "vue";
 import { registerPageSchema } from "./useFaqBlockSchema";
+import { jsonLdString } from "#shared/jsonLd";
 
 /**
  * Injects Schema.org JSON-LD into the document head.
@@ -17,7 +18,7 @@ export function useSchemaOrg(
       ? [
           {
             type: "application/ld+json",
-            innerHTML: JSON.stringify(schema.value),
+            innerHTML: jsonLdString(schema.value),
           },
         ]
       : [],

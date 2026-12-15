@@ -377,10 +377,10 @@ test("adsV2Design: CI-Gestaltung (ci-preis) auf allen v2-Seiten", () => {
   assert.equal(adsV2Design("duisburg", "forum", "infusionen/vitamin-c"), "ci-preis");
   assert.equal(adsV2Design(null, "koeln-arcaden", "hyaluron/lippen-aufspritzen"), "v2");
   // Muster: der erste Treffer gilt
-  const all = [["*/*/*", "ci-hell"]] as const;
-  assert.equal(adsV2Design("aachen", "aquis-plaza", "skinbooster/profhilo", all), "ci-hell");
-  const first = [["koeln/*/hyaluron/*", "ci"], ["*/*/*", "v2"]] as const;
-  assert.equal(adsV2Design("koeln", "koeln-arcaden", "hyaluron/jawline", first), "ci");
+  const all = [["*/*/*", "v2"]] as const;
+  assert.equal(adsV2Design("aachen", "aquis-plaza", "skinbooster/profhilo", all), "v2");
+  const first = [["koeln/*/hyaluron/*", "ci-preis"], ["*/*/*", "v2"]] as const;
+  assert.equal(adsV2Design("koeln", "koeln-arcaden", "hyaluron/jawline", first), "ci-preis");
   assert.equal(adsV2Design("aachen", "aquis-plaza", "hyaluron/jawline", first), "v2");
 });
 

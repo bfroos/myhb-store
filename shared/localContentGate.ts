@@ -173,12 +173,12 @@ export function wordSequenceSimilarity(a: string[], b: string[]): number {
   let cur = new Uint16Array(b.length + 1);
   for (let i = 1; i <= a.length; i++) {
     for (let j = 1; j <= b.length; j++) {
-      cur[j] = a[i - 1] === b[j - 1] ? prev[j - 1] + 1 : Math.max(prev[j], cur[j - 1]);
+      cur[j] = a[i - 1] === b[j - 1] ? (prev[j - 1] ?? 0) + 1 : Math.max(prev[j] ?? 0, cur[j - 1] ?? 0);
     }
     [prev, cur] = [cur, prev];
     cur.fill(0);
   }
-  return (2 * prev[b.length]) / (a.length + b.length);
+  return (2 * (prev[b.length] ?? 0)) / (a.length + b.length);
 }
 
 /** Eigener Text einer Stadtseite (Einleitung, Profilthema, FAQ). */

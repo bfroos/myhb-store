@@ -17,6 +17,8 @@ import {
 } from "#shared/recruitingFunnel";
 
 export interface FunnelKontaktForm {
+  /** Ein Feld wie bei Perspective (Aerzte); wird beim Absenden in Vor- und Nachname geteilt. */
+  name: string;
   vorname: string;
   nachname: string;
   email: string;
@@ -65,6 +67,7 @@ export function useRecruitingFunnel(opts: {
 
   const antworten = reactive<Record<string, string>>({});
   const form = reactive<FunnelKontaktForm>({
+    name: "",
     vorname: "",
     nachname: "",
     email: "",
@@ -85,7 +88,7 @@ export function useRecruitingFunnel(opts: {
         form?: Partial<FunnelKontaktForm>;
       };
       Object.assign(antworten, daten.antworten ?? {});
-      for (const feld of ["vorname", "nachname", "email", "telefon", "wohnort"] as const) {
+      for (const feld of ["name", "vorname", "nachname", "email", "telefon", "wohnort"] as const) {
         if (typeof daten.form?.[feld] === "string") form[feld] = daten.form[feld]!;
       }
     } catch {
@@ -95,10 +98,10 @@ export function useRecruitingFunnel(opts: {
 
   function speichern() {
     try {
-      const { vorname, nachname, email, telefon, wohnort } = form;
+      const { name, vorname, nachname, email, telefon, wohnort } = form;
       window.sessionStorage.setItem(
         speicherKey,
-        JSON.stringify({ antworten, form: { vorname, nachname, email, telefon, wohnort } }),
+        JSON.stringify({ antworten, form: { name, vorname, nachname, email, telefon, wohnort } }),
       );
     } catch {
       // siehe laden()
@@ -198,6 +201,18 @@ export function useRecruitingFunnel(opts: {
       fokusNachWechsel();
     }
   }
+
+  // Der Browser stellt sonst bei jedem Adresswechsel (?s=…) die alte
+  // Scrollposition wieder her und zieht gegen unser "nach oben": der Header
+  // sprang beim Klicken hin und her (Benjamin 10.12.2026).
+  let vorherRestoration: ScrollRestoration | undefined;
+  onMounted(() => {
+    vorherRestoration = history.scrollRestoration;
+    history.scrollRestoration = "manual";
+  });
+  onBeforeUnmount(() => {
+    if (vorherRestoration) history.scrollRestoration = vorherRestoration;
+  });
 
   onMounted(() => {
     laden();

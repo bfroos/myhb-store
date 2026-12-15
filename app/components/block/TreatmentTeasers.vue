@@ -105,9 +105,13 @@ const topCategories = computed<TopCategory[]>(() => {
     }
   });
 
-  return Array.from(categories.entries())
-    .map(([key, label]) => ({ key, label }))
-    .sort((a, b) => collator.compare(a.label, b.label));
+  const list = Array.from(categories.entries()).map(([key, label]) => ({
+    key,
+    label,
+  }));
+  return props.keepCategoryOrder
+    ? list
+    : list.sort((a, b) => collator.compare(a.label, b.label));
 });
 
 const showTopCategoryFilter = computed(

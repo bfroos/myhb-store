@@ -46,6 +46,7 @@
                 fullWidth
               >
                 {{ item.label }}
+                <span v-if="item.srText" class="sr-only">{{ item.srText }}</span>
               </UiAtomBaseButton>
             </div>
           </div>
@@ -57,7 +58,29 @@
               <h3 class="contact__hours-heading">
                 {{ openingHoursHeading }}
               </h3>
-              <dl class="contact__hours-list">
+              <!-- Einzelne Tage aus Strapi (openingHours.exceptions), z. B.
+                   die Dezember-Tage in München. -->
+              <template v-if="ausnahmeGruppen.length">
+                <p class="contact__hours-subheading">
+                  {{ t("blocks.locationContact.specialOpeningHours") }}
+                </p>
+                <dl class="contact__hours-list contact__hours-list--special">
+                  <div
+                    v-for="gruppe in ausnahmeGruppen"
+                    :key="gruppe.zeiten ?? 'zu'"
+                    class="contact__hours-item contact__hours-item--special"
+                  >
+                    <dt>{{ gruppe.daten.map(formatAusnahmeDatum).join(", ") }}</dt>
+                    <dd>
+                      {{ gruppe.zeiten ?? t("common.openingHours.closed") }}
+                    </dd>
+                  </div>
+                </dl>
+                <p v-if="hasWeek" class="contact__hours-subheading">
+                  {{ t("blocks.locationContact.regularOpeningHours") }}
+                </p>
+              </template>
+              <dl v-if="hasWeek" class="contact__hours-list">
                 <div
                   v-for="day in openingHoursDays"
                   :key="day.day"
@@ -88,6 +111,12 @@ const UiMoleculeLocationMap = defineAsyncComponent(
   () => import("~/components/ui/molecule/LocationMap.vue"),
 );
 import { formatDate } from "~/utils/date";
+import {
+  kommendeAusnahmen,
+  naechsterOeffnungstag,
+  wochentagVon,
+  zeitenAm,
+} from "#shared/oeffnungszeiten";
 import { getLocationOpenStatus } from "~/utils/locations";
 import type {
   CardSettingsDto,
@@ -139,7 +168,33 @@ const hasDirections = computed(
     Number.isFinite(Number(props.coordinates.long)),
 );
 
-const hasOpeningHours = computed(() => !!props.openingHours?.week?.length);
+const hasWeek = computed(() => !!props.openingHours?.week?.length);
+
+const heute = computed(() =>
+  new Intl.DateTimeFormat("sv-SE", {
+    timeZone: props.timezone || "Europe/Berlin",
+  }).format(new Date()),
+);
+
+const ausnahmeGruppen = computed(() =>
+  kommendeAusnahmen(props.openingHours, heute.value),
+);
+
+const hasOpeningHours = computed(
+  () => hasWeek.value || ausnahmeGruppen.value.length > 0,
+);
+
+function formatAusnahmeDatum(isoDatum: string): string {
+  const [j, m, tag] = isoDatum.split("-").map(Number);
+  const datum = new Date(Date.UTC(j!, m! - 1, tag!));
+  const wochentag = new Intl.DateTimeFormat(dateLocale.value, {
+    weekday: "short",
+    timeZone: "UTC",
+  })
+    .format(datum)
+    .replace(/\.$/, "");
+  return `${wochentag} ${String(tag).padStart(2, "0")}.${String(m).padStart(2, "0")}.`;
+}
 
 const mapLocation = computed(() => {
   const coords = props.coordinates;
@@ -202,31 +257,12 @@ function getCurrentTimeInTimezone(tz: string = "Europe/Berlin") {
   };
 }
 
-const currentDay = computed(() => {
-  const dayMap: Record<string, number> = {
-    Monday: 0,
-    Tuesday: 1,
-    Wednesday: 2,
-    Thursday: 3,
-    Friday: 4,
-    Saturday: 5,
-    Sunday: 6,
-  };
-  return (
-    dayMap[
-      getCurrentTimeInTimezone(props.timezone ?? "Europe/Berlin").dayName
-    ] ?? 0
-  );
-});
-
 const currentTime = computed(
   () => getCurrentTimeInTimezone(props.timezone ?? "Europe/Berlin").time,
 );
 
-const todayOpeningHours = computed(() => {
-  const day = openingHoursDays.value[currentDay.value];
-  return day?.intervals?.[0] ?? null;
-});
+// Ausnahmen (einzelne Tage) gehen dem Wochenplan vor.
+const todayOpeningHours = computed(() => zeitenAm(props.openingHours, heute.value));
 
 const isCurrentlyOpen = computed(() => {
   if (
@@ -235,6 +271,7 @@ const isCurrentlyOpen = computed(() => {
   )
     return false;
   const { opens, closes } = todayOpeningHours.value;
+  if (opens == null || closes == null) return false;
   const current = currentTime.value;
   return current >= opens && current < closes;
 });
@@ -262,15 +299,18 @@ const openingHoursStatusText = computed(() => {
         });
       }
     }
-    for (let i = 1; i < 7; i++) {
-      const day = openingHoursDays.value[(currentDay.value + i) % 7];
-      const interval = day?.intervals?.[0];
-      if (interval?.opens && interval?.closes) {
-        return t("blocks.locationContact.openingHoursNext", {
-          day: t(`common.week.${day!.day}`),
-          time: interval.opens,
-        });
-      }
+    const naechster = naechsterOeffnungstag(props.openingHours, heute.value);
+    if (naechster?.zeiten.opens) {
+      const inTagen = Math.round(
+        (Date.parse(naechster.datum) - Date.parse(heute.value)) / 86400000,
+      );
+      return t("blocks.locationContact.openingHoursNext", {
+        day:
+          inTagen < 7
+            ? t(`common.week.${wochentagVon(naechster.datum)}`)
+            : formatAusnahmeDatum(naechster.datum),
+        time: naechster.zeiten.opens,
+      });
     }
   }
   return null;
@@ -290,6 +330,8 @@ type ActionItem = {
   target?: string;
   rel?: string;
   id?: string;
+  /** Nur für Screenreader, z. B. die Telefonnummer hinter „Jetzt anrufen“. */
+  srText?: string;
 };
 
 const actionItems = computed((): ActionItem[] => {
@@ -309,7 +351,11 @@ const actionItems = computed((): ActionItem[] => {
       key: "phone",
       icon: IconPhone,
       href: `tel:${phoneNumber.value}`,
-      label: props.contact.phoneNumber,
+      // Knopf statt sichtbarer Nummer, wie beim WhatsApp-Knopf (München:
+      // eigene HiDesk-Nummer mit Kölner Vorwahl wirkte falsch, 11.12.2026).
+      // Die Nummer bleibt im tel:-Link, für Screenreader und im Schema.
+      label: t("blocks.locationContact.callNow"),
+      srText: `: ${props.contact.phoneNumber}`,
     });
   }
   if (props.contact?.whatsAppNumber) {
@@ -471,6 +517,27 @@ onMounted(() => {
 .contact__hours-item dt,
 .contact__hours-item dd {
   margin: 0;
+}
+
+.contact__hours-subheading {
+  margin: 0 0 var(--space-200);
+  font-size: var(--font-sm);
+  font-weight: var(--font-bold);
+}
+
+.contact__hours-list--special {
+  margin-bottom: var(--space-500);
+}
+
+/* Datumsliste darf umbrechen, Zeiten stehen rechts daneben. */
+.contact__hours-item--special {
+  grid-template-columns: 1fr max-content;
+  gap: var(--space-400);
+}
+
+.contact__hours-item--special dt {
+  white-space: normal;
+  overflow: visible;
 }
 
 @media (min-width: 900px) {

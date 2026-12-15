@@ -1,3 +1,24 @@
+/**
+ * Bewertung eines Standorts ueber die Google Places API.
+ *
+ * Nur placeIds der eigenen Standorte sind erlaubt (myhb-app/myhb-os#3857):
+ * jede neue ID umgeht den Cache und kostet einen Places-Aufruf auf unseren
+ * Schluessel. Die Liste ist GOOGLE_RATINGS in app/utils/schemaLocation.ts,
+ * die die Action "Update Google Ratings" taeglich fuer alle aktiven Standorte
+ * pflegt (scripts/update-google-ratings.ts).
+ */
+import { GOOGLE_RATINGS } from "~~/app/utils/schemaLocation";
+
+const PLACE_ID_FORMAT = /^[A-Za-z0-9_-]{10,200}$/;
+const ERLAUBTE_PLACE_IDS = new Set(Object.keys(GOOGLE_RATINGS));
+
+function erlaubtePlaceId(wert: unknown): string | null {
+  if (typeof wert !== "string") return null;
+  const placeId = wert.trim();
+  if (!PLACE_ID_FORMAT.test(placeId)) return null;
+  return ERLAUBTE_PLACE_IDS.has(placeId) ? placeId : null;
+}
+
 type GooglePlaceDetailsResponse = {
   rating?: number;
   userRatingCount?: number;
@@ -54,25 +75,22 @@ export default defineCachedEventHandler(
     const config = useRuntimeConfig(event);
     const apiKey = config.googlePlacesApiKey as string | undefined;
 
-    const query = getQuery(event);
-    const placeId = (query.placeId as string | undefined)?.trim();
-
+    const placeId = erlaubtePlaceId(getQuery(event).placeId);
     if (!placeId) {
       throw createError({
         statusCode: 400,
-        statusMessage: "Missing query param: placeId",
+        statusMessage: "Invalid placeId",
       });
     }
 
     if (!apiKey) {
       throw createError({
         statusCode: 500,
-        statusMessage:
-          "Missing runtimeConfig.googlePlacesApiKey (set GOOGLE_PLACES_API_KEY)",
+        statusMessage: "Reviews unavailable",
       });
     }
 
-    const url = `https://places.googleapis.com/v1/places/${placeId}`;
+    const url = `https://places.googleapis.com/v1/places/${encodeURIComponent(placeId)}`;
 
     try {
       const res = await $fetch<GooglePlaceDetailsResponse>(url, {
@@ -90,11 +108,11 @@ export default defineCachedEventHandler(
         userRatingsTotal: res?.userRatingCount ?? null,
       };
     } catch (error: any) {
+      // Details nur ins Log (die Fehlermeldung kann die Anfrage-URL enthalten).
+      console.error("[google-reviews] Places-Aufruf fehlgeschlagen", error?.statusCode ?? "unbekannt");
       throw createError({
-        statusCode: error?.statusCode || 502,
-        statusMessage: `Google Places API error: ${
-          error?.message || "Unknown error"
-        }`,
+        statusCode: 502,
+        statusMessage: "Google Places API error",
       });
     }
   },
@@ -103,7 +121,8 @@ export default defineCachedEventHandler(
     staleMaxAge: process.env.NODE_ENV === "production" ? 60 * 60 * 24 * 7 : 0,
     getKey: (event) => {
       const query = getQuery(event);
-      const placeId = (query.placeId as string | undefined)?.trim() || "missing";
+      // Unbekannte IDs teilen sich einen Schluessel und landen ohnehin bei 400.
+      const placeId = erlaubtePlaceId(query.placeId) ?? "ungueltig";
       return `google-reviews:${placeId}`;
     },
   },

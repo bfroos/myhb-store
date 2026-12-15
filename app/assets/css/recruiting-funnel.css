@@ -392,3 +392,15 @@
   .rf__option:active,
   .rf-wechsel-enter-from { transform: none; }
 }
+
+/* Sterne unter der ersten Frage wie bei Perspective (A/B-Test, 10.12.2026) */
+.rf__bewertung {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-200);
+}
+@media (min-width: 900px) {
+  .rf__bewertung { justify-content: flex-start; }
+}

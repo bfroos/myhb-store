@@ -79,6 +79,10 @@
                 <NuxtLink v-if="k.ratgeber" :to="ratgeberPfad(k.ratgeber)" class="pp__mehr">Mehr dazu →</NuxtLink>
               </li>
             </ul>
+          <p class="pp__text">
+            Du willst deinen eigenen Praxisnamen behalten und nur die Software nutzen?
+            <NuxtLink :to="SW_BASIS" class="pp__mehr">Zur Praxissoftware für ästhetische Medizin →</NuxtLink>
+          </p>
           </div>
           <img class="pp__bild" :src="BILDER.software.src" :alt="BILDER.software.alt" :width="BILDER.software.width" :height="BILDER.software.height" loading="lazy">
         </div>
@@ -237,6 +241,7 @@ import {
   partnerServiceSchema,
 } from "#shared/partnerProgramm";
 import { RATGEBER, RATGEBER_GRUPPEN, gruppeVon, ratgeberPfad } from "#shared/partnerRatgeber";
+import { SW_BASIS } from "#shared/praxissoftware";
 
 const { trackEvent } = useGoogleAnalytics();
 const siteUrl = PARTNER_SITE;

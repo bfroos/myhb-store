@@ -12,6 +12,12 @@
 export interface FunnelStadt {
   slug: string;
   name: string;
+  /**
+   * Neuer Standort, der noch nicht eroeffnet hat (Muenchen, Saarbruecken; myhb-os#1462):
+   * Die Seite spricht dann vom Team, das wir aufbauen, nicht von einer
+   * bestehenden Lounge, und nennt bewusst kein Eroeffnungsdatum.
+   */
+  neu?: boolean;
 }
 
 /** Staedte mit Recruiting-Anzeigen in Meta (Ad Sets der Kampagne "Recruiting"). */
@@ -22,6 +28,8 @@ export const FUNNEL_STAEDTE: readonly FunnelStadt[] = [
   { slug: "koeln", name: "Köln" },
   { slug: "recklinghausen", name: "Recklinghausen" },
   { slug: "kaiserslautern", name: "Kaiserslautern" },
+  { slug: "muenchen", name: "München", neu: true },
+  { slug: "saarbruecken", name: "Saarbrücken", neu: true },
 ];
 
 /**
@@ -123,15 +131,6 @@ export const FUNNEL_FRAGEN: readonly FunnelFrage[] = [
       "Eigene Praxis oder Lounge eröffnen",
     ],
   },
-  {
-    id: "approbation",
-    frage: "Hast du eine deutsche Approbation als Arzt?",
-    optionen: [
-      "Ja, ich bin approbiert",
-      "Approbation ist beantragt",
-      "Nein, noch nicht",
-    ],
-  },
 ];
 
 /**
@@ -186,7 +185,11 @@ export function antwortGueltig(f: FunnelFrage, antwort: string | undefined): boo
   return teile.length > 0 && teile.every((t) => f.optionen.includes(t));
 }
 
-/** Antworten, die das Recruiting sofort sehen soll: keine Approbation. */
+/**
+ * Antworten, die das Recruiting sofort sehen soll: keine Approbation.
+ * Die Frage ist seit 10.12.2026 raus (Funnel wie Perspective, fairer A/B-Test);
+ * die Auswertung bleibt fuer aeltere Antworten.
+ */
 export const ohneApprobation = (antworten: Record<string, string>): boolean =>
   antworten.approbation === "Nein, noch nicht";
 
@@ -198,6 +201,8 @@ const TRACKING = [
   "utm_term",
   "utm_id",
   "fbclid",
+  // A/B-Weiche (shared/recruitingAb.ts): Arm "eigen" landet so im Board.
+  "ab",
 ] as const;
 
 const kurz = (v: unknown, max: number): string =>

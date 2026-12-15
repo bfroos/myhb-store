@@ -13,24 +13,23 @@
 
 export default defineEventHandler(async (event) => {
   const query = getQuery(event);
-  const secret = query.secret as string;
-  const url = query.url as string;
   const status = query.status === 'published' ? 'published' : 'draft';
 
-  // Validate the secret
-  const previewSecret = process.env.PREVIEW_SECRET;
-  if (secret !== previewSecret) {
+  // Ohne konfiguriertes PREVIEW_SECRET gibt es keine Vorschau (immer 401).
+  // Vergleich in konstanter Zeit (server/utils/previewGuard.ts).
+  if (!vorschauSecretStimmt(query.secret, process.env.PREVIEW_SECRET)) {
     throw createError({
       statusCode: 401,
       statusMessage: 'Invalid preview token',
     });
   }
 
-  // Validate URL is provided
-  if (!url) {
+  // Nur relative Pfade auf dieser Seite, keine fremden Ziele.
+  const ziel = sicheresVorschauZiel(query.url);
+  if (!ziel) {
     throw createError({
       statusCode: 400,
-      statusMessage: 'Missing URL parameter',
+      statusMessage: 'Invalid URL parameter',
     });
   }
 
@@ -84,7 +83,7 @@ export default defineEventHandler(async (event) => {
   // _preview_refresh steht seit TSEO-03 nicht mehr im Cache-Key und umgeht den
   // Cache nicht mehr; das erledigt das Bypass-Cookie. Der Parameter bleibt,
   // damit der Browser die Seite nicht aus seinem eigenen Cache nimmt.
-  const redirectUrl = new URL(url, getRequestURL(event).origin);
+  const redirectUrl = new URL(ziel, getRequestURL(event).origin);
   redirectUrl.searchParams.set('_preview_refresh', Date.now().toString());
 
   // Redirect to the preview URL

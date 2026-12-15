@@ -81,12 +81,12 @@ test("Strapi-Antwort: Text ersetzt, URLs/Slugs/Dateinamen unangetastet, Links en
   assert.equal(out.data.slug, "baby-botox");
   assert.equal(out.data.calendlyUrl, "https://calendly.com/x/botox");
   assert.equal(out.data.question, "Sind Polynukleotide besser als Muskelrelaxans?");
-  assert.equal(out.data.variants[0].label, "1-Zone Muskelrelaxans");
-  assert.equal(out.data.variants[0].slug, "1-zone");
+  assert.equal(out.data.variants[0]?.label, "1-Zone Muskelrelaxans");
+  assert.equal(out.data.variants[0]?.slug, "1-zone");
   assert.equal(out.data.video.url, input.data.video.url);
   assert.equal(out.data.video.name, "Botox_Zornesfalte.mp4");
   assert.equal(out.data.video.alternativeText, "Muskelrelaxans Zornesfalte");
-  assert.deepEqual(out.data.answer[0].children, [
+  assert.deepEqual(out.data.answer[0]?.children, [
     { type: "text", text: "Muskelrelaxans wird eingesetzt, um " },
     { type: "text", text: "Stirnfalten" },
     {

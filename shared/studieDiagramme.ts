@@ -1,0 +1,345 @@
+/**
+ * Diagramme zur Studie (bfroos/myhb-store#389) als SVG-Text. Der Name der Studie
+ * steht nur in der JSON (titel, reihe.name), nie hier.
+ * Dieselben Funktionen bauen die Grafiken auf der Studienseite (v-html) und im
+ * PDF (scripts/studie-pdf.mjs), damit beide gleich aussehen und dieselben Zahlen
+ * zeigen. Zahlen kommen ausschließlich aus shared/studie2026.json.
+ *
+ * Schmale viewBox (400 breit), damit die Schrift auch auf 375 px lesbar bleibt.
+ * Jede Grafik hat <title> und <desc> mit allen Werten als Textalternative.
+ * Farben wie im Investoren-Deck (Rost, Puder, Aubergine).
+ * Keine Laufzeit-Imports: Node lädt die Datei im PDF-Skript direkt (Type-Stripping).
+ */
+
+export const FARBEN = {
+  dunkel: "#1E1B2E",
+  akzent: "#A8522F",
+  sanft: "#E9C9B6",
+  hell: "#F1EBE4",
+  text: "#4A4458",
+  linie: "#D9CFC7",
+  grau: "#B9AEA6",
+};
+const F = FARBEN;
+const W = 400;
+
+/* eslint-disable @typescript-eslint/no-explicit-any */
+type Bericht = any;
+
+const esc = (s: unknown) =>
+  String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const de = (x: number) => String(x).replace(".", ",");
+
+/** "63 %" → 63, "0,9 %" → 0.9, "unter 0,1 %" → 0.05 (nur für die Balkenlänge). */
+export function prozent(s: string | number): number {
+  if (typeof s === "number") return s;
+  const m = String(s).match(/(\d+(?:,\d+)?)/);
+  if (!m) return 0;
+  const v = parseFloat((m[1] ?? "0").replace(",", "."));
+  return /unter/.test(s) ? v / 2 : v;
+}
+
+type TextOpt = { size?: number; weight?: number; fill?: string; anchor?: "start" | "middle" | "end"; halo?: boolean };
+function t(x: number, y: number, s: unknown, o: TextOpt = {}) {
+  const { size = 14, weight = 400, fill = F.dunkel, anchor = "start", halo = false } = o;
+  const h = halo ? ` stroke="#fff" stroke-width="4" stroke-linejoin="round" paint-order="stroke"` : "";
+  return `<text x="${r(x)}" y="${r(y)}" font-size="${size}" font-weight="${weight}" fill="${fill}" text-anchor="${anchor}"${h}>${esc(s)}</text>`;
+}
+const r = (n: number) => Math.round(n * 10) / 10;
+function balken(x: number, y: number, w: number, h: number, fill: string, rx = 4) {
+  return `<rect x="${r(x)}" y="${r(y)}" width="${r(Math.max(w, 2))}" height="${h}" rx="${Math.min(rx, Math.max(w, 2) / 2)}" fill="${fill}"/>`;
+}
+function rahmen(id: string, h: number, titel: string, beschreibung: string, inhalt: string) {
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${W} ${Math.ceil(h)}" width="100%" role="img" aria-labelledby="${id}-t ${id}-d" class="dia" font-family="inherit"><title id="${id}-t">${esc(titel)}</title><desc id="${id}-d">${esc(beschreibung)}</desc>${inhalt}</svg>`;
+}
+function legende(y: number, eintraege: [string, string][]) {
+  let x = 0;
+  return eintraege
+    .map(([farbe, name]) => {
+      const s = `<rect x="${x}" y="${y - 10}" width="12" height="12" rx="3" fill="${farbe}"/>` + t(x + 18, y, name, { size: 13, fill: F.text });
+      x += 18 + name.length * 7.2 + 18;
+      return s;
+    })
+    .join("");
+}
+
+export type Diagramm = { id: string; titel: string; unter: string; svg: string; beschreibung: string };
+
+/** Balken: Anteil Männer je Stadt, darunter alle Städte zusammen. */
+export function maennerJeStadt(d: Bericht): Diagramm {
+  const id = "dia-maenner";
+  const staedte = [...d.staedte].sort((a: any, b: any) => b.maenner - a.maenner);
+  const L = 126, top = 4, row = 30, max = 16.5;
+  const sk = (W - L - 52) / max;
+  type Zeile = { name: string; v: number; farbe: string; y: number; fett?: boolean };
+  const zeilen: Zeile[] = [...staedte.map((st: any, i: number) => ({ name: st.stadt, v: st.maenner, farbe: i === 0 ? F.akzent : F.sanft, y: top + i * row })),
+    { name: "Alle Städte", v: d.gesamt.maenner, farbe: F.dunkel, y: top + staedte.length * row + 10, fett: true }];
+  let s = "";
+  for (const z of zeilen) {
+    s += t(L - 8, z.y + 19, z.name, { anchor: "end", fill: z.fett ? F.dunkel : F.text, weight: z.fett ? 700 : 400 });
+    s += balken(L, z.y + 6, z.v * sk, 18, z.farbe);
+    s += t(L + z.v * sk + 6, z.y + 20, `${de(z.v)} %`, { weight: 700 });
+  }
+  const trenn = top + staedte.length * row + 5;
+  s += `<line x1="0" y1="${trenn}" x2="${W}" y2="${trenn}" stroke="${F.linie}" stroke-width="1"/>`;
+  const unten = top + staedte.length * row + 10 + row;
+  const beschreibung = `Anteil Männer an den Kunden je Stadt: ${staedte.map((x: any) => `${x.stadt} ${de(x.maenner)} %`).join(", ")}. Schnitt aller Städte ${de(d.gesamt.maenner)} %.`;
+  const titel = "Anteil Männer je Stadt";
+  return { id, titel, unter: "Anteil an allen Kunden der Stadt", beschreibung, svg: rahmen(id, unten + 6, titel, beschreibung, s) };
+}
+
+/** Gestapelte Balken: unter 30 / dazwischen / ab 50, dazu das Median-Alter. */
+export function alterJeStadt(d: Bericht): Diagramm {
+  const id = "dia-alter";
+  const staedte = [...d.staedte].sort((a: any, b: any) => b.unter30 - a.unter30 || a.median - b.median);
+  const L = 126, R = 342, top = 50, row = 30;
+  const bw = R - L;
+  let s = legende(14, [[F.akzent, "unter 30"], [F.sanft, "30 bis 49"], [F.dunkel, "ab 50 Jahre"]]);
+  s += t(W, top - 8, "Median", { size: 12, anchor: "end", fill: F.text, weight: 700 });
+  const zeilen = [...staedte.map((st: any, i: number) => ({ ...st, y: top + i * row })),
+    { stadt: "Alle Städte", ...d.gesamt, y: top + staedte.length * row + 10, fett: true }];
+  const trenn = top + staedte.length * row + 5;
+  s += `<line x1="0" y1="${trenn}" x2="${W}" y2="${trenn}" stroke="${F.linie}" stroke-width="1"/>`;
+  zeilen.forEach((st: any) => {
+    const y = st.y;
+    const wu = (st.unter30 / 100) * bw, wa = (st.ab50 / 100) * bw;
+    s += t(L - 8, y + 19, st.stadt, { anchor: "end", fill: st.fett ? F.dunkel : F.text, weight: st.fett ? 700 : 400 });
+    s += `<rect x="${L}" y="${y + 6}" width="${bw}" height="18" rx="4" fill="${F.sanft}"/>`;
+    s += balken(L, y + 6, wu, 18, F.akzent);
+    s += balken(R - wa, y + 6, wa, 18, F.dunkel);
+    s += t(L + wu / 2, y + 19, `${st.unter30} %`, { size: 12, weight: 700, fill: "#fff", anchor: "middle" });
+    s += t(R - wa / 2, y + 19, `${st.ab50} %`, { size: 12, weight: 700, fill: "#fff", anchor: "middle" });
+    s += t(W, y + 20, de(st.median), { weight: 700, anchor: "end" });
+  });
+  const beschreibung = `Altersgruppen je Stadt, Anteil der Kunden unter 30 und ab 50 Jahren sowie das Median-Alter beim ersten Termin: ${staedte
+    .map((x: any) => `${x.stadt} ${x.unter30} % unter 30, ${x.ab50} % ab 50, Median ${de(x.median)} Jahre`)
+    .join("; ")}. Alle Städte: ${d.gesamt.unter30} % unter 30, ${d.gesamt.ab50} % ab 50, Median ${d.gesamt.median} Jahre.`;
+  const titel = "Wie alt die Kunden sind";
+  return { id, titel, unter: "Alter beim ersten Termin, je Stadt", beschreibung, svg: rahmen(id, top + staedte.length * row + 10 + row + 6, titel, beschreibung, s) };
+}
+
+const merkmalName = (m: string) => {
+  const x = m.replace(/^Anteil /, "").replace(/ an den Terminen$/, "");
+  return x.charAt(0).toUpperCase() + x.slice(1);
+};
+
+/** Gespiegelte Balken: Anteil der Behandlungen an den Terminen, Frauen links, Männer rechts. */
+export function frauenMaenner(d: Bericht): Diagramm {
+  const id = "dia-fm";
+  const zeilen = d.geschlecht.filter((g: any) => /^Anteil /.test(g.merkmal));
+  const mid = W / 2, top = 34, row = 58;
+  const sk = 140 / 70;
+  let s = t(mid - 12, 16, "Frauen", { weight: 700, fill: F.akzent, anchor: "end" });
+  s += t(mid + 12, 16, "Männer", { weight: 700, fill: F.dunkel });
+  zeilen.forEach((g: any, i: number) => {
+    const y = top + i * row;
+    const wf = prozent(g.frauen) * sk, wm = prozent(g.maenner) * sk;
+    s += t(mid, y + 14, merkmalName(g.merkmal), { size: 13, anchor: "middle", fill: F.text });
+    s += `<line x1="${mid}" y1="${y + 19}" x2="${mid}" y2="${y + 45}" stroke="${F.linie}" stroke-width="1"/>`;
+    s += balken(mid - 2 - wf, y + 22, wf, 20, F.akzent);
+    s += balken(mid + 2, y + 22, wm, 20, F.dunkel);
+    s += t(mid - 2 - Math.max(wf, 2) - 6, y + 37, g.frauen, { weight: 700, anchor: "end" });
+    s += t(mid + 2 + Math.max(wm, 2) + 6, y + 37, g.maenner, { weight: 700 });
+  });
+  const h = top + zeilen.length * row;
+  const beschreibung = `Anteil an den Terminen, Frauen und Männer: ${zeilen
+    .map((g: any) => `${merkmalName(g.merkmal)}: Frauen ${g.frauen}, Männer ${g.maenner}`)
+    .join("; ")}.`;
+  const titel = "Was Frauen und Männer wählen";
+  return { id, titel, unter: "Anteil an allen Terminen der Gruppe", beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+}
+
+/** Hantel-Diagramm: Median-Alter je Behandlung, Frauen gegen Männer. */
+export function alterBehandlung(d: Bericht): Diagramm {
+  const id = "dia-alterbeh";
+  const zeilen = d.geschlecht
+    .filter((g: any) => /^Alter bei /.test(g.merkmal))
+    .map((g: any) => ({ name: g.merkmal.replace(/^Alter bei /, "").replace(/ \(Median\)$/, ""), f: prozent(g.frauen), m: prozent(g.maenner), tf: g.frauen, tm: g.maenner }));
+  const x0 = 24, x1 = 384, a = 25, b = 50, top = 36, row = 58;
+  const x = (v: number) => x0 + ((v - a) / (b - a)) * (x1 - x0);
+  const h = top + zeilen.length * row + 26;
+  let s = `<circle cx="6" cy="10" r="6" fill="${F.akzent}"/>` + t(18, 15, "Frauen", { size: 13, fill: F.text });
+  s += `<circle cx="86" cy="10" r="6" fill="${F.dunkel}"/>` + t(98, 15, "Männer", { size: 13, fill: F.text });
+  for (let v = a; v <= b; v += 5) {
+    s += `<line x1="${r(x(v))}" y1="${top}" x2="${r(x(v))}" y2="${h - 22}" stroke="${F.linie}" stroke-width="1"/>`;
+    s += t(x(v), h - 6, v, { size: 12, anchor: "middle", fill: F.text });
+  }
+  zeilen.forEach((z: any, i: number) => {
+    const y = top + i * row;
+    const cy = y + 36;
+    s += t(x0, y + 16, z.name, { size: 13, weight: 700, fill: F.dunkel, halo: true });
+    s += `<line x1="${r(x(z.f))}" y1="${cy}" x2="${r(x(z.m))}" y2="${cy}" stroke="${F.sanft}" stroke-width="6" stroke-linecap="round"/>`;
+    s += `<circle cx="${r(x(z.f))}" cy="${cy}" r="7" fill="${F.akzent}"/>`;
+    s += `<circle cx="${r(x(z.m))}" cy="${cy}" r="7" fill="${F.dunkel}"/>`;
+    const fLinks = z.f <= z.m;
+    s += t(x(z.f) + (fLinks ? -12 : 12), cy + 5, z.tf, { weight: 700, fill: F.akzent, anchor: fLinks ? "end" : "start", halo: true });
+    s += t(x(z.m) + (fLinks ? 12 : -12), cy + 5, z.tm, { weight: 700, fill: F.dunkel, anchor: fLinks ? "start" : "end", halo: true });
+  });
+  const beschreibung = `Median-Alter je Behandlung: ${zeilen.map((z: any) => `${z.name}: Frauen ${z.tf}, Männer ${z.tm} Jahre`).join("; ")}.`;
+  const titel = "Alter je Behandlung";
+  return { id, titel, unter: "Median in Jahren", beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+}
+
+/** Rangliste der Behandlungen (Anteil an allen Terminen). */
+export function behandlungen(d: Bericht): Diagramm {
+  const id = "dia-behandlungen";
+  const zeilen = d.behandlungen.zeilen;
+  const top = 30, row = 40;
+  const max = Math.max(...zeilen.map((z: any) => prozent(z.alle)));
+  const sk = (W - 52) / max;
+  const farbe = (n: string) => (/^Faltenbehandlung/.test(n) ? F.akzent : /^Hyaluron/.test(n) ? F.dunkel : F.grau);
+  let s = legende(12, [[F.akzent, "Faltenbehandlung"], [F.dunkel, "Hyaluron"], [F.grau, "Weitere"]]);
+  zeilen.forEach((z: any, i: number) => {
+    const y = top + i * row;
+    const w = prozent(z.alle) * sk;
+    s += t(0, y + 13, z.name, { size: 13, fill: F.text });
+    s += balken(0, y + 19, w, 14, farbe(z.name), 3);
+    s += t(Math.max(w, 2) + 6, y + 31, z.alle, { size: 13, weight: 700 });
+  });
+  const beschreibung = `Anteil an ${d.behandlungen.termine.toLocaleString("de-DE")} abgeschlossenen Terminen: ${zeilen.map((z: any) => `${z.name} ${z.alle}`).join(", ")}.`;
+  const titel = "Die häufigsten Behandlungen";
+  return { id, titel, unter: "Anteil an allen Terminen, ein Termin kann mehrere enthalten", beschreibung, svg: rahmen(id, top + zeilen.length * row, titel, beschreibung, s) };
+}
+
+/** Gesichtsgrafik: behandelte Zonen bei der Faltenbehandlung mit Muskelrelaxans. */
+export function zonenGesicht(d: Bericht): Diagramm {
+  const id = "dia-zonen";
+  // Punkte (beidseitige Zonen gespiegelt) und Lage der Beschriftung: l = links, rechts sonst.
+  const ORTE: Record<string, { p: [number, number][]; seite: "l" | "r"; ly: number }> = {
+    Stirn: { p: [[200, 86]], seite: "l", ly: 62 },
+    Zornesfalte: { p: [[200, 126]], seite: "r", ly: 96 },
+    "Krähenfüße": { p: [[138, 150], [262, 150]], seite: "l", ly: 146 },
+    Oberlippe: { p: [[200, 214]], seite: "r", ly: 190 },
+    Mundwinkel: { p: [[174, 236], [226, 236]], seite: "l", ly: 290 },
+    Kinn: { p: [[200, 268]], seite: "r", ly: 290 },
+    Kaumuskel: { p: [[128, 222], [272, 222]], seite: "l", ly: 218 },
+  };
+  const zonen = d.zonen.zeilen
+    .map((z: any) => {
+      const kurz = z.name.replace(/ \(.*\)$/, "");
+      return { ...z, kurz, ort: ORTE[kurz], v: prozent(z.alle) };
+    })
+    .filter((z: any) => z.ort);
+  const rad = (v: number) => 5 + Math.sqrt(v) * 1.5;
+  const st = `stroke="${F.text}" stroke-width="2.2" fill="none" stroke-linecap="round"`;
+  let s = `<ellipse cx="108" cy="168" rx="10" ry="22" fill="${F.hell}" stroke="${F.sanft}" stroke-width="2"/><ellipse cx="292" cy="168" rx="10" ry="22" fill="${F.hell}" stroke="${F.sanft}" stroke-width="2"/>`;
+  s += `<ellipse cx="200" cy="168" rx="90" ry="120" fill="${F.hell}" stroke="${F.sanft}" stroke-width="2"/>`;
+  s += `<path d="M152 130 q20 -10 38 -2 M210 128 q18 -8 38 2" ${st}/>`;
+  s += `<path d="M156 150 q15 -9 30 0 q-15 8 -30 0 M214 150 q15 -9 30 0 q-15 8 -30 0" ${st}/>`;
+  s += `<path d="M200 156 L193 196 q7 6 15 0" ${st}/>`;
+  s += `<path d="M178 230 q11 -7 22 -2 q11 -5 22 2 q-22 14 -44 0" ${st}/>`;
+  // Linien zuerst, dann Punkte, dann Beschriftung
+  zonen.forEach((z: any) => {
+    const [px, py] = z.ort.p[0];
+    const lx = z.ort.seite === "l" ? 92 : 308;
+    s += `<line x1="${lx}" y1="${z.ort.ly + 4}" x2="${px}" y2="${py}" stroke="${F.text}" stroke-width="1" opacity=".5"/>`;
+  });
+  zonen.forEach((z: any) => {
+    z.ort.p.forEach(([px, py]: [number, number]) => {
+      s += `<circle cx="${px}" cy="${py}" r="${r(rad(z.v))}" fill="${F.akzent}" fill-opacity=".88" stroke="#fff" stroke-width="1.5"/>`;
+    });
+  });
+  zonen.forEach((z: any) => {
+    const links = z.ort.seite === "l";
+    const x = links ? 0 : W;
+    const a = links ? "start" : "end";
+    s += t(x, z.ort.ly, z.kurz, { size: 13, fill: F.text, anchor: a });
+    s += t(x, z.ort.ly + 19, z.alle, { size: 17, weight: 700, fill: F.akzent, anchor: a });
+  });
+  const beschreibung = `Behandelte Zonen bei der Faltenbehandlung mit Muskelrelaxans, Anteil an ${d.zonen.termine.toLocaleString("de-DE")} Terminen: ${d.zonen.zeilen
+    .map((z: any) => `${z.name} ${z.alle}`)
+    .join(", ")}. Häufigste Kombinationen: ${d.zonen.kombis.map((k: any) => `${k.name} ${k.anteil}`).join(", ")}.`;
+  const titel = "Welche Zonen behandelt werden";
+  return { id, titel, unter: "Faltenbehandlung mit Muskelrelaxans, Anteil der Termine", beschreibung, svg: rahmen(id, 312, titel, beschreibung, s) };
+}
+
+/** Donut: wo Hyaluron gespritzt wird. */
+export function hyaluronDonut(d: Bericht): Diagramm {
+  const id = "dia-hyaluron";
+  const orte = d.hyaluronOrte;
+  const farben = [F.akzent, F.dunkel, F.sanft, F.grau];
+  const cx = 200, cy = 100, rr = 76, sw = 30;
+  const U = 2 * Math.PI * rr;
+  const summe = orte.reduce((a: number, o: any) => a + prozent(o.anteil), 0);
+  let s = "", lauf = 0;
+  orte.forEach((o: any, i: number) => {
+    const len = Math.max((prozent(o.anteil) / summe) * U, 3);
+    const sicht = Math.max(len - 2, 1.5);
+    s += `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="none" stroke="${farben[i % farben.length]}" stroke-width="${sw}" stroke-dasharray="${r(sicht)} ${r(U)}" stroke-dashoffset="${r(-lauf)}" transform="rotate(-90 ${cx} ${cy})"/>`;
+    lauf += len;
+  });
+  s += t(cx, cy + 4, orte[0].anteil, { size: 28, weight: 700, anchor: "middle" });
+  s += t(cx, cy + 24, orte[0].ort, { size: 13, anchor: "middle", fill: F.text });
+  const y0 = 214;
+  orte.forEach((o: any, i: number) => {
+    const y = y0 + i * 24;
+    s += `<rect x="40" y="${y - 11}" width="12" height="12" rx="3" fill="${farben[i % farben.length]}"/>`;
+    s += t(60, y, o.ort, { size: 13, fill: F.text });
+    s += t(360, y, o.anteil, { size: 13, weight: 700, anchor: "end" });
+  });
+  const beschreibung = `Wo Hyaluron gespritzt wird, Anteil der Hyaluron-Behandlungen: ${orte.map((o: any) => `${o.ort} ${o.anteil}`).join(", ")}.`;
+  const titel = "Wo Hyaluron gespritzt wird";
+  return { id, titel, unter: "Anteil der Hyaluron-Behandlungen", beschreibung, svg: rahmen(id, y0 + orte.length * 24 - 6, titel, beschreibung, s) };
+}
+
+/** Vergleich mit DGÄPC, VDÄPC und UKE: Balkengruppen mit eigenem Maßstab. */
+export function vergleich(d: Bericht): Diagramm {
+  const id = "dia-vergleich";
+  const gruppen = d.einordnung.diagramm;
+  const name = (b: any) => (b.wir ? `${d.reihe.name}: ${b.name}` : b.name);
+  let s = legende(12, [[F.grau, "Andere Erhebungen"], [F.akzent, d.reihe.name]]);
+  let y = 34;
+  for (const g of gruppen) {
+    s += t(0, y + 14, g.titel, { size: 15, weight: 700 });
+    y += 24;
+    const max = Math.max(...g.balken.map((b: any) => b.wert));
+    const sk = (W - 70) / max;
+    for (const b of g.balken) {
+      s += t(0, y + 13, name(b), { size: 12.5, fill: F.text });
+      s += balken(0, y + 19, b.wert * sk, 14, b.wir ? F.akzent : F.grau, 3);
+      s += t(Math.max(b.wert * sk, 2) + 6, y + 31, b.text ?? `${de(b.wert)} %`, { size: 13, weight: 700 });
+      y += 40;
+    }
+    y += 14;
+  }
+  const beschreibung = gruppen
+    .map((g: any) => `${g.titel}: ${g.balken.map((b: any) => `${name(b)} ${b.text ?? `${de(b.wert)} %`}`).join(", ")}`)
+    .join(". ") + ". Die Erhebungen zählen unterschiedlich und sind nicht eins zu eins vergleichbar.";
+  const titel = "Drei Werte im Vergleich";
+  return { id, titel, unter: "Unterschiedliche Grundlagen, siehe Tabelle", beschreibung, svg: rahmen(id, y - 10, titel, beschreibung, s) };
+}
+
+/** Glow-Index: Rangliste der Städte, 0 bis 100 (Formel in der Methode). */
+export function glowIndex(d: Bericht): Diagramm {
+  const id = "dia-glow";
+  const zeilen = d.glowIndex;
+  const L = 162, row = 32, top = 4;
+  const sk = (W - L - 40) / 100;
+  let s = "";
+  zeilen.forEach((z: any, i: number) => {
+    const y = top + i * row;
+    s += t(0, y + 20, `${z.platz}.`, { weight: 700, fill: F.text });
+    s += t(L - 8, y + 20, z.stadt, { anchor: "end", weight: z.platz === 1 ? 700 : 400, fill: z.platz === 1 ? F.dunkel : F.text });
+    s += `<rect x="${L}" y="${y + 7}" width="${100 * sk}" height="20" rx="4" fill="${F.hell}"/>`;
+    s += balken(L, y + 7, z.wert * sk, 20, z.platz === 1 ? F.akzent : z.platz <= 3 ? "#C98B6E" : F.sanft);
+    s += t(W, y + 22, z.wert, { size: 15, weight: 700, anchor: "end" });
+  });
+  const h = top + zeilen.length * row + 4;
+  const beschreibung = `Glow-Index von 0 bis 100 je Stadt: ${zeilen.map((z: any) => `Platz ${z.platz} ${z.stadt} ${z.wert}`).join(", ")}. Mittelwert aus Männeranteil, Anteil unter 30 und Hyaluron-Anteil an den Terminen von Frauen, jeweils auf 0 bis 100 umgerechnet.`;
+  const titel = "Glow-Index der Städte";
+  return { id, titel, unter: "0 bis 100, aus drei Anteilen je Stadt", beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+}
+
+export function alleDiagramme(d: Bericht) {
+  return {
+    glow: glowIndex(d),
+    maenner: maennerJeStadt(d),
+    alter: alterJeStadt(d),
+    fm: frauenMaenner(d),
+    alterBeh: alterBehandlung(d),
+    behandlungen: behandlungen(d),
+    zonen: zonenGesicht(d),
+    hyaluron: hyaluronDonut(d),
+    vergleich: vergleich(d),
+  };
+}

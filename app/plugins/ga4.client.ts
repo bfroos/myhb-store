@@ -7,7 +7,7 @@
  *
  * Was hier trotzdem passieren muss: den `gtag`-Stub sofort bereitstellen.
  * Einige Stellen rufen `window.gtag('event', ...)` noch direkt auf
- * (useNewsletterSignup, StrapiLandingPage) und wuerden
+ * (useNewsletterSignup) und wuerden
  * das Event stillschweigend verwerfen, wenn es die Funktion noch nicht gibt.
  * GTM haengt hinter dem Cookiebot-Banner und laedt entsprechend spaet. Der
  * Stub schiebt die Aufrufe in dieselbe `dataLayer`, aus der GTM sie beim
@@ -29,7 +29,8 @@ export default defineNuxtPlugin(() => {
   window.dataLayer = window.dataLayer || [];
   // Kanonische Google-Form: der Google-Tag erwartet beim Nachverarbeiten das
   // `arguments`-Objekt, ein normales Array verhaelt sich anders.
-  function gtag() {
+  // Die Parameter stehen nur fuer den Typ da; gepusht wird `arguments`.
+  function gtag(..._args: unknown[]) {
     // eslint-disable-next-line prefer-rest-params
     (window as any).dataLayer.push(arguments);
   }

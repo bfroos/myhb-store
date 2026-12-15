@@ -39,6 +39,15 @@
       </div>
     </section>
 
+    <section v-if="software" class="pp__abschnitt rg__software">
+      <div class="pp__breite rg__inhalt">
+        <p class="pp__eyebrow">Das kann unsere Software</p>
+        <h2>{{ software.h1 }}</h2>
+        <p class="pp__text">{{ software.beschreibung }}</p>
+        <NuxtLink :to="swPfad(software.slug)" class="pp__knopf pp__knopf--rand">Mehr zur Software</NuxtLink>
+      </div>
+    </section>
+
     <section class="pp__abschnitt pp__abschnitt--dunkel pp__mitte">
       <div class="pp__breite">
         <p class="pp__eyebrow">Partnerprogramm</p>
@@ -102,12 +111,16 @@ import {
   ratgeberSchema,
 } from "#shared/partnerRatgeber";
 import { PARTNER_SITE } from "#shared/partnerProgramm";
+import { swPfad, swSeiteFuerRatgeber } from "#shared/praxissoftware";
 
 const route = useRoute();
 const artikel = computed(() => findeRatgeber(String(route.params.slug)));
 if (!artikel.value) {
   throw createError({ statusCode: 404, statusMessage: "Ratgeber nicht gefunden", fatal: true });
 }
+
+// Kasten "Das kann unsere Software" (E34): Ratgeber = wie mache ich das, Softwareseite = womit.
+const software = computed(() => swSeiteFuerRatgeber(String(route.params.slug)));
 
 // Erst die Ratgeber aus derselben Gruppe, dann die anderen; hoechstens sechs.
 const weitere = computed(() => {
@@ -172,6 +185,8 @@ function klick() {
 .rg__tabelle tr:last-child td { border-bottom: 0; }
 .rg .pp__karte h3 a { color: inherit; text-decoration: none; }
 .rg .pp__karte h3 a:hover { text-decoration: underline; }
+.rg__software { padding-top: 0; }
+.rg__software .pp__knopf { margin-top: 12px; }
 .rg__quellen { margin-top: 40px; font-size: 14px; }
 .rg__quellen h2 { font-size: 18px; }
 .rg__quellen a { color: inherit; text-decoration: underline; }

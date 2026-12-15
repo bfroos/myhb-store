@@ -16,7 +16,7 @@
     Umschaltung: shared/adsTemplateV2.ts (ADS_TEMPLATE_V2_PAGES); Inhalte je
     Behandlung: shared/adsTemplateV2Content.ts.
   -->
-  <div class="v2" :class="{ 'v2--edit': editorial, 'v2--ci': design !== 'v2', 'v2--ci-hell': design === 'ci-hell', 'v2--rot': design === 'ci-rot', 'v2--preis': design === 'ci-preis', 'v2--desk': desktopLayout, 'v2--b': isB }">
+  <div class="v2" :class="{ 'v2--edit': editorial, 'v2--ci': design !== 'v2', 'v2--preis': design === 'ci-preis', 'v2--desk': desktopLayout, 'v2--b': isB }">
     <BlockTreatmentHero
       v-bind="hero"
       :subline="editorialSubline ?? terms?.subline ?? hero.subline"
@@ -26,6 +26,7 @@
       :hero-clip="clips.hero ?? null"
       :sticky-cta-label="stickyLabel"
       :v2-price-line="heroPriceLine"
+      :v2-extra-cta="mehrzonenCta"
       :v2-sticky-price="stickyPrice"
       :v2-note="heroNote"
       :v2-next-slot="nextSlotLabel"
@@ -230,9 +231,9 @@
           </div>
           <p class="v2-firstvisit__name">{{ terms?.label ?? hero.headline }}</p>
           <p class="v2-firstvisit__loc">{{ locationName }}</p>
-          <p class="v2-firstvisit__regular">{{ keepAmount(priceCards[0]!.regular) }}</p>
+          <p v-if="priceCards[0]!.regular" class="v2-firstvisit__regular">{{ keepAmount(priceCards[0]!.regular) }}</p>
           <p class="v2-firstvisit__offer"><strong>{{ priceCards[0]!.offer }}</strong></p>
-          <p class="v2-firstvisit__sub">{{ priceCards[0]!.label }}<template v-if="!isB"> · {{ discountPct }}&nbsp;% Neukunden-Vorteil</template></p>
+          <p class="v2-firstvisit__sub">{{ priceCards[0]!.label }}<template v-if="aktion"> · {{ aktion.chip }}</template><template v-else-if="!isB"> · {{ discountPct }}&nbsp;% Neukunden-Vorteil</template></p>
           <ul class="v2-firstvisit__list" role="list">
             <li><IconCheck size="18" aria-hidden="true" /> Ärztliches Aufklärungsgespräch vor der Behandlung</li>
             <li><IconCheck size="18" aria-hidden="true" /> Individueller Behandlungsplan</li>
@@ -240,7 +241,7 @@
           </ul>
           <!-- Hinweise in der Karte statt als eigene Box daneben (Benjamin 06.10.2026) -->
           <p class="v2-firstvisit__note">{{ priceInclusion }}<template v-if="productNote"> {{ productNote }}</template></p>
-          <SharedButton v-if="bookingButton" :button="{ ...bookingButton, label: isB ? bookingButton.label : discountLabel }" :data="bookingData" :button-props="{ size: 'lg', variant: 'primary' }" class="v2-btn" />
+          <SharedButton v-if="bookingButton" :button="{ ...bookingButton, label: ohneRabatt ? bookingButton.label : discountLabel }" :data="bookingData" :button-props="{ size: 'lg', variant: 'primary' }" class="v2-btn" />
         </div>
         <ul v-else class="v2-prices" :class="{ 'v2-prices--many': priceCards.length >= 3 }" role="list" :style="{ '--cols': String(Math.min(priceCards.length, 3)) }">
           <li v-for="card in priceCards" :key="card.key" class="v2-price" :class="{ 'v2-price--package': card.isPackage }">
@@ -279,6 +280,10 @@
         <div class="v2-actions">
           <SharedButton v-if="bookingButton" :button="bookingButton" :data="bookingData" :button-props="{ size: 'lg', variant: 'primary' }" class="v2-btn" />
         </div>
+        <!-- Dezember-Aktion, Zonen-Seiten: 20 % ab 2 Zonen bleibt erreichbar -->
+        <p v-if="mehrzonenCta" class="v2-mehrzonen" data-track-placement="v2_mehrzonen">
+          <SharedButton :button="mehrzonenCta" :data="bookingData" :button-props="{ size: 'sm', variant: 'secondary' }" />
+        </p>
       </div>
     </UiLayoutSectionBlock>
 
@@ -577,8 +582,16 @@
       </div>
     </UiLayoutSectionBlock>
 
+    <!-- Dezember-Aktion: eigene Fussnote statt der 20-%-Fussnote (die den
+         regulaeren Preis nennt - neben dem Aktionspreis waere das eine
+         Gegenueberstellung) -->
+    <UiLayoutSectionBlock v-if="aktion">
+      <p class="v2-aktion-footnote" data-go-preisaktion-footnote :data-aktion="aktion.id">
+        {{ aktion.fussnote }}<template v-if="aktion.fussnoteMehrzonen"><br />{{ aktion.fussnoteMehrzonen }}</template>
+      </p>
+    </UiLayoutSectionBlock>
     <!-- Variante B ohne Sternchen-Preise: keine Fussnote -->
-    <BlockAdsPriceFootnote v-if="!isB" :treatment="hero.treatment" :treatment-path-key="hero.treatmentPathKey" :force="bundesweit" />
+    <BlockAdsPriceFootnote v-else-if="!isB" :treatment="hero.treatment" :treatment-path-key="hero.treatmentPathKey" :force="bundesweit" />
   </div>
 </template>
 
@@ -663,6 +676,7 @@ import {
   adsV2Objections,
 } from "#shared/adsTemplateV2Content";
 import { DEFAULT_NEW_CUSTOMER_DISCOUNT_PCT, formatEuroCent, newCustomerPriceCent } from "#shared/newCustomerOffer";
+import { goPreisAktionFuer, goPreisAktionKarten, goPreisAktionPreisAntwort } from "#shared/goPreisAktion";
 import {
   adsOfferBPath,
   adsOfferRegularCards,
@@ -721,8 +735,8 @@ function W<T>(x: T): T {
 }
 
 // Gestaltung je Seite (shared/adsTemplateV2.ts, ADS_TEMPLATE_V2_DESIGN):
-// "v2" = heutige Gestaltung; "ci"/"ci-hell" = an die bisherigen Strapi-Seiten
-// angelehnt (Feedback Benjamin, 02.10.2026). Aendert nur Klassen, keine
+// "v2" = Gestaltung ohne Treffer (Rueckfall); "ci-preis" = an die bisherigen
+// Strapi-Seiten angelehnt, Neukundenpreis rot (Feedback Benjamin, 02.10.2026). Aendert nur Klassen, keine
 // Inhalte, Reihenfolge, Knoepfe oder Tracking.
 const design = computed(() =>
   props.bundesweit
@@ -740,24 +754,14 @@ type AdsV2Section =
   | "lounge" | "consult" | "reviews" | "objections" | "location" | "faq" | "final";
 /**
  * Flaechen wie auf www (UiLayoutCardSurface: theme-light/-soft/-neutral/
- * -strong). Option 1 "ci": weisse und schwarze Abschnitte im Wechsel;
- * Option 2 "ci-hell": nur die beiden Aufrufe schwarz.
+ * -strong). CI-Gestaltung ("ci-preis"): weisse und schwarze Abschnitte im
+ * Wechsel.
  */
-const TONES: Record<"ci" | "ci-hell", Record<AdsV2Section, AdsV2Tone>> = {
-  ci: {
-    clips: "light", facts: "strong", how: "light", mid: "strong", steps: "soft",
-    prices: "light", zones: "light", doctors: "neutral", lounge: "light", consult: "light",
-    reviews: "light", objections: "light", location: "strong", faq: "soft", final: "strong",
-  },
-  "ci-hell": {
-    clips: "light", facts: "light", how: "light", mid: "strong", steps: "soft",
-    prices: "light", zones: "light", doctors: "soft", lounge: "light", consult: "light",
-    reviews: "light", objections: "light", location: "light", faq: "soft", final: "strong",
-  },
+const CI_TONES: Record<AdsV2Section, AdsV2Tone> = {
+  clips: "light", facts: "strong", how: "light", mid: "strong", steps: "soft",
+  prices: "light", zones: "light", doctors: "neutral", lounge: "light", consult: "light",
+  reviews: "light", objections: "light", location: "strong", faq: "soft", final: "strong",
 };
-/** Klassen der Abschnittskarte; in "v2" die bisherigen Modifier.
- *  "ci-rot" (Option R2) nutzt die Flaechen von "ci", nur mit den roten
- *  Akzenten von heute. */
 /** Prototyp "editorial": helle Flaechen, nur der Schlussaufruf dunkel. */
 // Prototyp editorial: Shooting-Bilder aus Strapi in den Textabschnitten
 // (Benjamin 05.10.2026). Keine Aerztin im Gesicht, keine Nadel.
@@ -808,9 +812,8 @@ function tone(section: AdsV2Section, v2Class = ""): string {
     const t = EDITORIAL_TONES[section];
     return `theme-${t} v2-card--${t}`;
   }
-  const d = design.value;
-  if (d === "v2") return v2Class;
-  const t = TONES[d === "ci-rot" || d === "ci-preis" ? "ci" : d][section];
+  if (design.value === "v2") return v2Class;
+  const t = CI_TONES[section];
   return `theme-${t} v2-card--${t}`;
 }
 
@@ -953,7 +956,15 @@ const bookingData = computed(() => ({
 // Mit App-URL oeffnet die App, sonst die Standortsuche.
 const discountLabel = computed(() => `${discountPct.value}\u00a0% Rabatt sichern`);
 const primaryButton = computed(() =>
-  isB.value
+  aktion.value
+    ? {
+        // Dezember-Aktion (shared/goPreisAktion.ts): direkt buchen, kein
+        // 20-%-Dialog - die Aktion ist nicht mit dem Rabatt kombinierbar.
+        label: AKTION_CTA,
+        method: SharedButtonMethod.ACTION,
+        action: SharedButtonAction.APPOINTMENT_BOOKING,
+      }
+    : isB.value
     ? {
         label: ADS_V2_CTA.primary,
         method: SharedButtonMethod.ACTION,
@@ -972,7 +983,9 @@ const heroCta = computed(() =>
 const bookingButton = computed(() => (props.hero.cta ? primaryButton.value : null));
 /** Leiste, eine Zeile bis 320 px neben "Anrufen". */
 const stickyLabel = computed(() =>
-  isB.value
+  aktion.value
+    ? AKTION_CTA
+    : isB.value
     ? ADS_V2_CTA.sticky
     : editorial.value
       ? discountLabel.value // Prototyp: laengerer Text (Zelgai)
@@ -992,8 +1005,35 @@ const offer = useNewCustomerOffer(
 // priceInEuroCent wie www), Vertrauenszeile im Hero. A = heutiger Stand.
 const offerVariant = useAdsOfferVariant();
 const isB = computed(() => offerVariant.value === "b");
-/** Neukundenangebot, wie es die Seite zeigt (B: keins). */
-const offerShown = computed(() => (isB.value ? null : offer.value));
+// Dezember-Aktion an neun Standorten (shared/goPreisAktion.ts): Hyaluron je
+// 1 ml und Muskelrelaxans 1 Zone 99,99 € statt 20 % Neukundenrabatt. Nicht
+// auf den bundesweiten Meta-Seiten und nicht in Variante B.
+const aktion = useGoPreisAktion(() => ({
+  citySlug,
+  locationSlug: locSlug,
+  pathKey: pathKey.value,
+  priceCent: props.hero.treatment?.priceInEuroCent || props.hero.treatment?.cheapestPriceInEuroCent,
+  aus: !!props.bundesweit || isB.value,
+}));
+/** Zeitpunkt, mit dem useGoPreisAktion entscheidet (Server vor, Browser nach dem Mount). */
+const aktionJetzt = useState<number>("myhb_go_preisaktion_jetzt", () => Date.now());
+const AKTION_CTA = "Termin buchen";
+// Zonen-Seiten: der 20-%-Dialog bleibt fuer 2 und mehr Zonen erreichbar.
+const rabattBerechtigt = useRabattBerechtigt();
+const mehrzonenCta = computed(() =>
+  aktion.value?.mehrzonenKnopf && rabattBerechtigt.value && props.hero.cta
+    ? {
+        ...props.hero.cta,
+        label: aktion.value.mehrzonenKnopf,
+        method: SharedButtonMethod.ACTION,
+        action: SharedButtonAction.NEWSLETTER_SIGN_UP,
+      }
+    : null,
+);
+/** Kein 20-%-Hinweis auf dieser Seite (Variante B oder Aktion). */
+const ohneRabatt = computed(() => isB.value || !!aktion.value);
+/** Neukundenangebot, wie es die Seite zeigt (B und Aktion: keins). */
+const offerShown = computed(() => (ohneRabatt.value ? null : offer.value));
 const regularLine = computed(() =>
   adsOfferRegularPriceLine(props.hero.treatment as any, formatEuroCent),
 );
@@ -1056,7 +1096,9 @@ const heroNote = computed(() =>
 
 /** "ab 119,99 €*" / "ab 79,99 € pro Zone*" (ohne "Neukunden"); B: "ab 149,99 €". */
 const shortPrice = computed(() =>
-  isB.value
+  aktion.value
+    ? aktion.value.preisZeile
+    : isB.value
     ? regularLine.value
     : offer.value
       ? offer.value.heroLine.replace(/^Neukunden\s+/, "")
@@ -1067,6 +1109,10 @@ const shortPrice = computed(() =>
 const heroPriceLine = computed(() => {
   const p = shortPrice.value;
   if (!p) return null;
+  if (aktion.value) {
+    // "Ab 99,99 € je ml*" bzw. "1 Zone ab 99,99 €*" mit Chip "Dezember-Aktion"
+    return { main: `${p[0]!.toUpperCase()}${p.slice(1)}`.replace(/\s/g, "\u00a0"), extra: aktion.value.chip };
+  }
   return {
     main: `${p[0]!.toUpperCase()}${p.slice(1)}`.replace(/\s/g, "\u00a0"),
     // "ab 79,99 € pro Zone" gilt ab zwei Zonen (Fussnote) - das steht jetzt
@@ -1082,7 +1128,9 @@ const heroPriceLine = computed(() => {
   };
 });
 const stickyPrice = computed(() => shortPrice.value);
-const finalPrice = computed(() => (isB.value ? regularLine.value : offer.value?.heroLine ?? null));
+const finalPrice = computed(() =>
+  aktion.value ? aktion.value.preisZeile : isB.value ? regularLine.value : offer.value?.heroLine ?? null,
+);
 
 // Stadt der Seite: Clips mit fremdem Stadtnamen im Bild fallen weg.
 // Betrag und Euro-Zeichen nicht trennen ("149,99" / "€" auf zwei Zeilen in
@@ -1268,13 +1316,15 @@ const howParts = computed(() =>
 function emph(text: string, minChars?: number) {
   return adsV2Emphasize(text, minChars === undefined ? {} : { minChars });
 }
-const objections = computed(() =>
-  W(adsV2Objections(pathKey.value, {
+const objections = computed(() => {
+  const list = W(adsV2Objections(pathKey.value, {
     price: shortPrice.value,
     discountPct: offerShown.value ? discountPct.value : null,
     strapiDuration: details.value?.duration,
-  })),
-);
+  }));
+  const a = aktion.value;
+  return a ? list.map((o: any) => (o.key === "price" ? { ...o, answer: goPreisAktionPreisAntwort(a) } : o)) : list;
+});
 const OBJECTION_ICONS: Record<string, any> = {
   result: IconMoodSmile,
   pain: IconSnowflake,
@@ -1312,6 +1362,10 @@ function zonePrice(href: string): string | null {
   const cent = Number(tr?.priceInEuroCent ?? 0);
   if (!cent) return null;
   const ab = tr?.isStartingPrice === false ? "" : "ab ";
+  const tileAktion = aktion.value
+    ? goPreisAktionFuer({ citySlug, locationSlug: locSlug, pathKey: key, priceCent: cent, jetzt: new Date(aktionJetzt.value) })
+    : null;
+  if (tileAktion) return tileAktion.preisZeile;
   if (isB.value) return `${ab}${formatEuroCent(cent)}`;
   const nc = newCustomerPriceCent(cent, discountPct.value);
   return nc ? `${ab}${formatEuroCent(nc)}*` : `${ab}${formatEuroCent(cent)}`;
@@ -1333,6 +1387,7 @@ const zoneHint = computed(() => adsV2ZoneHint(priceCards.value));
 const consultPhoto = computed(() => adsV2ConsultPhoto(pathKey.value));
 const priceCards = computed(() => {
   const cards = adsV2PriceCards(pathKey.value, props.hero.treatment as any, discountPct.value);
+  if (aktion.value) return goPreisAktionKarten(cards, aktion.value);
   return isB.value ? adsOfferRegularCards(cards) : cards;
 });
 const productNote = computed(() => adsV2ProductNote(pathKey.value));
@@ -2365,7 +2420,7 @@ const routeHref = computed(() => {
   }
 }
 /* =====================================================================
-   Gestaltung "ci" / "ci-hell" (Feedback Benjamin, 02.10.2026): an die
+   CI-Gestaltung (Feedback Benjamin, 02.10.2026): an die
    bisherigen Strapi-Seiten angelehnt. Flaechen ueber die globalen
    theme-*-Klassen (weiss, hellgrau #e8e7e8, dunkelgrau #46454a, schwarz
    #0d0d0e), Inter 500 fuer Ueberschriften, Icons und Preise schwarz-weiss,
@@ -2756,56 +2811,6 @@ const routeHref = computed(() => {
     margin-top: 0;
   }
 }
-/* =====================================================================
-   Option R2 ("ci-rot"): Flaechen wie "ci", Rot-Akzente wie heute live
-   (Neukundenpreis, Icons im Blick-Raster, Zeitachse, Preise). Auf
-   schwarzen/dunkelgrauen Flaechen helleres Rot #f87171 (Kontrast), sonst
-   #b91c1c. Knoepfe bleiben schwarz bzw. weiss auf Schwarz.
-   ===================================================================== */
-.v2--rot {
-  --v2-accent: #b91c1c;
-}
-
-.v2--rot .theme-strong,
-.v2--rot .theme-neutral,
-.v2--rot .v2-objection {
-  --v2-accent: #f87171;
-}
-
-.v2--ci.v2--rot .v2-trust__icon,
-.v2--ci.v2--rot .v2-facts__icon,
-.v2--ci.v2--rot .v2-pay__icon,
-.v2--ci.v2--rot .v2-objection__icon,
-.v2--ci.v2--rot .v2-facts__row--price dd,
-.v2--ci.v2--rot .v2-price__offer,
-.v2--ci.v2--rot .v2-final__price,
-.v2--ci.v2--rot .v2-timeline__when {
-  color: var(--v2-accent);
-}
-
-.v2--ci.v2--rot .v2-timeline__item::before {
-  background: var(--v2-accent);
-}
-
-.v2--ci.v2--rot .v2-timeline {
-  border-color: #f1c9c9;
-}
-
-.v2--ci.v2--rot .v2-trust__icon--star,
-.v2--ci.v2--rot .v2-star,
-.v2--ci.v2--rot .v2-review__stars {
-  color: #f5a623;
-}
-
-.v2--ci.v2--rot .v2-how__img,
-.v2--ci.v2--rot .v2-zone__img {
-  filter: none;
-}
-
-.v2--ci.v2--rot .v2-price--package {
-  box-shadow: inset 0 0 0 2px var(--v2-accent);
-}
-
 /* Lounge-Galerie: mobil Wischreihe (wie die Zonen), ab 1024 px Raster */
 .v2-lounge {
   display: flex;
@@ -3135,8 +3140,7 @@ const routeHref = computed(() => {
   border-radius: var(--border-radius-500);
 }
 
-.v2--ci .v2-objection__icon,
-.v2--ci.v2--rot .v2-objection__icon {
+.v2--ci .v2-objection__icon {
   color: currentColor;
 }
 
@@ -3183,7 +3187,7 @@ const routeHref = computed(() => {
   }
 }
 /* Zeitachse ohne Rot: auch die waagerechte Linie (Desktop) grau */
-.v2--ci:not(.v2--rot) .v2-timeline {
+.v2--ci .v2-timeline {
   border-color: var(--color-gray-400);
 }
 /* =====================================================================
@@ -4048,5 +4052,20 @@ const routeHref = computed(() => {
 
 .v2-docfeature__photo :deep(img) {
   object-position: center 35%;
+}
+
+/* Dezember-Aktion (shared/goPreisAktion.ts) */
+.v2-mehrzonen {
+  display: flex;
+  justify-content: center;
+  margin: var(--space-300) 0 0;
+}
+.v2-aktion-footnote {
+  margin: 0 auto;
+  max-width: 72ch;
+  font-size: var(--font-xs);
+  line-height: 1.4;
+  color: var(--color-text-light);
+  text-align: center;
 }
 </style>

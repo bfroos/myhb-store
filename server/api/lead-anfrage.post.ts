@@ -15,18 +15,8 @@
  */
 import { pruefeLeadEingabe, type LeadEingabe } from "#shared/leadAnfrage";
 
-/** Grobe Drossel je Instanz: hoechstens 5 Anfragen je IP in 10 Minuten. */
-const FENSTER_MS = 10 * 60 * 1000;
-const MAX_JE_FENSTER = 5;
-const zuletzt = new Map<string, number[]>();
-
-function gedrosselt(ip: string, jetzt = Date.now()): boolean {
-  const liste = (zuletzt.get(ip) ?? []).filter((t) => jetzt - t < FENSTER_MS);
-  liste.push(jetzt);
-  zuletzt.set(ip, liste);
-  if (zuletzt.size > 5000) zuletzt.clear();
-  return liste.length > MAX_JE_FENSTER;
-}
+/** Grobe Drossel je Instanz: hoechstens 5 Anfragen je IP in 10 Minuten (server/utils/formGuard.ts). */
+const drossel = erstelleDrossel({ fensterMs: 10 * 60 * 1000, max: 5 });
 
 export default defineEventHandler(async (event) => {
   const config = useRuntimeConfig();
@@ -43,7 +33,7 @@ export default defineEventHandler(async (event) => {
   }
 
   const ip = getRequestIP(event, { xForwardedFor: true }) ?? "unbekannt";
-  if (gedrosselt(ip)) {
+  if (drossel.gedrosselt(ip)) {
     throw createError({ statusCode: 429, statusMessage: "Zu viele Anfragen. Bitte versuch es später noch einmal." });
   }
 

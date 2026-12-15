@@ -38,6 +38,12 @@
                 @gewaehlt="beantworte(FUNNEL_FRAGEN[0]!, $event)"
               />
             </div>
+            <!-- Sterne unter der ersten Frage wie bei Perspective (fairer A/B-Test, 10.12.2026) -->
+            <div class="rf__bewertung">
+              <UiMoleculeReviewsBadge :source="ReviewSource.GOOGLE" :rating="5" />
+              <!-- #307: Echtheitshinweis (§ 5b Abs. 3 UWG) an den Sternen -->
+              <UiMoleculeReviewAuthenticityNote />
+            </div>
             <p class="pp__lead">
               Festes Gehalt plus Provision. Du beantwortest ein paar kurze Fragen, dann ruft dich unser Recruiting an.
             </p>
@@ -135,8 +141,14 @@
       <section class="pp__abschnitt">
         <div class="pp__breite">
           <p class="pp__eyebrow">Deine Lounge</p>
-          <h2>Unsere Lounge in {{ stadt.name }}: ein moderner Wohlfühlort</h2>
-          <p class="pp__text pp__text--schmal">
+          <h2 v-if="stadt.neu">Unsere neue Lounge in {{ stadt.name }}: sei von Anfang an dabei</h2>
+          <h2 v-else>Unsere Lounge in {{ stadt.name }}: ein moderner Wohlfühlort</h2>
+          <p v-if="stadt.neu" class="pp__text pp__text--schmal">
+            In {{ stadt.name }} eröffnen wir eine neue Lounge und bauen dafür jetzt das Team auf. Sie wird so
+            eingerichtet wie unsere bestehenden Lounges: eine stilvolle Atmosphäre für entspannte und professionelle
+            Behandlungen in bester Lage.
+          </p>
+          <p v-else class="pp__text pp__text--schmal">
             Unsere stilvoll eingerichteten Lounges bieten die perfekte Atmosphäre für entspannte und professionelle
             Behandlungen in bester Lage.
           </p>
@@ -165,7 +177,7 @@
           <div class="pp__heroText">
             <div class="rf__kopf">
               <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
-              <p class="rf__zaehler">Kurz zu uns · danach 5 Fragen</p>
+              <p class="rf__zaehler">Kurz zu uns · danach {{ FUNNEL_FRAGEN.length - 1 }} Fragen</p>
             </div>
             <h1 tabindex="-1" data-rf-fokus>Warum du zu MY kommen solltest</h1>
             <p class="pp__lead">
@@ -202,8 +214,10 @@
             <div class="pp__text">
               <p>
                 Unsere Mission ist es, ästhetische und Wellness-Behandlungen für jeden zugänglich zu machen. Mit unserem
-                Walk-in-Konzept haben wir bereits mehrere Lounges in deutschen Großstädten eröffnet – darunter
-                {{ stadt.name }} – und ermöglichen Menschen hochwertige Behandlungen wie Botox, Hyaluronfiller,
+                Walk-in-Konzept haben wir bereits mehrere Lounges in deutschen Großstädten eröffnet<template
+                  v-if="stadt.neu"
+                > – als Nächstes kommt {{ stadt.name }} dazu –</template><template v-else> – darunter
+                {{ stadt.name }} –</template> und ermöglichen Menschen hochwertige Behandlungen wie Botox, Hyaluronfiller,
                 Mesotherapie und Vitamin-Infusionen ohne Terminvereinbarung.
               </p>
               <p>
@@ -241,7 +255,7 @@
           <div class="pp__heroText">
             <div class="rf__kopf">
               <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
-              <p class="rf__zaehler">Kurz zu deiner Rolle · danach 5 Fragen</p>
+              <p class="rf__zaehler">Kurz zu deiner Rolle · danach {{ FUNNEL_FRAGEN.length - 1 }} Fragen</p>
             </div>
             <h1 tabindex="-1" data-rf-fokus>Ein typischer Tag als Arzt bei MY</h1>
             <p class="pp__lead">
@@ -249,7 +263,7 @@
               unsere Lounge verlassen – ohne Terminzwang, mit professioneller Beratung und hochwertigen Behandlungen.
             </p>
             <div class="pp__knoepfe">
-              <button type="button" class="pp__knopf" @click="weiter">Weiter zu den 5 Fragen</button>
+              <button type="button" class="pp__knopf" @click="weiter">Weiter zu den {{ FUNNEL_FRAGEN.length - 1 }} Fragen</button>
             </div>
           </div>
           <img class="pp__heroBild" v-bind="B.behandlung" fetchpriority="high">
@@ -297,7 +311,7 @@
       </section>
 
       <div class="rf__leiste">
-        <button type="button" class="pp__knopf" @click="weiter">Weiter zu den 5 Fragen</button>
+        <button type="button" class="pp__knopf" @click="weiter">Weiter zu den {{ FUNNEL_FRAGEN.length - 1 }} Fragen</button>
       </div>
     </template>
 
@@ -337,6 +351,7 @@
             :antworten="antworten"
             :tracking="tracking"
             :erfolg="erfolg"
+            ein-namensfeld
             :naechste-schritte="SCHRITTE.slice(1, 3)"
             @gesendet="abgeschlossen"
             @frage-offen="zurOffenenFrage"
@@ -349,6 +364,7 @@
 
 <script setup lang="ts">
 import { IconArrowLeft } from "@tabler/icons-vue";
+import { ReviewSource } from "~/lib/strapi/dto/enums";
 import { FUNNEL_FRAGEN, stadtAusSlug, trackingAusQuery } from "#shared/recruitingFunnel";
 import {
   AUFGABEN,

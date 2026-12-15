@@ -10,6 +10,7 @@
  */
 import { openingHoursSummary } from "./adsTemplateV2.ts";
 import { RATGEBER, ratgeberPfad } from "./partnerRatgeber.ts";
+import { swLlmsZeilen } from "./praxissoftware.ts";
 
 type Loc = {
   name?: string;
@@ -109,6 +110,8 @@ export function buildLlmsText(siteUrl: string, locations: Loc[], categories: Cat
     const kurz = r.kurzGesagt.replace(/Botox/g, "Botulinumtoxin");
     lines.push(`- [${titel}](${siteUrl}${ratgeberPfad(r.slug)}): ${kurz}`);
   }
+  // Praxissoftware im Abo (E34): leer, bis die Preise freigegeben sind.
+  lines.push(...swLlmsZeilen(siteUrl));
   lines.push(`- [Karriere für Ärzte](${siteUrl}/karriere/aerzte): Anstellung in der Facharztweiterbildung`);
   lines.push("");
   return lines.join("\n");

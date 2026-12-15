@@ -18,6 +18,7 @@ import {
 import { adsTreatmentHeadline } from "~/lib/strapi/mapper/adsTreatmentHeadline";
 import { isAdsTemplateV2Excluded } from "#shared/adsTemplateV2";
 import { ADS_NO_DISCOUNT } from "#shared/adsOfferVariant";
+import { goPreisAktionFuer } from "#shared/goPreisAktion";
 import { TREATMENT_LINK_CONTEXT } from "~/lib/treatmentLinkContext";
 
 export function useLocationTreatmentPage() {
@@ -276,6 +277,7 @@ export function useLocationTreatmentPage() {
     treatmentPrice.value = price;
   }
   
+  const aktionJetzt = useState<number>("myhb_go_preisaktion_jetzt", () => Date.now());
   const generatedSeo = computed(() => {
     const loc = location.value;
     const treatmentName = treatmentPage.value?.name ?? "";
@@ -307,7 +309,20 @@ export function useLocationTreatmentPage() {
                 globals.value?.ecommerce?.newsletterDiscountPercentage,
             })
           : null;
+      // Dezember-Aktion (shared/goPreisAktion.ts): derselbe Preis wie im Hero.
+      // Zeitpunkt wie in useGoPreisAktion (Server vor, Browser nach dem Mount).
+      const aktion =
+        currentLocale === "de"
+          ? goPreisAktionFuer({
+              citySlug: loc?.city?.slug,
+              locationSlug: loc?.slug,
+              pathKey: treatmentPage.value?.pathKey,
+              priceCent: price,
+              jetzt: new Date(aktionJetzt.value),
+            })
+          : null;
       const priceTag =
+        aktion?.preisZeile ||
         (currentLocale === "de" &&
           !isSurgeryPathKey(treatmentPage.value?.pathKey) &&
           (offer?.heroLine.replace(/^Neukunden\s+/, "") ||
@@ -352,29 +367,6 @@ export function useLocationTreatmentPage() {
       };
     }
     
-    // E24-Pilot Lippen: Leipzig und Aachen sind die Kontrollgruppe (Konzept
-    // Abschnitt 4) und behalten bis zur Nachmessung (8 Wochen nach Pilotstart)
-    // den alten Title.
-    const controlPage =
-      treatmentPage.value?.pathKey === "hyaluron/lippen-aufspritzen" &&
-      ["hoefe-am-bruehl", "aquis-plaza"].includes(String(loc?.slug ?? ""));
-    if (controlPage) {
-      const startPrice = treatmentPrice.value ? Math.floor(treatmentPrice.value / 100) : 149;
-      return {
-        metaTitle: t("locations.location.locationTreatment.seo.title", {
-          treatmentName,
-          city: loc?.city?.name ?? "",
-          priceTag: `ab ${startPrice}€`,
-          brandName: brandName.value,
-        }),
-        metaDescription: t("locations.location.locationTreatment.seo.description", {
-          treatmentName,
-          city: loc?.city?.name ?? "",
-          locationName: loc?.name ?? "",
-        }),
-      };
-    }
-
     // SEO mode (www.): E24 #315 - echter Preis ("ab 149,99 €" statt
     // abgerundet "ab 149€"), ohne Haken und ohne Ergebnisversprechen.
     // "Zertifizierte Ärzte" und "Termin in 24 h" sind belegt (Benjamin,

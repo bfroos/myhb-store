@@ -99,6 +99,9 @@ export function useLocationPage() {
 
   const seo = computed(() => {
     const loc = location.value;
+    const stadtName = (loc?.city?.name ?? "").trim().toLowerCase();
+    const nameEnthaeltStadt =
+      !!stadtName && (loc?.name ?? "").toLowerCase().includes(stadtName);
     const locationType = loc?.type
       ? t(`locations.location.locationType.${loc.type}`)
       : "";
@@ -110,15 +113,20 @@ export function useLocationPage() {
       !istIndexierbarerGeplanterStandort(loc.city?.slug, loc.slug)
         ? { metaRobots: "noindex, follow" }
         : {}),
+      // „MY Douglas Flagship München München“: Steckt die Stadt schon im
+      // Filialnamen, nicht noch einmal anhängen.
       metaTitle: t("locations.location.seo.title", {
         brandNameShort: brandNameShort.value,
         locationType,
         street: loc?.address?.street ?? "",
         houseNumber: loc?.address?.houseNumber ?? "",
         postalCode: loc?.address?.postalCode ?? "",
-        city: loc?.city?.name ?? "",
+        city: nameEnthaeltStadt ? "" : (loc?.city?.name ?? ""),
         locationName: loc?.name ?? "",
-      }),
+      })
+        .replace(/\s{2,}/g, " ")
+        .replace(/\s+\|/g, " |")
+        .trim(),
       metaDescription: t("locations.location.seo.description", {
         brandName: brandName.value,
         city: loc?.city?.name ?? "",

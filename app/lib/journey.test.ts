@@ -43,8 +43,8 @@ describe('appendTouch', () => {
     let j: Journey = { id: ID, t: [] };
     for (let i = 0; i < MAX_TOUCHES + 5; i++) j = appendTouch(j, { ts: NOW + i, s: 'www', src: `s${i}` });
     assert.equal(j.t.length, MAX_TOUCHES);
-    assert.equal(j.t[0].src, 's0');
-    assert.equal(j.t[j.t.length - 1].src, `s${MAX_TOUCHES + 4}`);
+    assert.equal(j.t[0]?.src, 's0');
+    assert.equal(j.t[j.t.length - 1]?.src, `s${MAX_TOUCHES + 4}`);
   });
 });
 
@@ -93,7 +93,7 @@ describe('fitCookie / siteOf', () => {
     for (let i = 0; i < 20; i++) j = appendTouch(j, { ts: NOW + i, s: 'go', src: `s${i}`, cmp: lang, trm: lang });
     const kurz = fitCookie(j);
     assert.ok(encodeURIComponent(JSON.stringify(kurz)).length <= 3500);
-    assert.equal(kurz.t[0].src, 's0');
+    assert.equal(kurz.t[0]?.src, 's0');
     assert.ok(kurz.t.length < 20);
   });
 

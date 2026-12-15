@@ -13,8 +13,6 @@
 import {
   AUSBILDUNGSSTAND_WERTE,
   BEWERBUNG_MAX_NACHRICHT,
-  CV_ERLAUBTE_ENDUNGEN,
-  CV_ERLAUBTE_MIME_TYPES,
   CV_MAX_BYTES,
   ausbildungsstandLabel,
 } from "#shared/karriere";
@@ -30,7 +28,16 @@ const isValidEmail = (value: string) => /\S+@\S+\.\S+/.test(value);
 const badRequest = (message: string) =>
   createError({ statusCode: 400, statusMessage: message });
 
+/** Grobe Drossel je Instanz: hoechstens 5 Bewerbungen je IP in 10 Minuten (server/utils/formGuard.ts). */
+const drossel = erstelleDrossel({ fensterMs: 10 * 60 * 1000, max: 5 });
+
 export default defineEventHandler(async (event) => {
+  // Vor dem Einlesen des (bis zu 4 MB grossen) Formulars drosseln.
+  const ip = getRequestIP(event, { xForwardedFor: true }) ?? "unbekannt";
+  if (drossel.gedrosselt(ip)) {
+    throw createError({ statusCode: 429, statusMessage: "Zu viele Anfragen. Bitte versuche es später noch einmal." });
+  }
+
   const parts = await readMultipartFormData(event);
   if (!parts?.length) {
     throw badRequest("Formulardaten fehlen");
@@ -88,16 +95,9 @@ export default defineEventHandler(async (event) => {
   }
 
   if (cvTeil) {
-    const endung = cvTeil.filename.slice(cvTeil.filename.lastIndexOf("."));
-    const endungOk = CV_ERLAUBTE_ENDUNGEN.includes(
-      endung.toLowerCase() as (typeof CV_ERLAUBTE_ENDUNGEN)[number],
-    );
-    const mimeOk =
-      !cvTeil.type ||
-      CV_ERLAUBTE_MIME_TYPES.includes(
-        cvTeil.type as (typeof CV_ERLAUBTE_MIME_TYPES)[number],
-      );
-    if (!endungOk || !mimeOk) {
+    // Endung, MIME-Angabe und Magic Bytes (server/utils/formGuard.ts). Eine
+    // Datei ohne MIME-Typ muss am Inhalt als PDF/Word erkennbar sein.
+    if (!pruefeLebenslauf(cvTeil).ok) {
       throw badRequest("Bitte lade den Lebenslauf als PDF oder Word-Datei hoch.");
     }
     if (cvTeil.data.length > CV_MAX_BYTES) {

@@ -90,7 +90,7 @@ export function klinikSeiteFuerBehandlung(behandlung: string): string {
 export function costPageForPathKey(pathKey: string): { href: string; text: string } | null {
   if (pathKey === "hyaluron/lippen-aufspritzen") return { href: "/behandlungen/hyaluron/lippen-aufspritzen#kosten", text: "Lippen aufspritzen Kosten" };
   const cat = pathKey.split("/")[0];
-  if (cat === "botox") return { href: "/p/botox-kosten", text: "Kosten pro Zone" };
+  if (cat === "botox") return { href: "/p/botox-kosten", text: "Botox Kosten" };
   if (cat === "hyaluron") return { href: "/p/hyaluron-spritzen-kosten", text: "Hyaluron Kosten" };
   if (cat === "skinbooster") return { href: "/p/skinbooster-preise", text: "Skinbooster Kosten" };
   return { href: "/preise", text: "Alle Preise" };

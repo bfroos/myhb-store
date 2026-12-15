@@ -52,7 +52,7 @@ test("Foto: kleines Format bevorzugt, sonst Original, sonst null", () => {
 
 test("Initiale aus dem Nachnamen, sonst Vorname („Arzt Masoud“ → M)", () => {
   const [d] = standortAerzteLinks([arzt("Arzt", "m", ["x"], { academicTitle: null, lastName: " Masoud" })], "x");
-  assert.equal(d.initial, "M");
+  assert.equal(d?.initial, "M");
   const [e] = standortAerzteLinks([arzt("Katharina", "k", ["x"], { academicTitle: "Ärztin", lastName: null })], "x");
-  assert.equal(e.initial, "K");
+  assert.equal(e?.initial, "K");
 });
