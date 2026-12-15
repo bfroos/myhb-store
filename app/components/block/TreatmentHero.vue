@@ -245,11 +245,11 @@
                     <ImageWdrLogo style="height: 18px" />
                   </a>
                 </li>
-                <!-- Ohne Link seit 14.12.2026 (Artikeltitel unvorteilhaft, Benjamin). The U.S. Sun, 10.01.2023: Carboxy-Behandlung von Cathy Lugner bei Dr. Reith in Berlin (Link stand so auf der alten Shopify-Seite) -->
+                <!-- Link bleibt (Benjamin, 15.12.2026): reisserischer Titel, inhaltlich unsere Carboxy-Behandlung. The U.S. Sun, 10.01.2023: Carboxy-Behandlung von Cathy Lugner bei Dr. Reith in Berlin (Link stand so auf der alten Shopify-Seite) -->
                 <li class="hero__logo">
-                  <span role="img" aria-label="The Sun, Bericht vom 10.01.2023">
+                  <a href="https://www.the-sun.com/lifestyle/7099784/controversial-surgery-dark-eye-bags-face-blew-up/" target="_blank" rel="noopener nofollow" aria-label="The Sun, Bericht vom 10.01.2023">
                     <ImageTheSunLogo style="height: 20px" />
-                  </span>
+                  </a>
                 </li>
                 <!-- Promiflash, 10.01.2023: Cathy Lugner, Carboxy-Behandlung (Link von der alten Shopify-Seite) -->
                 <li class="hero__logo hero__logo--wide-only">
@@ -257,11 +257,11 @@
                     <ImagePromiflashLogo style="height: 18px" />
                   </a>
                 </li>
-                <!-- Ohne Link seit 14.12.2026 (Artikeltitel unvorteilhaft, Benjamin). heute.at, 10.01.2023: Cathy Lugner, Carboxy-Behandlung bei Dr. Reith in Berlin (Link von der alten Shopify-Seite) -->
+                <!-- Link bleibt (Benjamin, 15.12.2026), siehe The Sun. heute.at, 10.01.2023: Cathy Lugner, Carboxy-Behandlung bei Dr. Reith in Berlin (Link von der alten Shopify-Seite) -->
                 <li class="hero__logo hero__logo--wide-only">
-                  <span role="img" aria-label="heute.at, Bericht vom 10.01.2023">
+                  <a href="https://www.heute.at/s/schock-fotos-cathy-lugner-33-kaum-mehr-zu-erkennen-100248351" target="_blank" rel="noopener nofollow" aria-label="heute.at, Bericht vom 10.01.2023">
                     <ImageHeuteLogo style="height: 20px" />
-                  </span>
+                  </a>
                 </li>
               </ul>
             </div>
@@ -1073,8 +1073,7 @@ const discountLabel = computed(() => {
   align-items: center;
 }
 
-.hero__logo a,
-.hero__logo > span {
+.hero__logo a {
   display: flex;
   align-items: center;
   color: inherit;
