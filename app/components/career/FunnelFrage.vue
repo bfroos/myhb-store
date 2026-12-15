@@ -25,15 +25,24 @@
         :class="{
           'rf__option--aktiv': istAktiv(o),
           'rf__option--kachel': kacheln,
+          'rf__option--foto': kacheln && antwortBild(o),
           'rf__option--mehrfach': frage.mehrfach,
         }"
         :role="frage.mehrfach ? 'checkbox' : 'radio'"
         :aria-checked="istAktiv(o)"
         @click="klick(o)"
       >
+        <img
+          v-if="kacheln && antwortBild(o)"
+          class="rf__optionBild"
+          :src="antwortBild(o)!"
+          alt=""
+          width="500"
+          height="333"
+        >
         <component
           :is="funnelIcon(o)"
-          v-if="kacheln && funnelIcon(o)"
+          v-else-if="funnelIcon(o)"
           class="rf__optionIcon"
           aria-hidden="true"
           :stroke-width="1.5"
@@ -60,6 +69,7 @@
  * ankreuzen und "Weiter".
  */
 import { MEHRFACH_TRENNER, type FunnelFrage } from "#shared/recruitingFunnel";
+import { antwortBild } from "#shared/recruitingFunnelInhalt";
 import { funnelIcon } from "~/lib/recruitingFunnelIcons";
 
 const props = withDefaults(

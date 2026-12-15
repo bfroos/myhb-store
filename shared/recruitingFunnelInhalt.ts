@@ -29,10 +29,12 @@ export const FUNNEL_BILDER = {
   empfang: bild("2026_MYHB_Tag3_34_ebf7060f7d", "Empfang einer MY HEALTH & BEAUTY Lounge"),
   lounge: bild("2026_MYHB_Tag3_32_4cedcff959", "Schild einer MY HEALTH & BEAUTY Lounge"),
   aerzte: bild("2026_MYHB_Tag2_40_46146feabe", "Ärzte von MY HEALTH & BEAUTY in der Lounge"),
-  gruender: bild("2026_MYHB_Tag2_50_409ecb5426", "Rihem Mikhail (Recruiting) und Michael Auf der Mauer (Gründer)"),
+  gruender: bild("2026_MYHB_Tag2_50_409ecb5426", "Lächelndes Teammitglied von MY HEALTH & BEAUTY vor dem Logo"),
   behandlung: bild("2026_MYHB_Tag2_120_6e84fb584d", "Botox-Behandlung in einer MY HEALTH & BEAUTY Lounge"),
   infusion: bild("2026_MYHB_Tag3_25_b7d57aa01c", "Vitamin-Infusion in einer MY HEALTH & BEAUTY Lounge"),
-  gespraech: bild("2026_MYHB_Tag2_107_eeb1dc8823", "Arzt bespricht eine Behandlung mit einer Kundin", 1000, 667),
+  gespraech: bild("2026_MYHB_Tag2_107_eeb1dc8823", "Arzt bespricht eine Behandlung im Beratungsgespräch", 1000, 667),
+  sitzecke: bild("2026_MYHB_Tag3_44_7376ce11f2", "Beratungsecke in einer MY HEALTH & BEAUTY Lounge"),
+  spritze: bild("2026_MYHB_Tag2_134_4d5a9103df", "Arzt bereitet eine Behandlung vor"),
 } as const;
 
 /** Michaels Recruiting-Videos (hochkant). */
@@ -75,16 +77,16 @@ export const VORTEILE_WARUM: Kachel[] = [
   { titel: "Attraktive Vergütung", text: "Wettbewerbsfähiges Gehalt plus erfolgsabhängige Boni und Mitarbeiterrabatte auf alle Behandlungen für dich und deine Familie." },
   { titel: "Professionelle Autonomie", text: "Du arbeitest eigenverantwortlich mit direktem Kundenkontakt und kannst deine medizinische Expertise voll entfalten." },
   { titel: "Herzliches Team", text: "Unser Motto: Professionell, zugänglich und menschlich. Wir schaffen eine Atmosphäre, in der sich sowohl Team als auch Kunden wohlfühlen." },
-  { titel: "Team Events", text: "Regelmäßige Fortbildungen und Teamevents stärken unseren Zusammenhalt und erweitern dein berufliches Netzwerk." },
+  { titel: "Team-Events", text: "Regelmäßige Fortbildungen und Teamevents stärken unseren Zusammenhalt und erweitern dein berufliches Netzwerk." },
 ];
 
-export const AUFGABEN: string[] = [
-  "Du führst professionelle Botox- und Filler-Behandlungen durch und berätst Kunden zu den optimalen Behandlungsoptionen für ihre individuellen Wünsche.",
-  "Du bietest Mesotherapie, PRP-Haartherapie und hochdosierte Vitamin-Infusionen an – immer mit höchsten Sicherheits- und Qualitätsstandards.",
-  "Du sorgst für eine entspannte Atmosphäre in unseren Walk-in-Lounges und machst jeden Besuch zu einem positiven Erlebnis.",
-  "Du dokumentierst Behandlungen sorgfältig und stellst sicher, dass alle medizinischen Standards eingehalten werden.",
-  "Du arbeitest eigenverantwortlich und flexibel – perfekt für die spontanen Bedürfnisse unserer Kunden im Walk-in-Modell.",
-  "Du hilfst beim Aufbau neuer Standorte mit und bringst deine Expertise in die Weiterentwicklung unseres Lounge-Konzepts ein.",
+export const AUFGABEN: Kachel[] = [
+  { titel: "Behandeln und beraten", text: "Du führst professionelle Botox- und Filler-Behandlungen durch und berätst Kunden zu den optimalen Behandlungsoptionen für ihre individuellen Wünsche." },
+  { titel: "Infusionen und Haartherapie", text: "Du bietest Mesotherapie, PRP-Haartherapie und hochdosierte Vitamin-Infusionen an – immer mit höchsten Sicherheits- und Qualitätsstandards." },
+  { titel: "Wohlfühlen ermöglichen", text: "Du sorgst für eine entspannte Atmosphäre in unseren Walk-in-Lounges und machst jeden Besuch zu einem positiven Erlebnis." },
+  { titel: "Sorgfältig dokumentieren", text: "Du dokumentierst Behandlungen sorgfältig und stellst sicher, dass alle medizinischen Standards eingehalten werden." },
+  { titel: "Eigenverantwortlich arbeiten", text: "Du arbeitest eigenverantwortlich und flexibel – perfekt für die spontanen Bedürfnisse unserer Kunden im Walk-in-Modell." },
+  { titel: "Neue Standorte aufbauen", text: "Du hilfst beim Aufbau neuer Standorte mit und bringst deine Expertise in die Weiterentwicklung unseres Lounge-Konzepts ein." },
 ];
 
 export const PROFIL: string[] = [
@@ -95,3 +97,25 @@ export const PROFIL: string[] = [
   "Du sprichst fließend Deutsch und hast idealerweise Erfahrung mit ästhetischen Behandlungen.",
   "Kein Muss, aber ein Vorteil: Erfahrung mit Vitamin-Therapien oder innovativen Wellness-Konzepten.",
 ];
+
+/**
+ * Fotos auf den Antwort-Kacheln, wie bei Perspective, aber vom eigenen
+ * Shooting. Zugeordnet ueber den Antworttext; ohne Eintrag zeigt die Kachel
+ * ihr Icon. Nur Schmuck, deshalb ohne Alternativtext.
+ */
+const klein = (datei: string) => `${MEDIA}/small_${datei}.webp`;
+const ANTWORT_BILDER: Record<string, string> = {
+  "Patientenkontakt & Sinnhaftigkeit": klein("2026_MYHB_Tag2_132_e224248823"),
+  "Flexibilität & Work-Life-Balance": klein("2026_MYHB_Tag1_78_4436aca9ab"),
+  "Innovation & moderne Behandlungen": klein("2026_MYHB_Tag2_85_ea81c791ab"),
+  "Professionelles Wachstum": klein("2026_MYHB_Tag2_40_46146feabe"),
+  "Ja, ich bin flexibel": klein("2026_MYHB_Tag3_32_4cedcff959"),
+  "Nein, ich bin an meinen aktuellen Standort gebunden": klein("2026_MYHB_Tag3_44_7376ce11f2"),
+  "Kundenkontakt & Sinnhaftigkeit": klein("2026_MYHB_Tag2_100_5c2a5e929e"),
+  "Flexibilität & faire Vergütung": klein("2026_MYHB_Tag2_50_409ecb5426"),
+  "Innovation & modernes Arbeitsumfeld": klein("2026_MYHB_Tag3_34_ebf7060f7d"),
+  "Eigenverantwortung": klein("2026_MYHB_Tag2_114_5f7edfd46f"),
+  "Ja, ich bin mobil und kann flexibel eingesetzt werden": klein("2026_MYHB_Tag3_32_4cedcff959"),
+};
+export const antwortBild = (antwort: string): string | null =>
+  ANTWORT_BILDER[antwort] ?? null;

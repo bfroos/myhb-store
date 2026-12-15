@@ -90,8 +90,8 @@
           </p>
           <img class="pp__band" v-bind="B.empfang" loading="lazy">
           <ul class="pp__karten pp__karten--drei" role="list">
-            <li v-for="(k, i) in VORTEILE_START" :key="k.titel" class="pp__karte">
-              <span class="pp__nummer">{{ i + 1 }}</span>
+            <li v-for="k in VORTEILE_START" :key="k.titel" class="pp__karte">
+              <span class="rf__kachelIcon"><component :is="kachelIcon(k.titel)" :size="26" :stroke-width="1.6" aria-hidden="true" /></span>
               <h3>{{ k.titel }}</h3>
               <p>{{ k.text }}</p>
             </li>
@@ -129,6 +129,7 @@
             Unser Ziel ist es, den Bewerbungsprozess unkompliziert zu gestalten und auf maximal 2 Wochen zu verkürzen,
             damit wir gemeinsam herausfinden, ob wir gut zueinander passen.
           </p>
+          <img class="pp__band" v-bind="B.gespraech" loading="lazy">
           <ol class="pp__schritte rf__schritte">
             <li v-for="k in SCHRITTE" :key="k.titel">
               <strong>{{ k.titel }}</strong>
@@ -153,6 +154,10 @@
             Behandlungen in bester Lage.
           </p>
           <img class="pp__band" v-bind="B.lounge" loading="lazy">
+          <div class="rf__bildpaar">
+            <img v-bind="B.sitzecke" loading="lazy">
+            <img v-bind="B.spritze" loading="lazy">
+          </div>
         </div>
       </section>
 
@@ -177,15 +182,15 @@
           <div class="pp__heroText">
             <div class="rf__kopf">
               <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
-              <p class="rf__zaehler">Kurz zu uns · danach {{ FUNNEL_FRAGEN.length - 1 }} Fragen</p>
+              <p class="rf__zaehler">Kurz zu uns</p>
             </div>
             <h1 tabindex="-1" data-rf-fokus>Warum du zu MY kommen solltest</h1>
             <p class="pp__lead">
               Ästhetische Medizin ohne Terminzwang: Kunden kommen spontan in die Lounge, du berätst und behandelst –
               in einem Team, das professionell und menschlich arbeitet.
             </p>
-            <div class="pp__knoepfe">
-              <button type="button" class="pp__knopf" @click="weiter">Weiter: dein Arbeitstag</button>
+            <div class="pp__knoepfe rf__nurGross">
+              <button type="button" class="pp__knopf" @click="weiter">Weiter <IconArrowRight :size="20" aria-hidden="true" /></button>
             </div>
           </div>
           <img class="pp__heroBild" v-bind="B.aerzte" fetchpriority="high">
@@ -197,8 +202,8 @@
           <p class="pp__eyebrow">Das bekommst du</p>
           <h2>Acht Gründe für MY HEALTH &amp; BEAUTY</h2>
           <ul class="pp__karten" role="list">
-            <li v-for="(k, i) in VORTEILE_WARUM" :key="k.titel" class="pp__karte">
-              <span class="pp__nummer">{{ i + 1 }}</span>
+            <li v-for="k in VORTEILE_WARUM" :key="k.titel" class="pp__karte">
+              <span class="rf__kachelIcon"><component :is="kachelIcon(k.titel)" :size="26" :stroke-width="1.6" aria-hidden="true" /></span>
               <h3>{{ k.titel }}</h3>
               <p>{{ k.text }}</p>
             </li>
@@ -239,12 +244,12 @@
             Medizin neu definiert!“
           </blockquote>
           <p class="rf__autor">Michael Auf der Mauer, Gründer</p>
-          <button type="button" class="pp__knopf pp__knopf--hell" @click="weiter">Weiter: dein Arbeitstag</button>
+          <button type="button" class="pp__knopf pp__knopf--hell rf__nurGross" @click="weiter">Weiter <IconArrowRight :size="20" aria-hidden="true" /></button>
         </div>
       </section>
 
       <div class="rf__leiste">
-        <button type="button" class="pp__knopf" @click="weiter">Weiter: dein Arbeitstag</button>
+        <button type="button" class="pp__knopf" @click="weiter">Weiter <IconArrowRight :size="20" aria-hidden="true" /></button>
       </div>
     </template>
 
@@ -255,15 +260,15 @@
           <div class="pp__heroText">
             <div class="rf__kopf">
               <button type="button" class="rf__zurueck" @click="zurueck"><IconArrowLeft :size="18" aria-hidden="true" /> Zurück</button>
-              <p class="rf__zaehler">Kurz zu deiner Rolle · danach {{ FUNNEL_FRAGEN.length - 1 }} Fragen</p>
+              <p class="rf__zaehler">Über die Rolle</p>
             </div>
             <h1 tabindex="-1" data-rf-fokus>Ein typischer Tag als Arzt bei MY</h1>
             <p class="pp__lead">
               Du arbeitest direkt mit unseren Kunden in {{ stadt.name }} und sorgst dafür, dass sie mit einem Lächeln
               unsere Lounge verlassen – ohne Terminzwang, mit professioneller Beratung und hochwertigen Behandlungen.
             </p>
-            <div class="pp__knoepfe">
-              <button type="button" class="pp__knopf" @click="weiter">Weiter zu den {{ FUNNEL_FRAGEN.length - 1 }} Fragen</button>
+            <div class="pp__knoepfe rf__nurGross">
+              <button type="button" class="pp__knopf" @click="weiter">Finde heraus, ob wir zusammenpassen</button>
             </div>
           </div>
           <img class="pp__heroBild" v-bind="B.behandlung" fetchpriority="high">
@@ -275,8 +280,11 @@
           <div>
             <p class="pp__eyebrow">Was du tun wirst</p>
             <h2>Deine Aufgaben in der Lounge</h2>
-            <ul class="pp__liste" role="list">
-              <li v-for="t in AUFGABEN" :key="t"><span>{{ t }}</span></li>
+            <ul class="pp__liste rf__aufgaben" role="list">
+              <li v-for="a in AUFGABEN" :key="a.titel">
+                <component :is="kachelIcon(a.titel)" class="rf__aufgabeIcon" :size="28" :stroke-width="1.6" aria-hidden="true" />
+                <div><strong>{{ a.titel }}</strong><span>{{ a.text }}</span></div>
+              </li>
             </ul>
           </div>
           <img class="pp__bild" v-bind="B.infusion" loading="lazy">
@@ -304,14 +312,14 @@
               Unsere Mission ist es, hochwertige ästhetische Behandlungen für jeden zugänglich zu machen – ohne
               Terminzwang, dafür mit maximaler Flexibilität.
             </p>
-            <button type="button" class="pp__knopf" @click="weiter">Lass uns herausfinden, ob wir zusammenpassen</button>
+            <button type="button" class="pp__knopf rf__nurGross" @click="weiter">Finde heraus, ob wir zusammenpassen</button>
           </div>
-          <img class="pp__bild" v-bind="B.gespraech" loading="lazy">
+          <img class="pp__bild" v-bind="B.team" loading="lazy">
         </div>
       </section>
 
       <div class="rf__leiste">
-        <button type="button" class="pp__knopf" @click="weiter">Weiter zu den {{ FUNNEL_FRAGEN.length - 1 }} Fragen</button>
+        <button type="button" class="pp__knopf" @click="weiter">Finde heraus, ob wir zusammenpassen</button>
       </div>
     </template>
 
@@ -363,7 +371,8 @@
 </template>
 
 <script setup lang="ts">
-import { IconArrowLeft } from "@tabler/icons-vue";
+import { IconArrowLeft, IconArrowRight } from "@tabler/icons-vue";
+import { kachelIcon } from "~/lib/recruitingFunnelIcons";
 import { ReviewSource } from "~/lib/strapi/dto/enums";
 import { FUNNEL_FRAGEN, stadtAusSlug, trackingAusQuery } from "#shared/recruitingFunnel";
 import {
