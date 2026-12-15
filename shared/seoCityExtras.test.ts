@@ -1,5 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { SEO_CITY_LIPPEN, paragraphText } from "./seoPilotLippen.ts";
 import {
   MAX_SIMILARITY_CITY,
@@ -20,7 +21,8 @@ test("Ergaenzung wird je Behandlung und Standort gefunden", () => {
   assert.equal(seoCityExtra("botox", "duisburg", "forum")?.key, "botox@duisburg/forum");
   assert.equal(seoCityExtra("botox", "koeln", "mediapark-klinik"), null);
   assert.equal(seoCityExtra("hyaluron", "koeln", "koeln-arcaden")?.key, "hyaluron@koeln/koeln-arcaden");
-  assert.equal(seoCityExtra("botox/zornesfalte", "koeln", "koeln-arcaden"), null);
+  assert.equal(seoCityExtra("botox/zornesfalte", "koeln", "koeln-arcaden")?.key, "botox/zornesfalte@koeln/koeln-arcaden");
+  assert.equal(seoCityExtra("botox/zornesfalte", "duesseldorf", "duesseldorf-arcaden"), null);
   assert.equal(seoCityExtra("hyaluron/lippen-aufspritzen", "berlin", "gesundbrunnencenter")?.key, "hyaluron/lippen-aufspritzen@berlin/gesundbrunnencenter");
   assert.equal(seoCityExtra("botox/masseter", "berlin", "gesundbrunnencenter")?.key, "botox/masseter@berlin/gesundbrunnencenter");
   // Koeln/Duesseldorf Masseter haben eigene Texte (seo-local-texts.json), die eine Ergaenzung verdraengen wuerde
@@ -80,4 +82,9 @@ test("jede Botox-Stadt hat eine Ergaenzung mit Standortfakten", () => {
     const f = cityFactsBase(city!, loc!);
     assert.ok(f && f.parking.length && f.factsSource, `${c}: Fakten fehlen`);
   }
+});
+
+test("Ergaenzung verdraengt keinen eigenen Text (seo-local-texts.json)", () => {
+  const texts = JSON.parse(readFileSync(new URL("../server/assets/seo-local-texts.json", import.meta.url), "utf8"));
+  for (const e of extras) assert.ok(!(e.key in texts), `${e.key} hat schon eigenen Text`);
 });

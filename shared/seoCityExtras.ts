@@ -42,6 +42,15 @@ const MASSETER_HUB = "/behandlungen/botox/masseter";
 const BRUXISMUS_HUB = "/behandlungen/botox/zaehneknirschen-bruxismus";
 const LIPPEN_HUB = "/behandlungen/hyaluron/lippen-aufspritzen";
 const BERLIN = "/standorte/berlin/gesundbrunnencenter";
+const LEIPZIG = "/standorte/leipzig/hoefe-am-bruehl";
+const AACHEN = "/standorte/aachen/aquis-plaza";
+const DUESSELDORF = "/standorte/duesseldorf/duesseldorf-arcaden";
+const KOELN_BOTOX = "/standorte/koeln/koeln-arcaden/botox";
+const ZORNESFALTE_HUB = "/behandlungen/botox/zornesfalte";
+const DREI_ZONEN_HUB = "/behandlungen/botox/3-zonen-botox-preise";
+const JAWLINE_HUB = "/behandlungen/hyaluron/jawline";
+const KINN_HUB = "/behandlungen/hyaluron/kinnkorrektur";
+const WANGEN_HUB = "/behandlungen/hyaluron/wangenaufbau";
 
 export const SEO_CITY_EXTRAS: Record<string, SeoCityExtra> = {
   "botox@koeln/koeln-arcaden": {
@@ -594,6 +603,503 @@ export const SEO_CITY_EXTRAS: Record<string, SeoCityExtra> = {
         question: "Wo parke ich in Berlin-Gesundbrunnen?",
         answer: [
           "Im Parkhaus des Gesundbrunnen-Centers, Einfahrt über die Bellermannstraße. Laut Center kosten die ersten drei Stunden je 1,50 €, jede weitere 2,00 €, höchstens 15,00 € am Tag. Ein Ticket brauchst du nicht, das Kennzeichen wird erkannt.",
+        ],
+      },
+    ],
+  },
+  // 15.12.2026, Runde 1 (#346/#396): Seiten, die schon gut ranken. Der
+  // Strapi-Text bleibt, der Abschnitt beantwortet Fragen, die dort fehlen.
+  // Lippen Leipzig bewusst ohne Kosten: dafuer soll der Hub ranken.
+  "hyaluron/lippen-aufspritzen@leipzig/hoefe-am-bruehl": {
+    key: "hyaluron/lippen-aufspritzen@leipzig/hoefe-am-bruehl",
+    pathKey: "hyaluron/lippen-aufspritzen",
+    citySlug: "leipzig",
+    locationSlug: "hoefe-am-bruehl",
+    hubPath: LIPPEN_HUB,
+    headline: "Das erste Mal Lippen aufspritzen in Leipzig: so bereitest du dich vor",
+    intro: [
+      [
+        "Überleg dir vor dem Termin, was dich an deinen Lippen stört: zu wenig Volumen, eine unscharfe Kontur oder ein Unterschied zwischen links und rechts? Je genauer du das beschreiben kannst, desto leichter wird das Gespräch. Fotos von dir selbst aus früheren Jahren helfen dabei oft mehr als Bilder von fremden Lippen, denn Form und Breite deines Mundes geben vor, was natürlich wirkt.",
+      ],
+      [
+        "Komm möglichst ungeschminkt zu uns in die Höfe am Brühl. Sag der Ärztin oder dem Arzt, welche Medikamente du nimmst und ob deine Lippen schon einmal behandelt wurden. Wer mit der Bahn aus dem Umland anreist, hat es vom Leipziger Hauptbahnhof nicht weit: Wir sind nur wenige Gehminuten entfernt, auf Ebene −1 neben LIDL.",
+      ],
+      [
+        "Du möchtest mehr Höhe statt mehr Fülle? Dann schau dir ",
+        { text: "Russian Lips in Leipzig", href: `${LEIPZIG}/hyaluron/russian-lips` },
+        " an. Ganz ohne Volumen arbeitet der ",
+        { text: "Lip Flip", href: `${LEIPZIG}/botox/lipflip` },
+        ". Alles Grundsätzliche zu Menge, Haltbarkeit und Risiken steht auf der Seite ",
+        { text: "Lippen aufspritzen mit Hyaluron", href: LIPPEN_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus und Anreise zu den Höfen am Brühl",
+    faqHeadline: "Lippen aufspritzen in Leipzig: Fragen vor dem ersten Termin",
+    faqs: [
+      {
+        question: "Ich bekomme öfter Lippenherpes. Kann ich mir trotzdem die Lippen aufspritzen lassen?",
+        answer: [
+          "Bei einem akuten Herpes wird nicht behandelt, dann verschieben wir den Termin. Wenn du früher schon öfter Herpes hattest, sag das unbedingt im Vorgespräch. Die Ärztin oder der Arzt entscheidet dann, ob und wann eine Behandlung infrage kommt.",
+        ],
+      },
+      {
+        question: "Kann ich nach der Behandlung mit der Bahn nach Hause fahren?",
+        answer: [
+          "Ja, in der Regel spricht nichts dagegen. Deine Lippen können direkt danach geschwollen und gerötet sein. Wenn dich das stört, leg den Termin auf einen Tag, an dem du anschließend nichts mehr vorhast.",
+        ],
+      },
+      {
+        question: "Wann sollte ich vor einer Hochzeit oder einem Fotoshooting kommen?",
+        answer: [
+          "Plane mindestens zwei, besser drei Wochen ein. Nach etwa 10 bis 14 Tagen lässt sich das Ergebnis beurteilen, und danach ist noch Zeit, falls bei der Kontrolle etwas angepasst wird.",
+        ],
+      },
+    ],
+  },
+  "hyaluron@leipzig/hoefe-am-bruehl": {
+    key: "hyaluron@leipzig/hoefe-am-bruehl",
+    pathKey: "hyaluron",
+    citySlug: "leipzig",
+    locationSlug: "hoefe-am-bruehl",
+    hubPath: HYALURON_HUB,
+    headline: "Hyaluron-Unterspritzung in Leipzig: Welcher Bereich zuerst?",
+    intro: [
+      [
+        "Die Stelle, die dir im Spiegel auffällt, ist nicht immer die Ursache. Eine Falte neben der Nase kann tiefer wirken, weil der Wange darüber Volumen fehlt. Ein weiches Profil liegt manchmal am Kinn und nicht am Kiefer. In unserer Lounge in den Höfen am Brühl wird deshalb zuerst das ganze Gesicht angeschaut, von vorn und von der Seite.",
+      ],
+      [
+        "Danach legt ihr eine Reihenfolge fest. Oft ist es sinnvoll, mit einem Bereich zu beginnen und das Ergebnis abzuwarten, bevor der nächste folgt. So siehst du in Ruhe, was sich verändert, und brauchst am Ende vielleicht weniger Hyaluron als gedacht.",
+      ],
+      [
+        "Wenn du dich vorab einlesen möchtest: ",
+        { text: "Nasolabialfalte", href: `${LEIPZIG}/hyaluron/nasolabialfalte` },
+        ", ",
+        { text: "Wangenaufbau", href: `${LEIPZIG}/hyaluron/wangenaufbau` },
+        ", ",
+        { text: "Jawline", href: `${LEIPZIG}/hyaluron/jawline` },
+        " und ",
+        { text: "Lippen aufspritzen in Leipzig", href: `${LEIPZIG}/hyaluron/lippen-aufspritzen` },
+        " haben eigene Seiten. Die Preise findest du unter ",
+        { text: "Hyaluron Kosten", href: HYALURON_KOSTEN },
+        ", Wirkung und Risiken auf der Seite ",
+        { text: "Hyaluron-Behandlung beim Arzt", href: HYALURON_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus und Anreise zu den Höfen am Brühl",
+    faqHeadline: "Hyaluron in Leipzig: Fragen zur Planung",
+    faqs: [
+      {
+        question: "Kann ich mehrere Bereiche an einem Termin behandeln lassen?",
+        answer: [
+          "Das ist möglich, wenn es ärztlich sinnvoll ist. Je mehr Bereiche behandelt werden, desto mehr Schwellungen können gleichzeitig auftreten. Deshalb wird manchmal bewusst auf zwei Termine verteilt.",
+        ],
+      },
+      {
+        question: "Muss ich blutverdünnende Medikamente vorher absetzen?",
+        answer: [
+          "Setz nichts auf eigene Faust ab. Sag uns im Vorgespräch, was du nimmst, auch wenn es nur gelegentlich Aspirin ist. Das Risiko für blaue Flecken kann dadurch höher sein, und die Ärztin oder der Arzt bespricht mit dir, was das für die Behandlung bedeutet.",
+        ],
+      },
+      {
+        question: "Wo finde ich die Lounge in den Höfen am Brühl?",
+        answer: [
+          "Auf Ebene −1 neben LIDL. Vom Leipziger Hauptbahnhof läufst du nur wenige Minuten. Geöffnet haben wir montags bis samstags von 10 bis 20 Uhr.",
+        ],
+      },
+    ],
+  },
+  "hyaluron@aachen/aquis-plaza": {
+    key: "hyaluron@aachen/aquis-plaza",
+    pathKey: "hyaluron",
+    citySlug: "aachen",
+    locationSlug: "aquis-plaza",
+    hubPath: HYALURON_HUB,
+    headline: "Filler in Aachen: gut zu wissen, wenn du schon einmal behandelt wurdest",
+    intro: [
+      [
+        "Filler und Hyaluron meinen bei uns dasselbe: ein Gel aus Hyaluronsäure, das Volumen gibt oder eine Falte von unten anhebt. Hast du so eine Behandlung schon hinter dir, ist das für die Planung im Aquis Plaza wichtig. Hyaluron baut sich langsam ab, und Reste können länger im Gewebe bleiben, als man von außen sieht.",
+      ],
+      [
+        "Bring deshalb mit, was du noch hast: den Namen des Präparats, die Menge und das ungefähre Datum. Viele Praxen geben dafür einen kleinen Pass mit. Fehlt er, ist das kein Hindernis. Die Ärztin oder der Arzt tastet den Bereich ab und bespricht mit dir, ob aufgefrischt, abgewartet oder vorhandenes Hyaluron zuerst ",
+        { text: "mit Hylase aufgelöst", href: `${AACHEN}/hyaluron/hylase` },
+        " werden sollte.",
+      ],
+      [
+        "Eigene Seiten gibt es für Aachen zu den Themen ",
+        { text: "Nasolabialfalte", href: `${AACHEN}/hyaluron/nasolabialfalte` },
+        ", ",
+        { text: "Kinnkorrektur", href: `${AACHEN}/hyaluron/kinnkorrektur` },
+        " und ",
+        { text: "Lippen aufspritzen", href: `${AACHEN}/hyaluron/lippen-aufspritzen` },
+        ". Was die Bereiche kosten, steht unter ",
+        { text: "Hyaluron Kosten", href: HYALURON_KOSTEN },
+        ". Wie Hyaluron wirkt und für wen es nicht geeignet ist, erklärt die Seite ",
+        { text: "Hyaluron-Behandlung beim Arzt", href: HYALURON_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Aquis Plaza und Anreise mit dem Bus",
+    faqHeadline: "Hyaluron im Aquis Plaza: Fragen zu Filler und Termin",
+    faqs: [
+      {
+        question: "Könnt ihr eine Filler-Behandlung aus einer anderen Praxis korrigieren?",
+        answer: [
+          "Häufig ja, aber nicht immer am selben Tag. Zuerst wird untersucht, was gespritzt wurde und wo es liegt. Handelt es sich um Hyaluron, lässt es sich mit dem Enzym Hylase auflösen. Andere Filler können damit nicht entfernt werden.",
+        ],
+      },
+      {
+        question: "Ich arbeite bis 17 Uhr. Wann kann ich in Aachen kommen?",
+        answer: [
+          "Montags bis donnerstags haben wir bis 18 Uhr geöffnet, das kann knapp werden. Entspannter sind der Freitag bis 19 Uhr oder der Samstag von 11 bis 19 Uhr. Buch am besten vorher einen Termin.",
+        ],
+      },
+      {
+        question: "Woran merke ich, dass eine Auffrischung sinnvoll ist?",
+        answer: [
+          "Wenn Volumen oder Kontur sichtbar nachlassen. Einen festen Rhythmus gibt es nicht, weil jeder Körper Hyaluron unterschiedlich schnell abbaut. Ein Vergleich mit Fotos vom letzten Termin hilft bei der Entscheidung.",
+        ],
+      },
+    ],
+  },
+  "botox/zornesfalte@berlin/gesundbrunnencenter": {
+    key: "botox/zornesfalte@berlin/gesundbrunnencenter",
+    pathKey: "botox/zornesfalte",
+    citySlug: "berlin",
+    locationSlug: "gesundbrunnencenter",
+    hubPath: ZORNESFALTE_HUB,
+    headline: "Zornesfalte in Berlin behandeln: Mimikfalte oder schon eingeprägt?",
+    intro: [
+      [
+        "Ein einfacher Test vor dem Spiegel zeigt dir, womit du es zu tun hast. Zieh die Augenbrauen zusammen und entspann das Gesicht danach wieder. Verschwinden die Linien, ist vor allem der Muskel beteiligt. Genau dort setzt das Muskelrelaxans an. Bleibt auch in Ruhe eine Kerbe zu sehen, hat sich die Falte schon in die Haut eingeprägt. Sie kann dann weicher werden, ist danach aber meist nicht ganz weg.",
+      ],
+      [
+        "Beim Lesen am Bildschirm zieht man leicht unbewusst die Brauen zusammen und merkt es erst in der Videokonferenz oder auf einem Foto. Im Gesundbrunnen-Center bittet dich die Ärztin oder der Arzt deshalb, mehrmals böse zu schauen und wieder locker zu lassen. So wird sichtbar, welche Muskeln ziehen und ob beide Seiten gleich stark sind.",
+      ],
+      [
+        "Ziehen sich auch quer über die Stirn Linien, lies zusätzlich die Seite zur ",
+        { text: "Stirnfalte in Berlin", href: `${BERLIN}/botox/stirnfalte` },
+        ". Ablauf, Risiken und Gegenanzeigen findest du unter ",
+        { text: "Zornesfalte mit Botox behandeln", href: ZORNESFALTE_HUB },
+        ", die Preise aller Zonen unter ",
+        { text: "Botox Kosten", href: BOTOX_KOSTEN },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Gesundbrunnen-Center und Anreise mit S- und U-Bahn",
+    faqHeadline: "Zornesfalte in Berlin: Fragen aus dem Alltag",
+    faqs: [
+      {
+        question: "Kann ich nach der Behandlung gleich zurück ins Büro?",
+        answer: [
+          "Meist ja. Die Behandlung dauert 15 bis 20 Minuten. Kleine rote Punkte an den Einstichstellen können noch eine Weile zu sehen sein. Mit Sport und Make-up im behandelten Bereich wartest du besser 48 Stunden.",
+        ],
+      },
+      {
+        question: "Warum ist meine Zornesfalte auf einer Seite tiefer?",
+        answer: [
+          "Das ist häufig, denn kaum jemand bewegt beide Gesichtshälften genau gleich. Die Ärztin oder der Arzt kann die Menge je Seite anpassen. Ganz symmetrisch muss und wird ein Gesicht dadurch nicht.",
+        ],
+      },
+      {
+        question: "Was passiert, wenn ich die Behandlung nicht wiederhole?",
+        answer: [
+          "Die Wirkung lässt nach einigen Monaten nach, und der Muskel bewegt sich wieder wie vorher. Du kannst also jederzeit aufhören oder länger pausieren.",
+        ],
+      },
+    ],
+  },
+  "botox/zornesfalte@koeln/koeln-arcaden": {
+    key: "botox/zornesfalte@koeln/koeln-arcaden",
+    pathKey: "botox/zornesfalte",
+    citySlug: "koeln",
+    locationSlug: "koeln-arcaden",
+    hubPath: ZORNESFALTE_HUB,
+    headline: "Zornesfalte in Köln: eine Zone oder besser mehrere?",
+    intro: [
+      [
+        "„Du siehst müde aus“ oder „Bist du sauer?“: Wer solche Sätze öfter hört, obwohl es ihm gut geht, hat vielleicht nur einen kräftigen Muskel zwischen den Augenbrauen. Wer ausschließlich diese Stelle loswerden möchte, kommt in unserer Lounge in Kalk häufig mit einer einzigen Zone aus.",
+      ],
+      [
+        "Anders sieht es aus, wenn du beim Reden zugleich die Stirn hochziehst. Dann arbeiten mehrere Muskeln gegeneinander: Die einen ziehen die Brauen nach unten, die anderen heben sie an. Wird nur eine Seite dieses Zusammenspiels entspannt, kann sich die Höhe der Augenbrauen leicht verändern. In den Köln Arcaden schaut sich die Ärztin oder der Arzt deshalb immer die ganze obere Gesichtshälfte an, auch wenn am Ende nur die Zornesfalte behandelt wird.",
+      ],
+      [
+        "Sollen Stirn und Krähenfüße dazukommen, ist die Seite ",
+        { text: "3 Zonen Botox in Köln", href: `${KOELN_BOTOX}/3-zonen-botox-preise` },
+        " der richtige Einstieg. Wie die Behandlung wirkt und wann davon abgeraten wird, steht unter ",
+        { text: "Zornesfalte mit Botox behandeln", href: ZORNESFALTE_HUB },
+        ". Alle Preise findest du unter ",
+        { text: "Botox Kosten", href: BOTOX_KOSTEN },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parken, Barrierefreiheit und Anreise aus dem Umland",
+    faqHeadline: "Zornesfalte in den Köln Arcaden: Fragen vor der Entscheidung",
+    faqs: [
+      {
+        question: "Kann ich mit einer Zone anfangen und später erweitern?",
+        answer: [
+          "Ja. Das ist sogar ein guter Weg, wenn du noch unsicher bist. Nach etwa zwei Wochen siehst du, wie dein Gesicht auf die erste Behandlung reagiert, und kannst bei der Kontrolle besprechen, ob eine weitere Zone sinnvoll ist.",
+        ],
+      },
+      {
+        question: "Kann ich nach der Behandlung noch böse gucken?",
+        answer: [
+          "Weniger stark als vorher, denn genau diese Bewegung wird gedämpft. Lachen, Sprechen und Augen schließen sind davon normalerweise nicht betroffen. Wie viel Beweglichkeit bleiben soll, besprichst du vorher.",
+        ],
+      },
+      {
+        question: "Hilft Hyaluron besser gegen eine tiefe Zornesfalte?",
+        answer: [
+          "Nicht als erster Schritt. Zuerst wird in der Regel der Muskel entspannt. Ob danach überhaupt noch etwas aufgefüllt werden sollte, beurteilt die Ärztin oder der Arzt, denn Hyaluron zwischen den Augenbrauen birgt ein erhöhtes Risiko für die Blutgefäße.",
+        ],
+      },
+    ],
+  },
+  "hyaluron/jawline@berlin/gesundbrunnencenter": {
+    key: "hyaluron/jawline@berlin/gesundbrunnencenter",
+    pathKey: "hyaluron/jawline",
+    citySlug: "berlin",
+    locationSlug: "gesundbrunnencenter",
+    hubPath: JAWLINE_HUB,
+    headline: "Jawline in Berlin: erst klären, warum die Kontur fehlt",
+    intro: [
+      [
+        "Eine weiche Kieferlinie kann vier Gründe haben: wenig Knochenvorsprung, ein Fettpolster unter dem Kinn, nachlassende Spannung der Haut oder ein kräftiger Kaumuskel, der das Gesicht breit macht. Hyaluron hilft vor allem beim ersten Punkt. Es baut am Kieferrand eine klarere Kante auf und kann kleine Unterbrechungen der Linie ausgleichen.",
+      ],
+      [
+        "Bei den anderen Ursachen kommen eher andere Wege infrage. Für ein kleines Fettpolster gibt es die ",
+        { text: "Fettwegspritze am Doppelkinn", href: `${BERLIN}/fettwegspritze/lemon-bottle-doppelkinn` },
+        ", bei einem starken Kaumuskel ",
+        { text: "Masseter Botox", href: `${BERLIN}/botox/masseter` },
+        ". Ist die Haut deutlich erschlafft, sagen wir dir im Gesundbrunnen-Center offen, dass eine Unterspritzung allein wenig bringt.",
+      ],
+      [
+        "Manchmal reicht es auch, das Kinn etwas zu betonen, damit der Kiefer definierter aussieht. Mehr dazu auf der Seite ",
+        { text: "Kinnkorrektur in Berlin", href: `${BERLIN}/hyaluron/kinnkorrektur` },
+        ". Technik, Haltbarkeit und Risiken beschreibt die Seite ",
+        { text: "Jawline unterspritzen", href: JAWLINE_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Gesundbrunnen-Center und Anreise mit S- und U-Bahn",
+    faqHeadline: "Jawline-Filler im Gesundbrunnen-Center: Fragen und Grenzen",
+    faqs: [
+      {
+        question: "Unterscheidet sich die Behandlung bei Männern und Frauen?",
+        answer: [
+          "Die Technik ist ähnlich, das Ziel oft nicht. Männer wünschen sich häufiger einen kantigen Kieferwinkel, Frauen eher einen sanften Übergang zum Kinn. Entscheidend ist, was zu deinem Gesicht passt, nicht eine Regel.",
+        ],
+      },
+      {
+        question: "Worauf sollte ich nach der Jawline-Behandlung achten?",
+        answer: [
+          "Vermeide 48 Stunden lang anstrengenden Sport und etwa eine Woche Sauna und starke Sonne. Drück oder massiere den Kiefer nicht, solange er noch empfindlich ist, außer die Ärztin oder der Arzt rät dir dazu.",
+        ],
+      },
+      {
+        question: "Wann ratet ihr von einer Jawline-Unterspritzung ab?",
+        answer: [
+          "Zum Beispiel bei einer Entzündung im Behandlungsbereich, in der Schwangerschaft und Stillzeit oder wenn das gewünschte Ergebnis mit Hyaluron nicht erreichbar ist. Auch wenn schon viel Filler im Gesicht liegt, kann Abwarten die bessere Empfehlung sein.",
+        ],
+      },
+    ],
+  },
+  "hyaluron/kinnkorrektur@berlin/gesundbrunnencenter": {
+    key: "hyaluron/kinnkorrektur@berlin/gesundbrunnencenter",
+    pathKey: "hyaluron/kinnkorrektur",
+    citySlug: "berlin",
+    locationSlug: "gesundbrunnencenter",
+    hubPath: KINN_HUB,
+    headline: "Kinn unterspritzen in Berlin: Das Profil entscheidet",
+    intro: [
+      [
+        "Von vorn fällt ein kleines Kinn kaum auf, von der Seite schon. Deshalb beginnt die Kinnkorrektur bei uns in Gesundbrunnen mit dem Blick auf dein Profil: Wie stehen Stirn, Nase, Lippen und Kinn zueinander? Schon wenig Hyaluron kann diese Linie verändern. Dadurch wirkt manchmal sogar die Nase kleiner, obwohl an ihr nichts gemacht wurde.",
+      ],
+      [
+        "Mach vorab am besten ein Foto von der Seite, mit geradem Blick und geschlossenem Mund. Daran lässt sich gut besprechen, ob das Kinn länger, spitzer oder nur etwas weiter vorn sein soll. Liegt es weit zurück oder passt der Biss nicht, kann eine Unterspritzung das nur optisch abmildern. Dann ist eine Praxis für Kieferorthopädie oder Kieferchirurgie die richtige Adresse.",
+      ],
+      [
+        "Wirkt dein Kinn eher unruhig und gepunktet, ist nicht fehlendes Volumen das Thema, sondern ein aktiver Muskel: Dafür gibt es die Seite ",
+        { text: "Erdbeerkinn in Berlin", href: `${BERLIN}/botox/erdbeerkinn` },
+        ". Geht es dir um den Mund, lies bei ",
+        { text: "Lippen aufspritzen in Berlin", href: `${BERLIN}/hyaluron/lippen-aufspritzen` },
+        " weiter. Ablauf und Risiken stehen unter ",
+        { text: "Kinnkorrektur mit Hyaluron", href: KINN_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Gesundbrunnen-Center und Anreise mit S- und U-Bahn",
+    faqHeadline: "Kinnkorrektur im Gesundbrunnen-Center: Fragen zum Ergebnis",
+    faqs: [
+      {
+        question: "Kann Hyaluron ein fliehendes Kinn ausgleichen?",
+        answer: [
+          "Ein leicht zurückliegendes Kinn lässt sich oft sichtbar nach vorn bringen. Bei einer stärkeren Fehlstellung des Kiefers reicht Hyaluron nicht aus. Was bei dir realistisch ist, zeigt die ärztliche Untersuchung.",
+        ],
+      },
+      {
+        question: "Kann ich das Ergebnis vorher sehen?",
+        answer: [
+          "Eine sichere Vorschau gibt es nicht. Auf deinem Profilfoto kann die Ärztin oder der Arzt aber zeigen, wo aufgebaut würde. Außerdem lässt sich mit wenig beginnen und später ergänzen.",
+        ],
+      },
+      {
+        question: "Fühlt sich das Kinn nach der Behandlung anders an?",
+        answer: [
+          "In den ersten Tagen kann es fester oder druckempfindlich sein. Das lässt in der Regel nach, wenn die Schwellung abklingt. Starke oder zunehmende Schmerzen und helle oder bläuliche Verfärbungen der Haut sind nicht normal, melde dich dann sofort bei uns.",
+        ],
+      },
+    ],
+  },
+  "hyaluron/wangenaufbau@berlin/gesundbrunnencenter": {
+    key: "hyaluron/wangenaufbau@berlin/gesundbrunnencenter",
+    pathKey: "hyaluron/wangenaufbau",
+    citySlug: "berlin",
+    locationSlug: "gesundbrunnencenter",
+    hubPath: WANGEN_HUB,
+    headline: "Wangenaufbau in Berlin: für hohle Wangen oder mehr Wangenknochen?",
+    intro: [
+      [
+        "Hinter dem Wunsch nach volleren Wangen stecken zwei verschiedene Ziele. Die einen finden ihr Gesicht eingefallen, etwa nach einer Gewichtsabnahme oder mit den Jahren. Die anderen möchten die Wangenknochen stärker betonen. Das Hyaluron kommt dabei an unterschiedliche Stellen: einmal in die Vertiefung unterhalb des Jochbeins, einmal oben auf den Knochen.",
+      ],
+      [
+        "Zeig im Gesundbrunnen-Center am besten mit dem Finger, welche Stelle dich stört, und zwar im Sitzen und bei Tageslicht. Im Liegen verteilt sich das Gewebe anders. Wenn dein Gewicht sich gerade noch stark verändert, kann es sinnvoll sein, mit dem Aufbau zu warten, bis es eine Weile stabil ist.",
+      ],
+      [
+        "Mehr Volumen in der Wange kann auch die Falte neben der Nase etwas entlasten. Ob das bei dir reicht oder die ",
+        { text: "Nasolabialfalte", href: `${BERLIN}/hyaluron/nasolabialfalte` },
+        " selbst behandelt wird, klärt das Gespräch. Wie die Behandlung abläuft und welche Risiken sie hat, liest du auf der Seite ",
+        { text: "Wangenaufbau mit Hyaluron", href: WANGEN_HUB },
+        ", die Preise stehen unter ",
+        { text: "Hyaluron Kosten", href: HYALURON_KOSTEN },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus Gesundbrunnen-Center und Anreise mit S- und U-Bahn",
+    faqHeadline: "Wangen aufspritzen im Gesundbrunnen-Center: Fragen vor dem Termin",
+    faqs: [
+      {
+        question: "Hilft ein Wangenaufbau nach starkem Gewichtsverlust?",
+        answer: [
+          "Er kann verlorenes Volumen teilweise ersetzen und das Gesicht frischer wirken lassen. Überschüssige Haut strafft er nicht. Wie viel sich erreichen lässt, hängt davon ab, wie fest deine Haut noch ist.",
+        ],
+      },
+      {
+        question: "Darf ich nach der Behandlung auf der Seite schlafen?",
+        answer: [
+          "Versuch in den ersten Nächten, auf dem Rücken zu schlafen, damit kein Druck auf die Wangen kommt. Wenn du dich im Schlaf drehst, ist das kein Grund zur Sorge. Massieren solltest du die Stellen nicht.",
+        ],
+      },
+      {
+        question: "Sieht man beim Lachen, dass die Wangen aufgefüllt sind?",
+        answer: [
+          "Bei zu viel Hyaluron kann das passieren, weil sich die Wange beim Lachen ohnehin nach oben schiebt. Deshalb wird die Wange auch in Bewegung beurteilt und lieber in kleinen Schritten aufgebaut.",
+        ],
+      },
+    ],
+  },
+  "botox/3-zonen-botox-preise@duesseldorf/duesseldorf-arcaden": {
+    key: "botox/3-zonen-botox-preise@duesseldorf/duesseldorf-arcaden",
+    pathKey: "botox/3-zonen-botox-preise",
+    citySlug: "duesseldorf",
+    locationSlug: "duesseldorf-arcaden",
+    hubPath: DREI_ZONEN_HUB,
+    headline: "3 Zonen Botox in Düsseldorf: Brauchst du wirklich alle drei?",
+    intro: [
+      [
+        "Mit den drei Zonen sind Stirn, Zornesfalte und Krähenfüße gemeint. Zusammen decken sie die obere Gesichtshälfte ab. Trotzdem braucht nicht jeder alle drei. Wer viel lacht und kaum die Stirn runzelt, ist mit den Krähenfüßen allein oft gut bedient. Wer am Bildschirm ständig die Brauen zusammenzieht, denkt eher über Zornesfalte und Stirn nach.",
+      ],
+      [
+        "In den Düsseldorf Arcaden gehst du mit der Ärztin oder dem Arzt jede Zone einzeln durch: Was bewegt sich, was davon stört dich, und was gehört zu deinem Ausdruck? Erst daraus ergibt sich die Zahl der Zonen. Werden alle drei gemeinsam behandelt, lässt sich die Dosis gut aufeinander abstimmen, und du hast nur einen Termin.",
+      ],
+      [
+        "Zum Einlesen: ",
+        { text: "Stirnfalte", href: `${DUESSELDORF}/botox/stirnfalte` },
+        ", ",
+        { text: "Zornesfalte", href: `${DUESSELDORF}/botox/zornesfalte` },
+        " und ",
+        { text: "Krähenfüße in Düsseldorf", href: `${DUESSELDORF}/botox/kraehenfuesse` },
+        ". Was eine, zwei oder drei Zonen kosten, zeigt die Übersicht ",
+        { text: "Botox Kosten", href: BOTOX_KOSTEN },
+        ". Grundlagen und Risiken stehen unter ",
+        { text: "3 Zonen Botox", href: DREI_ZONEN_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parkhaus, Bahn und Anreise vom Niederrhein",
+    faqHeadline: "3 Zonen in den Düsseldorf Arcaden: Fragen zur Auswahl",
+    faqs: [
+      {
+        question: "Kann ich auch nur zwei der drei Zonen behandeln lassen?",
+        answer: [
+          "Ja. Häufig werden Stirn und Zornesfalte zusammen behandelt, weil die Muskeln dort eng zusammenspielen. Welche Kombination bei dir passt, hängt von deiner Mimik ab.",
+        ],
+      },
+      {
+        question: "Wann kann ich wieder am Rhein joggen?",
+        answer: [
+          "Gönn dir 48 Stunden Pause vom Sport. Auf Sauna und intensive Sonne verzichtest du besser etwa eine Woche.",
+        ],
+      },
+      {
+        question: "Lassen alle drei Zonen gleichzeitig nach?",
+        answer: [
+          "Nicht unbedingt. Kräftige oder viel bewegte Muskeln werden oft früher wieder aktiv. Beim nächsten Termin muss deshalb nicht automatisch alles wiederholt werden.",
+        ],
+      },
+    ],
+  },
+  "botox/3-zonen-botox-preise@koeln/koeln-arcaden": {
+    key: "botox/3-zonen-botox-preise@koeln/koeln-arcaden",
+    pathKey: "botox/3-zonen-botox-preise",
+    citySlug: "koeln",
+    locationSlug: "koeln-arcaden",
+    hubPath: DREI_ZONEN_HUB,
+    headline: "Botox für 3 Zonen in Köln: was beim Termin passiert",
+    intro: [
+      [
+        "Du kommst in den Köln Arcaden auf Ebene −1 an, meldest dich am Empfang und füllst den Fragebogen zu Gesundheit und Medikamenten aus. Im Behandlungsraum sollst du dann Grimassen schneiden: Brauen hoch, Brauen zusammen, kräftig lächeln. Was albern aussieht, ist der wichtigste Teil, denn so erkennt die Ärztin oder der Arzt, wo deine Muskeln am stärksten ziehen.",
+      ],
+      [
+        "Anschließend werden die Punkte festgelegt und mit einer sehr feinen Nadel behandelt. Für Stirn, Zornesfalte und Krähenfüße zusammen dauert das etwa 15 bis 20 Minuten. Danach kannst du aufstehen und gehen. Zu sehen ist zunächst nichts, außer vielleicht kleinen Rötungen. Erste Veränderungen bemerkst du meist nach drei bis sieben Tagen.",
+      ],
+      [
+        "Dir geht es nur um eine Stelle? Dann lies bei ",
+        { text: "Stirnfalte", href: `${KOELN_BOTOX}/stirnfalte` },
+        ", ",
+        { text: "Zornesfalte", href: `${KOELN_BOTOX}/zornesfalte` },
+        " oder ",
+        { text: "Krähenfüße in Köln", href: `${KOELN_BOTOX}/kraehenfuesse` },
+        " weiter. Die Preise je Zonenzahl stehen unter ",
+        { text: "Botox Kosten", href: BOTOX_KOSTEN },
+        ", mögliche Nebenwirkungen unter ",
+        { text: "3 Zonen Botox", href: DREI_ZONEN_HUB },
+        ".",
+      ],
+    ],
+    factsHeadline: "Parken, Barrierefreiheit und Anreise aus dem Umland",
+    faqHeadline: "3 Zonen in den Köln Arcaden: Fragen zum Termin",
+    faqs: [
+      {
+        question: "Was ist der Unterschied zwischen 3 Zonen und Full Face Botox?",
+        answer: [
+          "Die drei Zonen Stirn, Zornesfalte und Krähenfüße betreffen nur die obere Gesichtshälfte. Bei ",
+          { text: "Full Face Botox", href: `${KOELN_BOTOX}/full-face-botox` },
+          " wählst du mit der Ärztin oder dem Arzt fünf Zonen aus, zum Beispiel zusätzlich Browlift oder Erdbeerkinn. Dafür solltest du 40 bis 60 Minuten einplanen.",
+        ],
+      },
+      {
+        question: "Soll ich geschminkt zum Termin kommen?",
+        answer: [
+          "Besser ungeschminkt, zumindest an Stirn und Augen. Nach der Behandlung solltest du an diesen Stellen 48 Stunden lang kein Make-up auftragen.",
+        ],
+      },
+      {
+        question: "Was muss ich beim Vorgespräch angeben?",
+        answer: [
+          "Alle Medikamente, Allergien, Muskel- und Nervenerkrankungen und ob du schwanger bist oder stillst. Auch frühere Botox-Behandlungen sind wichtig, am besten mit ungefährem Datum. In manchen Fällen darf nicht behandelt werden.",
         ],
       },
     ],
