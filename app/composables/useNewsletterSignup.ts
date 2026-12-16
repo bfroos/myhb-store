@@ -46,7 +46,7 @@ async function validateEmailAddress(
 }
 
 // go. Variante A (02.10.2026): Wer sich schon angemeldet hat, bekommt beim
-// naechsten "20 % Rabatt sichern" nicht noch einmal das Formular, sondern
+// naechsten "25 € Startguthaben sichern" nicht noch einmal das Formular, sondern
 // gleich die Buchung. Gemerkt wird nur, DASS angemeldet wurde (kein E-Mail,
 // keine Telefonnummer) - eine reine Komfortmarke im Browser.
 const SIGNED_UP_KEY = "myhb_newsletter_signed_up";

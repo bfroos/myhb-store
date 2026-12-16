@@ -48,6 +48,17 @@ export const STANDORT_AKTIONEN: readonly StandortAktion[] = [
       "Gilt für Behandlungen vom 15. bis 31. Dezember 2026, solange der Vorrat reicht. " +
       "Nicht mit anderen Rabatten kombinierbar.",
   },
+  {
+    id: "aktion-2027-muenchen",
+    standort: "muenchen/douglas-flagship",
+    zeigenVon: "2027-01-01",
+    zeigenBis: "2027-12-31",
+    eyebrow: "Aktion München",
+    headline: "1 Zone Faltenbehandlung oder 1 ml Hyaluron (ALIAXIN)",
+    headlineWww: "1 Zone Botox® oder 1 ml Hyaluron (ALIAXIN)",
+    preis: "ab 99,99 €",
+    text: "Solange der Vorrat reicht. Nicht mit anderen Rabatten kombinierbar.",
+  },
 ];
 
 /** Heutiges Datum in Berlin als "YYYY-MM-DD". */

@@ -82,12 +82,12 @@ export function behandlungDerAnfrage(funnelBehandlung: string, antworten: string
   return antworten.find((a) => OP_BEHANDLUNGEN.has(a)) ?? funnelBehandlung;
 }
 
-/** Strapi-Bloecke, die auf OP-Seiten nicht erscheinen (20-%-Aktion). */
+/** Strapi-Bloecke, die auf OP-Seiten nicht erscheinen (Neukunden-Aktion). */
 export const KLINIK_AUSGEBLENDETE_BLOECKE: ReadonlySet<string> = new Set([
   "blocks.promo-banner",
   "blocks.promo-strip",
   "blocks.promo-hero",
   "blocks.promo-floating-sticker",
-  // Blog (07.12.2026): "20 % Rabatt sichern" passt nicht zu OP-Artikeln.
+  // Blog (07.12.2026): "25 € Startguthaben sichern" passt nicht zu OP-Artikeln.
   "blog.newsletter",
 ]);

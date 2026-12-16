@@ -116,7 +116,7 @@ export type MoleculeTreatmentTile = {
   path: string;
   priceInEuroCent?: number;
   isStartingPrice?: boolean;
-  /** Fertige Preiszeile (go.: "ab 79,99 € pro Zone*"), sonst aus dem Preis. */
+  /** Fertige Preiszeile (go.: "ab 124,99 €*"), sonst aus dem Preis. */
   priceLabel?: string;
 };
 

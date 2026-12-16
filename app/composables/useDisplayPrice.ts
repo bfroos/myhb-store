@@ -12,7 +12,7 @@ import {
 /**
  * Preisanzeige fuer Behandlungen.
  *
- * go.* (Ads-Modus, Deutsch): Neukundenpreis mit Sternchen ("ab 119,99 €*",
+ * go.* (Ads-Modus, Deutsch): Neukundenpreis mit Sternchen ("ab 124,99 €*",
  * shared/newCustomerOffer.ts), sonst wie bisher formatPriceInEuro. Nur fuer
  * die Anzeige — Tracking, JSON-LD und Buchungsdaten nutzen weiter die
  * regulaeren Preise.
@@ -20,7 +20,6 @@ import {
 export function useDisplayPrice() {
   const { isAdsMode } = useSiteModeFlags();
   const { locale } = useI18n();
-  const globals = useGlobals();
 
   const showsNewCustomerPrice = computed(
     // Google ohne Rabatt (#2042): solange ADS_NO_DISCOUNT an ist, nirgends.
@@ -35,21 +34,15 @@ export function useDisplayPrice() {
       const label = newCustomerPriceLabel(
         priceInEuroCent,
         options.prefix,
-        globals.value?.ecommerce?.newsletterDiscountPercentage ?? undefined,
       );
       if (label) return label;
     }
     return formatPriceInEuro(priceInEuroCent ?? 0, options);
   }
 
-  const discountPct = computed(
-    () => globals.value?.ecommerce?.newsletterDiscountPercentage ?? undefined,
-  );
-
   /**
    * Neukundenpreis in Cent fuer Preislisten (/preise), oder `null`: auf www,
-   * bei Schoenheits-OPs (bewusst ausgenommen) und wenn die ",99"-Regel nicht
-   * passt. Dann bleibt der regulaere Preis die einzige Angabe.
+   * bei Schoenheits-OPs (bewusst ausgenommen) und bis 99,99 €. Dann bleibt der regulaere Preis die einzige Angabe.
    */
   function newCustomerCent(
     priceInEuroCent?: number | null,
@@ -57,13 +50,12 @@ export function useDisplayPrice() {
   ): number | null {
     if (!showsNewCustomerPrice.value || !priceInEuroCent) return null;
     if (isSurgeryPathKey(pathKey)) return null;
-    return newCustomerPriceCent(priceInEuroCent, discountPct.value);
+    return newCustomerPriceCent(priceInEuroCent);
   }
 
   return {
     formatDisplayPrice,
     showsNewCustomerPrice,
     newCustomerCent,
-    discountPct,
   };
 }

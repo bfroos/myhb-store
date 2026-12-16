@@ -23,7 +23,7 @@ import {
   type BookingDialogOptions,
 } from "~/composables/useBookingDialog";
 import { hasNewsletterSignup } from "~/composables/useNewsletterSignup";
-import { NEUKUNDEN_OFFER } from "~/lib/checkoutAttempt";
+import { NEUKUNDEN_OFFER } from "#shared/newCustomerOffer";
 import {
   APP_BOOKING_URL,
   useAppBookingDialog,
@@ -60,9 +60,9 @@ const istBuchungOderRabatt = (b: SharedButtonDto | null | undefined) =>
     (b.method === "action" &&
       (b.action === SharedButtonAction.APPOINTMENT_BOOKING ||
         b.action === SharedButtonAction.NEWSLETTER_SIGN_UP)));
-// Benjamin 06.11.2026: Der Rabatt-Dialog (20-%-Code) nur fuer Besucher aus einer
-// Meta-Anzeige (shared/rabattBerechtigt.ts). Fuer alle anderen wird aus jedem
-// Rabatt-Knopf – auch aus Strapi-Inhalten und Blog – ein normaler Termin-Knopf.
+// Benjamin 06.11.2026: Der Guthaben-Dialog nicht auf Seiten der Variante B
+// (useRabattBerechtigt). Dort wird aus jedem
+// Guthaben-Knopf – auch aus Strapi-Inhalten und Blog – ein normaler Termin-Knopf.
 const rabattBerechtigt = useRabattBerechtigt();
 const button = computed<SharedButtonDto | null>(() => {
   if (
@@ -342,13 +342,10 @@ const openNewsletterSignUpDialog = () => {
         header: istEroeffnungsKnopf(button.value)
           ? t("cta.openingNotify")
           : hasBookingTarget()
-          ? t("dialogs.newsletterSignUp.headerDiscount", {
-              newsletterDiscountPercentage:
-                globals.value?.ecommerce?.newsletterDiscountPercentage ?? 20,
-            })
+          ? t("dialogs.newsletterSignUp.headerDiscount")
           : t("dialogs.newsletterSignUp.header"),
         style: {
-          // Die Ueberschrift "20 % Neukunden-Rabatt sichern" stiess bei 25rem
+          // Die Ueberschrift "25 € Startguthaben sichern" stiess bei 25rem
           // an das Schliessen-X (07.10.2026).
           width: hasBookingTarget() ? "28rem" : "25rem",
         },

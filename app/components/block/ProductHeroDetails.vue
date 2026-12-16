@@ -99,11 +99,11 @@ const hasPrice = computed(
 
 // go.* (Ads-Modus): Neukundenpreis mit Sternchen, regulaerer Preis klein
 // darunter (wie /preise und die Behandlungsseiten, #187). www: unveraendert.
-const { newCustomerCent, discountPct } = useDisplayPrice();
+const { newCustomerCent } = useDisplayPrice();
 const offerCent = computed(() =>
   newCustomerCent(props.currentVariant?.priceInEuroCent),
 );
-const footnote = computed(() => newCustomerFootnote(discountPct.value));
+const footnote = computed(() => newCustomerFootnote());
 
 const bookAppointmentButton = computed(() => ({
   label: t("cta.bookAppointment"),

@@ -23,7 +23,7 @@
         v-if="showsNewCustomerPrice && !hideNewCustomerFootnote"
         class="teasers__footnote"
       >
-        {{ newCustomerFootnote(globals?.ecommerce?.newsletterDiscountPercentage ?? undefined) }}
+        {{ newCustomerFootnote() }}
       </p>
     </div>
   </UiLayoutSectionBlock>
@@ -196,22 +196,9 @@ function getTileProps(
     isStartingPrice: props.showPrices
       ? page.treatment?.isStartingPrice
       : undefined,
-    priceLabel: zonePriceLabel(page),
   };
 }
 
-// go.: Muskelrelaxans ab 149,99 € (1 Zone) wird wie auf der Behandlungsseite
-// (#187) mit "ab 79,99 € pro Zone*" beworben, nicht mit 119,99 €.
-function zonePriceLabel(page: TreatmentItem): string | undefined {
-  if (!props.showPrices || !showsNewCustomerPrice.value) return undefined;
-  const offer = buildNewCustomerOffer({
-    pathKey: page.pathKey,
-    priceCent: page.treatment?.priceInEuroCent,
-    isStartingPrice: page.treatment?.isStartingPrice,
-    discountPct: globals.value?.ecommerce?.newsletterDiscountPercentage,
-  });
-  return offer?.kind === "zone" ? offer.heroLine : undefined;
-}
 </script>
 
 <style scoped>

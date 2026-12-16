@@ -476,7 +476,7 @@
       "cta": "Trouver un Medical Lounge"
     },
     "treatmentHero": {
-      "discountCta": "Obtenir {pct}% de réduction",
+      "discountCta": "25 € de crédit de bienvenue",
       "ctaActionLabel": "Prendre rendez-vous"
     },
     "productCategoryPriceOverview": {
@@ -529,9 +529,9 @@
   },
   "newsletter": {
     "marketingText": {
-      "openingHint": "Soyez le premier informé de notre ouverture et profitez de {newsletterDiscountPercentage} % de réduction sur votre premier soin en tant que nouveau client.",
+      "openingHint": "Soyez le premier informé de notre ouverture et recevez 25 € de crédit de bienvenue en tant que nouveau client.",
       "headline": "Offres et actualités. Maintenant dans la newsletter!",
-      "headlineDiscount": "Pour tous les nouveaux clients: Obtenez maintenant {newsletterDiscountPercentage}% de réduction!",
+      "headlineDiscount": "Pour tous les nouveaux clients : 25 € de crédit de bienvenue",
       "exlusiveOffers": "Offres exclusives",
       "treatmentNews": "Actualités sur les traitements",
       "eventInvitations": "Invitations aux événements"

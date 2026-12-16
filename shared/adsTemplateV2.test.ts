@@ -99,7 +99,7 @@ test("Preiskarten je Behandlung passend zum Hero-Preis", () => {
   assert.deepEqual(adsV2PriceCards("muskelrelaxans/masseter", mrProducts).map((c) => [c.label, c.regular]), [["Behandlung", "regulär 349,99 €"]]);
   // Lippenkorrektur haengt an Muskelrelaxans-Zonen -> nur Grundpreis
   const korr = adsV2PriceCards("hyaluron/lippenkorrektur", { ...mrProducts, priceInEuroCent: 34999 });
-  assert.deepEqual(korr.map((c) => [c.label, c.offer]), [["Behandlung", "ab 279,99 €*"]]);
+  assert.deepEqual(korr.map((c) => [c.label, c.offer]), [["Behandlung", "ab 324,99 €*"]]);
   // Nasolabialfalte: zwei "1,0 ml" mit verschiedenen Preisen -> nur Grundpreis
   const naso = adsV2PriceCards("hyaluron/nasolabialfalte", {
     priceInEuroCent: 19999,
@@ -187,11 +187,11 @@ test("Preiskarten: Zonen 1-3 mit Neukundenpreis, Lippen in ml", () => {
     ],
   });
   assert.deepEqual(zones.map((c) => [c.label, c.offer, c.regular]), [
-    ["1 Zone", "119,99 €*", "regulär 149,99 €"],
-    ["2 Zonen", "159,99 €*", "regulär 199,99 €"],
-    ["3 Zonen", "239,99 €*", "regulär 299,99 €"],
+    ["1 Zone", "124,99 €*", "regulär 149,99 €"],
+    ["2 Zonen", "174,99 €*", "regulär 199,99 €"],
+    ["3 Zonen", "274,99 €*", "regulär 299,99 €"],
   ]);
-  assert.equal(zones[1]!.note, "79,99 € je Zone");
+  assert.equal(zones[1]!.note, undefined);
   const lips = adsV2PriceCards("hyaluron/lippen-aufspritzen", {
     products: [{ variants: [{ slug: "1-0-ml", priceInEuroCent: 19999 }, { slug: "0-5-ml", priceInEuroCent: 14999 }] }],
   });

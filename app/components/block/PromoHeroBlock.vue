@@ -7,7 +7,7 @@
         :src="displayStickerSrc"
         size="xl"
         :rotate="-10"
-        aria-label="20 % auf Deine erste Behandlung"
+        aria-label="25 € Startguthaben für Neukunden"
       />
     </div>
     <div class="hero-promo__body">
@@ -47,11 +47,11 @@ const props = withDefaults(defineProps<{
   elevated: true,
   themeClass: "theme-light",
   eyebrow: "Aktion für Neukunden",
-  headline: "Starte mit 20 % auf Deine erste Behandlung.",
+  headline: "Starte mit 25 € Startguthaben für Neukunden.",
   text: "Egal ob Botox, Hyaluron oder Hautpflege — Dein Einstieg ist günstiger.",
   cta: () => ({ label: "Aktion einlösen" }),
-  finePrint: "Nur einmalig pro Person, nicht kombinierbar.",
-  stickerSrc: "/img/promo/promo-sticker-20.jpg",
+  finePrint: "Einmal je Person, 60 Tage gültig. Kein Preis fällt dadurch unter 99,99 €.",
+  stickerSrc: "/img/promo/promo-sticker-25.svg",
 });
 
 defineEmits<{ cta: [] }>();
