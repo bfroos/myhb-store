@@ -22,9 +22,14 @@ const REGELN: ReadonlyArray<readonly [RegExp, string]> = [
   [re(`${P}\\s*discount\\s+for\\s+(?:all\\s+)?new\\s+customers`), "€25 welcome credit for new customers"],
   [re(`${P}\\s*(?:new[- ]customer\\s+)?discount`), "€25 welcome credit"],
   [re(`${P}\\s*off\\s+your\\s+first\\s+treatment`), "€25 credit for your first treatment"],
+  [re(`${P}\\s*off\\b`), "€25 welcome credit"],
+  [re(`${P}\\s*(?:nieuwe-?klanten)?korting`), "€ 25 welkomsttegoed"],
+  [re(`${P}\\s*de\\s+(?:réduction|remise|rabais)`), "25 € de crédit de bienvenue"],
+  [/(?:%\s?20|20\s?%)(?:['’]?(?:lik|lık))?\s*(?:yeni müşteri\s+)?indirim(?:i(?!\p{L}))?/giu, "25 € hoş geldin bakiyesi"],
+  [/خصم\s*(?:بنسبة\s*)?(?:20\s?[%٪]|[%٪]\s?20)|(?:20\s?[%٪]|[%٪]\s?20)\s*خصم/g, "رصيد ترحيبي 25 €"],
 ];
 
-const HAT_PROZENT = re(P);
+const HAT_PROZENT = re(`${P}|%\\s?20(?!\\d)|٪`);
 const PREIS = /(\d{1,3}(?:\.\d{3})*),(\d{2})(?=[\s\u00a0]?€)/g;
 const cent = (m: RegExpMatchArray) => Number(m[1]!.replace(/\./g, "")) * 100 + Number(m[2]);
 

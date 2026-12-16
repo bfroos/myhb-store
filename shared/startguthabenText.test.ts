@@ -10,6 +10,12 @@ test("Saetze, die am 16.12.2026 live standen", () => {
     ["treatment at MY. 20% discount for new customers.", "treatment at MY. €25 welcome credit for new customers."],
     ["3 Zonen ab 299,99 mit 20% Rabatt für neue Kunden", "3 Zonen ab 299,99 mit 25 € Startguthaben für Neukunden"],
     ["{{ newsletterDiscountPercentage }} Rabatt sichern", "25 € Startguthaben sichern"],
+    ["Get 20% off!", "Get €25 welcome credit!"],
+    ["Secure 20% off!", "Secure €25 welcome credit!"],
+    ["Profitez de 20 % de réduction", "Profitez de 25 € de crédit de bienvenue"],
+    ["Nu 20% korting", "Nu € 25 welkomsttegoed"],
+    ["%20 indirim", "25 € hoş geldin bakiyesi"],
+    ["خصم 20%", "رصيد ترحيبي 25 €"],
   ];
   for (const [vorher, nachher] of faelle) assert.equal(startguthabenText(vorher), nachher, vorher);
 });
@@ -23,7 +29,7 @@ test("fertig gerechneter 20-%-Preis wird neu gerechnet", () => {
 });
 
 test("andere Prozente und Preise bleiben", () => {
-  for (const t of ["20 % der Frauen kennen das", "erhaltet beide 15% Rabatt", "1 Zone 149,99 €, 2 Zonen 199,99 €", "20 % Hyaluronsäure"]) {
+  for (const t of ["20 % der Frauen kennen das", "erhaltet beide 15% Rabatt", "1 Zone 149,99 €, 2 Zonen 199,99 €", "20 % Hyaluronsäure", "/pfad%20mit%20leerzeichen", "20% of patients"]) {
     assert.equal(startguthabenText(t), t);
   }
 });
