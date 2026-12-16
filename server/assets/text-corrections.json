@@ -5075,5 +5075,65 @@
   "scope": "*",
   "find": "alle 4–6 Monate",
   "replace": "alle 3–6 Monate"
+ },
+ {
+  "pathKey": "botox/3-zonen-botox-preise",
+  "scope": "*",
+  "find": "dass Ihre Mimik erhalten bleibt und Ihr Gesicht",
+  "replace": "dass deine Mimik erhalten bleibt und dein Gesicht"
+ },
+ {
+  "pathKey": "botox/3-zonen-botox-preise",
+  "scope": "*",
+  "find": "die natürliche Mimik oder Ihr Lächeln",
+  "replace": "die natürliche Mimik oder dein Lächeln"
+ },
+ {
+  "pathKey": "botox/3-zonen-botox-preise",
+  "scope": "*",
+  "find": "während Ihre natürliche Ausstrahlung",
+  "replace": "während deine natürliche Ausstrahlung"
+ },
+ {
+  "pathKey": "botox/3-zonen-botox-preise",
+  "scope": "*",
+  "find": "Wir analysieren Ihre Gesichtsmimik und besprechen Ihre Wünsche.",
+  "replace": "Wir analysieren deine Gesichtsmimik und besprechen deine Wünsche."
+ },
+ {
+  "pathKey": "botox/3-zonen-botox-preise",
+  "scope": "*",
+  "find": "nach Ihrem individuellen Behandlungsbedarf",
+  "replace": "nach deinem individuellen Behandlungsbedarf"
+ },
+ {
+  "pathKey": "hyaluron/jawline",
+  "scope": "berlin/gesundbrunnencenter",
+  "find": "Bereits direkt nach der Behandlung sind die Lippen sichtbar voller und definierter.",
+  "replace": "Direkt nach der Behandlung ist die Kieferlinie meist schon definierter."
+ },
+ {
+  "pathKey": "hyaluron/jawline",
+  "scope": "duesseldorf/duesseldorf-arcaden",
+  "find": "Bereits direkt nach der Lippenaufspritzung in Düsseldorf sind die Lippen sichtbar voller und definierter.",
+  "replace": "Direkt nach der Behandlung ist die Kieferlinie meist schon definierter."
+ },
+ {
+  "pathKey": "hyaluron/jawline",
+  "scope": "*",
+  "find": "analysieren unsere Ärztinnen und Ärzte Ihre Gesichtsproportionen und erstellen einen auf Ihre Wünsche",
+  "replace": "analysieren unsere Ärzte deine Gesichtsproportionen und erstellen einen auf deine Wünsche"
+ },
+ {
+  "pathKey": "hyaluron/lippen-aufspritzen",
+  "scope": "berlin/gesundbrunnencenter",
+  "find": "in Berlindauert",
+  "replace": "in Berlin dauert"
+ },
+ {
+  "pathKey": "hyaluron/lippen-aufspritzen",
+  "scope": "leipzig/hoefe-am-bruehl",
+  "find": "in Berlindauert",
+  "replace": "in Leipzig dauert"
  }
 ]
