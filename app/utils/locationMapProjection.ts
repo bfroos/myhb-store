@@ -118,3 +118,28 @@ export function getLocationMapPoints(
     (p): p is LocationMapPoint => p !== null,
   );
 }
+
+/**
+ * Boegen von Koeln zu allen anderen geoeffneten Standorten (Schmuck fuer die
+ * bewegte Karte). Ohne geoeffneten Standort in Koeln gibt es keine Boegen.
+ */
+export function getLocationMapRoutes(points: LocationMapPoint[]): string[] {
+  const koeln = projectLatLonToSvg(50.94, 6.96);
+  const abstand = (a: { x: number; y: number }, b: { x: number; y: number }) =>
+    Math.hypot(a.x - b.x, a.y - b.y);
+  const offen = points.filter((p) => p.status === "open");
+  const start = offen
+    .filter((p) => abstand(p, koeln) < 8)
+    .sort((a, b) => abstand(a, koeln) - abstand(b, koeln))[0];
+  if (!start) return [];
+
+  const f = (n: number) => n.toFixed(1);
+  return offen
+    .filter((p) => abstand(p, start) > 8)
+    .sort((a, b) => abstand(a, start) - abstand(b, start))
+    .map((p) => {
+      const cx = (start.x + p.x) / 2;
+      const cy = (start.y + p.y) / 2 - abstand(p, start) * 0.28;
+      return `M${f(start.x)} ${f(start.y)}Q${f(cx)} ${f(cy)} ${f(p.x)} ${f(p.y)}`;
+    });
+}

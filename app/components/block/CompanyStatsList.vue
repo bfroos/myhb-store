@@ -1,5 +1,5 @@
 <template>
-  <ul v-if="hasContent" class="stats" role="list">
+  <ul v-if="hasContent" ref="liste" class="stats" role="list">
     <li v-for="item in statItems" :key="item.key" class="stats__item">
       <strong class="stats__value">{{ item.value }}</strong>
       <span class="stats__label">{{ t(item.labelKey) }}</span>
@@ -56,6 +56,9 @@ const statItems = computed<StatItem[]>(() => {
 });
 
 const hasContent = computed(() => statItems.value.length > 0);
+
+const liste = ref<HTMLElement | null>(null);
+useHochzaehlen(liste, ".stats__value");
 </script>
 
 <style scoped>
@@ -86,6 +89,7 @@ const hasContent = computed(() => statItems.value.length > 0);
   font-size: var(--font-2xl);
   line-height: var(--line-2xl);
   font-weight: var(--font-bold);
+  font-variant-numeric: tabular-nums;
 }
 
 .stats__label {
