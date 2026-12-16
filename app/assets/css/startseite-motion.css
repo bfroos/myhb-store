@@ -4,7 +4,8 @@
  *
  * Regeln:
  * - Der Hero bleibt unangetastet (groesstes Bild beim Laden, LCP).
- * - Fliesstexte bleiben stehen, Texte sind nie ganz unsichtbar.
+ * - Fliesstexte bleiben stehen. Ueberschriften gleiten nur und werden nicht
+ *   eingeblendet, sonst reicht der Kontrast unterwegs nicht (Barrierefreiheit).
  * - Nur transform/translate/scale/opacity und clip-path, kein Layout-Sprung.
  * - Keine Endlosschleifen: steht die Seite, steht auch die Bewegung.
  * - Doppelte Klasse .start-bewegt.start-bewegt: schlaegt die scoped Styles der
@@ -227,10 +228,10 @@
 }
 
 @keyframes start-aufsteigen {
-  from { opacity: 0.2; translate: 0 36px; }
+  from { translate: 0 36px; }
 }
 @keyframes start-von-rechts {
-  from { opacity: 0.2; translate: 28px 0; }
+  from { translate: 28px 0; }
 }
 @keyframes start-land {
   from { opacity: 0.12; }
