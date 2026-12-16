@@ -49,7 +49,12 @@ const TOPIC_PATTERNS: Record<string, RegExp> = {
  * ersetzt nur die eigene allgemeine Kostenfrage. Nur mit Preis aus Strapi.
  */
 const KEYWORD_COST_QUESTION: Record<string, (where: string) => string> = {
-  "skinbooster/profhilo": (w) => `Was kostet eine Profhilo-Behandlung${w}?`,
+  // 16.12.2026: Stadtseite Duisburg blieb bei "profhilo behandlung kosten" auf
+  // Platz 11, darum dort mit dem Wort "Kosten". Die Hauptseite (Platz 3) bleibt.
+  "skinbooster/profhilo": (w) =>
+    w ? `Welche Kosten hat eine Profhilo-Behandlung${w}?` : "Was kostet eine Profhilo-Behandlung?",
+  // 16.12.2026: "augenbrauenlift ..." Platz 11 (Düsseldorf), das Wort fehlte auf der Seite.
+  "botox/browlift": (w) => `Was kostet ein Augenbrauenlift (Browlift)${w}?`,
   "skinbooster/mesotherapie-nctf-135-ha": (w) => `Was kostet Mesotherapie fürs Gesicht${w}?`,
   "hyaluron/wangenaufbau": (w) => `Was kostet es, die Wangen aufspritzen zu lassen${w}?`,
   "hyaluron/kinnkorrektur": (w) => `Was kostet Hyaluronsäure am Kinn${w}?`,
@@ -67,6 +72,20 @@ export function keywordCostFaq(pathKey: string, priceText: string | null, where:
   };
 }
 
+/**
+ * 16.12.2026: "augenlidstraffung kosten köln" Platz 11. OPs bekommen sonst
+ * keine Kauf-Fragen (EXCLUDE); hier nur diese eine, ohne "an allen
+ * Standorten", weil nur in der Klinik operiert wird.
+ */
+function lidstraffungCostFaq(pathKey: string, priceText: string | null, where: string): PurchaseFaq | null {
+  if (pathKey !== "schoenheitsoperationen/lidstraffung" || !priceText || !where) return null;
+  return {
+    topic: "keyword",
+    question: `Was kostet eine Augenlidstraffung${where}?`,
+    answer: `Eine Straffung der Oberlider kostet bei MY HEALTH & BEAUTY${where} ${priceText}. Den genauen Preis nennt dir der Arzt nach der Untersuchung, denn er hängt vom Befund und vom Umfang des Eingriffs ab.`,
+  };
+}
+
 function euro(cent: number): string {
   return `${(cent / 100).toLocaleString("de-DE", { minimumFractionDigits: 2, maximumFractionDigits: 2 })} €`;
 }
@@ -80,11 +99,14 @@ export function purchaseFaqs(input: {
   existingQuestions?: string[];
 }): PurchaseFaq[] {
   const pathKey = String(input.pathKey ?? "").replace(/^\/+|\/+$/g, "");
-  if (!pathKey || EXCLUDE.some((re) => re.test(pathKey))) return [];
+  if (!pathKey) return [];
   const where = input.city ? ` in ${input.city}` : "";
   const priceText = input.priceInEuroCent
     ? `${input.isStartingPrice === false ? "" : "ab "}${euro(input.priceInEuroCent)}`
     : null;
+  const lid = lidstraffungCostFaq(pathKey, priceText, where);
+  if (lid) return [lid];
+  if (EXCLUDE.some((re) => re.test(pathKey))) return [];
   const keyword = keywordCostFaq(pathKey, priceText, where);
   const key = contentKey(pathKey);
   const terms = adsV2Terms(key);

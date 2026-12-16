@@ -42,7 +42,7 @@ test("Platz-11-Suchbegriff steht woertlich als Frage, auch neben einer Strapi-Ko
     existingQuestions: ["Was kostet Profhilo®?"],
   });
   const k = f.find((x) => x.topic === "keyword")!;
-  assert.equal(k.question, "Was kostet eine Profhilo-Behandlung in Duisburg?");
+  assert.equal(k.question, "Welche Kosten hat eine Profhilo-Behandlung in Duisburg?");
   assert.match(k.answer, /ab 299,99\s€/);
   assert.ok(!f.some((x) => x.topic === "cost"), "keine zweite eigene Kostenfrage");
 });
@@ -55,9 +55,24 @@ test("Suchbegriff-Frage auch fuer Seiten ohne go.-Text (Migraene), ohne Preis ke
 });
 
 test("Suchbegriff-Fragen halten die Leitplanken", () => {
-  for (const k of ["skinbooster/profhilo", "skinbooster/mesotherapie-nctf-135-ha", "hyaluron/wangenaufbau", "hyaluron/kinnkorrektur", "botox/zornesfalte", "botox/migraenebehandlung"]) {
+  for (const k of ["botox/browlift", "schoenheitsoperationen/lidstraffung", "skinbooster/profhilo", "skinbooster/mesotherapie-nctf-135-ha", "hyaluron/wangenaufbau", "hyaluron/kinnkorrektur", "botox/zornesfalte", "botox/migraenebehandlung"]) {
     const f = purchaseFaqs({ pathKey: k, priceInEuroCent: 14999, city: "Berlin" }).find((x) => x.topic === "keyword");
     assert.ok(f, k);
     assert.doesNotMatch(`${f.question} ${f.answer}`, /botox|vorher[- ]?nachher|rabatt|neukund|garantiert|heilt/i, k);
   }
+});
+
+test("Profhilo: Hauptseite behaelt ihre Frage", () => {
+  const k = purchaseFaqs({ pathKey: "skinbooster/profhilo", priceInEuroCent: 29999 }).find((x) => x.topic === "keyword");
+  assert.equal(k?.question, "Was kostet eine Profhilo-Behandlung?");
+});
+
+test("Lidstraffung: nur die Kostenfrage, nur mit Stadt und Preis, kein 'an allen Standorten'", () => {
+  const p = "schoenheitsoperationen/lidstraffung";
+  const f = purchaseFaqs({ pathKey: p, priceInEuroCent: 149900, city: "Köln" });
+  assert.deepEqual(f.map((x) => x.question), ["Was kostet eine Augenlidstraffung in Köln?"]);
+  assert.match(f[0]!.answer, /ab 1\.499,00\s€/);
+  assert.doesNotMatch(f[0]!.answer, /allen unseren Standorten/);
+  assert.deepEqual(purchaseFaqs({ pathKey: p, priceInEuroCent: 149900 }), []);
+  assert.deepEqual(purchaseFaqs({ pathKey: p, city: "Köln" }), []);
 });
