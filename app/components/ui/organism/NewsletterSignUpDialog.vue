@@ -144,7 +144,7 @@
           {{ $t("newsletter.marketingText.submitAndBook") }}
         </UiAtomBaseButton>
         <!-- Wettbewerbsvergleich 08.10.2026: kein Wettbewerber fragt vor dem
-             Kalender Kontaktdaten ab. Der Weg ohne Code ist darum ein
+             Kalender Kontaktdaten ab. Der Weg ohne Newsletter ist darum ein
              richtiger zweiter Knopf, kein kleiner Link mehr. -->
         <UiAtomBaseButton
           variant="secondary"
@@ -252,23 +252,23 @@ const suggestionPrefixByLocale: Record<string, string> = {
   fr: "Vouliez-vous dire",
   nl: "Bedoelde je",
 };
-// "Ohne Code direkt buchen" (Benjamin, 02.10.2026, gekuerzt 07.10.2026)
+// Buchen ohne Anmeldung; das Guthaben gibt es auch so (Benjamin, 02.10.2026, gekuerzt 07.10.2026)
 const skipLabelByLocale: Record<string, string> = {
-  de: "Ohne Code direkt buchen",
-  en: "Book without the code",
-  tr: "Kod olmadan doğrudan randevu al",
-  ar: "احجز موعدًا مباشرةً بدون الرمز",
-  fr: "Réserver directement sans code",
-  nl: "Direct een afspraak maken zonder code",
+  de: "Ohne Newsletter direkt buchen",
+  en: "Book without the newsletter",
+  tr: "Bülten olmadan doğrudan randevu al",
+  ar: "احجز موعدًا مباشرةً بدون النشرة الإخبارية",
+  fr: "Réserver directement sans newsletter",
+  nl: "Direct een afspraak maken zonder nieuwsbrief",
 };
 // myhb-os#2246: freiwillige WhatsApp-Einwilligung, nie vorausgewaehlt.
 const whatsappLabelByLocale: Record<string, string> = {
-  de: "Code und freie Termine auch per WhatsApp schicken (Abmeldung jederzeit mit STOPP)",
-  en: "Also send my code and free appointments via WhatsApp (unsubscribe any time with STOP)",
-  tr: "Kodu ve boş randevuları WhatsApp ile de gönder (istediğin zaman STOP ile iptal)",
-  ar: "أرسل الرمز والمواعيد المتاحة عبر واتساب أيضًا (إلغاء في أي وقت بكلمة STOP)",
-  fr: "Envoyer aussi le code et les créneaux libres par WhatsApp (désinscription à tout moment avec STOP)",
-  nl: "Code en vrije afspraken ook via WhatsApp sturen (afmelden kan altijd met STOP)",
+  de: "Infos und freie Termine auch per WhatsApp schicken (Abmeldung jederzeit mit STOPP)",
+  en: "Also send me news and free appointments via WhatsApp (unsubscribe any time with STOP)",
+  tr: "Bilgileri ve boş randevuları WhatsApp ile de gönder (istediğin zaman STOP ile iptal)",
+  ar: "أرسل المعلومات والمواعيد المتاحة عبر واتساب أيضًا (إلغاء في أي وقت بكلمة STOP)",
+  fr: "Envoyer aussi les infos et les créneaux libres par WhatsApp (désinscription à tout moment avec STOP)",
+  nl: "Info en vrije afspraken ook via WhatsApp sturen (afmelden kan altijd met STOP)",
 };
 const whatsappLabel = computed(
   () => whatsappLabelByLocale[locale.value] ?? whatsappLabelByLocale.de,
