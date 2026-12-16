@@ -254,10 +254,10 @@
   from { translate: 160px 0; }
 }
 @keyframes start-hereinwischen {
-  from { scale: 0.86; opacity: 0.45; }
+  from { scale: 0.86; }
 }
 @keyframes start-hinauswischen {
-  to { scale: 0.9; opacity: 0.45; }
+  to { scale: 0.9; }
 }
 @keyframes start-sterne {
   from { clip-path: inset(0 100% 0 0); }
