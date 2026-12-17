@@ -1,0 +1,402 @@
+# Verfuegbares Einkommen der privaten Haushalte je Einwohner 2024 in EUR. Quelle: Arbeitskreis VGR der Laender, Reihe 2 Band 3, Berechnungsstand August 2025, erschienen November 2026 (www.statistikportal.de). Vervielfaeltigung mit Quellenangabe gestattet.
+schluessel;name;eur
+08111;Stuttgart, Landeshauptstadt, Stadtkreis;35035
+08115;Böblingen, Landkreis;33398
+08116;Esslingen, Landkreis;33057
+08117;Göppingen, Landkreis;32815
+08118;Ludwigsburg, Landkreis;34821
+08119;Rems-Murr-Kreis;32404
+08121;Heilbronn, Stadtkreis;28082
+08125;Heilbronn, Landkreis;31869
+08126;Hohenlohekreis;31739
+08127;Schwäbisch Hall, Landkreis;31165
+08128;Main-Tauber-Kreis;30866
+08135;Heidenheim, Landkreis;29565
+08136;Ostalbkreis;32263
+08211;Baden-Baden, Stadtkreis;39574
+08212;Karlsruhe, Stadtkreis;30044
+08215;Karlsruhe, Landkreis;31588
+08216;Rastatt, Landkreis;30765
+08221;Heidelberg, Stadtkreis;32734
+08222;Mannheim, Universitätsstadt, Stadtkreis;28462
+08225;Neckar-Odenwald-Kreis;29706
+08226;Rhein-Neckar-Kreis;32725
+08231;Pforzheim, Stadtkreis;27353
+08235;Calw, Landkreis;31192
+08236;Enzkreis;33357
+08237;Freudenstadt, Landkreis;31174
+08311;Freiburg im Breisgau, Stadtkreis;28914
+08315;Breisgau-Hochschwarzwald, Landkreis;31440
+08316;Emmendingen, Landkreis;30891
+08317;Ortenaukreis;30010
+08325;Rottweil, Landkreis;32404
+08326;Schwarzwald-Baar-Kreis;31118
+08327;Tuttlingen, Landkreis;32318
+08335;Konstanz, Landkreis;32063
+08336;Lörrach, Landkreis;33125
+08337;Waldshut, Landkreis;31956
+08415;Reutlingen, Landkreis;31431
+08416;Tübingen, Landkreis;30993
+08417;Zollernalbkreis;31841
+08421;Ulm, Universitätsstadt, Stadtkreis;34682
+08425;Alb-Donau-Kreis;31463
+08426;Biberach, Landkreis;31771
+08435;Bodenseekreis;34252
+08436;Ravensburg, Landkreis;31351
+08437;Sigmaringen, Landkreis;30195
+09161;Ingolstadt, Kreisfreie Stadt;30762
+09162;München, Landeshauptstadt, Kreisfreie Stadt;40309
+09163;Rosenheim, Kreisfreie Stadt;29799
+09171;Altötting, Landkreis;30567
+09172;Berchtesgadener Land, Landkreis;31147
+09173;Bad Tölz-Wolfratshausen, Landkreis;34391
+09174;Dachau, Landkreis;34742
+09175;Ebersberg, Landkreis;37338
+09176;Eichstätt, Landkreis;31713
+09177;Erding, Landkreis;33827
+09178;Freising, Landkreis;32786
+09179;Fürstenfeldbruck, Landkreis;35398
+09180;Garmisch-Partenkirchen, Landkreis;33266
+09181;Landsberg am Lech, Landkreis;34622
+09182;Miesbach, Landkreis;42749
+09183;Mühldorf a.Inn, Landkreis;31107
+09184;München, Landkreis;42034
+09185;Neuburg-Schrobenhausen, Landkreis;30939
+09186;Pfaffenhofen a.d.Ilm, Landkreis;32781
+09187;Rosenheim, Landkreis;35027
+09188;Starnberg, Landkreis;45082
+09189;Traunstein, Landkreis;34111
+09190;Weilheim-Schongau, Landkreis;32632
+09261;Landshut, Kreisfreie Stadt;35006
+09262;Passau, Kreisfreie Stadt;28828
+09263;Straubing, Kreisfreie Stadt;29104
+09271;Deggendorf, Landkreis;30883
+09272;Freyung-Grafenau, Landkreis;28990
+09273;Kelheim, Landkreis;31468
+09274;Landshut, Landkreis;32914
+09275;Passau, Landkreis;29754
+09276;Regen, Landkreis;29233
+09277;Rottal-Inn, Landkreis;31709
+09278;Straubing-Bogen, Landkreis;31240
+09279;Dingolfing-Landau, Landkreis;32116
+09361;Amberg, Kreisfreie Stadt;28138
+09362;Regensburg, Kreisfreie Stadt;31144
+09363;Weiden i.d.OPf., Kreisfreie Stadt;30212
+09371;Amberg-Sulzbach, Landkreis;29671
+09372;Cham, Landkreis;30192
+09373;Neumarkt i.d.OPf., Landkreis;31592
+09374;Neustadt a.d.Waldnaab, Landkreis;29127
+09375;Regensburg, Landkreis;32062
+09376;Schwandorf, Landkreis;29762
+09377;Tirschenreuth, Landkreis;31065
+09461;Bamberg, Kreisfreie Stadt;29941
+09462;Bayreuth, Kreisfreie Stadt;29422
+09463;Coburg, Kreisfreie Stadt;31922
+09464;Hof, Kreisfreie Stadt;27224
+09471;Bamberg, Landkreis;30899
+09472;Bayreuth, Landkreis;30416
+09473;Coburg, Landkreis;31605
+09474;Forchheim, Landkreis;33424
+09475;Hof, Landkreis;29620
+09476;Kronach, Landkreis;31754
+09477;Kulmbach, Landkreis;32626
+09478;Lichtenfels, Landkreis;28978
+09479;Wunsiedel i.Fichtelgebirge, Landkreis;34299
+09561;Ansbach, Kreisfreie Stadt;28869
+09562;Erlangen, Kreisfreie Stadt;32132
+09563;Fürth, Kreisfreie Stadt;29522
+09564;Nürnberg, Kreisfreie Stadt;28922
+09565;Schwabach, Kreisfreie Stadt;33214
+09571;Ansbach, Landkreis;31187
+09572;Erlangen-Höchstadt, Landkreis;35104
+09573;Fürth, Landkreis;33892
+09574;Nürnberger Land, Landkreis;34415
+09575;Neustadt a.d.Aisch-Bad Windsheim, Landkreis;31733
+09576;Roth, Landkreis;32708
+09577;Weißenburg-Gunzenhausen, Landkreis;30099
+09661;Aschaffenburg, Kreisfreie Stadt;31394
+09662;Schweinfurt, Kreisfreie Stadt;27682
+09663;Würzburg, Kreisfreie Stadt;29172
+09671;Aschaffenburg, Landkreis;33043
+09672;Bad Kissingen, Landkreis;31364
+09673;Rhön-Grabfeld, Landkreis;30207
+09674;Haßberge, Landkreis;30157
+09675;Kitzingen, Landkreis;31131
+09676;Miltenberg, Landkreis;30916
+09677;Main-Spessart, Landkreis;31058
+09678;Schweinfurt, Landkreis;30794
+09679;Würzburg, Landkreis;32307
+09761;Augsburg, Kreisfreie Stadt;26981
+09762;Kaufbeuren, Kreisfreie Stadt;29474
+09763;Kempten (Allgäu), Kreisfreie Stadt;31377
+09764;Memmingen, Kreisfreie Stadt;32618
+09771;Aichach-Friedberg, Landkreis;33970
+09772;Augsburg, Landkreis;32076
+09773;Dillingen a.d.Donau, Landkreis;32193
+09774;Günzburg, Landkreis;32716
+09775;Neu-Ulm, Landkreis;31178
+09776;Lindau (Bodensee), Landkreis;33030
+09777;Ostallgäu, Landkreis;34042
+09778;Unterallgäu, Landkreis;33356
+09779;Donau-Ries, Landkreis;32976
+09780;Oberallgäu, Landkreis;34226
+11;Berlin;27595
+12051;Brandenburg an der Havel, Kreisfreie Stadt;24321
+12052;Cottbus, Kreisfreie Stadt;26447
+12053;Frankfurt (Oder), Kreisfreie Stadt;24023
+12054;Potsdam, Kreisfreie Stadt;28453
+12060;Barnim, Landkreis;27890
+12061;Dahme-Spreewald, Landkreis;28458
+12062;Elbe-Elster, Landkreis;25852
+12063;Havelland, Landkreis;27406
+12064;Märkisch-Oderland, Landkreis;27944
+12065;Oberhavel, Landkreis;29017
+12066;Oberspreewald-Lausitz, Landkreis;26353
+12067;Oder-Spree, Landkreis;27508
+12068;Ostprignitz-Ruppin, Landkreis;25994
+12069;Potsdam-Mittelmark, Landkreis;30536
+12070;Prignitz, Landkreis;25983
+12071;Spree-Neiße, Landkreis;27849
+12072;Teltow-Fläming, Landkreis;27249
+12073;Uckermark, Landkreis;25362
+04011;Bremen, Kreisfreie Stadt;27374
+04012;Bremerhaven, Kreisfreie Stadt;22433
+02;Hamburg;32004
+06411;Darmstadt, Wissenschaftsstadt, Kreisfreie Stadt;29989
+06412;Frankfurt am Main, Kreisfreie Stadt;32746
+06413;Offenbach am Main, Kreisfreie Stadt;25805
+06414;Wiesbaden, Landeshauptstadt, Kreisfreie Stadt;32142
+06431;Bergstraße, Landkreis;32635
+06432;Darmstadt-Dieburg, Landkreis;32261
+06433;Groß-Gerau, Landkreis;29403
+06434;Hochtaunuskreis;42283
+06435;Main-Kinzig-Kreis;32511
+06436;Main-Taunus-Kreis;37708
+06437;Odenwaldkreis;30063
+06438;Offenbach, Landkreis;32550
+06439;Rheingau-Taunus-Kreis;34226
+06440;Wetteraukreis;32594
+06531;Gießen, Landkreis;28433
+06532;Lahn-Dill-Kreis;29080
+06533;Limburg-Weilburg, Landkreis;30536
+06534;Marburg-Biedenkopf, Landkreis;28919
+06535;Vogelsbergkreis;30241
+06611;Kassel, documenta-Stadt, Kreisfreie Stadt;27274
+06631;Fulda, Landkreis;31702
+06632;Hersfeld-Rotenburg, Landkreis;29409
+06633;Kassel, Landkreis;30669
+06634;Schwalm-Eder-Kreis;29238
+06635;Waldeck-Frankenberg, Landkreis;30051
+06636;Werra-Meißner-Kreis;28185
+13003;Rostock, Hansestadt, Kreisfreie Stadt;25694
+13004;Schwerin, Landeshauptstadt, Kreisfreie Stadt;25349
+13071;Mecklenburgische Seenplatte, Landkreis;26967
+13072;Landkreis Rostock;27790
+13073;Vorpommern-Rügen, Landkreis;27612
+13074;Nordwestmecklenburg, Landkreis;26633
+13075;Vorpommern-Greifswald, Landkreis;26184
+13076;Ludwigslust-Parchim, Landkreis;28139
+03101;Braunschweig, Kreisfreie Stadt;28338
+03102;Salzgitter, Kreisfreie Stadt;24855
+03103;Wolfsburg, Kreisfreie Stadt;29071
+03151;Gifhorn, Landkreis;30686
+03153;Goslar, Landkreis;28699
+03154;Helmstedt, Landkreis;29897
+03155;Northeim, Landkreis;29741
+03157;Peine, Landkreis;28577
+03158;Wolfenbüttel, Landkreis;29610
+03159;Göttingen, Landkreis;26933
+03251;Diepholz, Landkreis;31477
+03252;Hameln-Pyrmont, Landkreis;27894
+03254;Hildesheim, Landkreis;28479
+03255;Holzminden, Landkreis;28915
+03256;Nienburg (Weser), Landkreis;27745
+03257;Schaumburg, Landkreis;28890
+03241;Region Hannover, Landkreis;28803
+03351;Celle, Landkreis;28399
+03352;Cuxhaven, Landkreis;29113
+03353;Harburg, Landkreis;32687
+03354;Lüchow-Dannenberg, Landkreis;27580
+03355;Lüneburg, Landkreis;29381
+03356;Osterholz, Landkreis;30999
+03357;Rotenburg (Wümme), Landkreis;31078
+03358;Heidekreis, Landkreis;27676
+03359;Stade, Landkreis;30568
+03360;Uelzen, Landkreis;28707
+03361;Verden, Landkreis;31819
+03401;Delmenhorst, Kreisfreie Stadt;23863
+03402;Emden, Kreisfreie Stadt;24955
+03403;Oldenburg (Oldb), Kreisfreie Stadt;26342
+03404;Osnabrück, Kreisfreie Stadt;29013
+03405;Wilhelmshaven, Kreisfreie Stadt;23926
+03451;Ammerland, Landkreis;29683
+03452;Aurich, Landkreis;28311
+03453;Cloppenburg, Landkreis;28681
+03454;Emsland, Landkreis;30352
+03455;Friesland, Landkreis;28159
+03456;Grafschaft Bentheim, Landkreis;27306
+03457;Leer, Landkreis;27203
+03458;Oldenburg, Landkreis;31600
+03459;Osnabrück, Landkreis;30786
+03460;Vechta, Landkreis;31666
+03461;Wesermarsch, Landkreis;28727
+03462;Wittmund, Landkreis;30081
+05111;Düsseldorf, Kreisfreie Stadt;35187
+05112;Duisburg, Kreisfreie Stadt;22633
+05113;Essen, Kreisfreie Stadt;27034
+05114;Krefeld, Kreisfreie Stadt;27742
+05116;Mönchengladbach, Kreisfreie Stadt;27021
+05117;Mülheim an der Ruhr, Kreisfreie Stadt;29896
+05119;Oberhausen, Kreisfreie Stadt;24218
+05120;Remscheid, Kreisfreie Stadt;27912
+05122;Solingen, Kreisfreie Stadt;28866
+05124;Wuppertal, Kreisfreie Stadt;26655
+05154;Kleve, Kreis;26972
+05158;Mettmann, Kreis;32331
+05162;Rhein-Kreis Neuss, Kreis;32951
+05166;Viersen, Kreis;30873
+05170;Wesel, Kreis;29695
+05314;Bonn, Kreisfreie Stadt;31172
+05315;Köln, Kreisfreie Stadt;31629
+05316;Leverkusen, Kreisfreie Stadt;28166
+05358;Düren, Kreis;27440
+05362;Rhein-Erft-Kreis;29959
+05366;Euskirchen, Kreis;28405
+05370;Heinsberg, Kreis;27334
+05374;Oberbergischer Kreis;29957
+05378;Rheinisch-Bergischer Kreis;34102
+05382;Rhein-Sieg-Kreis;31189
+05334;Städteregion Aachen, Kreis;26241
+05512;Bottrop, Kreisfreie Stadt;26857
+05513;Gelsenkirchen, Kreisfreie Stadt;21391
+05515;Münster, Kreisfreie Stadt;31353
+05554;Borken, Kreis;30701
+05558;Coesfeld, Kreis;31737
+05562;Recklinghausen, Kreis;26915
+05566;Steinfurt, Kreis;30179
+05570;Warendorf, Kreis;30835
+05711;Bielefeld, Kreisfreie Stadt;27775
+05754;Gütersloh, Kreis;32552
+05758;Herford, Kreis;29389
+05762;Höxter, Kreis;29669
+05766;Lippe, Kreis;29342
+05770;Minden-Lübbecke, Kreis;29116
+05774;Paderborn, Kreis;29941
+05911;Bochum, Kreisfreie Stadt;26980
+05913;Dortmund, Kreisfreie Stadt;25161
+05914;Hagen, Kreisfreie Stadt;24882
+05915;Hamm, Kreisfreie Stadt;24491
+05916;Herne, Kreisfreie Stadt;23475
+05954;Ennepe-Ruhr-Kreis;32337
+05958;Hochsauerlandkreis;31997
+05962;Märkischer Kreis;30242
+05966;Olpe, Kreis;34822
+05970;Siegen-Wittgenstein, Kreis;29430
+05974;Soest, Kreis;30476
+05978;Unna, Kreis;28372
+07111;Koblenz, Kreisfreie Stadt;28471
+07131;Ahrweiler, Landkreis;32099
+07132;Altenkirchen (Westerwald), Landkreis;28539
+07133;Bad Kreuznach, Landkreis;28214
+07134;Birkenfeld, Landkreis;28252
+07137;Mayen-Koblenz, Landkreis;29773
+07138;Neuwied, Landkreis;29018
+07141;Rhein-Lahn-Kreis;29025
+07143;Westerwaldkreis;31735
+07135;Cochem-Zell, Landkreis;29860
+07140;Rhein-Hunsrück-Kreis;30988
+07211;Trier, Kreisfreie Stadt;30132
+07231;Bernkastel-Wittlich, Landkreis;29581
+07232;Eifelkreis Bitburg-Prüm;30382
+07233;Vulkaneifel, Landkreis;30233
+07235;Trier-Saarburg, Landkreis;31565
+07311;Frankenthal (Pfalz), Kreisfreie Stadt;28359
+07312;Kaiserslautern, Kreisfreie Stadt;25817
+07313;Landau in der Pfalz, Kreisfreie Stadt;28561
+07314;Ludwigshafen am Rhein, Kreisfreie Stadt;25468
+07315;Mainz, Kreisfreie Stadt;31521
+07316;Neustadt an der Weinstraße, Kreisfreie Stadt;42710
+07317;Pirmasens, Kreisfreie Stadt;26043
+07318;Speyer, Kreisfreie Stadt;32386
+07319;Worms, Kreisfreie Stadt;27798
+07320;Zweibrücken, Kreisfreie Stadt;27706
+07331;Alzey-Worms, Landkreis;30505
+07332;Bad Dürkheim, Landkreis;35438
+07333;Donnersbergkreis;30382
+07334;Germersheim, Landkreis;29808
+07335;Kaiserslautern, Landkreis;28072
+07336;Kusel, Landkreis;27277
+07337;Südliche Weinstraße, Landkreis;31624
+07338;Rhein-Pfalz-Kreis;34903
+07339;Mainz-Bingen, Landkreis;37181
+07340;Südwestpfalz, Landkreis;31668
+10041;Saarbrücken, Regionalverband;25861
+10042;Merzig-Wadern, Landkreis;23194
+10043;Neunkirchen, Landkreis;26786
+10044;Saarlouis, Landkreis;26546
+10045;Saarpfalz-Kreis;29550
+10046;St. Wendel, Landkreis;28825
+14612;Dresden, Kreisfreie Stadt;26784
+14625;Bautzen, Landkreis;27435
+14626;Görlitz, Landkreis;25581
+14627;Meißen, Landkreis;28264
+14628;Sächsische Schweiz-Osterzgebirge, Landkreis;27573
+14511;Chemnitz, Kreisfreie Stadt;26304
+14521;Erzgebirgskreis;27107
+14522;Mittelsachsen, Landkreis;27194
+14523;Vogtlandkreis;26824
+14524;Zwickau, Landkreis;27274
+14713;Leipzig, Kreisfreie Stadt;24966
+14729;Leipzig, Landkreis;28685
+14730;Nordsachsen, Landkreis;26978
+15001;Dessau-Roßlau, Kreisfreie Stadt;27220
+15002;Halle (Saale), Kreisfreie Stadt;25108
+15003;Magdeburg, Landeshauptstadt, Kreisfreie Stadt;24244
+15081;Altmarkkreis Salzwedel;26884
+15082;Anhalt-Bitterfeld, Landkreis;26765
+15086;Jerichower Land, Landkreis;27643
+15083;Börde, Landkreis;27723
+15084;Burgenlandkreis;26194
+15085;Harz, Landkreis;26570
+15087;Mansfeld-Südharz, Landkreis;25706
+15088;Saalekreis;27516
+15089;Salzlandkreis;25932
+15090;Stendal, Landkreis;26253
+15091;Wittenberg, Landkreis;27186
+01001;Flensburg, Kreisfreie Stadt;23776
+01002;Kiel, Landeshauptstadt, Kreisfreie Stadt;25614
+01003;Lübeck, Hansestadt, Kreisfreie Stadt;27086
+01004;Neumünster, Kreisfreie Stadt;25300
+01051;Dithmarschen, Kreis;31863
+01053;Herzogtum Lauenburg, Kreis;30223
+01054;Nordfriesland, Kreis;35014
+01055;Ostholstein, Kreis;31283
+01056;Pinneberg, Kreis;31890
+01057;Plön, Kreis;30590
+01058;Rendsburg-Eckernförde, Kreis;31434
+01059;Schleswig-Flensburg, Kreis;29385
+01060;Segeberg, Kreis;30394
+01061;Steinburg, Kreis;30350
+01062;Stormarn, Kreis;33711
+16051;Erfurt, Kreisfreie Stadt;25315
+16052;Gera, Kreisfreie Stadt;24721
+16053;Jena, Kreisfreie Stadt;27126
+16055;Weimar, Kreisfreie Stadt;25768
+16061;Eichsfeld, Landkreis;27132
+16062;Nordhausen, Landkreis;25478
+16064;Unstrut-Hainich-Kreis;25628
+16065;Kyffhäuserkreis;25373
+16067;Gotha, Landkreis;25751
+16068;Sömmerda, Landkreis;26670
+16069;Hildburghausen, Landkreis;27429
+16071;Weimarer Land, Landkreis;27090
+16074;Saale-Holzland-Kreis;27367
+16075;Saale-Orla-Kreis;27059
+16076;Greiz, Landkreis;27482
+16077;Altenburger Land, Landkreis;26610
+16066;Schmalkalden-Meiningen, Landkreis;27299
+16063;Wartburgkreis;27733
+16054;Suhl, Kreisfreie Stadt;27623
+16070;Ilm-Kreis;26063
+16073;Saalfeld-Rudolstadt, Landkreis;26938
+16072;Sonneberg, Landkreis;26969
