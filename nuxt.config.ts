@@ -258,6 +258,7 @@ export default defineNuxtConfig({
       // Praxissoftware im Abo (E34) nur auf Deutsch: Zielgruppe sind Praxen in Deutschland.
       "praxissoftware-aesthetische-medizin": { en: false, tr: false, ar: false, fr: false, nl: false },
       "praxissoftware-aesthetische-medizin/[slug]": { en: false, tr: false, ar: false, fr: false, nl: false },
+      "praxissoftware-aesthetische-medizin/standort-check": { en: false, tr: false, ar: false, fr: false, nl: false },
       // Kundenvideos (E24): die Videos sind deutsch, also nur /videos.
       videos: { en: false, tr: false, ar: false, fr: false, nl: false },
       // Studienseite (#389) nur auf Deutsch. Alter Pfad /studie/aesthetik-report

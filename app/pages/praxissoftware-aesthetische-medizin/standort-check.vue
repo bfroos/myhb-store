@@ -1,0 +1,270 @@
+<template>
+  <div class="pp sc">
+    <section class="pp__hero">
+      <div class="pp__breite">
+        <nav class="sc__pfad" aria-label="Breadcrumb">
+          <NuxtLink :to="SW_BASIS">Praxissoftware</NuxtLink><span aria-hidden="true"> › </span><span>Standort-Check</span>
+        </nav>
+        <p class="pp__eyebrow">Für Ärzte, die gründen</p>
+        <h1>Standort-Check: Wo lohnt sich ein genauer Blick?</h1>
+        <p class="pp__lead">
+          Gib deinen Ort ein. Für die 30 größten Städte siehst du, wie Nachfrage, Praxen und Einkommen im Vergleich stehen.
+        </p>
+        <form class="sc__suche" role="search" @submit.prevent="nimmErsten">
+          <label for="sc-ort">Dein Ort</label>
+          <div class="sc__feld">
+            <input id="sc-ort" v-model="eingabe" type="text" autocomplete="off" placeholder="z. B. Hannover" aria-describedby="sc-hilfe" @input="offen = true">
+            <button type="submit" class="pp__knopf">Prüfen</button>
+          </div>
+          <ul v-if="offen && treffer.length" class="sc__treffer" role="list">
+            <li v-for="o in treffer" :key="o.slug">
+              <button type="button" @click="waehle(o)">{{ o.name }}<small v-if="o.zusatz">{{ o.zusatz }}</small></button>
+            </li>
+          </ul>
+          <p id="sc-hilfe" class="sc__hilfe" aria-live="polite">{{ hilfe }}</p>
+        </form>
+      </div>
+    </section>
+
+    <section v-if="ort" id="ergebnis" ref="ergebnisEl" class="pp__abschnitt" aria-live="polite">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Ergebnis</p>
+        <h2>{{ ort.name }}</h2>
+
+        <template v-if="stadt && spanne">
+          <div class="sc__raster">
+            <div class="sc__karte sc__karte--dunkel">
+              <p class="sc__gruppe">{{ GRUPPEN[spanne.gruppe].titel }}</p>
+              <p class="sc__punkte"><strong>{{ stadt.gerundet }}</strong> von 100 Punkten</p>
+              <div class="sc__skala" role="img" :aria-label="`Score ${stadt.gerundet}, wahrscheinlicher Bereich ${spanne.von} bis ${spanne.bis}`">
+                <span class="sc__spanne" :style="{ left: `${spanne.von}%`, width: `${spanne.bis - spanne.von}%` }" />
+                <span class="sc__punkt" :style="{ left: `${stadt.gerundet}%` }" />
+              </div>
+              <div class="sc__enden"><span>0</span><span>100</span></div>
+              <p>Wahrscheinlicher Bereich: {{ spanne.von }} bis {{ spanne.bis }} Punkte. {{ GRUPPEN[spanne.gruppe].satz }}</p>
+            </div>
+            <div class="sc__karte">
+              <h3>Das spricht dafür</h3>
+              <ul class="sc__liste sc__liste--plus">
+                <li v-for="f in urteil.staerken" :key="f.id"><strong>{{ f.hoch }}.</strong> {{ satz(f) }}</li>
+                <li v-if="!urteil.staerken.length">Kein Faktor liegt deutlich über den anderen Städten.</li>
+              </ul>
+              <h3>Das spricht dagegen</h3>
+              <ul class="sc__liste sc__liste--minus">
+                <li v-for="f in urteil.schwaechen" :key="f.id"><strong>{{ f.tief }}.</strong> {{ satz(f) }}</li>
+                <li v-if="!urteil.schwaechen.length">Kein Faktor liegt deutlich unter den anderen Städten.</li>
+              </ul>
+            </div>
+          </div>
+          <h3 class="sc__unter">So setzt sich der Score zusammen</h3>
+          <div class="sc__scroll">
+            <table class="sc__tabelle">
+              <thead><tr><th>Faktor</th><th>Gewicht</th><th>{{ ort.name }}</th><th>Mitte der 30 Städte</th><th>Punkte</th></tr></thead>
+              <tbody>
+                <tr v-for="f in FAKTOREN" :key="f.id">
+                  <td><strong>{{ f.name }}</strong><small>{{ f.einheit }}</small></td>
+                  <td>{{ f.gewicht }} %</td><td>{{ zahl(stadt[f.id], f.stellen) }}</td><td>{{ zahl(mitte[f.id], f.stellen) }}</td>
+                  <td><span class="sc__balken"><i :style="{ width: `${stadt.teil[f.id]}%` }" /></span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pp__hinweis">
+            Gezählt: {{ zahl(stadt.suchen) }} Google-Suchen im Monat und {{ zahl(stadt.praxen) }} Praxen mit Faltenbehandlung oder Filler.
+            <template v-if="eigene"> MY HEALTH &amp; BEAUTY betreibt in {{ ort.name }} selbst eine Praxis. Sie ist in der Zahl nicht enthalten.</template>
+          </p>
+        </template>
+
+        <div v-else class="sc__karte sc__karte--hell">
+          <h3>Für {{ ort.name }} geben wir keinen Score</h3>
+          <p>
+            Wie oft hier gesucht wird und wie viele Praxen es gibt, haben wir nur in den 30 größten Städten gezählt.
+            Ohne diese Zahlen wäre ein Score geraten. Die amtlichen Werte siehst du unten.
+          </p>
+          <p v-if="eigene">MY HEALTH &amp; BEAUTY betreibt in {{ ort.name }} selbst eine Praxis.</p>
+        </div>
+
+        <h3 class="sc__unter">Amtliche Zahlen für {{ ort.name }}</h3>
+        <dl class="sc__werte">
+          <div><dt>Einwohner</dt><dd>{{ zahl(ort.ew) }}</dd></div>
+          <div><dt>Durchschnittsalter</dt><dd>{{ zahl(ort.alter, 1) }} Jahre</dd></div>
+          <div><dt>25 bis 64 Jahre alt</dt><dd>{{ zahl(ort.alter2564, 1) }} %</dd></div>
+          <div><dt>Verfügbares Einkommen je Einwohner und Jahr<template v-if="ort.einkommenGebiet !== ort.name"> ({{ ort.einkommenGebiet }})</template></dt><dd>{{ zahl(ort.einkommen) }} €</dd></div>
+          <div><dt>Arbeitslose, gemessen an Beschäftigten und Arbeitslosen</dt><dd>{{ zahl(ort.arbeitslos, 1) }} %</dd></div>
+        </dl>
+        <p class="pp__hinweis">
+          Stand {{ D.jahr }}. Alter, Einwohnerzahl und Arbeitslose stehen zur Einordnung hier und zählen nicht extra im Score.
+          Der Anteil der Arbeitslosen ist anders berechnet als die amtliche Arbeitslosenquote und liegt meist etwas höher.
+        </p>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--puder">
+      <div class="pp__breite pp__zwei">
+        <div>
+          <p class="pp__eyebrow">Mini-Marktanalyse</p>
+          <h2>Alle 30 Städte im Vergleich als PDF</h2>
+        </div>
+        <div class="pp__text">
+          <p>Diese {{ vorn.length }} Städte liegen auch mit anderen Annahmen vorn: {{ vorn.join(", ") }}.</p>
+          <p>Im PDF stehen die Werte aller Städte, die Spannen und die Methode. Ohne Anmeldung.</p>
+          <a :href="PDF" class="pp__knopf" download @click="trackEvent('standortcheck_pdf', { event_category: 'engagement' })">Mini-Marktanalyse laden (PDF)</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt">
+      <div class="pp__breite pp__zwei">
+        <div>
+          <p class="pp__eyebrow">Methode</p>
+          <h2>So rechnet der Check</h2>
+        </div>
+        <div class="pp__text">
+          <p v-for="f in FAKTOREN" :key="f.id"><strong>{{ f.name }} ({{ f.gewicht }} %):</strong> {{ f.warum }}</p>
+          <p>0 Punkte heißt: wie die schwächsten drei der 30 Städte. 100 Punkte heißt: wie die stärksten drei. Die Gewichte haben wir selbst festgelegt. Darum rechnen wir 2.000-mal mit leicht anderen Annahmen und zeigen den Bereich, in dem die meisten Ergebnisse liegen.</p>
+          <h3>Was der Check nicht kann</h3>
+          <ul><li v-for="g in GRENZEN" :key="g">{{ g }}</li></ul>
+          <h3>Quellen</h3>
+          <ul class="sc__quellen"><li v-for="q in QUELLEN" :key="q.name">{{ q.name }}. <a :href="q.url" target="_blank" rel="noopener">Zur Quelle</a></li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--dunkel">
+      <div class="pp__breite pp__zwei">
+        <div>
+          <p class="pp__eyebrow">Der nächste Schritt</p>
+          <h2>Du planst eine eigene Praxis?</h2>
+        </div>
+        <div class="pp__text">
+          <p>Wir betreiben selbst 9 Standorte für ästhetische Medizin. Unsere Praxissoftware bringt Termine, Fragebogen, Einwilligung, Fotos, Chargen und Rechnung in einer App zusammen.</p>
+          <div class="pp__knoepfe">
+            <NuxtLink :to="SW_BASIS" class="pp__knopf pp__knopf--hell">Praxissoftware ansehen</NuxtLink>
+            <NuxtLink to="/partnerpraxis/privatpraxis-eroeffnen" class="sc__link">Checkliste: Privatpraxis eröffnen</NuxtLink>
+          </div>
+        </div>
+      </div>
+    </section>
+  </div>
+</template>
+
+<script setup lang="ts">
+/**
+ * Standort-Check (E34, Werbemittel für die Praxissoftware). PROTOTYP, erst nach
+ * Benjamins Freigabe live. Bis dahin noindex und nirgends verlinkt.
+ * Modell: shared/standortCheck.ts, Methode: docs/standort-check.md.
+ * Keine Kontaktdaten, kein Formular an uns. Der Ort steht in der Adresse (?ort=), damit
+ * man das Ergebnis teilen kann. Öffentliche Seite, daher keine Markennamen und
+ * keine Wirkstoffe (§ 10 HWG).
+ */
+import R from "#shared/studie2026.json";
+import D from "#shared/standortCheckDaten.json";
+import { SW_BASIS } from "#shared/praxissoftware";
+import {
+  bewerte, FAKTOREN, GRENZEN, GRUPPEN, QUELLEN, quantil, staerkenSchwaechen, sucheOrte, zahl, zeilen,
+  type FaktorId, type Ort, type Spanne,
+} from "#shared/standortCheck";
+
+const PDF = "/standort-check/myhb-mini-marktanalyse-2026.pdf";
+const orte = D.orte as Ort[];
+const staedte = bewerte(zeilen(R, orte));
+const vorn = (D.spannen as Spanne[]).filter((s) => s.gruppe === "vorn").map((s) => s.stadt).sort((a, b) => a.localeCompare(b, "de"));
+const mitte = Object.fromEntries(FAKTOREN.map((f) => [f.id, quantil(staedte.map((s) => s[f.id]), 0.5)])) as Record<FaktorId, number>;
+
+const route = useRoute();
+const router = useRouter();
+const { trackEvent } = useGoogleAnalytics();
+const ergebnisEl = ref<HTMLElement | null>(null);
+const ort = ref<Ort | undefined>(orte.find((o) => o.slug === String(route.query.ort ?? "")));
+const eingabe = ref(ort.value?.name ?? "");
+const offen = ref(false);
+const gesucht = ref(false);
+
+const treffer = computed(() => sucheOrte(orte, eingabe.value));
+const stadt = computed(() => staedte.find((s) => s.ort.slug === ort.value?.slug));
+const spanne = computed(() => (D.spannen as Spanne[]).find((s) => s.stadt === stadt.value?.stadt));
+const urteil = computed(() => (stadt.value ? staerkenSchwaechen(stadt.value) : { staerken: [], schwaechen: [] }));
+const eigene = computed(() => R.staedte.some((s) => s.stadt === ort.value?.name));
+const hilfe = computed(() =>
+  (gesucht.value || eingabe.value.trim().length > 3) && !treffer.value.length
+    ? "Diesen Ort haben wir nicht. Der Check kennt Orte ab 20.000 Einwohnern. Probier die nächste größere Stadt."
+    : "Orte ab 20.000 Einwohnern. Ohne Anmeldung.",
+);
+const satz = (f: (typeof FAKTOREN)[number]) =>
+  `${zahl(stadt.value![f.id], f.stellen)} ${f.einheit}, in der Mitte der 30 Städte ${zahl(mitte[f.id], f.stellen)}.`;
+
+async function waehle(o: Ort) {
+  ort.value = o;
+  eingabe.value = o.name;
+  offen.value = false;
+  gesucht.value = false;
+  await router.replace({ query: { ...route.query, ort: o.slug } });
+  trackEvent("standortcheck_ergebnis", { event_category: "engagement", mit_score: stadt.value ? "ja" : "nein" });
+  await nextTick();
+  ergebnisEl.value?.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+function nimmErsten() {
+  gesucht.value = true;
+  if (treffer.value[0]) waehle(treffer.value[0]);
+}
+
+const TITEL = "Standort-Check für ästhetische Praxen | MYHB";
+useHead({
+  title: TITEL,
+  meta: [
+    { name: "description", content: "Wo lohnt sich ein genauer Blick für eine neue ästhetische Praxis? 30 Städte im Vergleich, mit Methode und PDF." },
+    // Prototyp: erst nach Freigabe entfernen
+    { name: "robots", content: "noindex, nofollow" },
+  ],
+});
+</script>
+
+<style src="~/assets/css/partner-seite.css"></style>
+<style scoped>
+.sc { --sc-akzent: #a8522f; --sc-dunkel: #1e1b2e; }
+.sc__pfad { font-size: 14px; margin-bottom: 20px; }
+.sc__pfad a { color: inherit; }
+.sc__suche { position: relative; max-width: 620px; margin-top: 28px; }
+.sc__suche label { display: block; font-weight: 700; margin-bottom: 8px; }
+.sc__feld { display: flex; gap: 10px; }
+.sc__feld input { flex: 1; min-width: 0; height: 54px; padding: 0 18px; font: inherit; font-size: 18px; border: 2px solid var(--sc-dunkel); border-radius: 14px; background: #fff; color: #111; }
+.sc__hilfe { margin: 10px 0 0; font-size: 14px; color: var(--pp-leise, #666); }
+.sc__treffer { list-style: none; margin: 8px 0 0; padding: 6px; background: #fff; border: 1px solid var(--pp-linie, #e8dcd4); border-radius: 14px; box-shadow: 0 12px 32px rgba(30, 27, 46, .12); }
+.sc__treffer button { display: flex; justify-content: space-between; gap: 12px; width: 100%; min-height: 44px; align-items: center; padding: 8px 12px; border: 0; border-radius: 10px; background: none; font: inherit; text-align: left; cursor: pointer; color: #111; }
+.sc__treffer button:hover, .sc__treffer button:focus-visible { background: #f1ebe4; }
+.sc__treffer small { color: var(--pp-leise, #666); }
+.sc__raster { display: grid; gap: 20px; }
+.sc__karte { border: 1px solid var(--pp-linie, #e8dcd4); border-radius: 20px; padding: 24px; background: #fff; min-width: 0; }
+.sc__karte h3 { margin: 0 0 10px; font-size: 19px; }
+.sc__karte--hell { background: #f1ebe4; }
+.sc__karte--dunkel { background: var(--sc-dunkel); color: #fff; border: 0; }
+.sc__karte--dunkel p { color: #fff; }
+.sc__gruppe { margin: 0; font-weight: 700; font-size: 20px; }
+.sc__punkte { margin: 16px 0 20px; }
+.sc__punkte strong { font-size: 72px; line-height: 1; letter-spacing: -2px; margin-right: 6px; }
+.sc__skala { position: relative; height: 14px; border-radius: 99px; background: rgba(255, 255, 255, .18); }
+.sc__spanne { position: absolute; top: 0; bottom: 0; border-radius: 99px; background: #e9c9b6; }
+.sc__punkt { position: absolute; top: -5px; width: 24px; height: 24px; margin-left: -12px; border-radius: 50%; background: var(--sc-akzent); border: 3px solid #fff; }
+.sc__enden { display: flex; justify-content: space-between; font-size: 13px; margin: 10px 0 14px; opacity: .8; }
+.sc__liste { margin: 0 0 20px; padding: 0; list-style: none; display: grid; gap: 10px; line-height: 1.5; }
+.sc__liste li { padding-left: 28px; position: relative; }
+.sc__liste li::before { position: absolute; left: 4px; font-weight: 700; color: var(--sc-akzent); content: "+"; }
+.sc__liste--minus li::before { content: "–"; }
+.sc__liste:last-child { margin-bottom: 0; }
+.pp h3.sc__unter { margin: 36px 0 12px; }
+.sc__scroll { overflow-x: auto; }
+.sc__tabelle { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; }
+.sc__tabelle th, .sc__tabelle td { padding: 12px; border-bottom: 1px solid rgba(0, 0, 0, .1); text-align: right; }
+.sc__tabelle th:first-child, .sc__tabelle td:first-child { text-align: left; padding-left: 0; }
+.sc__tabelle small { display: block; color: var(--pp-leise, #666); }
+.sc__balken { display: inline-block; width: 120px; height: 10px; border-radius: 9px; background: #f1ebe4; overflow: hidden; vertical-align: middle; }
+.sc__balken i { display: block; height: 100%; background: var(--sc-akzent); }
+.sc__werte { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0; }
+.sc__werte div { display: flex; flex-direction: column; justify-content: space-between; gap: 8px; border-top: 4px solid var(--sc-akzent); padding-top: 12px; }
+.sc__werte dt { font-size: 14px; line-height: 1.4; color: var(--pp-leise, #666); }
+.sc__werte dd { margin: 0; font-size: 24px; font-weight: 700; }
+.sc__quellen { font-size: 14px; overflow-wrap: anywhere; }
+.sc__link { color: inherit; text-decoration: underline; align-self: center; }
+@media (min-width: 820px) { .sc__raster { grid-template-columns: 5fr 7fr; } .sc__karte { padding: 32px; } }
+@media (max-width: 480px) { .sc__feld { flex-direction: column; } .sc__feld .pp__knopf { width: 100%; } .sc__feld input { flex: none; width: 100%; } }
+</style>
