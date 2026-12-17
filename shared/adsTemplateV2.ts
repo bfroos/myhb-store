@@ -15,6 +15,7 @@ import {
   formatEuroCent,
   newCustomerPriceCent,
 } from "./newCustomerOffer.ts";
+import { KUNDEN_MINDESTENS_TEXT } from "./kundenzahl.ts";
 
 /**
  * Standorte mit Vorlage v2 (alle 9 Staedte mit Google-Ads-Kampagne, Stand
@@ -388,11 +389,11 @@ export function adsV2Guarantee(pathKey: string | null | undefined) {
  */
 export function adsV2TrustItems(pathKey?: string | null): AdsV2TrustItem[] {
   return [
-    // Benjamin, 14.10.2026: „Über 40.000 Kunden würde ich stehen lassen“
+    // Benjamin, 17.12.2026: 32.000 statt 40.000 (shared/kundenzahl.ts)
     // (Wettbewerbsvergleich #331: Kundenzahl auf die Seite).
     {
       key: "kunden",
-      title: "Über 40.000 Kundinnen und Kunden",
+      title: `Über ${KUNDEN_MINDESTENS_TEXT} Kundinnen und Kunden`,
       text: "vertrauen MY HEALTH & BEAUTY bereits",
     },
     {

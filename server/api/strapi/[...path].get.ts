@@ -244,13 +244,13 @@ async function fetchFromStrapiByMode(
   const siteMode = config.siteMode || config.public.siteMode;
   // E24: fachliche Korrekturen je Seite (shared/textCorrections.ts), www und go.
   const raw = applyTextCorrections(
-    await fetchFromStrapiRaw(event, preview, previewStatus),
+    kundenzahlDeep(await fetchFromStrapiRaw(event, preview, previewStatus), proxyRestPath(event)),
     correctionsFor(TEXT_CORRECTIONS, getRequestURL(event).pathname.replace(/^\/api\/strapi/, '')),
   );
   // TSEO-08: eigene Links mit Weiterleitung gleich aufs Ziel (www).
   // E24: auf www "Botox" statt "BTX" (shared/seoTerms.ts).
   if (siteMode !== 'ads') {
-    return kundenzahlDeep(btxToBotoxDeep(await rewriteRedirectedLinks(raw)), proxyRestPath(event));
+    return btxToBotoxDeep(await rewriteRedirectedLinks(raw));
   }
   const url = getRequestURL(event);
   const locale = proxyQuery(event).get('locale');
