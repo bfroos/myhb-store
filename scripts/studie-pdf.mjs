@@ -17,6 +17,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const d = JSON.parse(readFileSync(join(root, "shared/studie2026.json"), "utf8"));
 const G = alleDiagramme(d);
 const de = (x) => String(x).replace(".", ",");
+const komma = (x) => x.toFixed(1).replace(".", ",");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
 const url = `https://www.myhealthandbeauty.com${d.pfad}`;
 const F = FARBEN;
@@ -67,8 +68,9 @@ table{width:100%;border-collapse:collapse;font-size:8.6pt;break-inside:avoid;mar
 th,td{padding:1.4mm 2mm;border-bottom:.25mm solid #e3dcd6;text-align:right}
 th:first-child,td:first-child{text-align:left}
 thead th{background:${F.hell};font-weight:700}
-table.eng{font-size:7.8pt;line-height:1.25}
-table.eng td,table.eng th{padding:.55mm 2mm}
+.breit{max-width:none;font-size:8.6pt;line-height:1.4;margin:4mm 0 3mm}
+table.eng{font-size:7.6pt;line-height:1.2}
+table.eng td,table.eng th{padding:.4mm 2mm}
 tr.summe td{font-weight:700;border-top:.4mm solid ${F.dunkel}}
 table.text td,table.text th{text-align:left;vertical-align:top}
 h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
@@ -101,12 +103,11 @@ ${d.ergebnisse.map((e) => `<div class="ergebnis"><b>${esc(e.zahl)}</b><h3>${esc(
 </section>
 
 <section class="abschnitt">
-${kopf("Glow-Index", "Wo am meisten danach gegoogelt wird")}
-<div class="raster">${grafik(G.glow)}<div><p class="text">Platz 1: <b>${esc(d.glowIndex[0].stadt)}</b>. Auf 100.000 Einwohner kommen dort ${d.glowIndex[0].wert} Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt ${esc(d.glowIndex[1].stadt)} mit ${d.glowIndex[1].wert}. Die dunklen Balken sind die neun Städte, aus denen auch die Kundenzahlen dieser Studie stammen.</p>
-<p class="text">${esc(d.methode.find((m) => m.startsWith("Der Glow-Index ist")))}</p></div></div>
-<h4>Alle Werte zum Glow-Index</h4>
-<table class="eng"><thead><tr><th>Stadt</th><th>Suchen im Monat</th><th>Einwohner</th><th>je 100.000 Einwohner</th></tr></thead><tbody>
-${d.glowIndex.map((g) => `<tr><td>${g.platz}. ${esc(g.stadt)}</td><td>${g.suchen.toLocaleString("de-DE")}</td><td>${g.einwohner.toLocaleString("de-DE")}</td><td>${g.wert}</td></tr>`).join("")}
+${kopf("Glow-Index und Praxen", "Suchen und Praxen im Städtevergleich")}
+<div class="raster">${grafik(G.glow)}${grafik(G.praxen)}</div>
+<p class="text breit">Auf 100.000 Einwohner kommen in <b>${esc(d.glowIndex[0].stadt)}</b> ${d.glowIndex[0].wert} Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen, so viele wie in keiner anderen der 19 Städte. Gemessen an der Einwohnerzahl hat <b>${esc(d.praxisdichte[0].stadt)}</b> die meisten Praxen: mindestens ${komma(d.praxisdichte[0].wert)} je 100.000 Einwohner. Dunkle Balken: Städte, aus denen auch die Kundenzahlen stammen. Wie gezählt wurde, steht in der Methode.</p>
+<table class="eng"><thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen (mindestens)</th><th>je 100.000</th></tr></thead><tbody>
+${d.glowIndex.map((g) => { const p = d.praxisdichte.find((x) => x.stadt === g.stadt); return `<tr><td>${esc(g.stadt)}</td><td>${g.einwohner.toLocaleString("de-DE")}</td><td>${g.suchen.toLocaleString("de-DE")}</td><td>${g.wert}</td><td>${p.praxen}</td><td>${komma(p.wert)}</td></tr>`; }).join("")}
 </tbody></table>
 </section>
 

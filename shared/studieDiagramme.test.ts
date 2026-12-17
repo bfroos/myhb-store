@@ -52,6 +52,18 @@ test("Glow-Index: Suchen je 100.000 Einwohner, absteigend, alle eigenen Städte 
   assert.doesNotMatch(JSON.stringify(d), /botox/i);
 });
 
+test("Praxisdichte: Praxen je 100.000 Einwohner, absteigend, dieselben Städte wie im Glow-Index", () => {
+  const roh = (p: any) => (p.praxen / p.einwohner) * 100000;
+  d.praxisdichte.forEach((p: any, i: number) => {
+    assert.equal(p.wert, Math.round(roh(p) * 10) / 10, p.stadt);
+    assert.equal(p.platz, i + 1, p.stadt);
+    if (i > 0) assert.ok(roh(d.praxisdichte[i - 1]) > roh(p), p.stadt);
+    assert.equal(p.einwohner, d.glowIndex.find((g: any) => g.stadt === p.stadt)?.einwohner, p.stadt);
+    assert.ok(G.praxen.svg.includes(`>${p.wert.toFixed(1).replace(".", ",")}<`), p.stadt);
+  });
+  assert.equal(d.praxisdichte.length, d.glowIndex.length);
+});
+
 test("Name der Studie steht nur in der JSON", () => {
   for (const datei of ["./studieDiagramme.ts", "../scripts/studie-pdf.mjs", "../app/pages/studie/schoenheitsatlas.vue"]) {
     const text = readFileSync(new URL(datei, import.meta.url), "utf8");
