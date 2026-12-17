@@ -5,18 +5,18 @@
         <p class="pp__eyebrow">{{ R.reihe.untertitel }}</p>
         <h1>{{ R.titel }}</h1>
         <p class="pp__lead">
-          Die Studie vergleicht die {{ R.glowIndex.length }} größten Städte Deutschlands: Wo wird am meisten nach
-          Faltenbehandlung und Lippen gegoogelt, und wo gibt es die meisten Praxen? Dazu zeigen Termine von
-          {{ R.kunden.toLocaleString("de-DE") }} Kunden unserer Praxen in neun Städten, wer sich wofür entscheidet.
+          Wie entwickelt sich der Markt für ästhetische Medizin, und wonach wird immer häufiger gegoogelt? Die Studie beginnt
+          mit den Zahlen für die Welt und für Deutschland. Dann vergleicht sie Suchen und Praxen in den {{ R.glowIndex.length }} größten
+          Städten. Zum Schluss zeigen Termine von {{ R.kunden.toLocaleString("de-DE") }} Kunden unserer Praxen in neun Städten, wer sich wofür entscheidet.
         </p>
         <div class="pp__knoepfe">
           <a :href="R.pdf" class="pp__knopf" download @click="klick('pdf_hero')">Ausgabe 2026 als PDF</a>
           <a href="#zitieren" class="pp__knopf pp__knopf--rand">Für die Presse</a>
         </div>
         <ul class="studie__kpis" role="list">
+          <li><strong>{{ R.praxenBundesweit.toLocaleString("de-DE") }}</strong><span>Praxen bundesweit gezählt</span></li>
           <li><strong>{{ R.glowIndex.length }}</strong><span>Städte im Vergleich</span></li>
           <li><strong>{{ suchenGesamt.toLocaleString("de-DE") }}</strong><span>Google-Suchen im Monat</span></li>
-          <li><strong>{{ R.praxenBundesweit.toLocaleString("de-DE") }}</strong><span>Praxen bundesweit gezählt</span></li>
           <li><strong>{{ R.kunden.toLocaleString("de-DE") }}</strong><span>Kunden in neun Städten</span></li>
         </ul>
       </div>
@@ -24,61 +24,36 @@
 
     <section class="pp__abschnitt">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Nachfrage und Angebot</p>
-        <h2>Suchen und Praxen im Städtevergleich</h2>
+        <p class="pp__eyebrow">Markt</p>
+        <h2>Wie sich der Markt entwickelt</h2>
         <div class="studie__raster">
-          <StudieGrafik :d="G.glow" />
-          <StudieGrafik :d="G.praxen" />
+          <StudieGrafik :d="G.marktWelt" />
+          <StudieGrafik :d="G.markt" />
         </div>
         <div class="pp__text studie__erklaerung">
-          <p>
-            <strong>Suchen:</strong> {{ platz1.stadt }} liegt vorn. Auf 100.000 Einwohner kommen dort {{ platz1.wert }} Google-Suchen
-            im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt {{ platz2.stadt }} mit {{ platz2.wert }}.
-          </p>
-          <p>
-            <strong>Praxen:</strong> Gemessen an der Einwohnerzahl hat {{ dichte1.stadt }} die meisten. Auf 100.000 Einwohner kommen dort
-            {{ komma(dichte1.wert) }} Praxen, die Faltenbehandlung oder Filler anbieten. Auf Platz 2 folgt {{ dichte2.stadt }} mit {{ komma(dichte2.wert) }}.
-          </p>
-          <p>
-            Kleine Abstände sagen wenig aus: Google zählt auch Suchen von Pendlern und Besuchern mit,
-            und die Liste der Praxen ist nicht vollständig.
-          </p>
-        </div>
-        <h3 class="studie__unter">Wo auf eine Praxis die meisten Suchen kommen</h3>
-        <div class="studie__raster">
-          <StudieGrafik :d="G.jePraxis" />
-          <div class="pp__text">
-            <p>
-              Teilt man die Suchen durch die Zahl der Praxen, liegt {{ jePraxisOben[0]!.stadt }} vorn: Auf jede Praxis kommen
-              {{ komma(jePraxisOben[0]!.wert) }} Google-Suchen im Monat. Es folgen {{ jePraxisOben[1]!.stadt }}
-              ({{ komma(jePraxisOben[1]!.wert) }}) und {{ jePraxisOben[2]!.stadt }} ({{ komma(jePraxisOben[2]!.wert) }}).
-            </p>
-            <p>
-              Am wenigsten Suchen je Praxis haben {{ jePraxisUnten[2]!.stadt }} ({{ komma(jePraxisUnten[2]!.wert) }}),
-              {{ jePraxisUnten[1]!.stadt }} ({{ komma(jePraxisUnten[1]!.wert) }}) und {{ jePraxisUnten[0]!.stadt }}
-              ({{ komma(jePraxisUnten[0]!.wert) }}). Im Schnitt aller {{ R.glowIndex.length }} Städte sind es {{ komma(jePraxisSchnitt) }}.
-            </p>
-            <p>
-              Das ist ein Hinweis, kein Urteil über eine Stadt: Nicht alle Praxen sind erfasst, unsere eigenen zählen nicht mit,
-              und in Städten mit wenigen Praxen verändert schon eine weitere das Ergebnis deutlich.
-            </p>
-          </div>
+          <p v-for="t in R.markt.text" :key="t">{{ t }}</p>
         </div>
         <details class="studie__details">
-          <summary>Alle Werte zu Suchen und Praxen</summary>
+          <summary>Markt im Überblick: Welt, Europa und Deutschland</summary>
           <div class="studie__scroll">
-            <table class="studie__tabelle">
-              <thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen</th><th>je 100.000</th><th>Suchen je Praxis</th></tr></thead>
-              <tbody>
-                <tr v-for="g in staedteWerte" :key="g.stadt">
-                  <td>{{ g.stadt }}</td><td>{{ g.einwohner.toLocaleString("de-DE") }}</td>
-                  <td>{{ g.suchen.toLocaleString("de-DE") }}</td><td>{{ g.wert }}</td>
-                  <td>{{ g.praxen }}</td><td>{{ komma(g.dichte) }}</td><td>{{ komma(g.jePraxis) }}</td>
+            <table class="studie__tabelle studie__tabelle--text">
+              <thead><tr><th>Was gezählt wird</th><th>Art der Zahl</th><th>Wert</th><th>Veränderung</th><th>Quelle</th></tr></thead>
+              <tbody v-for="g in marktGruppen" :key="g.name">
+                <tr class="studie__gruppe"><th colspan="5" scope="rowgroup">{{ g.name }}</th></tr>
+                <tr v-for="z in g.zeilen" :key="z.thema">
+                  <td>{{ z.thema }}</td><td>{{ z.art }}</td><td>{{ z.wert }}</td><td>{{ z.veraenderung }}</td><td>({{ z.quelle }})</td>
                 </tr>
               </tbody>
             </table>
           </div>
+          <p class="pp__hinweis">{{ R.markt.widersprueche }}</p>
         </details>
+        <h3 class="studie__unter">Quellen</h3>
+        <ol class="studie__quellen">
+          <li v-for="q in R.markt.quellen" :key="q.url">
+            {{ q.name }}. <a class="studie__link" :href="q.url" target="_blank" rel="noopener">{{ q.url.replace(/^https:\/\//, "") }}</a>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -115,36 +90,53 @@
 
     <section class="pp__abschnitt">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Markt</p>
-        <h2>Wie sich der Markt entwickelt</h2>
+        <p class="pp__eyebrow">Nachfrage und Angebot</p>
+        <h2>Suchen und Praxen im Städtevergleich</h2>
         <div class="studie__raster">
-          <StudieGrafik :d="G.markt" />
-          <StudieGrafik :d="G.marktWelt" />
+          <StudieGrafik :d="G.glow" />
+          <StudieGrafik :d="G.praxen" />
         </div>
         <div class="pp__text studie__erklaerung">
-          <p v-for="t in R.markt.text" :key="t">{{ t }}</p>
+          <p>
+            <strong>Suchen:</strong> {{ platz1.stadt }} liegt vorn. Auf 100.000 Einwohner kommen dort {{ platz1.wert }} Google-Suchen
+            im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt {{ platz2.stadt }} mit {{ platz2.wert }}.
+          </p>
+          <p>
+            <strong>Praxen:</strong> Gemessen an der Einwohnerzahl hat {{ dichte1.stadt }} die meisten. Auf 100.000 Einwohner kommen dort
+            {{ komma(dichte1.wert) }} Praxen, die Faltenbehandlung oder Filler anbieten. Auf Platz 2 folgt {{ dichte2.stadt }} mit {{ komma(dichte2.wert) }}.
+          </p>
         </div>
-        <details class="studie__details" open>
-          <summary>Markt im Überblick: Deutschland, Europa und die Welt</summary>
+        <h3 class="studie__unter">Wo auf eine Praxis die meisten Suchen kommen</h3>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.jePraxis" />
+          <div class="pp__text">
+            <p>
+              Teilt man die Suchen durch die Zahl der Praxen, liegt {{ jePraxisOben[0]!.stadt }} vorn: Auf jede Praxis kommen
+              {{ komma(jePraxisOben[0]!.wert) }} Google-Suchen im Monat. Es folgen {{ jePraxisOben[1]!.stadt }}
+              ({{ komma(jePraxisOben[1]!.wert) }}) und {{ jePraxisOben[2]!.stadt }} ({{ komma(jePraxisOben[2]!.wert) }}).
+            </p>
+            <p>
+              Am wenigsten Suchen je Praxis haben {{ jePraxisUnten[2]!.stadt }} ({{ komma(jePraxisUnten[2]!.wert) }}),
+              {{ jePraxisUnten[1]!.stadt }} ({{ komma(jePraxisUnten[1]!.wert) }}) und {{ jePraxisUnten[0]!.stadt }}
+              ({{ komma(jePraxisUnten[0]!.wert) }}). Im Schnitt aller {{ R.glowIndex.length }} Städte sind es {{ komma(jePraxisSchnitt) }}.
+            </p>
+          </div>
+        </div>
+        <details class="studie__details">
+          <summary>Alle Werte zu Suchen und Praxen</summary>
           <div class="studie__scroll">
-            <table class="studie__tabelle studie__tabelle--text">
-              <thead><tr><th>Was gezählt wird</th><th>Art der Zahl</th><th>Wert</th><th>Veränderung</th><th>Quelle</th></tr></thead>
-              <tbody v-for="g in marktGruppen" :key="g.name">
-                <tr class="studie__gruppe"><th colspan="5" scope="rowgroup">{{ g.name }}</th></tr>
-                <tr v-for="z in g.zeilen" :key="z.thema">
-                  <td>{{ z.thema }}</td><td>{{ z.art }}</td><td>{{ z.wert }}</td><td>{{ z.veraenderung }}</td><td>({{ z.quelle }})</td>
+            <table class="studie__tabelle">
+              <thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen</th><th>je 100.000</th><th>Suchen je Praxis</th></tr></thead>
+              <tbody>
+                <tr v-for="g in staedteWerte" :key="g.stadt">
+                  <td>{{ g.stadt }}</td><td>{{ g.einwohner.toLocaleString("de-DE") }}</td>
+                  <td>{{ g.suchen.toLocaleString("de-DE") }}</td><td>{{ g.wert }}</td>
+                  <td>{{ g.praxen }}</td><td>{{ komma(g.dichte) }}</td><td>{{ komma(g.jePraxis) }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
-          <p class="pp__hinweis">{{ R.markt.widersprueche }}</p>
         </details>
-        <h3 class="studie__unter">Quellen</h3>
-        <ol class="studie__quellen">
-          <li v-for="q in R.markt.quellen" :key="q.url">
-            {{ q.name }}. <a class="studie__link" :href="q.url" target="_blank" rel="noopener">{{ q.url.replace(/^https:\/\//, "") }}</a>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -387,7 +379,7 @@
           </p>
         </div>
         <div>
-          <p class="studie__zitat">{{ R.zitat }}, {{ url }}</p>
+          <p class="studie__zitat">{{ R.zitat }}, {{ R.kurzadresse }}</p>
           <div class="pp__knoepfe">
             <button type="button" class="pp__knopf pp__knopf--hell" @click="kopieren">{{ kopiert ? "Kopiert" : "Quellenangabe kopieren" }}</button>
             <a :href="R.pdf" class="pp__knopf pp__knopf--hell" download @click="klick('pdf_presse')">PDF laden</a>
@@ -444,7 +436,7 @@ const kopiert = ref(false);
 
 const TITEL = `${R.titel}: Google-Suchen, Praxen und Behandlungen`;
 const BESCHREIBUNG =
-`Wo wird am meisten nach Faltenbehandlung gegoogelt, wo gibt es die meisten Praxen? ${R.glowIndex.length} Städte im Vergleich, dazu Termine von ${R.kunden.toLocaleString("de-DE")} Kunden. Mit PDF.`;
+`Wie wächst der Markt, wo wird am meisten nach Faltenbehandlung gegoogelt, wo gibt es die meisten Praxen? ${R.glowIndex.length} Städte, dazu Termine von ${R.kunden.toLocaleString("de-DE")} Kunden. Mit PDF.`;
 
 useHead({
   title: TITEL,
@@ -479,7 +471,7 @@ function klick(wo: string) {
 
 async function kopieren() {
   try {
-    await navigator.clipboard.writeText(`${R.zitat}, ${url}`);
+    await navigator.clipboard.writeText(`${R.zitat}, ${R.kurzadresse}`);
     kopiert.value = true;
     trackEvent("studie_quelle_kopiert", { event_category: "engagement" });
   } catch (e) {

@@ -1,6 +1,6 @@
 {
   "titel": "Schönheitsatlas Deutschland 2026",
-  "untertitel": "Wonach die Menschen in den 30 größten Städten googeln, wie viele Praxen es dort gibt und wofür sich 6.765 Kunden in neun Städten entscheiden",
+  "untertitel": "Wie sich der Markt entwickelt, wonach die Menschen in den 30 größten Städten googeln, wie viele Praxen es dort gibt und wofür sich 6.765 Kunden in neun Städten entscheiden",
   "pfad": "/studie/schoenheitsatlas",
   "pdf": "/studie/myhb-schoenheitsatlas-2026.pdf",
   "stand": "Dezember 2026",
@@ -1113,7 +1113,7 @@
     },
     "text": [
       "Faltenbehandlung wird heute deutlich häufiger gesucht als 2022, gemessen am Anteil an allen Google-Suchen in Deutschland. Beim Aufspritzen der Lippen ist es umgekehrt: Das Interesse sinkt Jahr für Jahr.",
-      "Der Anstieg zeigt sich in allen 16 Bundesländern. In der Grafik fehlen fünf kleinere Länder, weil Google dort in vielen Wochen zu wenige Suchen für einen Wert hat.",
+      "Der Anstieg zeigt sich in allen 16 Bundesländern.",
       "Am meisten wird von Januar bis April gesucht, am wenigsten im Sommer. Zuletzt hat der Anstieg nachgelassen: Von September bis November 2026 lag das Interesse an Faltenbehandlung etwas unter dem Vorjahr."
     ]
   },
@@ -1163,19 +1163,11 @@
       }
     ],
     "text": [
-      "Für Deutschland meldet der Weltverband der plastischen Chirurgen ISAPS 2025 rund 1,53 Millionen Operationen und Behandlungen, 55 % mehr als 2019. Weltweit ging die Zahl 2025 zurück.",
+      "Weltweit zählt der Verband der plastischen Chirurgen ISAPS 2025 rund 35,2 Millionen Operationen und Behandlungen, 41 % mehr als 2019, aber weniger als im Vorjahr. In Deutschland sind es rund 1,53 Millionen, 55 % mehr als 2019.",
       "Die Zahlen sind aus einer Befragung hochgerechnet und schwanken von Jahr zu Jahr stark. Erfasst sind nur Fachärzte für Plastische Chirurgie. Dermatologen und andere Ärzte fehlen, der ganze Markt ist also größer."
     ],
     "widersprueche": "Die Erhebungen widersprechen sich zum Teil. Die ISAPS meldet für Deutschland 2025 etwas mehr Operationen als im Vorjahr (+2,5 %), die VDÄPC bei ihren Mitgliedern deutlich weniger (−14,3 %). Beim Umsatz sieht die IMCAS Europa 2025 leicht im Minus. Eine belastbare Umsatzzahl nur für Deutschland haben wir nicht gefunden: Angaben kommerzieller Marktforscher liegen weit auseinander.",
     "zeilen": [
-      {
-        "gruppe": "Ästhetische Medizin",
-        "thema": "Operationen und Behandlungen in Deutschland",
-        "art": "Anzahl, Hochrechnung",
-        "wert": "2019: 983.432 · 2025: 1.525.462",
-        "veraenderung": "+55 % seit 2019, +17 % zum Vorjahr",
-        "quelle": "1"
-      },
       {
         "gruppe": "Ästhetische Medizin",
         "thema": "Operationen und Behandlungen weltweit",
@@ -1183,14 +1175,6 @@
         "wert": "2019: 25,0 Mio. · 2025: 35,2 Mio.",
         "veraenderung": "+41 % seit 2019, −8,7 % zum Vorjahr (vergleichbare Verfahren)",
         "quelle": "1"
-      },
-      {
-        "gruppe": "Ästhetische Medizin",
-        "thema": "Behandlungen ohne Operation bei VDÄPC-Mitgliedern in Deutschland",
-        "art": "Anzahl, Befragung",
-        "wert": "2020: 48.791 · 2025: 61.958",
-        "veraenderung": "+27 % seit 2020, +15,8 % zum Vorjahr",
-        "quelle": "2"
       },
       {
         "gruppe": "Ästhetische Medizin",
@@ -1217,12 +1201,28 @@
         "quelle": "3"
       },
       {
+        "gruppe": "Ästhetische Medizin",
+        "thema": "Operationen und Behandlungen in Deutschland",
+        "art": "Anzahl, Hochrechnung",
+        "wert": "2019: 983.432 · 2025: 1.525.462",
+        "veraenderung": "+55 % seit 2019, +17 % zum Vorjahr",
+        "quelle": "1"
+      },
+      {
+        "gruppe": "Ästhetische Medizin",
+        "thema": "Behandlungen ohne Operation bei VDÄPC-Mitgliedern in Deutschland",
+        "art": "Anzahl, Befragung",
+        "wert": "2020: 48.791 · 2025: 61.958",
+        "veraenderung": "+27 % seit 2020, +15,8 % zum Vorjahr",
+        "quelle": "2"
+      },
+      {
         "gruppe": "Kosmetik",
-        "thema": "Schönheitspflege in Deutschland",
-        "art": "Umsatz, Hochrechnung",
-        "wert": "2024: 16,9 Mrd. € · 2025: 18,0 Mrd. €",
-        "veraenderung": "+6,3 % zum Vorjahr, +5,1 % im Jahr seit 2020",
-        "quelle": "4"
+        "thema": "Kosmetik weltweit bis 2030",
+        "art": "Umsatz, Prognose",
+        "wert": "2030: 590 Mrd. US-Dollar",
+        "veraenderung": "rund +5 % im Jahr",
+        "quelle": "7"
       },
       {
         "gruppe": "Kosmetik",
@@ -1234,11 +1234,11 @@
       },
       {
         "gruppe": "Kosmetik",
-        "thema": "Kosmetik weltweit bis 2030",
-        "art": "Umsatz, Prognose",
-        "wert": "2030: 590 Mrd. US-Dollar",
-        "veraenderung": "rund +5 % im Jahr",
-        "quelle": "7"
+        "thema": "Schönheitspflege in Deutschland",
+        "art": "Umsatz, Hochrechnung",
+        "wert": "2024: 16,9 Mrd. € · 2025: 18,0 Mrd. €",
+        "veraenderung": "+6,3 % zum Vorjahr, +5,1 % im Jahr seit 2020",
+        "quelle": "4"
       }
     ],
     "quellen": [
@@ -1414,6 +1414,21 @@
   ],
   "ergebnisse": [
     {
+      "zahl": "+55 %",
+      "titel": "Plastische Chirurgen behandeln mehr als 2019",
+      "text": "Der Weltverband ISAPS zählt für Deutschland 2025 rund 1,53 Millionen Operationen und Behandlungen, 2019 waren es 983.000. Grundlage ist eine Hochrechnung."
+    },
+    {
+      "zahl": "+64 %",
+      "titel": "Das Interesse an Faltenbehandlung steigt",
+      "text": "So stark ist der Anteil an allen Google-Suchen in Deutschland von 2022 bis 2026 gewachsen. Zuletzt ließ der Anstieg nach."
+    },
+    {
+      "zahl": "−39 %",
+      "titel": "Das Interesse an aufgespritzten Lippen sinkt",
+      "text": "Der Anteil an allen Google-Suchen in Deutschland geht seit 2022 jedes Jahr zurück."
+    },
+    {
       "zahl": "331",
       "titel": "Frankfurt führt den Glow-Index an",
       "text": "Auf 100.000 Einwohner kommen dort 331 Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen. Dahinter folgen Düsseldorf (262) und Hannover (241). Am Ende der 30 größten Städte steht Chemnitz (73)."
@@ -1427,21 +1442,6 @@
       "zahl": "32,7",
       "titel": "Mönchengladbach hat die meisten Suchen je Praxis",
       "text": "Auf eine Praxis kommen dort rund 33 Google-Suchen im Monat. Dahinter folgen Kiel (32,2) und Frankfurt (31,5). Am wenigsten sind es in Wiesbaden (12,8)."
-    },
-    {
-      "zahl": "+64 %",
-      "titel": "Das Interesse an Faltenbehandlung steigt",
-      "text": "So stark ist der Anteil an allen Google-Suchen in Deutschland von 2022 bis 2026 gewachsen. Zuletzt ließ der Anstieg nach."
-    },
-    {
-      "zahl": "−39 %",
-      "titel": "Das Interesse an aufgespritzten Lippen sinkt",
-      "text": "Der Anteil an allen Google-Suchen in Deutschland geht seit 2022 jedes Jahr zurück."
-    },
-    {
-      "zahl": "+55 %",
-      "titel": "Plastische Chirurgen behandeln mehr als 2019",
-      "text": "Der Weltverband ISAPS zählt für Deutschland 2025 rund 1,53 Millionen Operationen und Behandlungen, 2019 waren es 983.000. Grundlage ist eine Hochrechnung."
     },
     {
       "zahl": "15,7 %",
@@ -1490,19 +1490,20 @@
     }
   ],
   "methode": [
+    "Die Zahlen zum Markt stammen aus fremden Erhebungen, jede mit Quelle. Die ISAPS befragt Fachärzte für Plastische Chirurgie und rechnet die Antworten auf alle Fachärzte des Landes hoch. Im Jahr 2025 wurden zusätzliche Verfahren abgefragt. Ohne die neu erfassten Brustoperationen läge das Plus in Deutschland gegenüber 2024 bei rund 15 % statt 17 %. Spätere Ausgaben ändern einzelne Werte leicht, verwendet sind die jeweils zuerst veröffentlichten Zahlen, für 2024 weltweit der Wert aus der Ausgabe 2025.",
+    "Der Suchtrend stammt aus Google Trends (Deutschland, 26. Dezember 2021 bis 30. November 2026, abgerufen am 17.12.2026), mit je einem Suchbegriff zur Faltenbehandlung und zum Aufspritzen der Lippen. Google Trends zeigt keine absoluten Zahlen, sondern den Anteil an allen Suchen. Ein Jahr reicht hier von Dezember bis November, das Jahr 2022 ist gleich 100 gesetzt. Zur Kontrolle haben wir den Begriff „Hautarzt“ geprüft: Sein Anteil ist im selben Zeitraum um 20 % gesunken. Der Anstieg bei der Faltenbehandlung ist also kein allgemeiner Effekt, und der Rückgang bei den Lippen (39 %) ist deutlich stärker als bei diesem Begriff. Die Grafik zeigt elf der 16 Bundesländer, für die übrigen fünf liefert Google in vielen Wochen keinen Wert.",
+    "Einen Vergleich der Entwicklung je Stadt veröffentlichen wir nicht. Der Keyword-Planer liefert zwar Monatswerte je Stadt. Er zeigt aber auch für Begriffe wie Hautarzt, Zahnarzt oder Friseur bundesweit nur noch rund halb so viele Suchen wie vor drei Jahren. Das spricht für eine geänderte Zählweise bei Google. Der Glow-Index ist davon weniger betroffen, weil er alle Städte im selben Zeitraum vergleicht.",
+    "Der Glow-Index ist die Zahl der Google-Suchen im Monat je 100.000 Einwohner. Gezählt sind vier Suchbegriffe, je einer zur Faltenbehandlung und zum Aufspritzen der Lippen, jeweils mit und ohne Namen der Stadt, gesucht in der jeweiligen Stadt (Google Keyword-Planer, Monatsdurchschnitt Dezember 2025 bis November 2026). Die Einwohnerzahlen gelten für den 31.12.2025 (Wikipedia, Liste der Groß- und Mittelstädte in Deutschland). Verglichen sind die 30 größten Städte Deutschlands. Kaiserslautern und Recklinghausen sind kleiner und fehlen deshalb in dieser Rangliste. Google rundet die Werte und zählt auch Suchen von Pendlern und Besuchern mit. Kleine Abstände sagen daher wenig aus. Unsere Kundenzahlen fließen nicht in den Index ein.",
+    "Die Praxisdichte ist die Zahl der ärztlich geführten Praxen mit Faltenbehandlung (Muskelrelaxans) oder Filler je 100.000 Einwohner. Grundlage ist eine eigene Erhebung vom Dezember 2026 aus Arztsuchen von Fachgesellschaften und Herstellern, OpenStreetMap und Websuche, ohne Doppelungen: bundesweit 3.296 Praxen, davon 1.347 in den 30 Städten. Heilpraktiker, Kosmetikstudios und die Praxen von MY HEALTH & BEAUTY sind nicht mitgezählt. Die Liste ist nicht vollständig. Wir schätzen, dass sie 55 bis 85 % aller Praxen enthält. Die Zahlen sind daher Mindestwerte, kleine Abstände sagen wenig aus.",
+    "Die Suchen je Praxis sind die Google-Suchen im Monat geteilt durch die gezählten Praxen der Stadt, mit denselben Werten wie im Glow-Index und in der Praxisdichte. Weil nicht alle Praxen erfasst sind, liegen die wahren Werte eher niedriger. In Städten mit wenigen Praxen verändert schon eine weitere Praxis das Ergebnis deutlich: In Mönchengladbach wären es mit zwölf statt elf Praxen 30,0. Wie groß eine Praxis ist und wie viele Termine sie frei hat, geht nicht in die Zahl ein.",
     "Ausgewertet wurden die abgeschlossenen Termine in der Software von MY HEALTH & BEAUTY an neun Standorten: in Köln ab Januar 2026, an den übrigen Standorten ab August 2026, Stand Dezember 2026.",
     "Jede Person zählt einmal, an dem Standort ihres ersten abgeschlossenen Termins im Zeitraum. Das Alter ist das Alter an diesem Tag. Grundlage sind 6.765 Kunden. Alter und Geschlecht sind für rund 5.500 von ihnen bekannt. Männeranteil und Altersangaben beziehen sich nur auf diese Gruppe.",
     "Anteile der Behandlungen und Alter je Behandlung beruhen auf allen abgeschlossenen Terminen ohne kostenlose Beratungen und ohne kostenlose Nachbehandlungen (rund 5.200 Termine von Frauen und 560 von Männern). Die Zahl der Besuche im Jahr stammt aus den Kassendaten der letzten zwölf Monate, Stichprobe von je 600 zufällig gewählten Kunden mit Angabe zum Geschlecht.",
     "Die Rangliste der Behandlungen beruht auf den abgerechneten Leistungen von 7.287 abgeschlossenen Terminen (Januar bis Dezember 2026, ohne kostenlose Nachbehandlungen); ein Termin kann mehrere Behandlungen enthalten. Die behandelten Zonen stammen aus 2.739 Terminen, bei denen der Arzt die Zonen im Foto markiert hat. Wo Hyaluron gespritzt wurde, ist aus dem verwendeten Präparat abgeleitet (Lippen-, Volumen- oder Faltenpräparat) und daher eine Näherung.",
-    "Der Glow-Index ist die Zahl der Google-Suchen im Monat je 100.000 Einwohner. Gezählt sind vier Suchbegriffe, je einer zur Faltenbehandlung und zum Aufspritzen der Lippen, jeweils mit und ohne Namen der Stadt, gesucht in der jeweiligen Stadt (Google Keyword-Planer, Monatsdurchschnitt Dezember 2025 bis November 2026). Die Einwohnerzahlen gelten für den 31.12.2025 (Wikipedia, Liste der Groß- und Mittelstädte in Deutschland). Verglichen sind die 30 größten Städte Deutschlands. Kaiserslautern und Recklinghausen sind kleiner und fehlen deshalb in dieser Rangliste. Google rundet die Werte und zählt auch Suchen von Pendlern und Besuchern mit. Kleine Abstände sagen daher wenig aus. Unsere Kundenzahlen fließen nicht in den Index ein.",
-    "Die Praxisdichte ist die Zahl der ärztlich geführten Praxen mit Faltenbehandlung (Muskelrelaxans) oder Filler je 100.000 Einwohner. Grundlage ist eine eigene Erhebung vom Dezember 2026 aus Arztsuchen von Fachgesellschaften und Herstellern, OpenStreetMap und Websuche, ohne Doppelungen: bundesweit 3.296 Praxen, davon 1.347 in den 30 Städten. Heilpraktiker, Kosmetikstudios und die Praxen von MY HEALTH & BEAUTY sind nicht mitgezählt. Die Liste ist nicht vollständig. Wir schätzen, dass sie 55 bis 85 % aller Praxen enthält. Die Zahlen sind daher Mindestwerte, kleine Abstände sagen wenig aus.",
-    "Die Suchen je Praxis sind die Google-Suchen im Monat geteilt durch die gezählten Praxen der Stadt, mit denselben Werten wie im Glow-Index und in der Praxisdichte. Weil nicht alle Praxen erfasst sind, liegen die wahren Werte eher niedriger. In Städten mit wenigen Praxen verändert schon eine weitere Praxis das Ergebnis deutlich: In Mönchengladbach wären es mit zwölf statt elf Praxen 30,0. Wie groß eine Praxis ist und wie viele Termine sie frei hat, geht nicht in die Zahl ein.",
-    "Der Suchtrend stammt aus Google Trends (Deutschland, 26. Dezember 2021 bis 30. November 2026, abgerufen am 17.12.2026), mit je einem Suchbegriff zur Faltenbehandlung und zum Aufspritzen der Lippen. Google Trends zeigt keine absoluten Zahlen, sondern den Anteil an allen Suchen. Ein Jahr reicht hier von Dezember bis November, das Jahr 2022 ist gleich 100 gesetzt. Zur Kontrolle haben wir den Begriff „Hautarzt“ geprüft: Sein Anteil ist im selben Zeitraum um 20 % gesunken. Der Anstieg bei der Faltenbehandlung ist also kein allgemeiner Effekt, und der Rückgang bei den Lippen (39 %) ist deutlich stärker als bei diesem Begriff.",
-    "Einen Vergleich der Entwicklung je Stadt veröffentlichen wir nicht. Der Keyword-Planer liefert zwar Monatswerte je Stadt. Er zeigt aber auch für Begriffe wie Hautarzt, Zahnarzt oder Friseur bundesweit nur noch rund halb so viele Suchen wie vor drei Jahren. Das spricht für eine geänderte Zählweise bei Google. Der Glow-Index ist davon weniger betroffen, weil er alle Städte im selben Zeitraum vergleicht.",
-    "Die Zahlen zum Markt stammen aus fremden Erhebungen, jede mit Quelle. Die ISAPS befragt Fachärzte für Plastische Chirurgie und rechnet die Antworten auf alle Fachärzte des Landes hoch. Im Jahr 2025 wurden zusätzliche Verfahren abgefragt. Ohne die neu erfassten Brustoperationen läge das Plus in Deutschland gegenüber 2024 bei rund 15 % statt 17 %. Spätere Ausgaben ändern einzelne Werte leicht, verwendet sind die jeweils zuerst veröffentlichten Zahlen, für 2024 weltweit der Wert aus der Ausgabe 2025.",
     "Veröffentlicht sind nur zusammengefasste Werte, keine Angaben zu einzelnen Personen. In Städten mit weniger als 40 Männern mit Termin schwanken die Werte für Männer stark. Sie sind mit * markiert."
   ],
   "zitat": "Quelle: MY HEALTH & BEAUTY, Schönheitsatlas Deutschland 2026",
+  "kurzadresse": "www.schönheitsatlas.de",
   "kontakt": {
     "name": "Presse-Team MY HEALTH & BEAUTY",
     "mail": "marketing@myhealthandbeauty.com"
@@ -1511,10 +1512,10 @@
     "name": "Schönheitsatlas",
     "untertitel": "Studienreihe zur ästhetischen Medizin in Deutschland",
     "was": [
-      "Der Schönheitsatlas ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er wertet nicht nur Termine in den eigenen Praxen aus, sondern auch Google-Suchen und das Angebot an Praxen in den 30 größten Städten.",
+      "Der Schönheitsatlas ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er geht vom Großen ins Kleine: vom Markt über die 30 größten Städte bis zu den Terminen in unseren eigenen Praxen.",
+      "Markt und Interesse: Zahlen von Fachverbänden zeigen, wie sich der Markt seit 2019 entwickelt. Google Trends zeigt, wonach seit 2022 mehr und weniger gesucht wird.",
       "Nachfrage: Der Glow-Index zeigt, wo gemessen an der Einwohnerzahl am meisten nach Faltenbehandlung und aufgespritzten Lippen gegoogelt wird.",
       "Angebot: Die Praxisdichte zeigt, wie viele Praxen je 100.000 Einwohner Faltenbehandlung oder Filler anbieten.",
-      "Entwicklung: Google Trends und Zahlen von Fachverbänden zeigen, wie sich Interesse und Markt seit 2019 und 2022 verändert haben.",
       "Behandlungen: Anonym ausgewertete Termine von 6.765 Kunden unserer ärztlich geführten Praxen in neun Städten zeigen, wer sich wofür entscheidet.",
       "Weitere Ausgaben und Auswertungen zu einzelnen Themen sind geplant."
     ],
@@ -1526,7 +1527,7 @@
         "jahr": "2026",
         "eintraege": [
           {
-            "titel": "Schönheitsatlas Deutschland 2026: Suchen und Praxen in den 30 größten Städten, Alter, Männeranteil und Behandlungen",
+            "titel": "Schönheitsatlas Deutschland 2026: Markt, Suchen und Praxen in den 30 größten Städten, Alter, Männeranteil und Behandlungen",
             "pdf": "/studie/myhb-schoenheitsatlas-2026.pdf"
           }
         ]
