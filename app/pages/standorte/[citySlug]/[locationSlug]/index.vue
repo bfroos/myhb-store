@@ -5,7 +5,7 @@
   <!-- myhb-os: Aktionskarte je Filiale (shared/standortAktionen.ts), direkt
        unter dem Hero statt als Zettel über der Seite (München, 11.12.2026). -->
   <BlockStandortAktion :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
-  <BlockHyaluronAktion :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
+  <BlockHyaluronAktion art="beide" :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
   <BlockLocationContact
     v-if="fixedBlocks?.locationContact"
     id="standort"

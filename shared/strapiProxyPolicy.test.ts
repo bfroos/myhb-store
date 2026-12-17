@@ -122,6 +122,8 @@ test("unbekannte Parameter werden verworfen, auch status=draft", () => {
   );
   // populate/fields nur, wo das Frontend sie nutzt
   assert.equal(norm("/treatment-pages/by-path/botox", "locale=de&populate[blocks]=*").toString(), "locale=de");
+  assert.equal(norm("/treatment-pages/by-path/botox", "locale=de&listenpreis=1").toString(), "locale=de&listenpreis=1");
+  assert.equal(norm("/treatment-pages/by-path/botox", "locale=de&listenpreis=x").toString(), "locale=de");
   assert.equal(
     norm("/locations", "pagination[limit]=-1&pagination[start]=0&pagination[withCount]=true").toString(),
     "",

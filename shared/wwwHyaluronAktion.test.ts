@@ -28,7 +28,10 @@ test("Strapi-Pfade: Standort, bundesweit, Ratgeber", () => {
   assert.ok(hyaluronAktionFuerStrapiPfad("/treatment-pages/by-path/hyaluron/jawline", DEZ));
   assert.ok(hyaluronAktionFuerStrapiPfad("/prices-page/with-product-categories", DEZ));
   assert.ok(hyaluronAktionFuerStrapiPfad("/blog-articles/by-slug/x", DEZ));
-  assert.equal(hyaluronAktionFuerStrapiPfad("/employees/by-slug/x", DEZ), null);
+  assert.equal(hyaluronAktionFuerStrapiPfad("/landing-pages/by-slug/x", DEZ), null);
+  // Kacheln auf Aerzte- und Produktseiten wie auf der Behandlungsseite
+  assert.ok(hyaluronAktionFuerStrapiPfad("/employees/by-slug/x", DEZ));
+  assert.ok(hyaluronAktionFuerStrapiPfad("/product-pages/botox", DEZ));
 });
 
 test("Texte: Hyaluron ja, andere Behandlungen nein", () => {

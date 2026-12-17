@@ -32,8 +32,8 @@
       <BlockHautanalyseCta :content="`ratgeber-${slug}`" medium="ratgeber" />
     </template>
   </PagesBlogArticleBlock>
-  <!-- Bedingungen zum Aktionspreis Hyaluron (shared/wwwHyaluronAktion.ts) -->
-  <BlockHyaluronAktion v-if="zeigeHyaluronAktion" ratgeber />
+  <!-- Bedingungen zum Aktionspreis (shared/wwwHyaluronAktion.ts, wwwBotoxAktion.ts) -->
+  <BlockHyaluronAktion v-if="aktionsArt" :art="aktionsArt" ratgeber />
   <BlogTreatmentBox v-if="bookingPathKey" :path-key="bookingPathKey" />
   <BlogKlinikBox v-else-if="zeigeKlinikBox" :behandlung="klinikBehandlung!" />
 </template>
@@ -44,6 +44,7 @@ import { ANFRAGE_MODAL_PREFIX } from "#shared/klinik";
 import { hatHautanalyseBlock } from "#shared/hautanalyseCta";
 import { blogBilder } from "#shared/blogBilder";
 import { enthaeltAktionsBehandlung, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
+import { enthaeltZonenBehandlung, hinweisArt, zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
 
 const { fetchPage, seo, article, breadcrumbItems, localizations } = useBlogArticlePage();
 const { isAdsMode } = useSiteModeFlags();
@@ -73,12 +74,15 @@ provideKlinikSeite(() =>
 );
 const zeigeKlinikBox = computed(() => klinikBehandlung.value !== null && blogLocale.value === "de");
 
-const zeigeHyaluronAktion = computed(
-  () =>
-    zeigtHyaluronHinweis(bookingPathKey.value) ||
-    // englische Artikel haben keine Buchungsbox
-    zeigtHyaluronHinweis(blogTreatmentPathKey(String(blogRoute.params.slug ?? ""))) || enthaeltAktionsBehandlung(article.value?.components),
-);
+const aktionsArt = computed(() => {
+  // englische Artikel haben keine Buchungsbox, darum zusaetzlich ueber den Slug
+  const pathKeys = [bookingPathKey.value, blogTreatmentPathKey(slug.value)];
+  const inhalt = article.value?.components;
+  return hinweisArt(
+    pathKeys.some(zeigtHyaluronHinweis) || enthaeltAktionsBehandlung(inhalt),
+    pathKeys.some(zeigtZonenHinweis) || enthaeltZonenBehandlung(inhalt),
+  );
+});
 
 const pageLoaded = await fetchPage();
 

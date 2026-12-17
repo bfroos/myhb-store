@@ -1,5 +1,6 @@
 <template>
-  <!-- www: Aktionspreis Hyaluron erklaeren (shared/wwwHyaluronAktion.ts).
+  <!-- www: Aktionspreis erklaeren, Hyaluron (shared/wwwHyaluronAktion.ts)
+       und/oder 1 Zone Botox (art, shared/wwwBotoxAktion.ts).
        München hat eine eigene Karte (BlockStandortAktion). -->
   <UiLayoutSectionBlock v-if="hinweis" spacing="sibling">
     <aside class="hyaluron-aktion" data-track-placement="hyaluron_aktion">
@@ -15,8 +16,12 @@
 
 <script setup lang="ts">
 import { hyaluronAktion, hyaluronHinweis } from "#shared/wwwHyaluronAktion";
+import { zonenHinweis, type AktionsHinweisArt } from "#shared/wwwBotoxAktion";
 
-const props = defineProps<{ citySlug?: string | null; locationSlug?: string | null; ratgeber?: boolean }>();
+const props = withDefaults(
+  defineProps<{ citySlug?: string | null; locationSlug?: string | null; ratgeber?: boolean; art?: AktionsHinweisArt }>(),
+  { art: "hyaluron" },
+);
 const { isAdsMode } = useSiteModeFlags();
 const { locale } = useI18n();
 const hinweis = computed(() => {
@@ -24,7 +29,8 @@ const hinweis = computed(() => {
   // Ausserhalb des Ratgebers gilt der Aktionspreis nur auf deutschen Seiten.
   if (isAdsMode.value || (locale.value !== "de" && !(props.ratgeber && englisch)) || props.citySlug === "muenchen") return null;
   const def = hyaluronAktion(props.citySlug, props.locationSlug);
-  return def ? hyaluronHinweis(def, englisch) : null;
+  if (!def) return null;
+  return props.art === "hyaluron" ? hyaluronHinweis(def, englisch) : zonenHinweis(def, props.art, englisch);
 });
 </script>
 

@@ -377,6 +377,7 @@ import { isMediaImage } from "~/utils/media";
 import type { AdsClip } from "#shared/adsClips";
 import { ADS_NO_DISCOUNT } from "#shared/adsOfferVariant";
 import { hyaluronAktion, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
+import { zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
 
 const { isAdsMode: siteIsAdsMode } = useSiteModeFlags();
 
@@ -516,13 +517,13 @@ const darfRabattSehen = useRabattBerechtigt();
 // www: Auf den Aktionspreis (99,99 €) gibt es kein Startguthaben, also auch
 // keinen Guthaben-Knopf daneben (shared/wwwHyaluronAktion.ts). Wie auf go.
 const route = useRoute();
-const hyaluronAktionspreis = computed(
+const aktionspreis = computed(
   () =>
     !isAdsMode.value &&
-    zeigtHyaluronHinweis(props.treatmentPathKey) &&
+    (zeigtHyaluronHinweis(props.treatmentPathKey) || zeigtZonenHinweis(props.treatmentPathKey)) &&
     !!hyaluronAktion(route.params.citySlug as string, route.params.locationSlug as string),
 );
-const rabattBerechtigt = computed(() => darfRabattSehen.value && !hyaluronAktionspreis.value);
+const rabattBerechtigt = computed(() => darfRabattSehen.value && !aktionspreis.value);
 const rabattSeite = computed(
   () =>
     !klinik.value &&

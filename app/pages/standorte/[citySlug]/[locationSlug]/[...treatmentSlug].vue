@@ -27,7 +27,7 @@
       :hidden-blocks="(treatmentPage as any)?.hiddenBlocks"
     >
       <template #afterHero>
-        <BlockHyaluronAktion v-if="hyaluronHinweisZeigen" :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
+        <BlockHyaluronAktion v-if="aktionsArt" :art="aktionsArt" :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
         <BlockTreatmentAnswer
           v-if="answer"
           :headline="answerHeadline((treatmentPage as any)?.pathKey, treatmentPage?.name, location?.city?.name)"
@@ -105,6 +105,7 @@ import { rememberOfferVariant } from "~/lib/offerVariant";
 import { seoPilotCity } from "#shared/seoPilotLippen";
 import { applyLocalFacts } from "#shared/localFacts";
 import { aktionspreisDeep, hyaluronAktion, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
+import { hinweisArt, zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
 import { extraFaqsForSchema, seoCityExtra } from "#shared/seoCityExtras";
 import { applyLocalText, localTextKey, type SeoLocalText } from "#shared/seoLocalTexts";
 import { applyHeadlineFixes, type HeadlineFixes } from "#shared/headlineFixes";
@@ -156,9 +157,10 @@ const seoPilot = computed(() => {
   const aktion = hyaluronAktion(city.citySlug, city.locationSlug);
   return aktion ? aktionspreisDeep(page, aktion.preisCent) : page;
 });
-const hyaluronHinweisZeigen = computed(
-  () => !isAdsMode.value && zeigtHyaluronHinweis((treatmentPage.value as any)?.pathKey),
-);
+const aktionsArt = computed(() => {
+  const pathKey = (treatmentPage.value as any)?.pathKey;
+  return isAdsMode.value ? null : hinweisArt(zeigtHyaluronHinweis(pathKey), zeigtZonenHinweis(pathKey));
+});
 // www: E24 #346, lokale Ergaenzung unter der Strapi-Seite. Nicht neben dem
 // Pilot und nicht auf go.
 const cityExtra = computed(() => {
