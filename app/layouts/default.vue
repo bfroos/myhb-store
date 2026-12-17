@@ -1,7 +1,8 @@
 <template>
   <div class="app">
     <BaseAppHeader />
-    <main>
+    <!-- Bewegung nur auf www, siehe assets/css/seiten-motion.css -->
+    <main :class="{ 'seite-bewegt': !isAdsMode }">
       <slot />
     </main>
     <BaseAppFooter />
@@ -9,6 +10,12 @@
     <DynamicDialog />
   </div>
 </template>
+
+<script setup lang="ts">
+const { isAdsMode } = useSiteModeFlags();
+</script>
+
+<style src="~/assets/css/seiten-motion.css"></style>
 <style scoped>
 .app {
   display: flex;

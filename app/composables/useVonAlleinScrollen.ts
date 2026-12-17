@@ -1,7 +1,7 @@
 import type { Ref } from "vue";
 
 /**
- * Laesst eine Kartenreihe auf der Startseite langsam von allein laufen, damit
+ * Laesst eine Kartenreihe auf www langsam von allein laufen, damit
  * man sieht, dass noch mehr kommt (Benjamin 17.12.2026). Laeuft auch, waehrend
  * die Seite gescrollt wird. Maus oder Tastatur auf der Reihe: Pause. Wer selbst
  * wischt, klickt oder die Pfeile nutzt, uebernimmt; dann bleibt sie stehen.
@@ -15,7 +15,7 @@ export function useVonAlleinScrollen(reihe: Ref<HTMLElement | null>, aktiv: () =
   onMounted(() => {
     const el = reihe.value;
     const rahmen = el?.parentElement;
-    if (!aktiv() || !el || !rahmen?.closest(".start-bewegt")) return;
+    if (!aktiv() || !el || !rahmen?.closest(".seite-bewegt")) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     let sichtbar = false;

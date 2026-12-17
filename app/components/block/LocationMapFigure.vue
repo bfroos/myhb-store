@@ -16,7 +16,7 @@
         {{ $t("blocks.locationMap.map.description") }}
       </desc>
       <g v-html="locationMapPaths"></g>
-      <!-- Nur auf der bewegten Startseite sichtbar (startseite-motion.css) -->
+      <!-- Nur auf der bewegten Seiten sichtbar (seiten-motion.css) -->
       <g class="locationMap__wege" aria-hidden="true">
         <path
           v-for="(d, index) in wege"

@@ -62,7 +62,7 @@ import { ref, onMounted, onUnmounted } from "vue";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-vue";
 
 const props = defineProps<{
-  /** Auf der Startseite langsam von allein laufen (useVonAlleinScrollen). */
+  /** Auf www langsam von allein laufen (useVonAlleinScrollen). */
   vonAllein?: boolean;
 }>();
 
