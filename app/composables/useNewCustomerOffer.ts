@@ -19,7 +19,6 @@ export function useNewCustomerOffer(
 ) {
   const { isAdsMode } = useSiteModeFlags();
   const { locale } = useI18n();
-  const globals = useGlobals();
 
   return computed(() => {
     if (!isAdsMode.value && !toValue(force)) return null;
@@ -29,17 +28,10 @@ export function useNewCustomerOffer(
     if (!t) return null;
     // Klinik-Regel (E28 #1636): OPs haben keinen Neukundenrabatt.
     if (isKlinikBehandlung({ type: t.type, pathKey: toValue(pathKey) })) return null;
-    const twoZonePriceCent = (t.products ?? [])
-      .flatMap((product) => product.variants ?? [])
-      .find(
-        (variant) => variant.slug === "2-zonen" && variant.isActive !== false,
-      )?.priceInEuroCent;
     return buildNewCustomerOffer({
       pathKey: toValue(pathKey),
       priceCent: t.priceInEuroCent || t.cheapestPriceInEuroCent,
       isStartingPrice: t.isStartingPrice,
-      twoZonePriceCent,
-      discountPct: globals.value?.ecommerce?.newsletterDiscountPercentage,
     });
   });
 }

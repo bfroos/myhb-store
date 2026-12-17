@@ -125,7 +125,7 @@ export const useGoogleAnalytics = () => {
   const trackDiscountOfferClick = () => {
     trackEvent('click_discount_offer', {
       event_category: 'engagement',
-      offer: '20_percent_rabatt',
+      offer: 'startguthaben_25',
     });
   };
 
@@ -189,7 +189,7 @@ export const useGoogleAnalytics = () => {
        */
       booking_value?: number;
       /**
-       * Buchung nach „20 % Rabatt sichern" (`nk20`). Der Wert oben ist dann
+       * Buchung nach „25 € Startguthaben sichern" (`start25`). Der Wert oben ist dann
        * schon der Neukundenpreis.
        */
       offer?: string;

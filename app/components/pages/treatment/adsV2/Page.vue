@@ -8,7 +8,7 @@
     Leiste des Heros. Kein SEO-Langtext.
     Agentur-Feedback 01.10.2026 (Beispielseite Lippen): eine Preis-/Angebots-
     zeile + ein Knopf im Hero, Leiste mit Knopf + "Anrufen" (02.10.2026:
-    A = "20 % Rabatt sichern" ueber den Rabatt-Dialog, B = "Kostenlose
+    A = "25 € Startguthaben sichern" ueber den Rabatt-Dialog, B = "Kostenlose
     Beratung buchen" direkt),
     Steckbrief mit Icons, Hervorhebungen in Fliesstexten, Zonen und
     Bewertungen mobil als Wischreihe, Standort vor den Fragen, Aufruf auch
@@ -221,7 +221,7 @@
       <div class="v2-card v2-prices-card" :class="tone('prices')" data-track-placement="v2_prices">
         <h2 class="v2-h2">{{ H.prices }}</h2>
         <p v-if="offerShown" class="v2-lead">
-          Neukundenpreis mit {{ discountPct }} % Rabatt – so sicherst du ihn dir: „{{ discountLabel }}“ antippen.
+          Neukundenpreis mit 25&nbsp;€ Startguthaben – so sicherst du es dir: „{{ discountLabel }}“ antippen.
         </p>
         <!-- Prototyp "editorial" (Paryas Entwurf): eine Angebotskarte -->
         <div v-if="showFirstVisit" class="v2-firstvisit" data-track-placement="v2_firstvisit">
@@ -233,7 +233,7 @@
           <p class="v2-firstvisit__loc">{{ locationName }}</p>
           <p v-if="priceCards[0]!.regular" class="v2-firstvisit__regular">{{ keepAmount(priceCards[0]!.regular) }}</p>
           <p class="v2-firstvisit__offer"><strong>{{ priceCards[0]!.offer }}</strong></p>
-          <p class="v2-firstvisit__sub">{{ priceCards[0]!.label }}<template v-if="aktion"> · {{ aktion.chip }}</template><template v-else-if="!isB"> · {{ discountPct }}&nbsp;% Neukunden-Vorteil</template></p>
+          <p class="v2-firstvisit__sub">{{ priceCards[0]!.label }}<template v-if="aktion"> · {{ aktion.chip }}</template><template v-else-if="!isB"> · inkl. 25&nbsp;€ Startguthaben</template></p>
           <ul class="v2-firstvisit__list" role="list">
             <li><IconCheck size="18" aria-hidden="true" /> Ärztliches Aufklärungsgespräch vor der Behandlung</li>
             <li><IconCheck size="18" aria-hidden="true" /> Individueller Behandlungsplan</li>
@@ -280,7 +280,7 @@
         <div class="v2-actions">
           <SharedButton v-if="bookingButton" :button="bookingButton" :data="bookingData" :button-props="{ size: 'lg', variant: 'primary' }" class="v2-btn" />
         </div>
-        <!-- Dezember-Aktion, Zonen-Seiten: 20 % ab 2 Zonen bleibt erreichbar -->
+        <!-- Dezember-Aktion, Zonen-Seiten: Startguthaben ab 2 Zonen bleibt erreichbar -->
         <p v-if="mehrzonenCta" class="v2-mehrzonen" data-track-placement="v2_mehrzonen">
           <SharedButton :button="mehrzonenCta" :data="bookingData" :button-props="{ size: 'sm', variant: 'secondary' }" />
         </p>
@@ -291,7 +291,6 @@
     <UiLayoutSectionBlock v-if="zoneTiles.length">
       <div class="v2-card v2-split" :class="tone('zones')" data-track-placement="v2_zones">
         <h2 class="v2-h2">{{ H.zones }}</h2>
-        <p v-if="zoneHint" class="v2-lead">{{ zoneHint }}</p>
         <!-- Jede Kachel mit Bild: Poster des Behandlungsclips, sonst Zonenbild -->
         <ul class="v2-zones" :class="{ 'v2-zones--text': !zoneTilesHaveImages }" role="list">
           <li v-for="tile in zoneTiles" :key="tile.key" class="v2-zones__item">
@@ -582,7 +581,7 @@
       </div>
     </UiLayoutSectionBlock>
 
-    <!-- Dezember-Aktion: eigene Fussnote statt der 20-%-Fussnote (die den
+    <!-- Dezember-Aktion: eigene Fussnote statt der Guthaben-Fussnote (die den
          regulaeren Preis nennt - neben dem Aktionspreis waere das eine
          Gegenueberstellung) -->
     <UiLayoutSectionBlock v-if="aktion">
@@ -666,7 +665,6 @@ import {
   adsV2Headings,
   adsV2Terms,
   adsV2Timeline,
-  adsV2ZoneHint,
   adsV2ZoneImage,
   adsV2ZoneTiles,
   adsV2PriceInclusion,
@@ -675,7 +673,7 @@ import {
   adsV2HowParts,
   adsV2Objections,
 } from "#shared/adsTemplateV2Content";
-import { DEFAULT_NEW_CUSTOMER_DISCOUNT_PCT, formatEuroCent, newCustomerPriceCent } from "#shared/newCustomerOffer";
+import { formatEuroCent, newCustomerPriceCent, START_CREDIT_CTA, START_CREDIT_CTA_SHORT, START_CREDIT_LABEL } from "#shared/newCustomerOffer";
 import { goPreisAktionFuer, goPreisAktionKarten, goPreisAktionPreisAntwort } from "#shared/goPreisAktion";
 import {
   adsOfferBPath,
@@ -905,9 +903,6 @@ function trackVoucherClick() {
     template: "v2",
   });
 }
-const discountPct = computed(
-  () => globals.value?.ecommerce?.newsletterDiscountPercentage || DEFAULT_NEW_CUSTOMER_DISCOUNT_PCT,
-);
 
 // Naechster freier Termin (08.10.2026): im Browser nachgeladen, weil die
 // Seite ISR-gecacht ist. Standort = location= aus der App-Buchungs-URL.
@@ -949,17 +944,17 @@ const bookingData = computed(() => ({
   treatmentType: props.hero.treatment?.type,
 }));
 // Angebots-Test (Benjamin, 02.10.2026):
-// - A: Hauptknopf ueberall "20 % Rabatt sichern" -> erst der Rabatt-Dialog
+// - A: Hauptknopf ueberall "25 € Startguthaben sichern" -> erst der Rabatt-Dialog
 //   (Mailchimp, newsletter_signup), danach direkt dieselbe Buchung
 //   (click_booking mit via_modal). Kein zweiter Knopf daneben.
 // - B: "Kostenlose Beratung buchen" -> direkt die Buchung (wie bisher).
 // Mit App-URL oeffnet die App, sonst die Standortsuche.
-const discountLabel = computed(() => `${discountPct.value}\u00a0% Rabatt sichern`);
+const discountLabel = computed(() => START_CREDIT_CTA);
 const primaryButton = computed(() =>
   aktion.value
     ? {
         // Dezember-Aktion (shared/goPreisAktion.ts): direkt buchen, kein
-        // 20-%-Dialog - die Aktion ist nicht mit dem Rabatt kombinierbar.
+        // Guthaben-Dialog - die Aktion ist nicht mit dem Rabatt kombinierbar.
         label: AKTION_CTA,
         method: SharedButtonMethod.ACTION,
         action: SharedButtonAction.APPOINTMENT_BOOKING,
@@ -971,7 +966,7 @@ const primaryButton = computed(() =>
         action: SharedButtonAction.APPOINTMENT_BOOKING,
       }
     : {
-        // Prototyp: "Termin buchen & 20 % Rabatt sichern" (Zelgai 05.10.2026)
+        // Prototyp: "Termin buchen & 25 € Startguthaben sichern" (Zelgai 05.10.2026)
         label: editorial.value ? `Termin buchen & ${discountLabel.value}` : discountLabel.value,
         method: SharedButtonMethod.ACTION,
         action: SharedButtonAction.NEWSLETTER_SIGN_UP,
@@ -989,9 +984,9 @@ const stickyLabel = computed(() =>
     ? ADS_V2_CTA.sticky
     : editorial.value
       ? discountLabel.value // Prototyp: laengerer Text (Zelgai)
-      : `${discountPct.value}\u00a0% sichern`,
+      : START_CREDIT_CTA_SHORT,
 );
-// Den frueheren zweiten Knopf "20 % Rabatt sichern" neben "Kostenlose
+// Den frueheren zweiten Knopf "25 € Startguthaben sichern" neben "Kostenlose
 // Beratung buchen" gibt es nicht mehr: in A ist er der Hauptknopf.
 
 const offer = useNewCustomerOffer(
@@ -1006,7 +1001,7 @@ const offer = useNewCustomerOffer(
 const offerVariant = useAdsOfferVariant();
 const isB = computed(() => offerVariant.value === "b");
 // Dezember-Aktion an neun Standorten (shared/goPreisAktion.ts): Hyaluron je
-// 1 ml und Muskelrelaxans 1 Zone 99,99 € statt 20 % Neukundenrabatt. Nicht
+// 1 ml und Muskelrelaxans 1 Zone 99,99 € ohne Startguthaben. Nicht
 // auf den bundesweiten Meta-Seiten und nicht in Variante B.
 const aktion = useGoPreisAktion(() => ({
   citySlug,
@@ -1018,7 +1013,7 @@ const aktion = useGoPreisAktion(() => ({
 /** Zeitpunkt, mit dem useGoPreisAktion entscheidet (Server vor, Browser nach dem Mount). */
 const aktionJetzt = useState<number>("myhb_go_preisaktion_jetzt", () => Date.now());
 const AKTION_CTA = "Termin buchen";
-// Zonen-Seiten: der 20-%-Dialog bleibt fuer 2 und mehr Zonen erreichbar.
+// Zonen-Seiten: der Guthaben-Dialog bleibt fuer 2 und mehr Zonen erreichbar.
 const rabattBerechtigt = useRabattBerechtigt();
 const mehrzonenCta = computed(() =>
   aktion.value?.mehrzonenKnopf && rabattBerechtigt.value && props.hero.cta
@@ -1030,7 +1025,7 @@ const mehrzonenCta = computed(() =>
       }
     : null,
 );
-/** Kein 20-%-Hinweis auf dieser Seite (Variante B oder Aktion). */
+/** Kein Guthaben-Hinweis auf dieser Seite (Variante B oder Aktion). */
 const ohneRabatt = computed(() => isB.value || !!aktion.value);
 /** Neukundenangebot, wie es die Seite zeigt (B und Aktion: keins). */
 const offerShown = computed(() => (ohneRabatt.value ? null : offer.value));
@@ -1094,7 +1089,7 @@ const heroNote = computed(() =>
     .join(" · "),
 );
 
-/** "ab 119,99 €*" / "ab 79,99 € pro Zone*" (ohne "Neukunden"); B: "ab 149,99 €". */
+/** "ab 124,99 €*" (ohne "Neukunden"); B: "ab 149,99 €". */
 const shortPrice = computed(() =>
   aktion.value
     ? aktion.value.preisZeile
@@ -1104,8 +1099,8 @@ const shortPrice = computed(() =>
       ? offer.value.heroLine.replace(/^Neukunden\s+/, "")
       : null,
 );
-// Hero (Agentur-Feedback 01.10.2026): EINE Zeile "Ab 119,99 €* – mit 20 %
-// Neukundenrabatt" statt Preis + zweitem Rabatt-Link.
+// Hero (Agentur-Feedback 01.10.2026): EINE Zeile "Ab 124,99 €* – mit 25 €
+// Startguthaben" statt Preis + zweitem Rabatt-Link.
 const heroPriceLine = computed(() => {
   const p = shortPrice.value;
   if (!p) return null;
@@ -1115,16 +1110,9 @@ const heroPriceLine = computed(() => {
   }
   return {
     main: `${p[0]!.toUpperCase()}${p.slice(1)}`.replace(/\s/g, "\u00a0"),
-    // "ab 79,99 € pro Zone" gilt ab zwei Zonen (Fussnote) - das steht jetzt
-    // gleich daneben, sonst wirkt der Preiskasten (1 Zone 119,99 €) wie ein
-    // Widerspruch (Wettbewerbsvergleich 08.10.2026).
     extra: isB.value
       ? null
-      : `${/pro\s+Zone/.test(p) ? "bei 2\u00a0Zonen · " : ""}${
-          editorial.value
-            ? `${discountPct.value}\u00a0% Neukunden-Vorteil`
-            : `– mit ${discountPct.value}\u00a0% Neukundenrabatt`
-        }`,
+      : `– mit ${START_CREDIT_LABEL} Startguthaben`,
   };
 });
 const stickyPrice = computed(() => shortPrice.value);
@@ -1319,7 +1307,7 @@ function emph(text: string, minChars?: number) {
 const objections = computed(() => {
   const list = W(adsV2Objections(pathKey.value, {
     price: shortPrice.value,
-    discountPct: offerShown.value ? discountPct.value : null,
+    startguthaben: !!offerShown.value,
     strapiDuration: details.value?.duration,
   }));
   const a = aktion.value;
@@ -1367,7 +1355,7 @@ function zonePrice(href: string): string | null {
     : null;
   if (tileAktion) return tileAktion.preisZeile;
   if (isB.value) return `${ab}${formatEuroCent(cent)}`;
-  const nc = newCustomerPriceCent(cent, discountPct.value);
+  const nc = newCustomerPriceCent(cent);
   return nc ? `${ab}${formatEuroCent(nc)}*` : `${ab}${formatEuroCent(cent)}`;
 }
 // Ohne ein einziges Zonenbild (Skinbooster, Infusionen): schlichte Textkacheln.
@@ -1383,10 +1371,9 @@ const standorte = computed(() => props.standorte ?? []);
 const standorteLead = computed(
   () => `${standorte.value.length} MY Lounges in ganz Deutschland – beim Buchen wählst du deinen Standort.`,
 );
-const zoneHint = computed(() => adsV2ZoneHint(priceCards.value));
 const consultPhoto = computed(() => adsV2ConsultPhoto(pathKey.value));
 const priceCards = computed(() => {
-  const cards = adsV2PriceCards(pathKey.value, props.hero.treatment as any, discountPct.value);
+  const cards = adsV2PriceCards(pathKey.value, props.hero.treatment as any);
   if (aktion.value) return goPreisAktionKarten(cards, aktion.value);
   return isB.value ? adsOfferRegularCards(cards) : cards;
 });

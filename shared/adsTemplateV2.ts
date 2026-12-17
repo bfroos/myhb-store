@@ -12,7 +12,6 @@
  * geprueft" bewusst nicht (Benjamin, 30.09.2026).
  */
 import {
-  DEFAULT_NEW_CUSTOMER_DISCOUNT_PCT,
   formatEuroCent,
   newCustomerPriceCent,
 } from "./newCustomerOffer.ts";
@@ -688,7 +687,6 @@ export function adsV2PriceCards(
     | { products?: Array<{ variants?: VariantLike[] | null }> | null; priceInEuroCent?: number | null; isStartingPrice?: boolean | null }
     | null
     | undefined,
-  pct: number = DEFAULT_NEW_CUSTOMER_DISCOUNT_PCT,
   max = 3,
 ): AdsV2PriceCard[] {
   const mode = adsV2PriceMode(pathKey);
@@ -704,26 +702,20 @@ export function adsV2PriceCards(
     const label = mode.startsWith("variant:") ? "Behandlung" : variantLabel(v);
     if (!label || seen.has(label)) continue;
     seen.add(label);
-    const nk = newCustomerPriceCent(v.priceInEuroCent, pct);
-    const zones = /^(\d+)-zonen?$/.exec(slug);
-    const perZone =
-      nk && zones && Number(zones[1]) > 1
-        ? Math.floor((nk / Number(zones[1]) - 99) / 100) * 100 + 99
-        : null;
+    const nk = newCustomerPriceCent(v.priceInEuroCent);
     cards.push({
       key: slug || label,
       label,
       regularCent: v.priceInEuroCent,
       regular: `regulär ${formatEuroCent(v.priceInEuroCent)}`,
       offer: nk ? `${formatEuroCent(nk)}*` : null,
-      note: perZone && perZone > 0 ? `${formatEuroCent(perZone)} je Zone` : undefined,
     });
   }
   cards.sort((a, b) => a.regularCent - b.regularCent);
   const singles = cards.slice(0, max);
 
   if (singles.length === 0 && treatment?.priceInEuroCent) {
-    const nk = newCustomerPriceCent(treatment.priceInEuroCent, pct);
+    const nk = newCustomerPriceCent(treatment.priceInEuroCent);
     const ab = treatment.isStartingPrice ? "ab " : "";
     singles.push({
       key: "base",

@@ -9,7 +9,6 @@ import {
   adsV2Headings,
   adsV2Terms,
   adsV2Timeline,
-  adsV2ZoneHint,
   adsV2ZoneImage,
   adsV2ZoneTiles,
   adsV2AtLocation,
@@ -110,8 +109,6 @@ test("Weitere Zonen: gegenseitig, gleicher Standort, echte go.-Seite", () => {
   assert.equal(tiles[2]!.image?.src, "/images/go/zonen/zone-browlift.svg");
   assert.deepEqual(adsV2ZoneTiles(LIPPEN, "koeln", "koeln-arcaden").map((t) => t.key), ["lippenkorrektur", "lipflip", "nasolabialfalte"]);
   assert.deepEqual(adsV2ZoneTiles("fettwegspritze", "koeln", "koeln-arcaden"), []);
-  assert.equal(adsV2ZoneHint([{ note: "89,99 € je Zone" }, { note: "79,99 € je Zone" }, {}]), "ab 2 Zonen 79,99 € pro Zone*");
-  assert.equal(adsV2ZoneHint([{}]), null);
 });
 
 test("Zonenbilder: vorhanden, klein, mit title/desc", () => {
@@ -299,7 +296,7 @@ test("Agentur: Hervorhebung - Text bleibt gleich, kurze Texte unveraendert, hoec
 
 test("Agentur: Einwaende je Art, ohne Heilversprechen, Hyaluron ohne kostenloses Nachspritzen", () => {
   for (const key of ALL) {
-    const a = adsV2Objections(key, { price: "ab 119,99 €*", discountPct: 20 });
+    const a = adsV2Objections(key, { price: "ab 124,99 €*", startguthaben: true });
     assert.equal(a.length, 5, key);
     for (const o of a) {
       assert.doesNotMatch(`${o.question} ${o.answer}`, STRICT, `${key}: ${o.answer}`);
@@ -307,12 +304,12 @@ test("Agentur: Einwaende je Art, ohne Heilversprechen, Hyaluron ohne kostenloses
     }
     // Zelgai 05.10.2026: Preis zuerst; Klarna/PayPal stehen im aufklappbaren
     // "So funktioniert die Ratenzahlung" (Page.vue), nicht mehr im Satz
-    assert.match(a.find((o) => o.key === "price")!.answer, /zahlst du ab 119,99 €\* – die 20 % Rabatt sind darin schon abgezogen/);
+    assert.match(a.find((o) => o.key === "price")!.answer, /zahlst du ab 124,99 €\* – die 25 € Startguthaben sind darin schon abgezogen/);
     assert.match(a.find((o) => o.key === "price")!.answer, /in Raten zahlen\? Das geht über einen Gutschein\./);
     assert.match(a.find((o) => o.key === "info")!.answer, /kostenlos und unverbindlich/);
     // Variante ohne Rabatt: keine Rabattbotschaft
-    const b = adsV2Objections(key, { price: "ab 149,99 €", discountPct: null });
-    assert.doesNotMatch(b.map((o) => o.answer).join(" "), /Rabatt|Neukund|\*/, key);
+    const b = adsV2Objections(key, { price: "ab 149,99 €", startguthaben: false });
+    assert.doesNotMatch(b.map((o) => o.answer).join(" "), /Rabatt|Startguthaben|Neukund|\*/, key);
   }
   const ha = adsV2Objections(LIPPEN).map((o) => o.answer).join(" ");
   assert.match(ha, /nach Preisliste berechnet/);

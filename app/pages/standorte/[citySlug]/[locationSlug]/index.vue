@@ -81,23 +81,11 @@ if (locationLoaded) {
 }
 
 // go.: Fussnote zu den Neukundenpreisen der Kacheln (wie #187).
-const { showsNewCustomerPrice, discountPct } = useDisplayPrice();
+const { showsNewCustomerPrice } = useDisplayPrice();
 const adsFootnote = computed(() => {
   const pages = (fixedBlocks.value?.treatmentTeasers as any)?.treatmentAdsPages;
   if (!showsNewCustomerPrice.value || !pages?.length) return null;
-  const zone = pages.some(
-    (p: any) =>
-      buildNewCustomerOffer({
-        pathKey: p.pathKey,
-        priceCent: p.treatment?.priceInEuroCent,
-        isStartingPrice: p.treatment?.isStartingPrice,
-        discountPct: discountPct.value,
-      })?.kind === "zone",
-  );
-  const base = newCustomerFootnote(discountPct.value);
-  return zone
-    ? `${base}; „pro Zone“ gilt ab zwei Zonen Muskelrelaxans.`
-    : `${base}.`;
+  return `${newCustomerFootnote()}.`;
 });
 
 // Schema.org LocalBusiness

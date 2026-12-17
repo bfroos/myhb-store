@@ -476,7 +476,7 @@
       "cta": "Medical Lounge zoeken"
     },
     "treatmentHero": {
-      "discountCta": "{pct}% korting veiligstellen",
+      "discountCta": "€ 25 welkomsttegoed",
       "ctaActionLabel": "Afspraak maken"
     },
     "productCategoryPriceOverview": {
@@ -529,9 +529,9 @@
   },
   "newsletter": {
     "marketingText": {
-      "openingHint": "Hoor als eerste wanneer we opengaan en krijg als nieuwe klant {newsletterDiscountPercentage} % korting op je eerste behandeling.",
+      "openingHint": "Hoor als eerste wanneer we opengaan en krijg als nieuwe klant € 25 welkomsttegoed.",
       "headline": "Deals en nieuws. Nu in de nieuwsbrief!",
-      "headlineDiscount": "Voor alle nieuwe klanten: krijg nu {newsletterDiscountPercentage}% korting!",
+      "headlineDiscount": "Voor alle nieuwe klanten: € 25 welkomsttegoed",
       "exlusiveOffers": "Exclusieve aanbiedingen",
       "treatmentNews": "Nieuws over behandelingen",
       "eventInvitations": "Uitnodigingen voor evenementen"

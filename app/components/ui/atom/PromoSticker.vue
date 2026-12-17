@@ -23,10 +23,10 @@ withDefaults(defineProps<{
   rotate?: number;
   ariaLabel?: string;
 }>(), {
-  src: "/img/promo/promo-sticker-20.jpg",
+  src: "/img/promo/promo-sticker-25.svg",
   size: "md",
   rotate: -8,
-  ariaLabel: "20 % auf Deine erste Behandlung",
+  ariaLabel: "25 € Startguthaben für Neukunden",
 });
 </script>
 

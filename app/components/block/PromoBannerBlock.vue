@@ -5,7 +5,7 @@
       :src="displayStickerSrc"
       :rotate="rotate"
       size="lg"
-      aria-label="20 % auf Deine erste Behandlung"
+      aria-label="25 € Startguthaben für Neukunden"
     />
     <div class="promo__body">
       <p v-if="eyebrow" class="promo__eyebrow">{{ eyebrow }}</p>
@@ -58,14 +58,14 @@ const props = withDefaults(defineProps<{
 }>(), {
   elevated: true,
   themeClass: "theme-light",
-  eyebrow: "Nur für kurze Zeit",
-  headline: "20 % Willkommens-rabatt für Neukunden.",
-  text: "Sichere Dir Deine erste Behandlung mit exklusivem Vorteil. Code wird automatisch im Termin angewendet.",
-  checks: () => ["Auf alle Erstbehandlungen", "Nur für Neukunden", "Bis 31.12. einlösbar"],
+  eyebrow: "Für Neukunden",
+  headline: "25 € Startguthaben für Neukunden.",
+  text: "Registriere Dich in der App, das Guthaben wird beim Bezahlen automatisch abgezogen.",
+  checks: () => ["Einmal je Person", "Nur für Neukunden", "60 Tage gültig"],
   primaryCta: () => ({ label: "Jetzt Termin sichern" }),
-  secondaryCta: () => ({ label: "Code per E-Mail" }),
-  finePrint: "Nicht mit anderen Aktionen kombinierbar. Mehrwertsteuer enthalten.",
-  stickerSrc: "/img/promo/promo-sticker-20.jpg",
+  secondaryCta: () => ({ label: "Mehr erfahren" }),
+  finePrint: "Kein Preis fällt dadurch unter 99,99 €. Nicht mit anderen Aktionen kombinierbar.",
+  stickerSrc: "/img/promo/promo-sticker-25.svg",
   rotate: -8,
 });
 

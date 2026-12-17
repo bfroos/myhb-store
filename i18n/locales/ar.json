@@ -462,7 +462,7 @@
       "cta": "العثور على لاونج طبي"
     },
     "treatmentHero": {
-      "discountCta": "احصل على خصم {pct}%",
+      "discountCta": "احصل على رصيد ترحيبي 25 €",
       "ctaActionLabel": "احجز موعدًا"
     },
     "productCategoryPriceOverview": {
@@ -518,9 +518,9 @@
 
   "newsletter": {
     "marketingText": {
-      "openingHint": "كن أول من يعرف موعد افتتاحنا واحصل كعميل جديد على خصم {newsletterDiscountPercentage} % على علاجك الأول.",
+      "openingHint": "كن أول من يعرف موعد افتتاحنا واحصل كعميل جديد على رصيد ترحيبي بقيمة 25 €.",
       "headline": "عروض وأخبار. الآن في النشرة الإخبارية!",
-      "headlineDiscount": "لجميع العملاء الجدد: احصل على خصم {newsletterDiscountPercentage}% حصري!",
+      "headlineDiscount": "لجميع العملاء الجدد: رصيد ترحيبي بقيمة 25 €",
       "exlusiveOffers": "عروض حصرية",
       "treatmentNews": "أخبار عن العلاجات",
       "eventInvitations": "دعوات للحدثات"

@@ -284,14 +284,13 @@ export function useLocationTreatmentPage() {
     
     // Only optimize SEO for www. (seo mode), not go. (ads mode)
     if (isAdsMode.value) {
-      // Ads mode: Neukundenpreis wie auf der Seite ("ab 119,99 €*"), sonst
+      // Ads mode: Neukundenpreis wie auf der Seite ("ab 124,99 €*"), sonst
       // ohne Preis. Leerzeichen zusammenziehen: ein leerer {priceTag}
       // hinterliess ein doppeltes Leerzeichen im <title> (#186).
       const treatment = treatmentPage.value?.treatment;
       const price =
         treatment?.priceInEuroCent || treatment?.cheapestPriceInEuroCent;
-      // Titel nennt denselben Preis wie der Hero: bei Muskelrelaxans-Zonen
-      // "ab 79,99 € pro Zone*" statt des 1-Zonen-Preises (30.09.2026).
+      // Titel nennt denselben Preis wie der Hero.
       // Google ohne Rabatt (#2042): regulaerer Preis ("ab 149,99 €").
       const offer =
         currentLocale === "de" && !ADS_NO_DISCOUNT
@@ -299,14 +298,6 @@ export function useLocationTreatmentPage() {
               pathKey: treatmentPage.value?.pathKey,
               priceCent: price,
               isStartingPrice: treatment?.isStartingPrice,
-              twoZonePriceCent: (treatment?.products ?? [])
-                .flatMap((product: any) => product.variants ?? [])
-                .find(
-                  (variant: any) =>
-                    variant.slug === "2-zonen" && variant.isActive !== false,
-                )?.priceInEuroCent,
-              discountPct:
-                globals.value?.ecommerce?.newsletterDiscountPercentage,
             })
           : null;
       // Dezember-Aktion (shared/goPreisAktion.ts): derselbe Preis wie im Hero.

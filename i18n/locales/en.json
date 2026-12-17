@@ -494,7 +494,7 @@
       "cta": "Find a Medical Lounge"
     },
     "treatmentHero": {
-      "discountCta": "Get {pct}% off",
+      "discountCta": "Get €25 welcome credit",
       "ctaActionLabel": "Book appointment"
     },
     "productCategoryPriceOverview": {
@@ -539,7 +539,7 @@
     },
     "newsletterSignUp": {
       "header": "Subscribe to our newsletter",
-      "headerDiscount": "Secure your {newsletterDiscountPercentage} % new-customer discount"
+      "headerDiscount": "Get your €25 welcome credit"
     },
     "booking": {
       "loading": "Loading booking …",
@@ -551,15 +551,15 @@
 
   "newsletter": {
     "marketingText": {
-      "openingHint": "Be the first to know when we open, and get {newsletterDiscountPercentage} % off your first treatment as a new customer.",
+      "openingHint": "Be the first to know when we open, and get €25 welcome credit as a new customer.",
       "headline": "Deals and news. Now in the newsletter!",
-      "headlineDiscount": "For all new customers: Get {newsletterDiscountPercentage}% exclusive discount!",
+      "headlineDiscount": "For all new customers: €25 welcome credit",
       "exlusiveOffers": "Exclusive Offers",
       "treatmentNews": "News about treatments",
       "eventInvitations": "Event invitations",
-      "bookingIntro": "Code by email – then pick your appointment right away.",
+      "bookingIntro": "€25 for your account – then pick your appointment right away.",
       "consentHint": "By signing up you'll receive our newsletter (offers, treatment news, events). Unsubscribe at any time.",
-      "submitAndBook": "Secure discount & pick a time"
+      "submitAndBook": "Get credit & pick a time"
     },
     "success": "Welcome to {brandNameShort}! If the address is not yet registered, you will receive a confirmation email shortly. If you are already registered, nothing will happen.",
     "emailPlaceholder": "Your email address",
