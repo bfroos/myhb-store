@@ -96,7 +96,7 @@ test("Markt: Werte stimmen mit Karte und Tabelle überein, jede Zeile hat eine Q
   const plus = veraenderung(ges(a), ges(b));
   assert.equal(d.ergebnisse.find((e: any) => /Plastische Chirurgen/.test(e.titel)).zahl, plus);
   // Die ISAPS druckt die Summe gerundet, sie darf um eins von den beiden Teilen abweichen.
-  const [va, vb] = [...d.markt.zeilen[0].wert.matchAll(/: ([\d.]+)/g)].map((m: any) => Number(m[1].replace(/\./g, "")));
+  const [va = 0, vb = 0] = [...d.markt.zeilen[0].wert.matchAll(/: ([\d.]+)/g)].map((m: any) => Number(m[1].replace(/\./g, "")));
   assert.ok(Math.abs(va - ges(a)) <= 1 && Math.abs(vb - ges(b)) <= 1);
   assert.equal(d.markt.zeilen[0].veraenderung, `${plus} seit ${a.jahr}, ${veraenderung(ges(v), ges(b))} zum Vorjahr`);
   assert.ok(d.markt.zeilen[1].veraenderung.startsWith(veraenderung(a.welt, b.welt)));
