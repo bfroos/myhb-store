@@ -375,6 +375,20 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
           "Mit den Stadtbahnlinien 1 und 9 bis Kalk Post – von dort gehst du direkt über den Haupteingang ins Center. Mit S12, S19 oder RB 25 bis Köln-Trimbornstraße, die Station liegt rund 200 Meter entfernt.",
         ],
       },
+      {
+        // Grenzt die Nachbarseiten ab, wie in Düsseldorf: fuer "lippen aufspritzen
+        // köln kosten" rankte der Lip Flip statt dieser Seite (SISTRIX, 17.12.2026).
+        question: "Volumen, Korrektur oder Lip Flip: Welche Lippenbehandlung passt zu mir?",
+        answer: [
+          "Wünschst du dir vollere Lippen oder eine klarere Kontur, ist das Aufspritzen mit Hyaluron meist der passende Weg. Stört dich das Ergebnis einer früheren Behandlung, ist die ",
+          { text: "Lippenkorrektur", href: "/standorte/koeln/koeln-arcaden/hyaluron/lippenkorrektur" },
+          " dafür gedacht. Der ",
+          { text: "Lip Flip", href: "/standorte/koeln/koeln-arcaden/botox/lipflip" },
+          " arbeitet ohne Hyaluron: Er entspannt einen Muskel, sodass die Oberlippe etwas mehr zu sehen ist, ohne Volumen aufzubauen. ",
+          { text: "Russian Lips", href: "/standorte/koeln/koeln-arcaden/hyaluron/russian-lips" },
+          " sind eine eigene Technik beim Aufspritzen, bei der Lippenhöhe und Lippenherz im Vordergrund stehen. Entschieden wird das mit dem Arzt in der Beratung.",
+        ],
+      },
       { question: "Bekomme ich heute noch einen Termin für die Lippen?", answer: [BOOK_TODAY] },
       {
         question: "Wer behandelt in Köln?",
