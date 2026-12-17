@@ -44,6 +44,28 @@
       "has": [
         {
           "type": "host",
+          "value": "(www\\.)?(schoenheitsatlas|xn--schnheitsatlas-xpb)\\.de"
+        }
+      ],
+      "destination": "https://www.myhealthandbeauty.com/studie/schoenheitsatlas",
+      "statusCode": 301
+    },
+    {
+      "source": "/:path*",
+      "has": [
+        {
+          "type": "host",
+          "value": "(www\\.)?(schoenheitsatlas|xn--schnheitsatlas-xpb)\\.de"
+        }
+      ],
+      "destination": "https://www.myhealthandbeauty.com/studie/schoenheitsatlas",
+      "statusCode": 301
+    },
+    {
+      "source": "/",
+      "has": [
+        {
+          "type": "host",
           "value": "myhb-store.vercel.app"
         }
       ],
