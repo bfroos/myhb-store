@@ -6,6 +6,11 @@
  */
 const ARZT_VIDEOS: Record<string, string> = {
   "dr-gero-ruppert": "https://www.youtube.com/shorts/gGbCpUey3EA",
+  iqra: "https://www.youtube.com/shorts/Dej0bFk1B3Q",
+  "arzt-masoud": "https://www.youtube.com/shorts/B2-UgOaMKZ4",
+  ricarda: "https://www.youtube.com/shorts/F_7hLP54GdQ",
+  ruben: "https://www.youtube.com/shorts/be9o-qrdCSY",
+  burhan: "https://www.youtube.com/shorts/GSJopePdBiA",
 };
 
 export function arztVideo(slug: unknown): string | null {
