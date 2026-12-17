@@ -1,0 +1,73 @@
+/* --- Arztbloecke (Benjamin 17.12.2026): Bild immer ueber dem Text, nie daneben.
+   Ab 900 px stehen die zwei Bloecke als gleich breite Spalten nebeneinander. --- */
+.start-bewegt.start-bewegt .mediaCard {
+  flex-direction: column;
+}
+.start-bewegt.start-bewegt .mediaCard__media {
+  flex: none;
+  max-height: none;
+  aspect-ratio: auto;
+  padding: var(--space-card-figure-pad) var(--space-card-figure-pad) 0;
+}
+.start-bewegt.start-bewegt .mediaCard__body {
+  flex: none;
+}
+/* Bild und Text wie beim Nachbarblock eine gemeinsame Karte, keine Luecke. */
+.start-bewegt.start-bewegt .mediaBento.mediaBento {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 0;
+}
+.start-bewegt.start-bewegt .mediaBento > * {
+  box-shadow: none;
+}
+.start-bewegt.start-bewegt .mediaBento > :not(:last-child) {
+  border-bottom-left-radius: 0;
+  border-bottom-right-radius: 0;
+}
+.start-bewegt.start-bewegt .mediaBento > :not(:first-child) {
+  border-top-left-radius: 0;
+  border-top-right-radius: 0;
+}
+.start-bewegt.start-bewegt .mediaBento__media {
+  height: auto;
+  padding: var(--space-card-figure-pad) var(--space-card-figure-pad) 0;
+}
+.start-bewegt.start-bewegt :is(.mediaCard__media__container, .mediaBento__media__container) {
+  height: auto;
+  min-height: 0;
+  aspect-ratio: 4 / 3;
+}
+.start-bewegt.start-bewegt .mediaBento__media__container img {
+  position: absolute;
+  inset: 0;
+  height: 100%;
+  object-position: 50% 22%;
+}
+@media (min-width: 900px) {
+  .start-bewegt:has(.mediaCard):has(.mediaBento) {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  }
+  .start-bewegt:has(.mediaCard):has(.mediaBento) > * {
+    grid-column: 1 / -1;
+    min-width: 0;
+  }
+  .start-bewegt.start-bewegt:has(.mediaBento) > :has(.mediaCard) {
+    display: flex;
+    grid-column: 1;
+    padding-right: calc(var(--space-bento-gap) / 2);
+  }
+  .start-bewegt.start-bewegt:has(.mediaCard) > :has(.mediaBento) {
+    display: flex;
+    grid-column: 2;
+    padding-left: calc(var(--space-bento-gap) / 2);
+  }
+  .start-bewegt.start-bewegt > :has(.mediaCard) > * {
+    flex: 1;
+  }
+  .start-bewegt.start-bewegt .mediaBento > :last-child {
+    flex: 1;
+  }
+}
