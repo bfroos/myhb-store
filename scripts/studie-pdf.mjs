@@ -137,7 +137,7 @@ ${kopf("Nachfrage und Angebot", "Suchen und Praxen im Städtevergleich")}
 <section class="abschnitt">
 ${kopf("Nachfrage und Angebot", "Wo auf eine Praxis die meisten Suchen kommen")}
 <div class="raster">${grafik(G.jePraxis)}<div class="text">
-<p>Teilt man die Suchen durch die Zahl der Praxen, liegt <b>${esc(jp[0].stadt)}</b> vorn: Auf jede Praxis kommen ${komma(jp[0].wert)} Google-Suchen im Monat. Es folgen ${esc(jp[1].stadt)} (${komma(jp[1].wert)}) und ${esc(jp[2].stadt)} (${komma(jp[2].wert)}).</p>
+<p>Die meisten Suchen je Praxis hat <b>${esc(jp[0].stadt)}</b>: Auf jede Praxis kommen dort ${komma(jp[0].wert)} Google-Suchen im Monat. Es folgen ${esc(jp[1].stadt)} (${komma(jp[1].wert)}) und ${esc(jp[2].stadt)} (${komma(jp[2].wert)}).</p>
 <p>Am wenigsten Suchen je Praxis haben ${esc(jp.at(-3).stadt)} (${komma(jp.at(-3).wert)}), ${esc(jp.at(-2).stadt)} (${komma(jp.at(-2).wert)}) und ${esc(jp.at(-1).stadt)} (${komma(jp.at(-1).wert)}). Im Schnitt aller ${jp.length} Städte sind es ${komma(jp.reduce((a, p) => a + p.suchen, 0) / jp.reduce((a, p) => a + p.praxen, 0))}.</p>
 </div></div>
 </section>
