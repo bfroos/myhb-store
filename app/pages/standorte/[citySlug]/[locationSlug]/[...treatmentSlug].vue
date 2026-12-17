@@ -97,6 +97,7 @@ import { mergeBlockOrder } from "~/lib/blocks/mergeBlockOrder";
 import { answerHeadline, treatmentAnswer } from "#shared/treatmentAnswer";
 import { purchaseFaqs } from "#shared/purchaseFaq";
 import { seoTitleFor } from "#shared/seoTitles";
+import { koelnUnterseitenName, mitHeroName } from "#shared/koelnUnterseiten";
 import { anfrageZiel, isKlinikBehandlung } from "#shared/klinik";
 import { isAdsTemplateV2LivePage } from "#shared/adsTemplateV2";
 import { ADS_NO_DISCOUNT, ADS_OFFER_AB_ENABLED, ADS_OFFER_REDIRECT_SCRIPT } from "#shared/adsOfferVariant";
@@ -199,8 +200,21 @@ const { data: headlineFixes } = headlineFixKey
       default: () => ({}),
     })
   : { data: ref<HeadlineFixes>({}) };
+// Koeln: H1 wie der Title nach der Behandlung benannt, nur www und Deutsch.
+const koelnName = computed(() =>
+  isAdsMode.value || !/^\/standorte\//.test(seoRoute.path)
+    ? null
+    : koelnUnterseitenName(
+        (treatmentPage.value as any)?.pathKey,
+        String((seoRoute.params as any).citySlug ?? ""),
+        String((seoRoute.params as any).locationSlug ?? ""),
+      ),
+);
 const pageBlocks = computed(() =>
-  applyHeadlineFixes(applyLocalText(fixedBlocks.value as any, localText.value), headlineFixes.value),
+  mitHeroName(
+    applyHeadlineFixes(applyLocalText(fixedBlocks.value as any, localText.value), headlineFixes.value),
+    koelnName.value,
+  ),
 );
 // Standort-Konsolidierung: Die Behandlung gehoert in dieser Stadt zu einem
 // anderen Standort (Köln: OPs -> MediaPark, nichtoperativ -> Köln Arcaden).
