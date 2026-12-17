@@ -3,12 +3,12 @@
     <!-- D-02: Bild-Link fuehrt zum selben Ziel wie der Titel. Fuer Tastatur
          und Screenreader nur EIN Link je Kachel (der Titel); der Bild-Link ist
          ausgeblendet, bleibt fuer Maus/Touch klickbar. -->
-    <NuxtLinkLocale
-      :to="buildLocationPath(item)"
+    <component
+      :is="einLink ? 'div' : NuxtLinkLocale"
+      v-bind="einLink ? {} : { to: buildLocationPath(item), tabindex: '-1' }"
       class="locationTile__imageLink"
-      tabindex="-1"
       aria-hidden="true"
-      @click="handleDetailsClick"
+      @click="einLink ? undefined : handleDetailsClick()"
     >
       <UiAtomMediaPicture
         v-if="item.buildingImage && isMediaImage(item.buildingImage)"
@@ -19,7 +19,7 @@
         }"
       />
       <IconBuildingStore v-else size="25%" stroke="1" />
-    </NuxtLinkLocale>
+    </component>
     <div class="locationTile__content">
       <div class="locationTile__contactInfo">
         <div class="locationTitle__header">
@@ -116,6 +116,7 @@
             size="sm"
             variant="secondary"
             as="nuxt-link-locale"
+            :class="{ locationTile__details: einLink }"
             :to="buildLocationPath(item)"
             @click="handleDetailsClick"
           >
@@ -153,6 +154,7 @@ import {
 const { locale, locales } = useI18n();
 const { formatInteger, localeIso } = useFormatInteger();
 const { trackPhoneClick } = useGoogleAnalytics();
+const NuxtLinkLocale = resolveComponent("NuxtLinkLocale");
 const emit = defineEmits<{
   book: [];
   navigate: any;
@@ -171,6 +173,11 @@ const props = withDefaults(
      * steht. Titel wird dann "<Behandlung> <Stadt>".
      */
     treatmentName?: string;
+    /**
+     * Nur ein Link je Kachel: Das Bild ist kein eigener Link mehr, die
+     * Klickflaeche von "Details" liegt per CSS auch ueber dem Bild.
+     */
+    einLink?: boolean;
   }>(),
   {
     mainInformation: "location",
@@ -410,6 +417,15 @@ const buildLocationPath = (item: MoleculeLocationItem) => {
 
 .locationTile--showBuildingImage .locationTile__imageLink {
   display: flex;
+}
+
+.locationTile__details::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  aspect-ratio: 5 / 3;
 }
 
 .locationTile--showBuildingImage .locationTile__badge {

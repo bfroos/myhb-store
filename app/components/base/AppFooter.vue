@@ -95,6 +95,7 @@
                       {{ $t("navigation.secondary.blog") }}
                     </NuxtLinkLocale>
                   </li>
+                  <!-- Beauty-Sparbuch: Teil des Treueprogramms, Link steht auf /club (17.12.2026) -->
                   <template v-if="clubSeiten.enabled.value">
                     <li>
                       <NuxtLinkLocale
@@ -102,14 +103,6 @@
                         @click="clubSeiten.trackClick('footer', 'club')"
                       >
                         {{ $t("navigation.secondary.myClub") }}
-                      </NuxtLinkLocale>
-                    </li>
-                    <li v-if="clubSeiten.sparbuch.value">
-                      <NuxtLinkLocale
-                        to="/beauty-sparbuch"
-                        @click="clubSeiten.trackClick('footer', 'sparbuch')"
-                      >
-                        {{ $t("navigation.secondary.beautySparbuch") }}
                       </NuxtLinkLocale>
                     </li>
                   </template>
@@ -204,7 +197,9 @@
               <h2 class="appFooter__navTitle">Behandlungen in deiner Stadt</h2>
               <ul class="appFooter__citiesGrid">
                 <li v-for="c in footerCities" :key="c.href">
-                  <NuxtLink :to="c.href" class="appFooter__city">{{ c.city }}</NuxtLink>
+                  <!-- Startseite: die Standortkacheln verlinken die Standorte schon -->
+                  <span v-if="istStartseite" class="appFooter__city">{{ c.city }}</span>
+                  <NuxtLink v-else :to="c.href" class="appFooter__city">{{ c.city }}</NuxtLink>
                   <ul>
                     <li v-for="l in c.links" :key="l.href">
                       <NuxtLink :to="l.href">{{ l.label }}</NuxtLink>
@@ -220,7 +215,8 @@
     <div class="appFooter__outer">
       <nav class="appFooter__legal">
         <ul>
-          <li>
+          <!-- www: steht schon in der Spalte "Unternehmen" -->
+          <li v-if="isAdsMode">
             <NuxtLinkLocale to="/kontakt">Hilfe &amp; Kontakt</NuxtLinkLocale>
           </li>
           <li>
@@ -377,6 +373,8 @@ const { data: footerLocations } = await useAsyncData("footer-city-locations", ()
         .then((r) => r?.data ?? [])
         .catch(() => [] as BookableLocation[]),
 );
+const route = useRoute();
+const istStartseite = computed(() => route.path === "/");
 const footerCities = computed(() => footerCityLinks(footerLocations.value));
 const globals = useGlobals();
 const clubUrl = computed(() => globals.value?.ecommerce?.clubUrl ?? null);
