@@ -36,6 +36,50 @@
         <p v-if="a.hinweise.length" class="pvg__hinweis">{{ a.hinweise.join(" ") }}</p>
       </li>
     </ul>
+    <section class="pvg__eigen" aria-labelledby="pvg-eigen-titel">
+      <h3 id="pvg-eigen-titel" class="pvg__eigen-titel">Was zahlst du heute im Monat?</h3>
+      <p class="pvg__klein">Alle Felder sind freiwillig. Trag nur ein, was du heute wirklich zahlst, netto im Monat. Die Beträge bleiben in deinem Browser.</p>
+      <div class="pvg__eigen-felder">
+        <label v-for="f in EIGENE_FELDER" :key="f.id" class="pvg__eigen-feld">
+          <span class="pvg__label">{{ f.name }}</span>
+          <span class="pvg__euro">
+            <input v-model="eigene.betraege[f.id]" type="text" inputmode="decimal" :aria-label="`${f.name} in Euro im Monat`">
+            <span aria-hidden="true">€</span>
+          </span>
+        </label>
+        <div class="pvg__eigen-feld pvg__eigen-feld--abrechnung">
+          <span class="pvg__label">Abrechnung</span>
+          <div class="pvg__schalter" role="group" aria-label="Abrechnung angeben als">
+            <button type="button" :class="{ 'pvg__an': !eigene.abrechnungAlsProzent }" :aria-pressed="!eigene.abrechnungAlsProzent" @click="eigene.abrechnungAlsProzent = false">Betrag</button>
+            <button type="button" :class="{ 'pvg__an': eigene.abrechnungAlsProzent }" :aria-pressed="eigene.abrechnungAlsProzent" @click="eigene.abrechnungAlsProzent = true">Prozent vom Umsatz</button>
+          </div>
+          <span v-if="!eigene.abrechnungAlsProzent" class="pvg__euro">
+            <input v-model="eigene.betraege.abrechnung" type="text" inputmode="decimal" aria-label="Abrechnung in Euro im Monat">
+            <span aria-hidden="true">€</span>
+          </span>
+          <div v-else class="pvg__zwei">
+            <span class="pvg__euro">
+              <input v-model="eigene.abrechnungProzent" type="text" inputmode="decimal" aria-label="Abrechnung in Prozent">
+              <span aria-hidden="true">%</span>
+            </span>
+            <span class="pvg__euro">
+              <input v-model="eigene.privatumsatz" type="text" inputmode="decimal" placeholder="Privatumsatz" aria-label="Privatumsatz in Euro im Monat">
+              <span aria-hidden="true">€</span>
+            </span>
+          </div>
+          <p class="pvg__hinweis">{{ ABRECHNUNG_HINWEIS }}</p>
+        </div>
+      </div>
+      <dl v-if="!eigenerVergleich.leer" class="pvg__eigen-ergebnis" aria-live="polite">
+        <div><dt>Heute im Jahr</dt><dd>{{ euro(eigenerVergleich.heuteJahr) }}</dd></div>
+        <div><dt>Mit MYHB im Jahr</dt><dd>{{ euro(eigenerVergleich.myhbJahr) }}</dd></div>
+        <div class="pvg__eigen-unterschied">
+          <dt>Unterschied</dt>
+          <dd>{{ unterschiedText }}</dd>
+        </div>
+      </dl>
+    </section>
+
     <p class="pvg__klein">Alle Preise netto. Erstes Jahr = 12 Monatspreise plus Einrichtung. Preise der anderen Anbieter laut deren Preisseiten (Quellen unten).</p>
   </div>
 </template>
@@ -49,6 +93,7 @@
  */
 import { SW_PREISE, euro, type Stufe } from "#shared/praxissoftware";
 import { ersparnis, vergleiche, type Aufstellung } from "#shared/praxissoftwareVergleich";
+import { ABRECHNUNG_HINWEIS, KOSTEN_FELDER, vergleichEigeneKosten, type EigeneKosten } from "#shared/praxissoftwareEigeneKosten";
 
 const FELDER: { id: keyof Aufstellung; name: string; min: number }[] = [
   { id: "aerzte", name: "Ärzte", min: 1 },
@@ -68,7 +113,31 @@ const plusText = computed(() => {
   return `${ab ? "mindestens " : ""}${euro(p.betrag)} gegenüber ${p.gegen}.`;
 });
 
+// myhb-os#4058: eigene heutige Kosten. Felder starten leer, nichts wird geschätzt.
+const EIGENE_FELDER = KOSTEN_FELDER.filter((f) => f.id !== "abrechnung");
+const eigene = reactive<EigeneKosten & { betraege: Record<string, string> }>({
+  betraege: { software: "", buchung: "", formulare: "", abrechnung: "", sonstiges: "" },
+  abrechnungAlsProzent: false,
+  abrechnungProzent: "",
+  privatumsatz: "",
+});
+const eigenerVergleich = computed(() =>
+  vergleichEigeneKosten(eigene, angebote.value.find((a) => a.id === "myhb")!.erstesJahr ?? 0));
+const unterschiedText = computed(() => {
+  const u = eigenerVergleich.value.unterschied;
+  if (u > 0) return `${euro(u)} weniger mit MYHB`;
+  if (u < 0) return `${euro(-u)} mehr mit MYHB`;
+  return "gleich viel";
+});
+
 const { trackEvent } = useGoogleAnalytics();
+let eigeneGemeldet = false;
+watch(() => eigenerVergleich.value.felder, (felder) => {
+  if (eigeneGemeldet || felder === 0) return;
+  eigeneGemeldet = true;
+  // Nur dass gerechnet wurde, nie die Beträge.
+  trackEvent("software_vergleich_eigene_kosten", { event_category: "engagement" });
+});
 let gemeldet = false;
 watch([team, stufe], () => {
   if (gemeldet) return;
@@ -103,4 +172,17 @@ watch([team, stufe], () => {
 .pvg__werte dd { margin: 0; font-weight: 600; text-align: right; }
 .pvg__hinweis { margin: 8px 0 0; color: var(--pp-leise, #666); font-size: 13px; line-height: 1.45; }
 .pvg__klein { margin: 0; color: var(--pp-leise, #666); font-size: 14px; line-height: 1.45; }
+.pvg__eigen { display: grid; gap: 12px; background: #fff; border: 1px solid var(--pp-linie, #e8dcd4); border-radius: 20px; padding: 20px 24px; }
+.pvg__eigen-titel { margin: 0; font-size: 20px; font-weight: 700; }
+.pvg__eigen-felder { display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 14px 24px; }
+.pvg__eigen-feld { display: grid; gap: 8px; align-content: start; }
+.pvg__eigen-feld--abrechnung { grid-column: 1 / -1; max-width: 520px; }
+.pvg__euro { display: flex; align-items: center; gap: 6px; }
+.pvg__euro input { width: 100%; max-width: 160px; height: 40px; padding: 0 10px; font-size: 17px; border: 1px solid var(--pp-linie, #e8dcd4); border-radius: 10px; }
+.pvg__zwei { display: flex; flex-wrap: wrap; gap: 10px; }
+.pvg__eigen-ergebnis { margin: 4px 0 0; display: grid; gap: 6px; border-top: 1px solid var(--pp-linie, #e8dcd4); padding-top: 12px; }
+.pvg__eigen-ergebnis div { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 4px 12px; font-size: 16px; }
+.pvg__eigen-ergebnis dt { color: var(--pp-leise, #666); }
+.pvg__eigen-ergebnis dd { margin: 0; font-weight: 700; text-align: right; }
+.pvg__eigen-unterschied { font-size: 18px; }
 </style>
