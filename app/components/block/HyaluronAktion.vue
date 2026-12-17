@@ -15,22 +15,21 @@
 </template>
 
 <script setup lang="ts">
-import { hyaluronAktion, hyaluronHinweis } from "#shared/wwwHyaluronAktion";
-import { zonenHinweis, type AktionsHinweisArt } from "#shared/wwwBotoxAktion";
+import { hyaluronAktion } from "#shared/wwwHyaluronAktion";
+import { aktionsHinweis, type AktionsHinweisArt } from "#shared/wwwAktionHinweis";
 
 const props = withDefaults(
-  defineProps<{ citySlug?: string | null; locationSlug?: string | null; ratgeber?: boolean; art?: AktionsHinweisArt }>(),
+  defineProps<{ citySlug?: string | null; locationSlug?: string | null; art?: AktionsHinweisArt }>(),
   { art: "hyaluron" },
 );
 const { isAdsMode } = useSiteModeFlags();
 const { locale } = useI18n();
 const hinweis = computed(() => {
-  const englisch = String(locale.value).startsWith("en");
-  // Ausserhalb des Ratgebers gilt der Aktionspreis nur auf deutschen Seiten.
-  if (isAdsMode.value || (locale.value !== "de" && !(props.ratgeber && englisch)) || props.citySlug === "muenchen") return null;
+  // München: eigene Karte, die es nur auf Deutsch gibt; andere Sprachen zeigen diese.
+  if (isAdsMode.value || (props.citySlug === "muenchen" && locale.value === "de")) return null;
   const def = hyaluronAktion(props.citySlug, props.locationSlug);
   if (!def) return null;
-  return props.art === "hyaluron" ? hyaluronHinweis(def, englisch) : zonenHinweis(def, props.art, englisch);
+  return aktionsHinweis(def, props.art, locale.value);
 });
 </script>
 

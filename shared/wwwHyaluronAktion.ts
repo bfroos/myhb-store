@@ -31,7 +31,9 @@ export const AKTION_BEHANDLUNGEN: Readonly<Record<string, string>> = {
 const AKTION_PFADE = new Set(Object.values(AKTION_BEHANDLUNGEN));
 
 /** Aktionsseite? Kategorie "hyaluron" zeigt die Kacheln, also auch den Hinweis. */
-export function zeigtHyaluronHinweis(pathKey: string | null | undefined): boolean {
+/** Andere Sprachen haben eigene pathKeys, dort entscheidet die Behandlung (documentId). */
+export function zeigtHyaluronHinweis(pathKey: string | null | undefined, behandlungId?: string | null): boolean {
+  if (behandlungId && behandlungId in AKTION_BEHANDLUNGEN) return true;
   const key = String(pathKey ?? "").replace(/^\/+|\/+$/g, "");
   return key === "hyaluron" || AKTION_PFADE.has(key);
 }
@@ -70,9 +72,27 @@ export function hyaluronAktionFuerStrapiPfad(pfad: string, jetzt: Date = new Dat
 
 const euro = (cent: number) => `${Math.floor(cent / 100)},${String(cent % 100).padStart(2, "0")} €`;
 const LISTENPREIS = /(?:149|199),99(?:\s|&nbsp;)?€/g;
+/** Schreibweisen der anderen Sprachen: "€149.99", "€ 149,99", "€149", "149€", "149.99 يورو", "149,99 EUR". */
+export const FREMDPREIS =
+  /(?<![\d.,])(€\s?)?(149|199)(?:([.,])99)?(?![\d]|[.,]\d)(\s?(?:€|EUR|euros?|يورو))?/gi;
+
+/** Listenpreise (cents: welche) in fremder Schreibweise ersetzen; ohne Waehrung nichts. */
+export function fremdpreisErsetzen(
+  text: string,
+  cent: number,
+  betraege: readonly string[],
+  gilt: (pos: number, ganz: string) => boolean = () => true,
+): string {
+  return text.replace(FREMDPREIS, (alt, vor, betrag, trenner, nach, pos: number, ganz: string) => {
+    if ((!vor && !nach) || !betraege.includes(betrag) || !gilt(pos, ganz)) return alt;
+    const niederl = /vanaf\s*$/i.test(ganz.slice(0, pos));
+    const t = trenner ?? ((vor && !niederl) || /يورو/.test(nach ?? "") ? "." : ",");
+    return `${vor ?? ""}${Math.floor(cent / 100)}${t}${String(cent % 100).padStart(2, "0")}${nach ?? ""}`;
+  });
+}
 /** Andere Behandlung davor im Satz oder im selben Satzteil: dann nicht anfassen. */
-const ANDERES = /botox|muskelrelax|lip\s?flip|hylase|auflös|teosyal|teoxane|lippenkorrektur|infusion|profhilo|skinbooster|plissé|dekollet/i;
-const AKTION_NAME = /lippen\s?aufspritzen|aufspritzen der lippen|jawline|wangenaufbau|marionettenfalte|nasolabialfalte|kinnkorrektur|(?:0,5|1) ml hyaluron/i;
+const ANDERES = /botox|muskelrelax|lip\s?flip|hylase|auflös|teosyal|teoxane|lippenkorrektur|infusion|profhilo|skinbooster|plissé|dekollet|d[ée]collet|dekolte|cleavage|russian|lip correction|dudak düzeltme|correction des lèvres|lipcorrectie|تصحيح الشفاه|البوتوكس/i;
+const AKTION_NAME = /lippen\s?aufspritzen|aufspritzen der lippen|jawline|wangenaufbau|marionettenfalte|nasolabialfalte|kinnkorrektur|(?:0[.,]5|1) ml hyaluron|hyaluron spritzen kosten|lip (?:augmentation|filler)|cheek augmentation|chin (?:correction|augmentation)|dudak dolgu|yanak dolgu|çene (?:düzeltme|hattı)|augmentation des (?:lèvres|pommettes)|correction du menton|lippen opvullen|lipfiller|wangopbouw|kinvergroting|تكبير الشفاه|تكبير الخدود/i;
 
 /** Ratgeber: Artikel zeigt eine Behandlung mit Aktionspreis (Kachel)? */
 export function enthaeltAktionsBehandlung(x: unknown): boolean {
@@ -82,7 +102,7 @@ export function enthaeltAktionsBehandlung(x: unknown): boolean {
 
 /** Aktionspreis in einen Text einsetzen, Satz fuer Satz. */
 export function aktionspreisText(text: string, cent: number): string {
-  if (!text.includes("€")) return text;
+  if (!/149|199/.test(text)) return text;
   const preis = euro(cent);
   return text
     .split(/(?<=[.!?|])(?=\s)/)
@@ -100,7 +120,12 @@ export function aktionspreisText(text: string, cent: number): string {
             .replace(LISTENPREIS, (alt, pos: number, ganz: string) => {
               const danach = ganz.slice(pos).split(/[,;](?=\s)/)[0]!;
               return ANDERES.test(ganz.slice(0, pos) + danach) ? alt : preis;
-            }),
+            })
+            .replace(/^[\s\S]*$/, (t) =>
+              fremdpreisErsetzen(t, cent, ["149", "199"], (pos, ganz) =>
+                !ANDERES.test(ganz.slice(0, pos) + ganz.slice(pos).split(/[,;](?=\s)/)[0]!),
+              ),
+            ),
     )
     .join("");
 }
@@ -115,6 +140,16 @@ export function aktionspreisDeep<T>(x: T, cent: number): T {
     ) as T;
   }
   return x;
+}
+
+/**
+ * Zeile einer Preistabelle auf den Kostenseiten (blocks.trust-grid): pathKey
+ * der Behandlung. Es zaehlt der erste Link; dahinter stehen in Strapi leere
+ * Reste anderer Links. Die Links sind in allen Sprachen die deutschen.
+ */
+export function zeilenBehandlung(x: any): string | null {
+  if (!Array.isArray(x?.content) || !("heading" in x) || !("icon" in x)) return null;
+  return /"url":"[^"]*\/behandlungen\/([a-z0-9/-]+)/.exec(JSON.stringify(x.content))?.[1] ?? null;
 }
 
 function istAliaxinVariante(v: any): boolean {
@@ -150,6 +185,8 @@ export function wendeHyaluronAktionAn<T>(antwort: T, cent: number): T {
     else if (seite?.documentId) c = seite.documentId in AKTION_BEHANDLUNGEN;
     const istBehandlung = "priceInEuroCent" in x && !!x.documentId && !("slug" in x && /-ml$/.test(String(x.slug)));
     if (istBehandlung && !(key === "treatment" && ctx === "kategorie")) c = x.documentId in AKTION_BEHANDLUNGEN;
+    const zeile = zeilenBehandlung(x);
+    if (zeile) c = AKTION_PFADE.has(zeile);
     // Praeparat mit Namen (Preisliste): nur ALIAXIN.
     const name = String(x.name ?? x.title ?? "");
     const istPraeparat = Array.isArray(x.variants);
@@ -168,27 +205,4 @@ export function wendeHyaluronAktionAn<T>(antwort: T, cent: number): T {
     return out;
   };
   return walk(antwort, null, "");
-}
-
-/** Hinweis direkt unter dem Seitenkopf; erklaert den Preis. */
-export function hyaluronHinweis(def: GoPreisAktionDef, englisch = false): { eyebrow: string; titel: string; preis: string; text: string } {
-  const [y, m, d] = def.bis.split("-");
-  if (englisch) {
-    return {
-      eyebrow: "Special offer",
-      titel: "Hyaluronic acid (ALIAXIN): 0.5 or 1 ml",
-      preis: euro(def.preisCent),
-      text:
-        `Offer price per syringe for treatments until ${d}.${m}.${y}, also for several syringes. ` +
-        "Cannot be combined with other discounts or the starter credit.",
-    };
-  }
-  return {
-    eyebrow: def.name,
-    titel: "Hyaluron (ALIAXIN): 0,5 oder 1 ml",
-    preis: euro(def.preisCent),
-    text:
-      `Aktionspreis je Spritze für Behandlungen bis ${d}.${m}.${y}, auch bei mehreren Spritzen. ` +
-      "Nicht mit anderen Rabatten oder dem Startguthaben kombinierbar.",
-  };
 }

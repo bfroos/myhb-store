@@ -33,7 +33,7 @@
     </template>
   </PagesBlogArticleBlock>
   <!-- Bedingungen zum Aktionspreis (shared/wwwHyaluronAktion.ts, wwwBotoxAktion.ts) -->
-  <BlockHyaluronAktion v-if="aktionsArt" :art="aktionsArt" ratgeber />
+  <BlockHyaluronAktion v-if="aktionsArt" :art="aktionsArt" />
   <BlogTreatmentBox v-if="bookingPathKey" :path-key="bookingPathKey" />
   <BlogKlinikBox v-else-if="zeigeKlinikBox" :behandlung="klinikBehandlung!" />
 </template>
@@ -44,7 +44,8 @@ import { ANFRAGE_MODAL_PREFIX } from "#shared/klinik";
 import { hatHautanalyseBlock } from "#shared/hautanalyseCta";
 import { blogBilder } from "#shared/blogBilder";
 import { enthaeltAktionsBehandlung, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
-import { enthaeltZonenBehandlung, hinweisArt, zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
+import { enthaeltZonenBehandlung, zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
+import { hinweisArt } from "#shared/wwwAktionHinweis";
 
 const { fetchPage, seo, article, breadcrumbItems, localizations } = useBlogArticlePage();
 const { isAdsMode } = useSiteModeFlags();
@@ -79,8 +80,8 @@ const aktionsArt = computed(() => {
   const pathKeys = [bookingPathKey.value, blogTreatmentPathKey(slug.value)];
   const inhalt = article.value?.components;
   return hinweisArt(
-    pathKeys.some(zeigtHyaluronHinweis) || enthaeltAktionsBehandlung(inhalt),
-    pathKeys.some(zeigtZonenHinweis) || enthaeltZonenBehandlung(inhalt),
+    pathKeys.some((k) => zeigtHyaluronHinweis(k)) || enthaeltAktionsBehandlung(inhalt),
+    pathKeys.some((k) => zeigtZonenHinweis(k)) || enthaeltZonenBehandlung(inhalt),
   );
 });
 

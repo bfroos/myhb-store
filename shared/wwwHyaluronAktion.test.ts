@@ -6,9 +6,9 @@ import {
   aktionspreisText,
   hyaluronAktion,
   hyaluronAktionFuerStrapiPfad,
-  hyaluronHinweis,
   wendeHyaluronAktionAn,
 } from "./wwwHyaluronAktion.ts";
+import { aktionsHinweis } from "./wwwAktionHinweis.ts";
 
 const DEZ = new Date("2026-12-17T12:00:00Z");
 const n = (s: string) => s.replace(/ /g, " ");
@@ -82,7 +82,7 @@ test("Pilot-Texte: kein Listenpreis bleibt, kein 'statt'", () => {
     assert.doesNotMatch(t, /149,99|199,99/);
     assert.match(t, /99,99/);
   }
-  const h = hyaluronHinweis(hyaluronAktion(null, null, DEZ)!);
+  const h = aktionsHinweis(hyaluronAktion(null, null, DEZ)!, "hyaluron");
   assert.match(h.text, /31\.12\.2026/);
   assert.doesNotMatch(JSON.stringify(h), /statt|gratis|kostenlos|%/);
 });

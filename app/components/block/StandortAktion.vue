@@ -21,7 +21,12 @@ import { standortAktionFuer } from "#shared/standortAktionen";
 
 const props = defineProps<{ citySlug?: string | null; locationSlug?: string | null }>();
 
-const aktion = computed(() => standortAktionFuer(props.citySlug, props.locationSlug));
+// Texte nur auf Deutsch; andere Sprachen zeigen auf www die uebersetzte Karte
+// (BlockHyaluronAktion).
+const { locale } = useI18n();
+const aktion = computed(() =>
+  locale.value === "de" ? standortAktionFuer(props.citySlug, props.locationSlug) : null,
+);
 // www darf „Botox®“ nennen, go. nicht (shared/adsTerms.ts).
 const { isAdsMode } = useSiteModeFlags();
 const titel = computed(() =>

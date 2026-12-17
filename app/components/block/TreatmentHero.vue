@@ -517,10 +517,12 @@ const darfRabattSehen = useRabattBerechtigt();
 // www: Auf den Aktionspreis (99,99 €) gibt es kein Startguthaben, also auch
 // keinen Guthaben-Knopf daneben (shared/wwwHyaluronAktion.ts). Wie auf go.
 const route = useRoute();
+const behandlungId = computed(() => (props.treatment as { documentId?: string } | null | undefined)?.documentId);
 const aktionspreis = computed(
   () =>
     !isAdsMode.value &&
-    (zeigtHyaluronHinweis(props.treatmentPathKey) || zeigtZonenHinweis(props.treatmentPathKey)) &&
+    (zeigtHyaluronHinweis(props.treatmentPathKey, behandlungId.value) ||
+      zeigtZonenHinweis(props.treatmentPathKey, behandlungId.value)) &&
     !!hyaluronAktion(route.params.citySlug as string, route.params.locationSlug as string),
 );
 const rabattBerechtigt = computed(() => darfRabattSehen.value && !aktionspreis.value);
