@@ -330,95 +330,186 @@
       "einwohner": 609365
     },
     {
-      "stadt": "Aachen",
+      "stadt": "Augsburg",
       "platz": 5,
+      "wert": 10.3,
+      "praxen": 31,
+      "einwohner": 301786
+    },
+    {
+      "stadt": "Wiesbaden",
+      "platz": 6,
+      "wert": 10.0,
+      "praxen": 29,
+      "einwohner": 288584
+    },
+    {
+      "stadt": "Mannheim",
+      "platz": 7,
+      "wert": 9.7,
+      "praxen": 31,
+      "einwohner": 319536
+    },
+    {
+      "stadt": "Karlsruhe",
+      "platz": 8,
+      "wert": 9.7,
+      "praxen": 30,
+      "einwohner": 309247
+    },
+    {
+      "stadt": "Bonn",
+      "platz": 9,
+      "wert": 9.0,
+      "praxen": 29,
+      "einwohner": 323587
+    },
+    {
+      "stadt": "Aachen",
+      "platz": 10,
       "wert": 8.3,
       "praxen": 22,
       "einwohner": 263703
     },
     {
       "stadt": "Nürnberg",
-      "platz": 6,
+      "platz": 11,
       "wert": 8.3,
       "praxen": 44,
       "einwohner": 531159
     },
     {
       "stadt": "Hannover",
-      "platz": 7,
+      "platz": 12,
       "wert": 8.0,
       "praxen": 42,
       "einwohner": 522803
     },
     {
       "stadt": "Köln",
-      "platz": 8,
+      "platz": 13,
       "wert": 7.8,
       "praxen": 80,
       "einwohner": 1025523
     },
     {
+      "stadt": "Münster",
+      "platz": 14,
+      "wert": 7.5,
+      "praxen": 23,
+      "einwohner": 306368
+    },
+    {
       "stadt": "Leipzig",
-      "platz": 9,
+      "platz": 15,
       "wert": 7.1,
       "praxen": 44,
       "einwohner": 615932
     },
     {
+      "stadt": "Bochum",
+      "platz": 16,
+      "wert": 6.4,
+      "praxen": 23,
+      "einwohner": 358880
+    },
+    {
       "stadt": "Hamburg",
-      "platz": 10,
+      "platz": 17,
       "wert": 6.4,
       "praxen": 119,
       "einwohner": 1869473
     },
     {
       "stadt": "Essen",
-      "platz": 11,
+      "platz": 18,
       "wert": 6.3,
       "praxen": 36,
       "einwohner": 573618
     },
     {
+      "stadt": "Braunschweig",
+      "platz": 19,
+      "wert": 5.9,
+      "praxen": 15,
+      "einwohner": 252811
+    },
+    {
+      "stadt": "Bielefeld",
+      "platz": 20,
+      "wert": 5.7,
+      "praxen": 19,
+      "einwohner": 331419
+    },
+    {
       "stadt": "Dortmund",
-      "platz": 12,
+      "platz": 21,
       "wert": 5.5,
       "praxen": 33,
       "einwohner": 600880
     },
     {
       "stadt": "Berlin",
-      "platz": 13,
+      "platz": 22,
       "wert": 4.9,
       "praxen": 180,
       "einwohner": 3700577
     },
     {
       "stadt": "Bremen",
-      "platz": 14,
+      "platz": 23,
       "wert": 4.6,
       "praxen": 27,
       "einwohner": 588413
     },
     {
+      "stadt": "Gelsenkirchen",
+      "platz": 24,
+      "wert": 4.5,
+      "praxen": 12,
+      "einwohner": 266199
+    },
+    {
       "stadt": "Mönchengladbach",
-      "platz": 15,
+      "platz": 25,
       "wert": 4.1,
       "praxen": 11,
       "einwohner": 267176
     },
     {
       "stadt": "Dresden",
-      "platz": 16,
+      "platz": 26,
       "wert": 4.1,
       "praxen": 23,
       "einwohner": 562764
     },
     {
       "stadt": "Duisburg",
-      "platz": 17,
+      "platz": 27,
       "wert": 4.0,
       "praxen": 20,
       "einwohner": 500810
+    },
+    {
+      "stadt": "Wuppertal",
+      "platz": 28,
+      "wert": 3.9,
+      "praxen": 14,
+      "einwohner": 357243
+    },
+    {
+      "stadt": "Kiel",
+      "platz": 29,
+      "wert": 3.6,
+      "praxen": 9,
+      "einwohner": 251842
+    },
+    {
+      "stadt": "Chemnitz",
+      "platz": 30,
+      "wert": 3.2,
+      "praxen": 8,
+      "einwohner": 247252
     }
   ],
   "gesamt": {
@@ -624,7 +715,7 @@
     "Anteile der Behandlungen und Alter je Behandlung beruhen auf allen abgeschlossenen Terminen ohne kostenlose Beratungen und ohne kostenlose Nachbehandlungen (rund 5.200 Termine von Frauen und 560 von Männern). Die Zahl der Besuche im Jahr stammt aus den Kassendaten der letzten zwölf Monate, Stichprobe von je 600 zufällig gewählten Kunden mit Angabe zum Geschlecht.",
     "Die Rangliste der Behandlungen beruht auf den abgerechneten Leistungen von 7.287 abgeschlossenen Terminen (Januar bis Dezember 2026, ohne kostenlose Nachbehandlungen); ein Termin kann mehrere Behandlungen enthalten. Die behandelten Zonen stammen aus 2.739 Terminen, bei denen der Arzt die Zonen im Foto markiert hat. Wo Hyaluron gespritzt wurde, ist aus dem verwendeten Präparat abgeleitet (Lippen-, Volumen- oder Faltenpräparat) und daher eine Näherung.",
     "Der Glow-Index ist die Zahl der Google-Suchen im Monat je 100.000 Einwohner. Gezählt sind vier Suchbegriffe, je einer zur Faltenbehandlung und zum Aufspritzen der Lippen, jeweils mit und ohne Namen der Stadt, gesucht in der jeweiligen Stadt (Google Keyword-Planer, Monatsdurchschnitt Dezember 2025 bis November 2026). Die Einwohnerzahlen gelten für den 31.12.2025 (Wikipedia, Liste der Groß- und Mittelstädte in Deutschland). Verglichen sind die 30 größten Städte Deutschlands. Kaiserslautern und Recklinghausen sind kleiner und fehlen deshalb in dieser Rangliste. Google rundet die Werte und zählt auch Suchen von Pendlern und Besuchern mit. Kleine Abstände sagen daher wenig aus. Unsere Kundenzahlen fließen nicht in den Index ein.",
-    "Die Praxisdichte ist die Zahl der ärztlich geführten Praxen mit Faltenbehandlung (Muskelrelaxans) oder Filler je 100.000 Einwohner. Grundlage ist eine eigene Erhebung vom Dezember 2026 aus Arztsuchen von Fachgesellschaften und Herstellern, OpenStreetMap und Websuche, ohne Doppelungen: bundesweit 3.296 Praxen, davon 1.083 in den 19 Städten. Heilpraktiker, Kosmetikstudios und die Praxen von MY HEALTH & BEAUTY sind nicht mitgezählt. Die Liste ist nicht vollständig. Wir schätzen, dass sie 55 bis 85 % aller Praxen enthält. Die Zahlen sind daher Mindestwerte, kleine Abstände sagen wenig aus.",
+    "Die Praxisdichte ist die Zahl der ärztlich geführten Praxen mit Faltenbehandlung (Muskelrelaxans) oder Filler je 100.000 Einwohner. Grundlage ist eine eigene Erhebung vom Dezember 2026 aus Arztsuchen von Fachgesellschaften und Herstellern, OpenStreetMap und Websuche, ohne Doppelungen: bundesweit 3.296 Praxen, davon 1.347 in den 30 Städten. Heilpraktiker, Kosmetikstudios und die Praxen von MY HEALTH & BEAUTY sind nicht mitgezählt. Die Liste ist nicht vollständig. Wir schätzen, dass sie 55 bis 85 % aller Praxen enthält. Die Zahlen sind daher Mindestwerte, kleine Abstände sagen wenig aus.",
     "Veröffentlicht sind nur zusammengefasste Werte, keine Angaben zu einzelnen Personen. In Städten mit weniger als 40 Männern mit Termin schwanken die Werte für Männer stark. Sie sind mit * markiert."
   ],
   "zitat": "Quelle: MY HEALTH & BEAUTY, Schönheitsatlas Deutschland 2026",
