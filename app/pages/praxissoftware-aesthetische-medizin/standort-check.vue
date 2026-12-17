@@ -150,8 +150,8 @@
 
 <script setup lang="ts">
 /**
- * Standort-Check (E34, Werbemittel für die Praxissoftware). PROTOTYP, erst nach
- * Benjamins Freigabe live. Bis dahin noindex und nirgends verlinkt.
+ * Standort-Check (E34, Werbemittel für die Praxissoftware). Freigegeben am
+ * 17.12.2026, aber nur per direktem Link erreichbar: noindex, nirgends verlinkt.
  * Modell: shared/standortCheck.ts, Methode: docs/standort-check.md.
  * Keine Kontaktdaten, kein Formular an uns. Der Ort steht in der Adresse (?ort=), damit
  * man das Ergebnis teilen kann. Öffentliche Seite, daher keine Markennamen und
@@ -213,7 +213,7 @@ useHead({
   title: TITEL,
   meta: [
     { name: "description", content: "Wo lohnt sich ein genauer Blick für eine neue ästhetische Praxis? 30 Städte im Vergleich, mit Methode und PDF." },
-    // Prototyp: erst nach Freigabe entfernen
+    // Erst entfernen, wenn die Seite verlinkt und bei Google gefunden werden soll
     { name: "robots", content: "noindex, nofollow" },
   ],
 });

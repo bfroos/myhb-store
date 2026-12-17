@@ -1,6 +1,6 @@
 # Standort-Check für die Praxissoftware (E34)
 
-Prototyp, Stand 17.12.2026. Nicht live, `noindex`, nirgends verlinkt. Live erst nach Benjamins Ja.
+Stand 17.12.2026, von Benjamin am selben Tag freigegeben. Nur über den direkten Link erreichbar: `noindex`, nirgends verlinkt.
 
 - Seite: `/praxissoftware-aesthetische-medizin/standort-check`
 - PDF: `/standort-check/myhb-mini-marktanalyse-2026.pdf`
@@ -55,6 +55,6 @@ nicht mehr zur Studie passen. Das Einkommen liegt als CSV in `scripts/standort-c
 
 ## Vor dem Livegang
 
-1. Freigabe durch Benjamin.
+1. Freigabe durch Benjamin: erledigt am 17.12.2026.
 2. `noindex` in der Seite entfernen und den Pfad in `server/utils/sitemap.ts` ergänzen.
 3. Von der Praxissoftware-Seite und vom Ratgeber „Privatpraxis eröffnen“ verlinken.
