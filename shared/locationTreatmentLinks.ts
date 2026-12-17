@@ -12,6 +12,8 @@
  * Ohne Liste (locationTreatmentPathKeys undefined) gilt wie bisher: alles am
  * Standort verlinken.
  */
+import { koelnHauptseitePfad } from "./koelnUnterseiten.ts";
+
 export type TreatmentTileLinkInput = {
   pathKey?: string | null;
   locationPathKey?: string | null;
@@ -29,7 +31,7 @@ export function resolveTreatmentTilePath({
   if (locationPathKey) {
     const availableHere =
       !locationTreatmentPathKeys || locationTreatmentPathKeys.includes(key);
-    if (availableHere) return `/standorte/${locationPathKey}/${key}`;
+    if (availableHere) return koelnHauptseitePfad(`/standorte/${locationPathKey}/${key}`);
     const sibling = cityTreatmentLocations?.[key];
     if (sibling) return `/standorte/${sibling}/${key}`;
   }

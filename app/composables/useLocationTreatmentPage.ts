@@ -1,5 +1,6 @@
 import { istIndexierbarerGeplanterStandort } from "#shared/geplanteStandorte";
 import { seoTitleTest } from "#shared/seoTitleTests";
+import { koelnUnterseitenName } from "#shared/koelnUnterseiten";
 import { mapLocationTreatmentPageFixedBlocks } from "~/lib/strapi/mapper/mapLocationTreatmentPageBlocks";
 import type {
   LocationDto,
@@ -278,6 +279,16 @@ export function useLocationTreatmentPage() {
   }
   
   const aktionJetzt = useState<number>("myhb_go_preisaktion_jetzt", () => Date.now());
+  // Gewinnt auch gegen einen gepflegten CMS-Title (Krähenfüße, Browlift).
+  const koelnTitelName = computed(() =>
+    !isAdsMode.value && currentLocale === "de"
+      ? koelnUnterseitenName(
+          treatmentPage.value?.pathKey,
+          location.value?.city?.slug,
+          location.value?.slug,
+        )
+      : null,
+  );
   const generatedSeo = computed(() => {
     const loc = location.value;
     const treatmentName = treatmentPage.value?.name ?? "";
@@ -371,8 +382,10 @@ export function useLocationTreatmentPage() {
     if (titleTest) {
       return { metaTitle: titleTest.title(priceTag), metaDescription: titleTest.description(priceTag) };
     }
+    // Koeln: Unterseiten heissen nach der Behandlung (shared/koelnUnterseiten.ts).
+    const koelnName = koelnTitelName.value;
     return {
-      metaTitle: t(
+      metaTitle: koelnName ? [koelnName, priceTag].filter(Boolean).join(": ") : t(
         priceTag
           ? "locations.location.locationTreatment.seo.titleWww"
           : "locations.location.locationTreatment.seo.titleWwwNoPrice",
@@ -396,7 +409,9 @@ export function useLocationTreatmentPage() {
     !istIndexierbarerGeplanterStandort(location.value.city?.slug, location.value.slug)
       ? { metaRobots: "noindex, follow" }
       : {}),
-    metaTitle: strapiSeo.value?.metaTitle || generatedSeo.value.metaTitle,
+    metaTitle:
+      (koelnTitelName.value ? "" : strapiSeo.value?.metaTitle) ||
+      generatedSeo.value.metaTitle,
     metaDescription:
       strapiSeo.value?.metaDescription || generatedSeo.value.metaDescription,
   }));

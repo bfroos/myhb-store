@@ -328,5 +328,15 @@
     "from": "/en/blogs/news/botox-treatments-without-appointment-at-my-health-beauty-in-the-cologne-arcaden",
     "to": "/standorte/koeln/koeln-arcaden/botox",
     "code": 301
+  },
+  {
+    "from": "/standorte/koeln/koeln-arcaden/botox/lachfalten",
+    "to": "/standorte/koeln/koeln-arcaden/botox",
+    "code": 301
+  },
+  {
+    "from": "/standorte/koeln/koeln-arcaden/botox/bunny-lines",
+    "to": "/standorte/koeln/koeln-arcaden/botox",
+    "code": 301
   }
 ]
