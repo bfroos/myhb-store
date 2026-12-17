@@ -111,11 +111,11 @@ export function alterJeStadt(d: Bericht): Diagramm {
     s += t(R - wa / 2, y + 19, `${st.ab50} %`, { size: 12, weight: 700, fill: "#fff", anchor: "middle" });
     s += t(W, y + 20, de(st.median), { weight: 700, anchor: "end" });
   });
-  const beschreibung = `Altersgruppen je Stadt, Anteil der Kunden unter 30 und ab 50 Jahren sowie das Median-Alter beim ersten Termin: ${staedte
+  const beschreibung = `Altersgruppen je Stadt, Anteil der Kunden unter 30 und ab 50 Jahren sowie das Median-Alter: ${staedte
     .map((x: any) => `${x.stadt} ${x.unter30} % unter 30, ${x.ab50} % ab 50, Median ${de(x.median)} Jahre`)
     .join("; ")}. Alle Städte: ${d.gesamt.unter30} % unter 30, ${d.gesamt.ab50} % ab 50, Median ${d.gesamt.median} Jahre.`;
   const titel = "Wie alt die Kunden sind";
-  return { id, titel, unter: "Alter beim ersten Termin, je Stadt", beschreibung, svg: rahmen(id, top + staedte.length * row + 10 + row + 6, titel, beschreibung, s) };
+  return { id, titel, unter: "Alter der Kunden, je Stadt", beschreibung, svg: rahmen(id, top + staedte.length * row + 10 + row + 6, titel, beschreibung, s) };
 }
 
 const merkmalName = (m: string) => {
@@ -309,25 +309,26 @@ export function vergleich(d: Bericht): Diagramm {
   return { id, titel, unter: "Unterschiedliche Grundlagen, siehe Tabelle", beschreibung, svg: rahmen(id, y - 10, titel, beschreibung, s) };
 }
 
-/** Glow-Index: Rangliste der Städte, 0 bis 100 (Formel in der Methode). */
+/** Glow-Index: Google-Suchen im Monat je 100.000 Einwohner (Formel in der Methode). */
 export function glowIndex(d: Bericht): Diagramm {
   const id = "dia-glow";
   const zeilen = d.glowIndex;
-  const L = 162, row = 32, top = 4;
-  const sk = (W - L - 40) / 100;
-  let s = "";
+  const eigene = new Set(d.staedte.map((s: any) => s.stadt));
+  const L = 162, row = 27, top = 26;
+  const sk = (W - L - 40) / Math.max(...zeilen.map((z: any) => z.wert));
+  let s = legende(12, [[F.akzent, "Stadt mit Kundendaten"], [F.sanft, "weitere Stadt"]]);
   zeilen.forEach((z: any, i: number) => {
     const y = top + i * row;
-    s += t(0, y + 20, `${z.platz}.`, { weight: 700, fill: F.text });
-    s += t(L - 8, y + 20, z.stadt, { anchor: "end", weight: z.platz === 1 ? 700 : 400, fill: z.platz === 1 ? F.dunkel : F.text });
-    s += `<rect x="${L}" y="${y + 7}" width="${100 * sk}" height="20" rx="4" fill="${F.hell}"/>`;
-    s += balken(L, y + 7, z.wert * sk, 20, z.platz === 1 ? F.akzent : z.platz <= 3 ? "#C98B6E" : F.sanft);
-    s += t(W, y + 22, z.wert, { size: 15, weight: 700, anchor: "end" });
+    const fett = z.platz === 1;
+    s += t(0, y + 18, `${z.platz}.`, { weight: 700, fill: F.text });
+    s += t(L - 8, y + 18, z.stadt, { anchor: "end", weight: fett ? 700 : 400, fill: fett ? F.dunkel : F.text });
+    s += balken(L, y + 5, z.wert * sk, 18, eigene.has(z.stadt) ? F.akzent : F.sanft);
+    s += t(L + z.wert * sk + 6, y + 19, z.wert, { weight: 700 });
   });
   const h = top + zeilen.length * row + 4;
-  const beschreibung = `Glow-Index von 0 bis 100 je Stadt: ${zeilen.map((z: any) => `Platz ${z.platz} ${z.stadt} ${z.wert}`).join(", ")}. Mittelwert aus Männeranteil, Anteil unter 30 und Hyaluron-Anteil an den Terminen von Frauen, jeweils auf 0 bis 100 umgerechnet.`;
+  const beschreibung = `Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen je 100.000 Einwohner: ${zeilen.map((z: any) => `Platz ${z.platz} ${z.stadt} ${z.wert}`).join(", ")}.`;
   const titel = "Glow-Index der Städte";
-  return { id, titel, unter: "0 bis 100, aus drei Anteilen je Stadt", beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+  return { id, titel, unter: "Google-Suchen im Monat je 100.000 Einwohner", beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
 }
 
 export function alleDiagramme(d: Bericht) {
