@@ -23,6 +23,7 @@
   <BlockHyaluronAktion />
   <BlockProductCategoryPriceOverview :productCategories="shownCategories" />
   <BlockRenderer v-if="bottomBlocks" :blocks="bottomBlocks" />
+  <BlockHautanalyseCta content="preise" medium="seite" titel="Deine Hautanalyse per Selfie" />
 </template>
 
 <script setup lang="ts">

@@ -28,6 +28,7 @@
     v-if="bottomBlocks && bottomBlocks.length > 0"
     :blocks="bottomBlocks"
   />
+  <BlockHautanalyseCta :content="String($route.params.citySlug ?? '')" medium="standortseite" titel="Deine Hautanalyse per Selfie" />
 </template>
 <script setup lang="ts">
 import { ColorTheme } from "~/lib/strapi/dto/enums";

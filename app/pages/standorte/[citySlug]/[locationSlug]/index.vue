@@ -29,6 +29,11 @@
     v-if="!isAdsMode && location?.slug"
     :location-slug="location.slug"
   />
+  <BlockHautanalyseCta
+    :content="`${$route.params.citySlug}-${$route.params.locationSlug}`"
+    medium="standortseite"
+    titel="Deine Hautanalyse per Selfie"
+  />
   <BlockReviewsBlock v-if="fixedBlocks?.reviews" v-bind="fixedBlocks.reviews" />
   <BlockJobTeasers
     v-if="fixedBlocks?.jobTeasers"
