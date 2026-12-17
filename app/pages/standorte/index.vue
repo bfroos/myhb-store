@@ -21,6 +21,7 @@
   />
 
   <BlockRenderer v-if="blocks" :blocks="blocks" />
+  <BlockHautanalyseCta content="standorte" medium="seite" titel="Deine Hautanalyse per Selfie" />
 </template>
 <script setup lang="ts">
 import { ColorTheme } from "~/lib/strapi/dto/enums";

@@ -54,6 +54,12 @@
       :headline="`Fragen vor der Buchung in ${location?.city?.name ?? ''}`"
       :faqs="purchase"
     />
+    <!-- Hautanalyse nur bei Themen, die sie misst; weit unten, damit die Buchung vorgeht -->
+    <BlockHautanalyseCta
+      v-if="hautanalyseSlug"
+      :content="`${$route.params.citySlug}-${hautanalyseSlug}`"
+      medium="standortseite"
+    />
     <!-- E24 #315: Stadtseite -> bundesweite Seite und Kostenseite (www) -->
     <UiLayoutSectionBlock v-if="hubLink" spacing="sibling">
       <p v-if="primary" class="hubLink hubLink--primary">
@@ -106,6 +112,7 @@ import {
   LOCATION_ADS_BLOCK_ORDER,
   LOCATION_SEO_BLOCK_ORDER,
 } from "~/lib/blocks/treatmentBlockOrder";
+import { hatHautanalyseBlock, seitenSlug } from "#shared/hautanalyseCta";
 
 const {
   fetchPage,
@@ -285,6 +292,12 @@ const otherCities = computed(() =>
     : [],
 );
 
+
+// Block zur kostenlosen Hautanalyse, gleiche Regel wie auf den Behandlungsseiten.
+const hautanalyseSlug = computed(() => {
+  const pathKey = (treatmentPage.value as any)?.pathKey;
+  return hatHautanalyseBlock(pathKey) ? seitenSlug(pathKey) : null;
+});
 
 // E24 #314: Kurzantwort mit Stadt und Center (nur www, Deutsch).
 const answerRoute = useRoute();
