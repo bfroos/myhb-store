@@ -42,7 +42,7 @@ const AKTIONEN: Record<string, AktionConfig> = {
     strapiPath: "botox/stirnfalte",
     pathKey: "muskelrelaxans/stirnfalte",
     headline: "Botox – Falten sanft entspannen",
-    title: "Botox mit 20 % Neukundenrabatt",
+    title: "Botox mit 25 € Startguthaben",
     bookingName: "Botox",
     terms: {
       label: "Botox",
@@ -64,7 +64,7 @@ const AKTIONEN: Record<string, AktionConfig> = {
     strapiPath: "hyaluron/lippen-aufspritzen",
     pathKey: "hyaluron/lippen-aufspritzen",
     headline: "Lippen aufspritzen",
-    title: "Lippen aufspritzen mit 20 % Neukundenrabatt",
+    title: "Lippen aufspritzen mit 25 € Startguthaben",
   },
 };
 
@@ -141,7 +141,7 @@ const shareImage = shareCover && /^https:\/\/media\.myhealthandbeauty\.app\//.te
 useSeoMeta({
   ogType: "website",
   ogTitle: `${cfg.title} | MY HEALTH & BEAUTY`,
-  ogDescription: cfg.terms?.subline ?? "Behandlung durch Ärzte – 20 % Rabatt für Neukundinnen und Neukunden.",
+  ogDescription: cfg.terms?.subline ?? "Behandlung durch Ärzte – 25 € Startguthaben für Neukunden.",
   ogImage: shareImage,
   twitterCard: "summary_large_image",
   twitterImage: shareImage,

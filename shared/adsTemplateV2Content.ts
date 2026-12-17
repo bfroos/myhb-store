@@ -1342,15 +1342,6 @@ export function adsV2ZoneTiles(
     });
 }
 
-/** "ab 2 Zonen 79,99 € pro Zone*" aus der guenstigsten Zonen-Notiz der Preiskarten. */
-export function adsV2ZoneHint(cards: Array<{ note?: string }>): string | null {
-  const values = cards
-    .map((c) => /^([\d.]+,\d{2})\s€ je Zone$/.exec(c.note ?? "")?.[1])
-    .filter((v): v is string => !!v)
-    .sort((a, b) => Number(a.replace(/\./g, "").replace(",", ".")) - Number(b.replace(/\./g, "").replace(",", ".")));
-  return values[0] ? `ab 2 Zonen ${values[0]} € pro Zone*` : null;
-}
-
 // ---------------------------------------------------------------- 8. Beratungsfoto
 
 /**
@@ -1481,7 +1472,7 @@ export function adsV2HowParts(pathKey: string | null | undefined): AdsV2TextPart
  *
  * `price`: die Preiszeile der Seite, z. B. "ab 119,99 €*" (Variante A, mit
  * Neukundenrabatt) oder "ab 149,99 €" (Variante B, regulaer); fehlt sie,
- * entfaellt der Betrag. `discountPct` nur in Variante A.
+ * entfaellt der Betrag. `startguthaben` nur in Variante A.
  */
 export type AdsV2Objection = {
   key: "result" | "pain" | "price" | "time" | "info";
@@ -1493,7 +1484,7 @@ export type AdsV2Objection = {
 
 export function adsV2Objections(
   pathKey: string | null | undefined,
-  opts: { price?: string | null; discountPct?: number | null; strapiDuration?: string | null } = {},
+  opts: { price?: string | null; startguthaben?: boolean; strapiDuration?: string | null } = {},
 ): AdsV2Objection[] {
   const key = baseKey(pathKey);
   const s = SPECS[key];
@@ -1528,12 +1519,11 @@ export function adsV2Objections(
         };
 
   const price = (opts.price ?? "").trim();
-  const pct = opts.discountPct ?? null;
   const priceAnswer = [
     price
-      ? pct
+      ? opts.startguthaben
         ? // Zelgai, 05.10.2026: "reibungsloser" - Preis zuerst, Rabatt als Nebensatz
-          `Als Neukundin oder Neukunde zahlst du ${price} – die ${pct} % Rabatt sind darin schon abgezogen.`
+          `Als Neukundin oder Neukunde zahlst du ${price} – die 25 € Startguthaben sind darin schon abgezogen.`
         : `Den Preis kennst du vorher: ${price}. In der kostenlosen Beratung besprecht ihr, was bei dir sinnvoll ist.`
       : null,
     "Lieber in Raten zahlen? Das geht über einen Gutschein.",

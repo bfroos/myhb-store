@@ -1,12 +1,12 @@
 /**
  * Dezember-Aktion auf den Google-Landingpages (go.*, Vorlage v2).
  *
- * Benjamin 08.12.2026: An neun Standorten gilt im Dezember statt 20 %
- * Neukundenrabatt
+ * Benjamin 08.12.2026: An neun Standorten gilt im Dezember
  *   - Hyaluron (ALIAXIN): je 1 ml 99,99 € (je Spritze, auch bei mehreren ml),
  *   - Faltenbehandlung mit Muskelrelaxans: 1 Zone 99,99 €.
- * Nicht mit dem 20-%-Neukundenrabatt kombinierbar. Ab 2 Zonen gilt weiter der
- * Mehrzonenpreis mit 20 %, alle anderen Behandlungen behalten die 20 %.
+ * Seit 16.12.2026 läuft sie nach dem 31.12. weiter ("weiterlaufen lassen").
+ * Nicht mit dem Startguthaben kombinierbar (kein Preis unter 99,99 €). Ab 2
+ * Zonen und bei allen anderen Behandlungen gilt das 25-€-Startguthaben.
  * Den Preis zieht die App-Kasse je Standort und Behandlungstag selbst ab
  * (myhb-os, standort_aktionen), Codes gibt es keine.
  *
@@ -54,6 +54,24 @@ export const GO_PREIS_AKTIONEN: readonly GoPreisAktionDef[] = [
     preisCent: 9999,
     name: "Dezember-Aktion",
   },
+  // Ab 01.01.2027 weiter, Laufzeit wie in der App-Kasse (standort_aktionen).
+  {
+    id: "aktion-2027",
+    standorte: {
+      "aachen/aquis-plaza": "2027-01-01",
+      "berlin/gesundbrunnencenter": "2027-01-01",
+      "duesseldorf/duesseldorf-arcaden": "2027-01-01",
+      "duisburg/forum": "2027-01-01",
+      "koeln/koeln-arcaden": "2027-01-01",
+      "kaiserslautern/k-in-lautern": "2027-01-01",
+      "leipzig/hoefe-am-bruehl": "2027-01-01",
+      "moenchengladbach/minto": "2027-01-01",
+      "recklinghausen/palais-vest": "2027-01-01",
+    },
+    bis: "2027-12-31",
+    preisCent: 9999,
+    name: "Aktion",
+  },
 ];
 
 export type GoPreisAktion = {
@@ -68,9 +86,9 @@ export type GoPreisAktion = {
   karte: { label: string; offer: string; note: string };
   /** Fussnote, erklaert das Sternchen. */
   fussnote: string;
-  /** Nur Zonen: zweite Fussnotenzeile fuer die 20-%-Preise ab 2 Zonen. */
+  /** Nur Zonen: zweite Fussnotenzeile fuer die Guthaben-Preise ab 2 Zonen. */
   fussnoteMehrzonen?: string;
-  /** Nur Zonen: Knopf, der den 20-%-Dialog oeffnet. */
+  /** Nur Zonen: Knopf, der den Guthaben-Dialog oeffnet. */
   mehrzonenKnopf?: string;
 };
 
@@ -85,7 +103,7 @@ function istZonenSeite(pathKey: string, priceCent: number | null | undefined): b
 /**
  * Hyaluron-Seiten mit Aktion: Positivliste (Benjamin 08.12.2026). Alle
  * anderen Hyaluron-Pfade (Dekollete, Haende, Full Face, Augenringe/
- * Traenenrinne, Russian Lips, Plisseefalten, Hylase ...) bleiben bei 20 %.
+ * Traenenrinne, Russian Lips, Plisseefalten, Hylase ...) bekommen das Startguthaben.
  * Kinn: jeder Pfad, der mit "kinn" beginnt (heute hyaluron/kinnkorrektur).
  */
 export const GO_PREIS_AKTION_HYALURON: readonly string[] = [
@@ -126,7 +144,7 @@ export type GoPreisAktionInput = {
   jetzt?: Date;
 };
 
-/** Die Preisaktion fuer diese Seite an diesem Tag, sonst null (= alles wie heute, 20 %). */
+/** Die Preisaktion fuer diese Seite an diesem Tag, sonst null (= Startguthaben wie ueberall). */
 export function goPreisAktionFuer(
   input: GoPreisAktionInput,
   aktionen: readonly GoPreisAktionDef[] = GO_PREIS_AKTIONEN,
@@ -175,17 +193,17 @@ export function goPreisAktionTexte(def: GoPreisAktionDef, art: GoPreisAktionArt)
     fussnote:
       `*Aktionspreis für Behandlungen bis ${bis} an diesem Standort, je 1 Zone Faltenbehandlung mit Muskelrelaxans. ` +
       "Nicht mit anderen Rabatten kombinierbar. Ab 2 Zonen gilt der Mehrzonenpreis.",
-    fussnoteMehrzonen: "Die mit * markierten Preise ab 2 Zonen enthalten 20 % Neukundenrabatt.",
-    mehrzonenKnopf: "Ab 2 Zonen: 20 % Neukundenrabatt sichern",
+    fussnoteMehrzonen: "Die mit * markierten Preise ab 2 Zonen enthalten 25 € Startguthaben für Neukunden (einmal je Person, 60 Tage gültig).",
+    mehrzonenKnopf: "Ab 2 Zonen: 25 € Startguthaben sichern",
   };
 }
 
 /**
  * Preiskarten der Seite waehrend der Aktion (Eingang: adsV2PriceCards mit
- * 20 %). Hyaluron: nur die Aktionskarte, keine 20-%-Karten und kein
+ * Startguthaben). Hyaluron: nur die Aktionskarte, keine Guthaben-Karten und kein
  * regulaerer Preis daneben (das waere eine Gegenueberstellung). Zonen: die
  * 1-Zonen-Karte wird zur Aktionskarte ohne regulaeren Preis, 2 und 3 Zonen
- * bleiben mit 20 %.
+ * behalten das Startguthaben.
  */
 export function goPreisAktionKarten<
   T extends { key: string; label: string; regular: string; offer: string | null; note?: string; isPackage?: boolean },
@@ -200,5 +218,5 @@ export function goPreisAktionKarten<
 /** Antwort auf "Das ist mir zu teuer." waehrend der Aktion (ohne "kostenlos"). */
 export function goPreisAktionPreisAntwort(aktion: GoPreisAktion): string {
   const was = aktion.art === "hyaluron" ? "je 1 ml ALIAXIN" : "für 1 Zone";
-  return `Im Dezember zahlst du hier ${was} ab ${formatEuroCent(aktion.preisCent)}. Lieber in Raten zahlen? Das geht über einen Gutschein.`;
+  return `Aktuell zahlst du hier ${was} ab ${formatEuroCent(aktion.preisCent)}. Lieber in Raten zahlen? Das geht über einen Gutschein.`;
 }

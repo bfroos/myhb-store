@@ -2,10 +2,10 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import { STANDORT_AKTIONEN, berlinerDatum, standortAktionFuer } from "./standortAktionen.ts";
 
-test("München zeigt die Dezember-Aktion vom 08. bis 31.12.2026", () => {
+test("München zeigt die Dezember-Aktion ab 08.12.2026 und ab 2027 die Aktion", () => {
   assert.equal(standortAktionFuer("muenchen", "douglas-flagship", new Date("2026-12-08T10:00:00Z"))?.id, "dezember-2026-muenchen");
   assert.equal(standortAktionFuer("Muenchen", "Douglas-Flagship", new Date("2026-12-31T22:30:00Z"))?.id, "dezember-2026-muenchen");
-  assert.equal(standortAktionFuer("muenchen", "douglas-flagship", new Date("2026-12-31T23:30:00Z")), null);
+  assert.equal(standortAktionFuer("muenchen", "douglas-flagship", new Date("2026-12-31T23:30:00Z"))?.id, "aktion-2027-muenchen");
   assert.equal(standortAktionFuer("muenchen", "douglas-flagship", new Date("2026-12-07T12:00:00Z")), null);
 });
 

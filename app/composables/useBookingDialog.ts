@@ -7,7 +7,8 @@ import {
   withAppTreatmentSlug,
 } from "~/composables/useAppBookingDialog";
 import type { BookingTreatmentContext } from "~/lib/bookingTreatmentContext";
-import { offerValue, priceFromLabel } from "~/lib/checkoutAttempt";
+import { offerValue } from "#shared/newCustomerOffer";
+import { priceFromLabel } from "~/lib/checkoutAttempt";
 import type { BookingPrefill } from "~/lib/bookingPrefill";
 
 /**
@@ -20,7 +21,7 @@ export type BookingAlternatives = {
 };
 
 /**
- * Woher der Dialog kommt. `offer` gesetzt = Buchung nach „20 % Rabatt
+ * Woher der Dialog kommt. `offer` gesetzt = Buchung nach „25 € Startguthaben
  * sichern": Der Dialog oeffnet ohne eigenen Klick direkt nach der Anmeldung.
  */
 export type BookingDialogOptions = {
@@ -77,7 +78,7 @@ export function useBookingDialog() {
     const viaModal = !!options?.viaModal;
     const clickType = appUrl ? "app" : "location_search";
     // Seitenpreis fuer Meta „Schedule mit Wert" (#400 in myhb-os); im
-    // Rabattweg der Neukundenpreis (−20 %).
+    // Rabattweg der Neukundenpreis (−25 €).
     const bookingValue = offerValue(
       treatmentContext?.value ?? priceFromLabel(treatmentContext?.priceLabel),
       offer,

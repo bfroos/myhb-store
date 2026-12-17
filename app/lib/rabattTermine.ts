@@ -1,6 +1,6 @@
 /**
  * Rabatt-Fenster, Schritt 2 (myhb-app/myhb-os#1030, Benjamin 08.10.2026):
- * Nach „20 % Neukunden-Gutschein sichern" stehen die naechsten freien Termine
+ * Nach „25 € Startguthaben sichern" stehen die naechsten freien Termine
  * als Knoepfe im selben Fenster. Quelle: /api/naechster-termin?anzahl=3.
  */
 

@@ -3,18 +3,13 @@ import { sanitizeAdsContent } from "#shared/adsTerms";
 import { rewriteAdsLinksDeep, type AdsLinkContext } from "#shared/adsLinks";
 import { isAdsPricePage, prepareAdsPricePage } from "#shared/adsPricePages";
 import { stripBlockedAdsVideos } from "#shared/adsMedia";
-import { isAdsTemplateV2Excluded } from "#shared/adsTemplateV2";
 import { sanitizeReviewsDeep } from "#shared/reviewPrivacy";
 import { rewriteBeforeAfterDeep, rewritesBeforeAfterFor } from "#shared/beforeAfterWording";
 import { normalizePriceWordingDeep } from "#shared/priceWording";
 import { btxToBotoxDeep } from "#shared/seoTerms";
 import { applyTextCorrections, correctionsFor, type TextCorrection } from "#shared/textCorrections";
 import textCorrections from "../../assets/text-corrections.json";
-import {
-  applyNewCustomerPricesDeep,
-  isSurgeryPathKey,
-} from "#shared/newCustomerOffer";
-import { ADS_NO_DISCOUNT } from "#shared/adsOfferVariant";
+import { startguthabenDeep } from "#shared/startguthabenText";
 import { stripCalendlyDeep } from "#shared/noCalendly";
 import { sanitizeIconDataDeep } from "#shared/svgSanitize";
 import {
@@ -221,8 +216,11 @@ async function fetchFromStrapiProcessed(
 ) {
   // Calendly ist abgeschaltet: `calendlyUrl` der Standorte nie ausliefern
   // (shared/noCalendly.ts).
-  const result = stripCalendlyDeep(
-    sanitizeReviewsDeep(await fetchFromStrapiByMode(event, preview, previewStatus)),
+  // 16.12.2026: "20 % Neukundenrabatt" in Strapi-Texten -> 25 € Startguthaben.
+  const result = startguthabenDeep(
+    stripCalendlyDeep(
+      sanitizeReviewsDeep(await fetchFromStrapiByMode(event, preview, previewStatus)),
+    ),
   );
   // #307: kein "Vorher-Nachher" bei Unterspritzungen (BGH I ZR 170/24) -
   // Behandlungs-, Standort- und freie Seiten, nicht der Ratgeber.
@@ -279,82 +277,16 @@ async function fetchFromStrapiByMode(
       },
     };
   }
-  // Google ohne Rabatt (#2042): go.* zeigt regulaere Preise, keine Umrechnung.
-  if (ADS_NO_DISCOUNT) return sanitized;
-  // go.: Preise in Texten der Behandlungsseite (Preistabellen, FAQ, Teaser,
-  // SEO-Title/Description) zeigen den Neukundenpreis mit Sternchen
-  // (shared/newCustomerOffer.ts). Nur der Behandlungsteil der Antwort: Die
-  // Standortdaten daneben tragen andere Euro-Betraege (Parkgebuehren), und
-  // freie Landingpages (/p/…) koennten Rabatte schon selbst ausweisen. Nur
-  // Deutsch, weil Fussnote und Hinweis deutsch sind. Zahlenfelder
-  // (priceInEuroCent) bleiben unveraendert.
+  // Preise in Texten bleiben seit 16.12.2026 regulaer: Das Startguthaben gibt
+  // es einmal je Person, "je weiterer ml 174,99 €" waere falsch. Den
+  // Neukundenpreis zeigen Hero, Preiskarten und Kacheln (shared/newCustomerOffer.ts).
   const restPath = url.pathname.replace(/^\/api\/strapi/, '');
-  if ((!locale || locale === 'de') && restPath.startsWith('/treatment-pages/')) {
-    const data = (sanitized as any)?.data;
-    if (data?.treatmentPage) {
-      // In Strapi fuer go. gebaute Seiten (ADS_TEMPLATE_V2_EXCLUDE) nennen
-      // den Neukundenpreis schon selbst: Saetze mit "Neukunde" bleiben.
-      const tp = /^\/treatment-pages\/([^/]+)\/([^/]+)\/(.+)$/.exec(restPath);
-      const priceOpts = {
-        keepNewCustomerSentences:
-          !!tp && tp[1] !== 'by-path' && isAdsTemplateV2Excluded(tp[1], tp[2], tp[3]),
-      };
-      return {
-        ...(sanitized as any),
-        data: {
-          ...data,
-          treatmentPage: applyNewCustomerPricesDeep(data.treatmentPage, undefined, priceOpts),
-          // SEO-Felder der Seite (Title/Description) liegen daneben.
-          ...(data.seo && !isSurgeryPathKey(data.treatmentPage.pathKey)
-            ? { seo: applyNewCustomerPricesDeep(data.seo, undefined, priceOpts) }
-            : {}),
-        },
-      };
-    }
-    if (data && typeof data === 'object' && !Array.isArray(data) && data.pathKey) {
-      return { ...(sanitized as any), data: applyNewCustomerPricesDeep(data) };
-    }
-  }
-  // go.-Standortseite: Preise in den Kacheltexten ("PRP ab 199,99 €") wie
-  // auf den Behandlungsseiten mit Neukundenpreis. OPs kommen gar nicht mit.
-  if (
-    (!locale || locale === 'de') &&
-    ADS_LOCATION_PAGE.test(restPath) &&
-    Array.isArray((sanitized as any)?.data?.treatmentPages)
-  ) {
-    return {
-      ...(sanitized as any),
-      data: {
-        ...(sanitized as any).data,
-        treatmentPages: applyNewCustomerPricesDeep((sanitized as any).data.treatmentPages),
-      },
-    };
-  }
   // go.: Preisseiten /p/botox-kosten, /p/hyaluron-spritzen-kosten,
-  // /p/skinbooster-preise mit Neukundenpreisen wie die Behandlungsseiten
-  // (Benjamin, 30.09.2026). Andere /p/-Seiten bleiben, wie sie sind.
+  // /p/skinbooster-preise: Hero mit Neukundenpreis wie die Behandlungsseiten.
   if ((!locale || locale === 'de') && restPath.startsWith('/pages/by-slug/')) {
     const data = (sanitized as any)?.data;
     if (data && isAdsPricePage(data.slug)) {
       return { ...(sanitized as any), data: prepareAdsPricePage(data) };
-    }
-  }
-  // go.: Produktseiten (/produkte/…, verlinkt aus /preise) nennen die Preise
-  // der Varianten im Beschreibungstext ("… ab 149,99€"). Gleiche Umstellung,
-  // Zahlenfelder (priceInEuroCent, cheapestVariantPrice) bleiben.
-  if ((!locale || locale === 'de') && restPath.startsWith('/product-pages/')) {
-    const data = (sanitized as any)?.data;
-    if (data?.product) {
-      return {
-        ...(sanitized as any),
-        data: {
-          ...data,
-          product: applyNewCustomerPricesDeep(data.product),
-          ...(data.productPage
-            ? { productPage: applyNewCustomerPricesDeep(data.productPage) }
-            : {}),
-        },
-      };
     }
   }
   return sanitized;

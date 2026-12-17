@@ -462,7 +462,7 @@
       "cta": "Medical Lounge bul"
     },
     "treatmentHero": {
-      "discountCta": "%{pct} indirim kazan",
+      "discountCta": "25 € hoş geldin bakiyesi al",
       "ctaActionLabel": "Randevu al"
     },
     "productCategoryPriceOverview": {
@@ -518,9 +518,9 @@
 
   "newsletter": {
     "marketingText": {
-      "openingHint": "Açıldığımızda ilk sen haberdar ol ve yeni müşteri olarak ilk tedavinde %{newsletterDiscountPercentage} indirim kazan.",
+      "openingHint": "Açıldığımızda ilk sen haberdar ol ve yeni müşteri olarak 25 € hoş geldin bakiyesi kazan.",
       "headline": "Deals and news. Now in the newsletter!",
-      "headlineDiscount": "Yeni müşteriler için: {newsletterDiscountPercentage}% özel indirim kazan!",
+      "headlineDiscount": "Yeni müşteriler için: 25 € hoş geldin bakiyesi",
       "exlusiveOffers": "Özel Teklifler",
       "treatmentNews": "Tedavi Haberleri",
       "eventInvitations": "Etkinlik Davetleri"

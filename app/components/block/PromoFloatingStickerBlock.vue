@@ -43,7 +43,7 @@ const props = withDefaults(defineProps<{
   rotate: -8,
   offset: 24,
   dismissible: true,
-  ariaLabel: "20 % auf Deine erste Behandlung sichern",
+  ariaLabel: "25 € Startguthaben sichern",
 });
 
 const dismissed = ref(false);

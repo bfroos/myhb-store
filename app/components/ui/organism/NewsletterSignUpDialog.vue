@@ -14,18 +14,12 @@
     <template v-else>
       <h2>
         {{
-          $t("newsletter.marketingText.headlineDiscount", {
-            newsletterDiscountPercentage:
-              globals?.ecommerce?.newsletterDiscountPercentage,
-          })
+          $t("newsletter.marketingText.headlineDiscount")
         }}
       </h2>
       <p v-if="eroeffnung" class="newsletterSignUpDialog__intro" data-testid="eroeffnung-hinweis">
         {{
-          $t("newsletter.marketingText.openingHint", {
-            newsletterDiscountPercentage:
-              globals?.ecommerce?.newsletterDiscountPercentage,
-          })
+          $t("newsletter.marketingText.openingHint")
         }}
       </p>
       <ul class="newsletterSignUpDialog__benefits">
@@ -50,19 +44,6 @@
       <Message severity="success">
         {{ text.gesichert }}
       </Message>
-      <!-- 09.11.2026: Wer hier selbst „Anmelden“ schreibt, startet den Chat
-           selbst; n8n schickt die kostenpflichtige Willkommensvorlage dann
-           nicht mehr (wartet 30 Min. und prueft die Newsletter-Liste). -->
-      <UiAtomBaseButton
-        as="a"
-        :href="WHATSAPP_CODE_LINK"
-        target="_blank"
-        rel="noopener"
-        variant="secondary"
-        data-track-placement="newsletter_whatsapp_code"
-      >
-        {{ text.whatsapp }}
-      </UiAtomBaseButton>
       <p class="newsletterSignUpDialog__termineTitel">{{ text.naechste }}</p>
       <div class="newsletterSignUpDialog__actions newsletterSignUpDialog__actions--stacked">
         <UiAtomBaseButton
@@ -163,7 +144,7 @@
           {{ $t("newsletter.marketingText.submitAndBook") }}
         </UiAtomBaseButton>
         <!-- Wettbewerbsvergleich 08.10.2026: kein Wettbewerber fragt vor dem
-             Kalender Kontaktdaten ab. Der Weg ohne Code ist darum ein
+             Kalender Kontaktdaten ab. Der Weg ohne Newsletter ist darum ein
              richtiger zweiter Knopf, kein kleiner Link mehr. -->
         <UiAtomBaseButton
           variant="secondary"
@@ -207,7 +188,7 @@ import {
   useBookingDialog,
   type BookingDialogOptions,
 } from "~/composables/useBookingDialog";
-import { NEUKUNDEN_OFFER } from "~/lib/checkoutAttempt";
+import { NEUKUNDEN_OFFER } from "#shared/newCustomerOffer";
 import type { TreatmentType } from "~/lib/strapi/dto/enums";
 import type { BookingTreatmentContext } from "~/lib/bookingTreatmentContext";
 import type { BookingPrefill } from "~/lib/bookingPrefill";
@@ -271,23 +252,23 @@ const suggestionPrefixByLocale: Record<string, string> = {
   fr: "Vouliez-vous dire",
   nl: "Bedoelde je",
 };
-// "Ohne Code direkt buchen" (Benjamin, 02.10.2026, gekuerzt 07.10.2026)
+// Buchen ohne Anmeldung; das Guthaben gibt es auch so (Benjamin, 02.10.2026, gekuerzt 07.10.2026)
 const skipLabelByLocale: Record<string, string> = {
-  de: "Ohne Code direkt buchen",
-  en: "Book without the code",
-  tr: "Kod olmadan doğrudan randevu al",
-  ar: "احجز موعدًا مباشرةً بدون الرمز",
-  fr: "Réserver directement sans code",
-  nl: "Direct een afspraak maken zonder code",
+  de: "Ohne Newsletter direkt buchen",
+  en: "Book without the newsletter",
+  tr: "Bülten olmadan doğrudan randevu al",
+  ar: "احجز موعدًا مباشرةً بدون النشرة الإخبارية",
+  fr: "Réserver directement sans newsletter",
+  nl: "Direct een afspraak maken zonder nieuwsbrief",
 };
 // myhb-os#2246: freiwillige WhatsApp-Einwilligung, nie vorausgewaehlt.
 const whatsappLabelByLocale: Record<string, string> = {
-  de: "Code und freie Termine auch per WhatsApp schicken (Abmeldung jederzeit mit STOPP)",
-  en: "Also send my code and free appointments via WhatsApp (unsubscribe any time with STOP)",
-  tr: "Kodu ve boş randevuları WhatsApp ile de gönder (istediğin zaman STOP ile iptal)",
-  ar: "أرسل الرمز والمواعيد المتاحة عبر واتساب أيضًا (إلغاء في أي وقت بكلمة STOP)",
-  fr: "Envoyer aussi le code et les créneaux libres par WhatsApp (désinscription à tout moment avec STOP)",
-  nl: "Code en vrije afspraken ook via WhatsApp sturen (afmelden kan altijd met STOP)",
+  de: "Infos und freie Termine auch per WhatsApp schicken (Abmeldung jederzeit mit STOPP)",
+  en: "Also send me news and free appointments via WhatsApp (unsubscribe any time with STOP)",
+  tr: "Bilgileri ve boş randevuları WhatsApp ile de gönder (istediğin zaman STOP ile iptal)",
+  ar: "أرسل المعلومات والمواعيد المتاحة عبر واتساب أيضًا (إلغاء في أي وقت بكلمة STOP)",
+  fr: "Envoyer aussi les infos et les créneaux libres par WhatsApp (désinscription à tout moment avec STOP)",
+  nl: "Info en vrije afspraken ook via WhatsApp sturen (afmelden kan altijd met STOP)",
 };
 const whatsappLabel = computed(
   () => whatsappLabelByLocale[locale.value] ?? whatsappLabelByLocale.de,
@@ -378,19 +359,16 @@ const termine = ref<FreierTermin[]>([]);
 const gesichert = ref(false);
 let nachAnmeldung: BookingDialogOptions = {};
 
-type Schritt2Text = { gesichert: string; naechste: string; anderer: string; spaeter: string; whatsapp: string };
+type Schritt2Text = { gesichert: string; naechste: string; anderer: string; spaeter: string };
 const schritt2Text: Record<string, Schritt2Text> & { de: Schritt2Text } = {
-  de: { gesichert: "✓ Dein 20-%-Gutschein ist gesichert. Den Code schicken wir dir per E-Mail.", naechste: "Nächste freie Termine:", anderer: "Anderen Termin wählen", spaeter: "Später buchen", whatsapp: "Code jetzt auch per WhatsApp holen" },
-  en: { gesichert: "✓ Your 20% voucher is saved. We'll email you the code.", naechste: "Next available times:", anderer: "Choose another time", spaeter: "Book later", whatsapp: "Get the code on WhatsApp now" },
-  tr: { gesichert: "✓ %20 kuponun kaydedildi. Kodu e-posta ile gönderiyoruz.", naechste: "En yakın boş randevular:", anderer: "Başka bir zaman seç", spaeter: "Daha sonra", whatsapp: "Kodu şimdi WhatsApp ile al" },
-  ar: { gesichert: "✓ تم حفظ قسيمة الخصم 20٪. سنرسل لك الرمز عبر البريد الإلكتروني.", naechste: "أقرب المواعيد المتاحة:", anderer: "اختر موعدًا آخر", spaeter: "لاحقًا", whatsapp: "احصل على الرمز عبر واتساب الآن" },
-  fr: { gesichert: "✓ Ton bon de 20 % est enregistré. Nous t'envoyons le code par e-mail.", naechste: "Prochains créneaux libres :", anderer: "Choisir un autre créneau", spaeter: "Réserver plus tard", whatsapp: "Recevoir le code sur WhatsApp" },
-  nl: { gesichert: "✓ Je kortingsbon van 20% is opgeslagen. We mailen je de code.", naechste: "Eerstvolgende vrije tijden:", anderer: "Andere tijd kiezen", spaeter: "Later boeken", whatsapp: "Code nu via WhatsApp ontvangen" },
+  de: { gesichert: "✓ Deine 25 € Startguthaben sind vorgemerkt. Buche jetzt, dann liegen sie in deinem Konto.", naechste: "Nächste freie Termine:", anderer: "Anderen Termin wählen", spaeter: "Später buchen" },
+  en: { gesichert: "✓ Your €25 welcome credit is reserved. Book now and it will be added to your account.", naechste: "Next available times:", anderer: "Choose another time", spaeter: "Book later" },
+  tr: { gesichert: "✓ 25 € hoş geldin bakiyen ayrıldı. Şimdi randevu al, bakiye hesabına eklensin.", naechste: "En yakın boş randevular:", anderer: "Başka bir zaman seç", spaeter: "Daha sonra" },
+  ar: { gesichert: "✓ تم حجز رصيدك الترحيبي بقيمة 25 €. احجز الآن وسيُضاف إلى حسابك.", naechste: "أقرب المواعيد المتاحة:", anderer: "اختر موعدًا آخر", spaeter: "لاحقًا" },
+  fr: { gesichert: "✓ Ton crédit de bienvenue de 25 € est réservé. Réserve maintenant et il sera ajouté à ton compte.", naechste: "Prochains créneaux libres :", anderer: "Choisir un autre créneau", spaeter: "Réserver plus tard" },
+  nl: { gesichert: "✓ Je welkomsttegoed van € 25 is gereserveerd. Boek nu en het staat op je account.", naechste: "Eerstvolgende vrije tijden:", anderer: "Andere tijd kiezen", spaeter: "Later boeken" },
 };
 const text = computed(() => schritt2Text[locale.value] ?? schritt2Text.de);
-// Stichwort der Superchat-Opt-in-Methode „Angebote und Gutscheine“; nur
-// genau dieser Text loest im NEUKUNDEN-Flow Liste und Code aus.
-const WHATSAPP_CODE_LINK = "https://wa.me/4915255793489?text=Anmelden";
 
 onMounted(async () => {
   const b = booking.value;
@@ -455,7 +433,7 @@ async function handleSubmit() {
 
   // Nach erfolgreicher Anmeldung: mit freien Terminen erst Schritt 2 (#1030),
   // sonst direkt den Terminbuchungs-Dialog. Buchung mit Neukundenrabatt:
-  // Wert −20 %, InitiateCheckout erst bei der Standortwahl (useBookingDialog).
+  // Wert −25 €, InitiateCheckout erst bei der Standortwahl (useBookingDialog).
   nachAnmeldung = { offer: NEUKUNDEN_OFFER, prefill };
   if (termine.value.length > 0) {
     gesichert.value = true;

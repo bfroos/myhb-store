@@ -8,6 +8,8 @@ import { currentCheckoutId } from "~/lib/checkoutAttempt";
 import { withLeadToken, withoutLeadToken } from "~/lib/bookingLead";
 import { aktuellesAngebot } from "~/lib/werbeangebotSpeicher";
 import { mitAngebot } from "#shared/werbeangebot";
+import { isAdsOfferBPath } from "#shared/adsOfferVariant";
+import { NEUKUNDEN_OFFER } from "#shared/newCustomerOffer";
 
 /**
  * URL of the in-app booking flow (MY Health & Beauty app), opened inside a
@@ -216,7 +218,7 @@ export type AppBookingUrlOptions = {
   /** Rabattcode (z. B. Neukundenrabatt nach Newsletter-Anmeldung, #82/#74). */
   promo?: string | null;
   /**
-   * Buchung nach „20 % Rabatt sichern" (`nk20`, lib/checkoutAttempt). Geht
+   * Buchung nach „25 € Startguthaben sichern" (`start25`, lib/checkoutAttempt). Geht
    * als `offer=` an die App; GTM setzt damit den Schedule-Wert auf den
    * Neukundenpreis. Anders als `promo` zeigt die App dazu nichts an.
    */
@@ -282,8 +284,14 @@ export function buildBookingUrl(
     if (options?.promo && !url.searchParams.has("promo")) {
       url.searchParams.set("promo", options.promo);
     }
-    if (options?.offer && !url.searchParams.has("offer")) {
-      url.searchParams.set("offer", options.offer);
+    // 25 € Startguthaben bei jeder Buchung mitgeben, nicht nur nach dem Knopf
+    // (Benjamin 16.12.2026: "auch für organischen Traffic"). Ob jemand Neukunde
+    // ist, entscheidet die App; Bestandskunden bekommen still nichts. Variante
+    // ohne Angebot (/ab-beratung/...) bleibt ohne.
+    const ohneAngebot = typeof window !== "undefined" && isAdsOfferBPath(window.location.pathname);
+    const offer = options?.offer ?? (ohneAngebot ? null : NEUKUNDEN_OFFER);
+    if (offer && !url.searchParams.has("offer")) {
+      url.searchParams.set("offer", offer);
     }
     // Werbeangebot mit Guthaben aus dem Anzeigenlink (myhb-app/myhb-os#2188).
     // Die App liest `angebot=` vor `offer=`; ob Guthaben gebucht wird,

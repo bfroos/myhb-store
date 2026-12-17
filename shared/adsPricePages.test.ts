@@ -1,23 +1,8 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { harmonizeDiscountClaims, prepareAdsPricePage } from "./adsPricePages.ts";
+import { prepareAdsPricePage } from "./adsPricePages.ts";
 
-test("Rabatt-Saetze klingen nicht nach zweitem Rabatt", () => {
-  assert.equal(
-    harmonizeDiscountClaims("Kostenlose Beratung. 20% Rabatt für Neukunden."),
-    "Kostenlose Beratung. Preise mit * inkl. 20 % Neukundenrabatt.",
-  );
-  assert.equal(
-    harmonizeDiscountClaims("Skinbooster kosten ab 199,99 Euro mit 20% Rabatt für neue Kunden!"),
-    "Skinbooster kosten ab 199,99 Euro – Preise mit * inkl. 20 % Neukundenrabatt.",
-  );
-  assert.equal(
-    harmonizeDiscountClaims("erhaltet beide 15% Rabatt auf die nächste Behandlung"),
-    "erhaltet beide 15% Rabatt auf die nächste Behandlung",
-  );
-});
-
-test("Preisseite: Preise, Hero-Angebot, OPs regulaer", () => {
+test("Preisseite: Hero bekommt den Startpreis, Texte bleiben regulaer", () => {
   const out = prepareAdsPricePage({
     slug: "skinbooster-preise",
     seo: { metaTitle: "Skinbooster ab 199,99 € | MY" },
@@ -38,14 +23,14 @@ test("Preisseite: Preise, Hero-Angebot, OPs regulaer", () => {
   });
   const hero = out.blocks[0] as any;
   assert.equal(hero.treatment.priceInEuroCent, 19999);
-  assert.equal(hero.text, "Beginnt ab 159,99 €*. Entdecke unsere Preise.");
-  assert.equal(out.seo.metaTitle, "Skinbooster ab 159,99 €* | MY");
+  assert.equal(hero.text, "Beginnt ab 199,99 €. Entdecke unsere Preise.");
+  assert.equal(out.seo.metaTitle, "Skinbooster ab 199,99 € | MY");
   const grid = out.blocks[1] as any;
-  assert.equal(grid.items[0].content[0].children[0].text, "ab 239,99 €*");
+  assert.equal(grid.items[0].content[0].children[0].text, "ab 299,99€");
   assert.equal(grid.items[1].text, "ab 3.999,00 €");
 });
 
-test("botox-kosten: Hero mit Zonenangebot", () => {
+test("botox-kosten: Hero wie auf den Zonenseiten", () => {
   const out = prepareAdsPricePage({
     slug: "botox-kosten",
     blocks: [

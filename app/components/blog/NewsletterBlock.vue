@@ -1,43 +1,21 @@
 <template>
-  <div v-if="sichtbar" class="newsletterBlock">
+  <div class="newsletterBlock">
     <h2>{{ formattedHeadline }}</h2>
     <UiMoleculeNewsletterSubscriptionForm source="blog_newsletter_block" />
   </div>
 </template>
 <script setup lang="ts">
 import type { SharedButtonDto } from "~/lib/strapi/dto/components";
-import { replacePlaceholderString } from "~/utils/placeholder";
+import { startguthabenText } from "#shared/startguthabenText";
 
 const props = defineProps<{
   button: SharedButtonDto;
   headline: string;
 }>();
 
-const globals = useGlobals();
-
-// Benjamin 06.11.2026: Rabatt-Versprechen nur fuer Besucher aus einer
-// Meta-Anzeige (shared/rabattBerechtigt.ts). Blöcke ohne Rabatt im Titel bleiben.
-const rabattBerechtigt = useRabattBerechtigt();
-// Auch feste Titel wie „20% Rabatt sichern!“ (13 Blogartikel, 06.11.2026).
-const versprichtRabatt = (titel: string | undefined) =>
-  /newsletterDiscountPercentage|rabatt|%|discount/i.test(titel ?? "");
-const sichtbar = computed(() => !versprichtRabatt(props.headline) || rabattBerechtigt.value);
-
-const formattedHeadline = computed(() => {
-  const discountPercentage =
-    globals.value?.ecommerce?.newsletterDiscountPercentage ?? null;
-
-  return (
-    replacePlaceholderString(props.headline, [
-      {
-        placeholder: "{{ newsletterDiscountPercentage }}",
-        replacement: discountPercentage
-          ? String(discountPercentage) + "%"
-          : $t("common.discount"),
-      },
-    ]) ?? props.headline
-  );
-});
+// Rabatt-Titel aus Strapi ("{{ newsletterDiscountPercentage }} Rabatt sichern")
+// stellt der Proxy auf 25 € Startguthaben um (shared/startguthabenText.ts).
+const formattedHeadline = computed(() => startguthabenText(props.headline));
 </script>
 <style scoped>
 .newsletterBlock {

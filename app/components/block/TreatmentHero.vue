@@ -102,12 +102,12 @@
                   {{ adsSubline }}
                 </p>
                 <!-- v2 (Agentur-Feedback 01.10.2026): EINE Preis-/Angebotszeile
-                     "Ab 119,99 €* – mit 20 % Neukundenrabatt" statt Preis +
+                     "Ab 124,99 €* – mit 25 € Startguthaben" statt Preis +
                      zweitem Rabatt-Link; Betrag ohne Umbruch. -->
                 <p
                   v-if="templateV2 && v2PriceLine"
                   class="hero__price hero__price--v2"
-                  :data-offer-kind="newCustomerOffer?.kind ?? 'regular'"
+                  :data-offer-kind="newCustomerOffer ? 'price' : 'regular'"
                 >
                   <span class="hero__nowrap">{{ v2PriceLine.main }}</span>
                   <span v-if="v2PriceLine.extra" class="hero__price-extra">{{ v2PriceLine.extra }}</span>
@@ -115,7 +115,7 @@
                 <p
                   v-else-if="newCustomerOffer"
                   class="hero__price"
-                  :data-offer-kind="newCustomerOffer.kind"
+                  data-offer-kind="price"
                 >
                   <!-- v2: Betrag und "€*" nicht trennen ("239,99" / "€*") -->
                   <template v-if="templateV2">{{ heroPriceParts[0] }}<span class="hero__nowrap">{{ heroPriceParts[1] }}</span></template>
@@ -169,7 +169,7 @@
                 />
                 <!-- v2: nur EIN Knopf im Hero. Der zweite rote Rabatt-Link ist
                      weg (Agentur-Feedback 01.10.2026), der Rabatt steht in der
-                     Preiszeile; "20 % Rabatt sichern" gibt es weiter unten
+                     Preiszeile; "25 € Startguthaben sichern" gibt es weiter unten
                      (Preise, Schlussaufruf). -->
               </div>
               <p v-if="templateV2 && v2ExtraCta" class="hero__v2-extra-cta" data-track-placement="hero_mehrzonen">
@@ -391,12 +391,12 @@ const props = withDefaults(
       stickyCtaLabel?: string | null;
       /**
        * go.-Vorlage v2: EINE Preis-/Angebotszeile im Hero, z. B.
-       * { main: "Ab 119,99 €*", extra: "– mit 20 % Neukundenrabatt" }.
+       * { main: "Ab 124,99 €*", extra: "– mit 25 € Startguthaben" }.
        */
       v2PriceLine?: { main: string; extra?: string | null } | null;
       /**
        * v2: kleine Zeile mit Knopf unter dem Hauptknopf (Dezember-Aktion auf
-       * Zonen-Seiten: "Ab 2 Zonen: 20 % Neukundenrabatt sichern").
+       * Zonen-Seiten: "Ab 2 Zonen: 25 € Startguthaben sichern").
        */
       v2ExtraCta?: SharedButtonDto | null;
       /** go.-Vorlage v2: kleine Zeile unter dem Knopf (Vertrauen). */
@@ -451,7 +451,7 @@ const props = withDefaults(
 );
 
 // Klinik-Regel (E28 #1636): OP-Behandlungen bucht man nicht online und sie
-// haben keinen 20-%-Knopf; Hero und Leiste fuehren in den Anfrage-Funnel.
+// haben keinen Guthaben-Knopf; Hero und Leiste fuehren in den Anfrage-Funnel.
 const klinik = computed(() =>
   isKlinikBehandlung({
     type: props.treatment?.type,
@@ -483,7 +483,7 @@ const { t, locale } = useI18n();
 const globals = useGlobals();
 
 // go.: Benjamins Vorgabe (29.09.2026) - im Hero stehen immer beide Knoepfe:
-// "Termin buchen" (primaer, oeffnet direkt die Buchung) und "20 % Rabatt
+// "Termin buchen" (primaer, oeffnet direkt die Buchung) und "25 € Guthaben
 // sichern" (sekundaer, erst Newsletter, dann Buchung). Die Strapi-Schalter
 // showBookingButton/showDiscount gelten dort nicht, auch nicht auf den
 // "-rabatt"-Seiten, die bisher nur den Rabatt-Knopf hatten. Ohne `cta` (Standort
@@ -508,8 +508,8 @@ const bookingButtonVisible = computed(
     // Wer den Rabatt nicht sehen darf, bekommt dort wenigstens „Termin buchen“.
     (rabattSeite.value && !rabattBerechtigt.value),
 );
-// Google ohne Rabatt (#2042): auf go.* kein "20 % Rabatt sichern".
-// Benjamin 06.11.2026: den 20-%-Knopf sieht nur, wer ueber eine Meta-Anzeige
+// Google ohne Rabatt (#2042): auf go.* kein "25 € Startguthaben sichern".
+// Benjamin 06.11.2026: den Guthaben-Knopf sieht nur, wer ueber eine Meta-Anzeige
 // kam (shared/rabattBerechtigt.ts). Vorher sah ihn jeder www-Besucher.
 const rabattBerechtigt = useRabattBerechtigt();
 const rabattSeite = computed(
@@ -524,7 +524,7 @@ const discountButtonVisible = computed(
   () => rabattSeite.value && rabattBerechtigt.value && !eroeffnungCta.value,
 );
 
-// go.: Neukundenpreis (20 % Newsletter-Rabatt eingerechnet). Texte sind
+// go.: Neukundenpreis (25 € Startguthaben eingerechnet). Texte sind
 // deutsch; andere Sprachen zeigen nichts.
 const newCustomerOffer = useNewCustomerOffer(
   () => props.treatment,
@@ -647,10 +647,7 @@ const priceLabel = computed(() =>
     : treatmentPriceLabel(props.treatment, props.showPrice, t),
 );
 
-const discountLabel = computed(() => {
-  const pct = globals.value?.ecommerce?.newsletterDiscountPercentage;
-  return t("blocks.treatmentHero.discountCta", { pct });
-});
+const discountLabel = computed(() => t("blocks.treatmentHero.discountCta"));
 </script>
 
 <style scoped>
@@ -895,7 +892,7 @@ const discountLabel = computed(() => {
     white-space: nowrap;
   }
 
-  /* 320er-Handys: "Termin buchen" + "20% Rabatt sichern" passen nicht
+  /* 320er-Handys: "Termin buchen" + "25 € Startguthaben sichern" passen nicht
      nebeneinander (Text lief uebereinander) - untereinander, volle Breite. */
   @media (max-width: 359px) {
     .hero--ads-buttons .hero__cta {

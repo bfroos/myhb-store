@@ -5,7 +5,7 @@
       :src="displayStickerSrc"
       size="sm"
       :rotate="-12"
-      aria-label="20 % auf Deine erste Behandlung"
+      aria-label="25 € Startguthaben für Neukunden"
     />
     <div class="promo-strip__body">
       <strong class="promo-strip__title">{{ headline }}</strong>
@@ -32,9 +32,9 @@ const props = withDefaults(defineProps<{
   stickerMedia?: StrapiMedia;
   cta?: CtaProp;
 }>(), {
-  headline: "20 % Neukunden-Aktion",
-  text: "Auf Deine erste Behandlung",
-  stickerSrc: "/img/promo/promo-sticker-20.jpg",
+  headline: "25 € Startguthaben",
+  text: "Für Neukunden, bei der Registrierung in der App",
+  stickerSrc: "/img/promo/promo-sticker-25.svg",
   cta: () => ({ label: "Einlösen" }),
 });
 

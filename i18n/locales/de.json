@@ -483,7 +483,7 @@
       "cta": "Medical Lounge finden"
     },
     "treatmentHero": {
-      "discountCta": "{pct}% Rabatt sichern",
+      "discountCta": "25 € Startguthaben sichern",
       "ctaActionLabel": "Termin buchen"
     },
     "productCategoryPriceOverview": {
@@ -530,7 +530,7 @@
     },
     "newsletterSignUp": {
       "header": "Newsletter abonnieren",
-      "headerDiscount": "{newsletterDiscountPercentage} % Neukunden-Rabatt sichern"
+      "headerDiscount": "25 € Startguthaben sichern"
     },
     "booking": {
       "loading": "Buchung wird geladen …",
@@ -541,15 +541,15 @@
   },
   "newsletter": {
     "marketingText": {
-      "openingHint": "Du erfährst als Erstes, wann wir eröffnen, und bekommst als Neukunde {newsletterDiscountPercentage} % Rabatt auf deine erste Behandlung.",
+      "openingHint": "Du erfährst als Erstes, wann wir eröffnen, und bekommst als Neukunde 25 € Startguthaben.",
       "headline": "Deals und News. Jetzt im Newsletter!",
-      "headlineDiscount": "Für alle Neukunden: Sichere dir jetzt {newsletterDiscountPercentage}% Rabatt!",
+      "headlineDiscount": "Für alle Neukunden: 25 € Startguthaben",
       "exlusiveOffers": "Exklusive Angebote",
       "treatmentNews": "News zu Behandlungen",
       "eventInvitations": "Einladungen zu Events",
-      "bookingIntro": "Code per E-Mail – direkt danach Termin wählen.",
+      "bookingIntro": "25 € für dein Konto – direkt danach Termin wählen.",
       "consentHint": "Mit der Anmeldung erhältst du unseren Newsletter (Angebote, News zu Behandlungen, Events). Abmeldung jederzeit.",
-      "submitAndBook": "Rabatt sichern & Termin wählen"
+      "submitAndBook": "Guthaben sichern & Termin wählen"
     },
     "success": "Willkommen bei {brandNameShort}! Wenn die Adresse noch nicht registriert ist, bekommst du in Kürze eine Bestätigungs-E-Mail. Falls du schon registriert bist, passiert nichts weiter.",
     "emailPlaceholder": "Deine E-Mail-Adresse",
