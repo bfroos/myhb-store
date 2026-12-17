@@ -24,7 +24,7 @@
   <UiLayoutSectionBlock v-else-if="name" :spacing="compact ? 'sibling' : undefined">
     <p v-if="compact" class="btb-line" data-track-placement="blog_price_line">
       <strong>{{ name }} bei MY HEALTH &amp; BEAUTY:</strong>
-      {{ price ? `${price}, ` : "" }}ärztlich, an {{ cities.length || 9 }} Standorten –
+      {{ price ? `${price}, ` : "" }}ärztlich{{ staedteText }} –
       <a href="#in-deiner-stadt">Termin in deiner Stadt</a>
     </p>
     <section v-else id="in-deiner-stadt" class="btb" data-track-placement="blog_city_box">
@@ -89,6 +89,12 @@ function kurzeDauer(text?: string | null): string {
   return einzeln ? `${einzeln[1]} Min.` : "";
 }
 const cities = computed(() => [...(data.value?.locations ?? [])].sort((a, b) => a.label.localeCompare(b.label, "de")));
+// Städte ausschreiben statt nur zählen: Suchmaschinen und KI-Antworten können
+// den Satz so einer Stadt zuordnen.
+const staedteText = computed(() => {
+  const namen = [...new Set(cities.value.map((c) => c.label))];
+  return namen.length ? `, in ${new Intl.ListFormat("de").format(namen)}` : "";
+});
 const cost = computed(() => costPageForPathKey(props.pathKey));
 const bookingButton = {
   label: "Termin buchen",
