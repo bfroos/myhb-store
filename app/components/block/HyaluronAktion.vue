@@ -16,13 +16,15 @@
 <script setup lang="ts">
 import { hyaluronAktion, hyaluronHinweis } from "#shared/wwwHyaluronAktion";
 
-const props = defineProps<{ citySlug?: string | null; locationSlug?: string | null }>();
+const props = defineProps<{ citySlug?: string | null; locationSlug?: string | null; ratgeber?: boolean }>();
 const { isAdsMode } = useSiteModeFlags();
 const { locale } = useI18n();
 const hinweis = computed(() => {
-  if (isAdsMode.value || !String(locale.value || "de").startsWith("de") || props.citySlug === "muenchen") return null;
+  const englisch = String(locale.value).startsWith("en");
+  // Ausserhalb des Ratgebers gilt der Aktionspreis nur auf deutschen Seiten.
+  if (isAdsMode.value || (locale.value !== "de" && !(props.ratgeber && englisch)) || props.citySlug === "muenchen") return null;
   const def = hyaluronAktion(props.citySlug, props.locationSlug);
-  return def ? hyaluronHinweis(def) : null;
+  return def ? hyaluronHinweis(def, englisch) : null;
 });
 </script>
 
