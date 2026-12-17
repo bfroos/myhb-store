@@ -97,7 +97,7 @@ h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 <div><b>${d.glowIndex.reduce((a, g) => a + g.suchen, 0).toLocaleString("de-DE")}</b><span>Google-Suchen im Monat</span></div>
 <div><b>${d.kunden.toLocaleString("de-DE")}</b><span>Kunden in neun Städten</span></div>
 </div>
-<p class="klein">Grundlage: Google Keyword-Planer, Google Trends, Zahlen von Fachverbänden, eigene Zählung der Praxen und anonym ausgewertete Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY. ${esc(d.zitat)}, ${esc(d.kurzadresse)}</p>
+<p class="klein">Grundlage: Google Keyword-Planer, Google Trends, Zahlen von Fachverbänden, eigene Zählung der Praxen und anonym ausgewertete Termine an den Standorten von MY HEALTH &amp; BEAUTY. ${esc(d.zitat)}, ${esc(d.kurzadresse)}</p>
 </section>
 
 <section>
