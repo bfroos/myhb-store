@@ -82,7 +82,7 @@ h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 .klein{font-size:8pt;color:#6a6070}
 .quelle{background:${F.hell};border-left:1.2mm solid ${F.akzent};padding:4mm 5mm;margin-top:6mm;break-inside:avoid}
 .quellen{overflow-wrap:anywhere;line-height:1.45}
-.methode p{margin:0 0 2mm;font-size:8.8pt;line-height:1.42;color:${F.text}}
+.methode p{margin:0 0 1.6mm;font-size:8.3pt;line-height:1.36;color:${F.text}}
 </style></head><body>
 
 <section class="titel">
