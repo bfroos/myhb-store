@@ -1,7 +1,7 @@
 <template>
   <UiLayoutSectionBlock v-if="hasContent">
     <div class="stories">
-      <UiOrganismTilesCard :card-settings="cardSettings">
+      <UiOrganismTilesCard :card-settings="cardSettings" von-allein>
         <template #header>
           <h2 v-if="headline" class="stories__heading">{{ headline }}</h2>
         </template>

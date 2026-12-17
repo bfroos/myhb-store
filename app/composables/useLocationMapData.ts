@@ -1,4 +1,5 @@
 import type { LocationForMapInput } from "~/utils/locationMapProjection";
+import { AERZTE_MINDESTENS, zaehleOffeneStandorte } from "#shared/offeneStandorte";
 
 export async function useLocationMapData() {
   const { formatInteger, localeIso } = useFormatInteger();
@@ -11,9 +12,12 @@ export async function useLocationMapData() {
 
   const customersCount =
     Number(globals.value?.marketing?.customersCount ?? 0) || 0;
-  const loungeCount = Number(counts.loungeCount ?? 0) || 0;
-  const clinicCount = Number(counts.clinicCount ?? 0) || 0;
-  const doctorCount = Number(counts.doctorCount ?? 0) || 0;
+  // Nur geoeffnete Standorte; ohne Standortdaten die Zaehlung des CMS.
+  const heute = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
+  const offen = zaehleOffeneStandorte(locationsForMap.locations.value, heute);
+  const loungeCount = offen.lounges || Number(counts.loungeCount ?? 0) || 0;
+  const clinicCount = offen.kliniken || Number(counts.clinicCount ?? 0) || 0;
+  const doctorCount = AERZTE_MINDESTENS;
 
   const customersCountLabel = computed(() => {
     void localeIso.value;
@@ -29,7 +33,7 @@ export async function useLocationMapData() {
   });
   const doctorCountLabel = computed(() => {
     void localeIso.value;
-    return formatInteger(doctorCount);
+    return `${formatInteger(doctorCount)}+`;
   });
 
   const customersLabelKey = computed(() =>

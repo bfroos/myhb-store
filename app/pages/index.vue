@@ -1,7 +1,7 @@
 <template>
   <!-- Bewegung nur auf www, siehe assets/css/startseite-motion.css -->
   <div :class="{ 'start-bewegt': !isAdsMode }">
-    <BlockRenderer v-if="blocks && blocks.length > 0" :blocks="blocks" schwebende-leiste>
+    <BlockRenderer v-if="blocks && blocks.length > 0" :blocks="sichtbareBloecke" schwebende-leiste>
       <!-- myhb-os#1445: sichtbarer Link zur kostenlosen Hautanalyse direkt unter dem ersten Block -->
       <template v-if="zeigeHautanalyse" #nach-erstem-block>
         <BlockHautanalyseTeaser />
@@ -17,6 +17,8 @@
 </template>
 
 <script setup lang="ts">
+import { startseiteBloecke } from "#shared/startseiteLinks";
+
 const { fetchHomepage, seo, blocks } = useHomepage();
 const { fetchWithLocations, locations } = useLocationsPage();
 const homepageLocations = computed(() => locations.value.open ?? []);
@@ -35,6 +37,10 @@ const globals = useGlobals();
 const { isAdsMode } = useSiteModeFlags();
 const { locale } = useI18n();
 const zeigeHautanalyse = computed(() => !isAdsMode.value && locale.value === "de");
+// Links auf Lippen, Botox und Hyaluron buendeln, Arztbloecke nebeneinander
+const sichtbareBloecke = computed(() =>
+  !isAdsMode.value && locale.value === "de" ? startseiteBloecke(blocks.value as any[]) : blocks.value,
+);
 
 const logoUrl = appConfig.seo?.organization?.logo?.url
   ? `${config.public.publicUrl}${appConfig.seo.organization.logo.url}`
