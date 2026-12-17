@@ -1,8 +1,9 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { applyHeadlineFixes } from "./headlineFixes.ts";
-import { hyaluronAktion } from "./wwwHyaluronAktion.ts";
-import { hinweisArt, wendeZonenAktionAn, zeigtZonenHinweis, zonenHinweis, zonenpreisText } from "./wwwBotoxAktion.ts";
+import { hyaluronAktion, wendeHyaluronAktionAn } from "./wwwHyaluronAktion.ts";
+import { wendeZonenAktionAn, zeigtZonenHinweis, zonenpreisText } from "./wwwBotoxAktion.ts";
+import { aktionsHinweis, hinweisArt } from "./wwwAktionHinweis.ts";
 
 const n = (s: string) => s.replace(/ /g, " ");
 
@@ -64,8 +65,8 @@ test("Ratgeber: eigener Artikel auch ohne Namen im Satz, andere nicht", () => {
 
 test("Hinweiskarte: Laufzeit, kein Markenname, keine Gegenueberstellung", () => {
   const def = hyaluronAktion(null, null, new Date("2026-12-17T12:00:00Z"))!;
-  for (const art of ["zone", "beide"] as const) for (const en of [false, true]) {
-    const h = JSON.stringify(zonenHinweis(def, art, en));
+  for (const art of ["hyaluron", "zone", "beide"] as const) for (const sprache of ["de", "en", "tr", "fr", "nl", "ar"]) {
+    const h = JSON.stringify(aktionsHinweis(def, art, sprache));
     assert.match(h, /31\.12\.2026/);
     assert.match(h, /99,99 €/);
     assert.doesNotMatch(h, /statt|gratis|kostenlos|%|botox/i);
@@ -78,4 +79,44 @@ test("Ueberschriften-Korrektur greift auch mit Aktionspreis", () => {
   assert.equal(applyHeadlineFixes("Botox Köln – ab 99,99 €", fixes), "Botox in Köln – ab 99,99 €");
   assert.equal(applyHeadlineFixes("Botox Köln – ab 149,99 €", fixes), "Botox in Köln – ab 149,99 €");
   assert.equal(applyHeadlineFixes("Botox Berlin – ab 99,99 €", fixes), "Botox Berlin – ab 99,99 €");
+});
+
+test("Andere Sprachen: Schreibweise und Trennzeichen bleiben", () => {
+  const t = (s: string) => n(zonenpreisText(s, 9999));
+  for (const [alt, neu] of [
+    ["from €149.99", "from €99.99"],
+    ["starts at €149. ", "starts at €99.99. "],
+    ["vanaf € 149,99", "vanaf € 99,99"],
+    ["vanaf €149 💉", "vanaf €99,99 💉"],
+    ["à partir de 149€ 💉", "à partir de 99,99€ 💉"],
+    ["149,99 €’dan başlayan", "99,99 €’dan başlayan"],
+    ["ابتداءً من 149.99 يورو", "ابتداءً من 99.99 يورو"],
+    ["2-Zone Botox® €199.99", "2-Zone Botox® €199.99"],
+    ["€1,149.99", "€1,149.99"],
+  ]) assert.equal(t(alt!), neu);
+  assert.ok(zeigtZonenHinweis("botox/frown-line", "lw7djspe8ayoe24d0fnsdjm2"));
+  assert.equal(zeigtZonenHinweis("botox/masseter", "kay0y1cwxrvc3skl8tnyccq1"), false);
+});
+
+test("Andere Sprachen: Hyaluron 0,5 und 1 ml, andere Behandlungen nicht", () => {
+  const seite = (documentId: string, text: string) => ({ data: { pathKey: "hyaluron/x", hero: { headlineSuffix: text }, treatment: { documentId, priceInEuroCent: 19999 } } });
+  const h = (id: string, text: string) => wendeHyaluronAktionAn(seite(id, text), 9999).data;
+  const lippen = "r4mk72bny1lqzmsriab8nd8o";
+  assert.equal(h(lippen, "from €199.99").hero.headlineSuffix, "from €99.99");
+  assert.equal(h(lippen, "from €199.99").treatment.priceInEuroCent, 9999);
+  assert.equal(h(lippen, "ابتداءً من 199.99 يورو").hero.headlineSuffix, "ابتداءً من 99.99 يورو");
+  assert.equal(h("sjvws5g0eh4lavr3aqrln0vv", "from €199.99").hero.headlineSuffix, "from €199.99");
+});
+
+test("Preistabelle der Kostenseiten: Zeile ueber den Link erkennen", () => {
+  const zeile = (pfad: string, preis: string) => ({
+    icon: null, heading: null,
+    content: [{ children: [{ url: `https://www.myhealthandbeauty.com/behandlungen/${pfad}` }] }, { children: [{ text: preis }] }],
+  });
+  const alle = { items: [
+    zeile("botox/lipflip", "from €149.99"), zeile("botox/browlift", "from €199.99"), zeile("botox/migraenebehandlung", "from €149.99"),
+    zeile("hyaluron/jawline", "ab 199,99 €"), zeile("hyaluron/plisseefalten", "ab 149,99 €"),
+  ] };
+  const r = wendeZonenAktionAn(wendeHyaluronAktionAn(alle, 9999), 9999).items.map((i) => n((i.content[1]!.children[0] as { text: string }).text));
+  assert.deepEqual(r, ["from €99.99", "from €199.99", "from €149.99", "ab 99,99 €", "ab 149,99 €"]);
 });

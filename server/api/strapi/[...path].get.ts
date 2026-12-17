@@ -230,25 +230,27 @@ async function fetchFromStrapiProcessed(
   const strapiPath = getRequestURL(event).pathname.replace(/^\/api\/strapi/, '');
   const modus = useRuntimeConfig(event).siteMode || useRuntimeConfig(event).public.siteMode;
   if (!rewritesBeforeAfterFor(strapiPath)) {
-    // Ratgeber: nur der Aktionspreis (Hyaluron, 1 Zone Botox), alle Sprachen (Benjamin 17.12.2026).
-    const blogAktion =
-      modus !== 'ads' && strapiPath.startsWith('/blog-articles/') ? hyaluronAktionFuerStrapiPfad(strapiPath) : null;
-    return blogAktion
-      ? wendeZonenAktionAn(wendeHyaluronAktionAn(result, blogAktion.preisCent), blogAktion.preisCent, strapiPath)
-      : result;
+    return strapiPath.startsWith('/blog-articles/') ? mitAktionspreis(event, result) : result;
   }
   const rewritten = rewriteBeforeAfterDeep(result);
   // #313: einheitliche Preisschreibweise ("ab 149,99 €") - nur www; go.
   // rechnet Neukundenpreise selbst um (shared/newCustomerOffer.ts).
   if (modus === 'ads') return rewritten;
-  const normalized = normalizePriceWordingDeep(rewritten);
-  // Aktionspreis 99,99 € fuer Hyaluron und 1 Zone Botox (Benjamin 17.12.2026), nur deutsche Seiten.
-  const query = proxyQuery(event);
-  const locale = query.get('locale');
-  const aktion = (!locale || locale === 'de') && !query.has('listenpreis') ? hyaluronAktionFuerStrapiPfad(strapiPath) : null;
+  return mitAktionspreis(event, normalizePriceWordingDeep(rewritten));
+}
+
+/**
+ * www: Aktionspreis 99,99 € fuer Hyaluron und 1 Zone Botox (Benjamin
+ * 17.12.2026), alle Sprachen. Nicht fuer ?listenpreis=1 (Meta-Seiten).
+ */
+function mitAktionspreis<T>(event: any, antwort: T): T {
+  const config = useRuntimeConfig(event);
+  if ((config.siteMode || config.public.siteMode) === 'ads' || proxyQuery(event).has('listenpreis')) return antwort;
+  const pfad = proxyRestPath(event);
+  const aktion = hyaluronAktionFuerStrapiPfad(pfad);
   return aktion
-    ? wendeZonenAktionAn(wendeHyaluronAktionAn(normalized, aktion.preisCent), aktion.preisCent, strapiPath)
-    : normalized;
+    ? wendeZonenAktionAn(wendeHyaluronAktionAn(antwort, aktion.preisCent), aktion.preisCent, pfad)
+    : antwort;
 }
 
 async function fetchFromStrapiByMode(
@@ -379,7 +381,8 @@ async function fetchFromStrapiRaw(
 
     let deResult: any;
     try {
-      deResult = await fetchStrapi(withLocale(params, FALLBACK_LOCALE));
+      // Vor dem Auffuellen: danach fehlt die documentId der Behandlung.
+      deResult = mitAktionspreis(event, await fetchStrapi(withLocale(params, FALLBACK_LOCALE)));
     } catch {
       return primary; // German fetch failed too; fail open with what we have
     }

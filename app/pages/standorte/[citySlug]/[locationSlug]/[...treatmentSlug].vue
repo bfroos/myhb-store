@@ -105,7 +105,8 @@ import { rememberOfferVariant } from "~/lib/offerVariant";
 import { seoPilotCity } from "#shared/seoPilotLippen";
 import { applyLocalFacts } from "#shared/localFacts";
 import { aktionspreisDeep, hyaluronAktion, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
-import { hinweisArt, zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
+import { zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
+import { hinweisArt } from "#shared/wwwAktionHinweis";
 import { extraFaqsForSchema, seoCityExtra } from "#shared/seoCityExtras";
 import { applyLocalText, localTextKey, type SeoLocalText } from "#shared/seoLocalTexts";
 import { applyHeadlineFixes, type HeadlineFixes } from "#shared/headlineFixes";
@@ -159,7 +160,8 @@ const seoPilot = computed(() => {
 });
 const aktionsArt = computed(() => {
   const pathKey = (treatmentPage.value as any)?.pathKey;
-  return isAdsMode.value ? null : hinweisArt(zeigtHyaluronHinweis(pathKey), zeigtZonenHinweis(pathKey));
+  const id = (treatmentPage.value as any)?.treatment?.documentId;
+  return isAdsMode.value ? null : hinweisArt(zeigtHyaluronHinweis(pathKey, id), zeigtZonenHinweis(pathKey, id));
 });
 // www: E24 #346, lokale Ergaenzung unter der Strapi-Seite. Nicht neben dem
 // Pilot und nicht auf go.

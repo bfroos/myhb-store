@@ -71,7 +71,8 @@ import { answerHeadline, treatmentAnswer } from "#shared/treatmentAnswer";
 import { purchaseFaqs } from "#shared/purchaseFaq";
 import { seoTitleFor } from "#shared/seoTitles";
 import { aktionspreisDeep, hyaluronAktion, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
-import { hinweisArt, zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
+import { zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
+import { hinweisArt } from "#shared/wwwAktionHinweis";
 import { anfrageZiel, isKlinikBehandlung } from "#shared/klinik";
 import { hatHautanalyseBlock, seitenSlug } from "#shared/hautanalyseCta";
 
@@ -91,9 +92,11 @@ const {
   blocks,
   treatmentPage,
 } = useTreatmentPage();
-const aktionsArt = computed(() =>
-  hinweisArt(zeigtHyaluronHinweis(treatmentPage.value?.pathKey), zeigtZonenHinweis(treatmentPage.value?.pathKey)),
-);
+const aktionsArt = computed(() => {
+  const key = treatmentPage.value?.pathKey;
+  const id = (treatmentPage.value as any)?.treatment?.documentId;
+  return hinweisArt(zeigtHyaluronHinweis(key, id), zeigtZonenHinweis(key, id));
+});
 const { locations: treatmentLocations, fetchLocations } = useLocationFinder();
 const { articles: relatedArticles, fetchRelated: fetchRelatedArticles } =
   useRelatedArticles();
