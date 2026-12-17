@@ -2,7 +2,7 @@ import type { LocationDto } from "~/lib/strapi/dto/collections";
 
 type LocationForMapDto = Pick<
   LocationDto,
-  "id" | "name" | "slug" | "coordinates" | "newOpeningDate"
+  "id" | "name" | "slug" | "coordinates" | "newOpeningDate" | "type"
 >;
 
 export async function useLocationsForMap() {
@@ -12,7 +12,7 @@ export async function useLocationsForMap() {
   const { data, error } = await useStrapiFetch<any>("/locations", {
     query: {
       locale: activeLocale,
-      fields: ["name", "slug", "newOpeningDate"],
+      fields: ["name", "slug", "newOpeningDate", "type"],
       populate: {
         coordinates: {
           fields: ["lat", "long"],
@@ -24,7 +24,7 @@ export async function useLocationsForMap() {
       },
     },
     fetchOptions: {
-      key: `locationsForMap:${activeLocale}`,
+      key: `locationsForMap:v2:${activeLocale}`,
     },
   });
 

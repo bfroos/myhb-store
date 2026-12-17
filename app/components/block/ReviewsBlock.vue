@@ -17,7 +17,7 @@
           </div>
         </header>
         <div class="reviews__body reviews__body--scroll">
-          <UiOrganismHorizontalScroll class="reviews__scroll">
+          <UiOrganismHorizontalScroll class="reviews__scroll" von-allein>
             <article
               v-for="(review, index) in reviews"
               :key="review.id ?? index"

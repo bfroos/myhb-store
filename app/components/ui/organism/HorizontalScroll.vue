@@ -61,7 +61,13 @@
 import { ref, onMounted, onUnmounted } from "vue";
 import { IconArrowLeft, IconArrowRight } from "@tabler/icons-vue";
 
+const props = defineProps<{
+  /** Auf der Startseite langsam von allein laufen (useVonAlleinScrollen). */
+  vonAllein?: boolean;
+}>();
+
 const scrollContainer = ref<HTMLElement | null>(null);
+useVonAlleinScrollen(scrollContainer, () => !!props.vonAllein);
 const scrollbarTrack = ref<HTMLElement | null>(null);
 
 const scrollbarThumbWidth = ref(0);

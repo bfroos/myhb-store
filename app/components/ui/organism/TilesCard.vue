@@ -5,6 +5,7 @@
     </div>
     <div class="tilesCard__body">
       <UiOrganismHorizontalScroll
+        :von-allein="vonAllein"
         :style="{
           '--horizontalScroll-padding-x': 'var(--space-card-pad)',
           '--horizontalScroll-padding-y': 'var(--space-card-pad)',
@@ -20,6 +21,7 @@ import type { CardSettingsDto } from "~/lib/strapi/dto/components";
 
 const props = defineProps<{
   cardSettings?: CardSettingsDto;
+  vonAllein?: boolean;
 }>();
 
 const slots = useSlots();
