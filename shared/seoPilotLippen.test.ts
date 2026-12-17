@@ -92,3 +92,14 @@ test("Düsseldorf: Hauptseite grenzt Lippenkorrektur, Lip Flip und Russian Lips 
   const hrefs = faq.answer.flatMap((p) => (typeof p === "string" ? [] : [p.href.split("/").pop()]));
   assert.deepEqual(hrefs, ["lippenkorrektur", "lipflip", "russian-lips"]);
 });
+
+test("Köln: Hauptseite grenzt Lippenkorrektur, Lip Flip und Russian Lips ab und verlinkt sie", () => {
+  const faq = SEO_CITY_LIPPEN["koeln/koeln-arcaden"]!.faqs.find((f) => f.question.includes("Korrektur oder Lip Flip"));
+  assert.ok(faq);
+  const hrefs = faq.answer.flatMap((p) => (typeof p === "string" ? [] : [p.href]));
+  assert.deepEqual(hrefs, [
+    "/standorte/koeln/koeln-arcaden/hyaluron/lippenkorrektur",
+    "/standorte/koeln/koeln-arcaden/botox/lipflip",
+    "/standorte/koeln/koeln-arcaden/hyaluron/russian-lips",
+  ]);
+});
