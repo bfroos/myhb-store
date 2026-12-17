@@ -39,10 +39,10 @@
       </div>
     </section>
 
-    <section v-if="artikel.slug === 'privatpraxis-eroeffnen'" class="pp__abschnitt rg__standort">
+    <section v-if="MIT_STANDORT.includes(artikel.slug)" class="pp__abschnitt rg__standort">
       <div class="pp__breite rg__inhalt">
         <p class="pp__eyebrow">Standort-Check</p>
-        <h2>Wo lohnt sich ein genauer Blick?</h2>
+        <h2>Standortanalyse: 30 Städte im Vergleich</h2>
         <p class="pp__text">Gib deinen Ort ein. Für die 30 größten Städte siehst du, wie sie bei Nachfrage, Zahl der Praxen und Einkommen abschneiden. Eine Anmeldung brauchst du nicht.</p>
         <NuxtLink :to="SW_STANDORT_CHECK" class="pp__knopf pp__knopf--rand">Ort prüfen</NuxtLink>
       </div>
@@ -128,6 +128,8 @@ if (!artikel.value) {
   throw createError({ statusCode: 404, statusMessage: "Ratgeber nicht gefunden", fatal: true });
 }
 
+// Kasten zum Standort-Check: nur dort, wo es um die Wahl des Ortes geht.
+const MIT_STANDORT = ["privatpraxis-eroeffnen", "kosten-praxis-aesthetische-medizin", "praxisuebernahme-oder-neugruendung"];
 // Kasten "Das kann unsere Software" (E34): Ratgeber = wie mache ich das, Softwareseite = womit.
 const software = computed(() => swSeiteFuerRatgeber(String(route.params.slug)));
 

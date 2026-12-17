@@ -187,7 +187,7 @@
         </p>
         <p v-if="!seite.slug" class="sws__ratgeber">
           Du planst deine Praxis noch? Schau dir deinen Ort an:
-          <NuxtLink :to="SW_STANDORT_CHECK">Standort-Check mit 30 Städten im Vergleich</NuxtLink>
+          <NuxtLink :to="SW_STANDORT_CHECK">Standortanalyse mit 30 Städten im Vergleich</NuxtLink>
         </p>
       </div>
     </section>

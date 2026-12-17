@@ -5,8 +5,8 @@
         <nav class="sc__pfad" aria-label="Breadcrumb">
           <NuxtLink :to="SW_BASIS">Praxissoftware</NuxtLink><span aria-hidden="true"> › </span><span>Standort-Check</span>
         </nav>
-        <p class="pp__eyebrow">Für Ärzte, die gründen</p>
-        <h1>Standort-Check: Wo lohnt sich ein genauer Blick?</h1>
+        <p class="pp__eyebrow">Standort-Check für Ärzte, die gründen</p>
+        <h1>Standortanalyse für ästhetische Arztpraxen: 30&nbsp;Städte im Vergleich</h1>
         <p class="pp__lead">
           Gib deinen Ort ein. Für die 30 größten Städte siehst du, wie sie bei Nachfrage, Zahl der Praxen und Einkommen abschneiden.
         </p>
@@ -100,11 +100,32 @@
       </div>
     </section>
 
+    <section class="pp__abschnitt pp__abschnitt--hell">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Städtevergleich</p>
+        <h2>Die 30 größten Städte auf einen Blick</h2>
+        <p class="pp__text">Die Tabelle zeigt, wie viele Google-Suchen nach Faltenbehandlung und Lippen es im Monat gibt, wie viele Praxen wir gezählt haben und wie hoch das verfügbare Einkommen ist. Tippe auf eine Stadt, um das ganze Ergebnis zu sehen.</p>
+        <div class="sc__scroll">
+          <table class="sc__tabelle sc__tabelle--alle">
+            <thead><tr><th scope="col">Stadt</th><th scope="col">Score</th><th scope="col">Bereich</th><th scope="col">Suchen im Monat</th><th scope="col">Praxen</th><th scope="col">Suchen je Praxis</th><th scope="col">Einkommen je Einwohner</th></tr></thead>
+            <tbody v-for="g in rangliste" :key="g.titel">
+              <tr><th colspan="7" scope="rowgroup" class="sc__zwischen">{{ g.titel }}</th></tr>
+              <tr v-for="s in g.staedte" :key="s.stadt">
+                <td><button type="button" class="sc__stadt" @click="waehle(s.ort)">{{ s.stadt }}</button></td>
+                <td><strong>{{ s.gerundet }}</strong></td><td>{{ s.von }}–{{ s.bis }}</td><td>{{ zahl(s.suchen) }}</td><td>{{ s.praxen }}</td><td>{{ zahl(s.jePraxis) }}</td><td>{{ zahl(s.einkommen) }} €</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p class="pp__hinweis">Im Mittelfeld sind die Abstände zu klein für eine genaue Reihenfolge.</p>
+      </div>
+    </section>
+
     <section class="pp__abschnitt pp__abschnitt--puder">
       <div class="pp__breite pp__zwei">
         <div>
           <p class="pp__eyebrow">Mini-Marktanalyse</p>
-          <h2>Alle 30 Städte im Vergleich als PDF</h2>
+          <h2>Alle Werte als PDF</h2>
         </div>
         <div class="pp__text">
           <p>Auch wenn wir mit anderen Annahmen rechnen, liegen diese {{ vorn.length }} Städte vorn: {{ aufzaehlung(vorn) }}.</p>
@@ -128,6 +149,19 @@
           <h3>Quellen</h3>
           <ul class="sc__quellen"><li v-for="q in QUELLEN" :key="q.name">{{ q.name }}. <a :href="q.url" target="_blank" rel="noopener">Zur Quelle</a></li></ul>
         </div>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--hell">
+      <div class="pp__breite">
+        <h2>Fragen und Antworten</h2>
+        <div class="pp__fragen">
+          <details v-for="f in FRAGEN" :key="f.frage">
+            <summary>{{ f.frage }}</summary>
+            <p>{{ f.antwort }}</p>
+          </details>
+        </div>
+        <p class="pp__text">Mehr Zahlen zum Markt stehen in unserer Studie: <NuxtLink to="/studie/schoenheitsatlas" class="sc__link">Schönheitsatlas</NuxtLink>.</p>
       </div>
     </section>
 
@@ -160,7 +194,7 @@
  */
 import R from "#shared/studie2026.json";
 import D from "#shared/standortCheckDaten.json";
-import { SW_BASIS, SW_SITE, SW_STANDORT_CHECK, swRobots } from "#shared/praxissoftware";
+import { SW_BASIS, SW_SITE, SW_STANDORT_CHECK, swBreadcrumbSchema, swFaqSchema, swRobots } from "#shared/praxissoftware";
 import {
   aufzaehlung, bewerte, FAKTOREN, faktorSatz, GRENZEN, GRUPPEN, QUELLEN, quantil, staerkenSchwaechen, sucheOrte, zahl, zeilen,
   type FaktorId, type Ort, type Spanne,
@@ -170,6 +204,25 @@ const PDF = "/standort-check/myhb-mini-marktanalyse-2026.pdf";
 const orte = D.orte as Ort[];
 const staedte = bewerte(zeilen(R, orte));
 const vorn = (D.spannen as Spanne[]).filter((s) => s.gruppe === "vorn").map((s) => s.stadt).sort((a, b) => a.localeCompare(b, "de"));
+const rangliste = (["vorn", "mitte", "hinten"] as const).map((g) => ({
+  titel: GRUPPEN[g].titel,
+  staedte: staedte
+    .flatMap((s) => (D.spannen as Spanne[]).filter((x) => x.stadt === s.stadt && x.gruppe === g).map((x) => ({ ...s, von: x.von, bis: x.bis })))
+    .sort((a, b) => b.gerundet - a.gerundet || a.stadt.localeCompare(b.stadt, "de")),
+}));
+const meistePraxen = [...staedte].sort((a, b) => b.praxen - a.praxen).slice(0, 3).map((s) => `${s.stadt} (${s.praxen})`);
+const FRAGEN = [
+  { frage: "Wo lohnt sich eine ästhetische Praxis?",
+    antwort: `Im Vergleich der 30 größten deutschen Städte liegen ${aufzaehlung(vorn)} vorn. Verglichen haben wir Google-Suchen, Zahl der Praxen, Einkommen und Altersgruppe. Ob sich deine Praxis rechnet, hängt außerdem von Miete, Lage, Team und Preisen ab.` },
+  { frage: "Wie mache ich eine Standortanalyse für eine Arztpraxis?",
+    antwort: "Vergleiche zuerst die Städte: Wie groß ist die Nachfrage, wie viele Praxen gibt es schon und wie viel Geld haben die Menschen zur Verfügung? Prüfe danach die Lage in der Stadt: Miete, Erreichbarkeit, Sichtbarkeit und andere Praxen in der Nähe. Der Standort-Check hilft dir beim ersten Schritt. Den zweiten ersetzt er nicht." },
+  { frage: "Wie viele ästhetische Praxen gibt es in den größten Städten?",
+    antwort: `Die meisten haben wir in ${aufzaehlung(meistePraxen)} gezählt, Stand Dezember 2026. Mitgezählt sind Praxen, die Faltenbehandlung oder Filler anbieten. Die Liste ist nicht vollständig: Wir schätzen, dass darin 55 bis 85 % aller Praxen stehen.` },
+  { frage: "Kann ich mir den Ort für meine Privatpraxis frei aussuchen?",
+    antwort: "Ja. Eine Privatpraxis rechnet nicht mit den Krankenkassen ab, deshalb gilt für sie keine Bedarfsplanung. Du zeigst die Niederlassung bei deiner Landesärztekammer an." },
+  { frage: "Warum gibt es für meinen Ort keinen Score?",
+    antwort: "Google-Suchen und Praxen haben wir nur für die 30 größten Städte gezählt. Für alle anderen Orte ab 20.000 Einwohnern zeigen wir dir die amtlichen Zahlen zu Einwohnern, Alter, Einkommen und Arbeitslosen." },
+];
 const mitte = Object.fromEntries(FAKTOREN.map((f) => [f.id, quantil(staedte.map((s) => s[f.id]), 0.5)])) as Record<FaktorId, number>;
 
 const route = useRoute();
@@ -218,8 +271,8 @@ function nimmErsten() {
   if (treffer.value[0]) waehle(treffer.value[0]);
 }
 
-const TITEL = "Standort-Check für ästhetische Praxen | MYHB";
-const BESCHREIBUNG = "Wo lohnt sich ein genauer Blick für eine neue ästhetische Praxis? 30 Städte im Vergleich, mit Methode und PDF.";
+const TITEL = "Standortanalyse Arztpraxis: 30 Städte für Ästhetik | MYHB";
+const BESCHREIBUNG = "Wo lohnt sich eine ästhetische Arztpraxis? Standortanalyse für 30 Städte mit Google-Suchen, Zahl der Praxen und Einkommen. Ohne Anmeldung, mit PDF.";
 const URL_WWW = `${SW_SITE}${SW_STANDORT_CHECK}`;
 // Auf go. (Ads) nie in den Index, wie die anderen Softwareseiten.
 const { isAdsMode } = useSiteModeFlags();
@@ -236,6 +289,23 @@ useHead({
     ...(robots ? [{ name: "robots", content: robots }] : []),
   ],
 });
+useSchemaOrg(computed(() => ({
+  "@context": "https://schema.org",
+  "@graph": [
+  swFaqSchema(FRAGEN),
+  swBreadcrumbSchema({ slug: "standort-check", kurz: "Standort-Check" }),
+  {
+    "@type": "Dataset",
+    name: "Standortanalyse für ästhetische Arztpraxen 2026",
+    description: "Die 30 größten deutschen Städte im Vergleich: Google-Suchen nach Faltenbehandlung und Lippen, Zahl der Praxen, verfügbares Einkommen und Anteil der 25- bis 64-Jährigen.",
+    url: URL_WWW,
+    creator: { "@type": "Organization", name: "MY HEALTH & BEAUTY", url: SW_SITE },
+    spatialCoverage: staedte.map((s) => s.stadt).join(", "),
+    isAccessibleForFree: true,
+    distribution: [{ "@type": "DataDownload", encodingFormat: "application/pdf", contentUrl: `${SW_SITE}${PDF}` }],
+  },
+],
+})));
 </script>
 
 <style src="~/assets/css/partner-seite.css"></style>
@@ -276,6 +346,9 @@ useHead({
 .sc__tabelle th, .sc__tabelle td { padding: 12px; border-bottom: 1px solid rgba(0, 0, 0, .1); text-align: right; }
 .sc__tabelle th:first-child, .sc__tabelle td:first-child { text-align: left; padding-left: 0; }
 .sc__tabelle small { display: block; color: var(--pp-leise, #666); }
+.sc__tabelle--alle { margin-top: 20px; }
+.sc__tabelle .sc__zwischen { padding: 24px 0 8px; text-align: left; font-size: 17px; }
+.sc__stadt { min-height: 32px; padding: 0; border: 0; background: none; font: inherit; font-weight: 700; color: inherit; text-align: left; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
 .sc__balken { display: inline-block; width: 120px; height: 10px; border-radius: 9px; background: #f1ebe4; overflow: hidden; vertical-align: middle; }
 .sc__balken i { display: block; height: 100%; background: var(--sc-akzent); }
 .sc__werte { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); margin: 0; }

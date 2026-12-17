@@ -62,6 +62,11 @@
               Das ist ein Hinweis, kein Urteil über eine Stadt: Nicht alle Praxen sind erfasst, unsere eigenen zählen nicht mit,
               und in Städten mit wenigen Praxen verändert schon eine weitere das Ergebnis deutlich.
             </p>
+            <p>
+              Du planst eine eigene Praxis? In der
+              <NuxtLink to="/praxissoftware-aesthetische-medizin/standort-check" class="studie__link">Standortanalyse für 30 Städte</NuxtLink>
+              siehst du zusätzlich Einkommen und Altersgruppe.
+            </p>
           </div>
         </div>
         <details class="studie__details">

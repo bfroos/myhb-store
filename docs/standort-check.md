@@ -58,3 +58,6 @@ nicht mehr zur Studie passen. Das Einkommen liegt als CSV in `scripts/standort-c
 1. Freigabe durch Benjamin: erledigt am 17.12.2026.
 2. `noindex` entfernt (bleibt auf go. für Ads), Pfad in `server/utils/sitemap.ts` ergänzt.
 3. Verlinkt von der Praxissoftware-Seite und vom Ratgeber „Privatpraxis eröffnen“.
+4. Für Suchmaschinen nachgebessert: Titel und H1 mit „Standortanalyse“, Tabelle aller 30 Städte und Fragen im HTML,
+   Strukturdaten (FAQPage, BreadcrumbList, Dataset), Zeile in `llms.txt`, Links aus Studie und drei Ratgebern.
+   Keine eigenen Seiten je Stadt: zu wenig Suchvolumen, die Seiten wären fast gleich.
