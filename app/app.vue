@@ -34,6 +34,8 @@ const organizationSchema = computed(() => ({
   sameAs: [
     "https://www.instagram.com/myhealthandbeauty.app/",
     "https://www.facebook.com/myhealthbeautylounge",
+    // "offical" ist kein Tippfehler von uns: so heißt der Kanal auf YouTube.
+    "https://www.youtube.com/@myhealthandbeautyoffical",
   ],
   contactPoint: {
     "@type": "ContactPoint",

@@ -2,6 +2,7 @@ import { resolveRedirect } from "../utils/redirects";
 import { resolvePatternRedirect } from "../utils/adsRedirects";
 import { hautanalysePrototypZiel } from "#shared/hautanalyseCta";
 import { geplanterStandortZiel } from "#shared/geplanteStandorte";
+import { altePfadeZiel } from "#shared/altePfade";
 import { btxStandortPfad, endziel, type KettenSchritt } from "#shared/redirectKette";
 
 export default defineEventHandler(async (event) => {
@@ -22,7 +23,7 @@ export default defineEventHandler(async (event) => {
   // go.: keine Datei-Weiterleitungen und kein "botox" im Pfad.
   const schritte: KettenSchritt[] = istAds
     ? [geplanterStandortZiel, musterSchritt]
-    : [geplanterStandortZiel, musterSchritt, jsonSchritt, btxStandortPfad];
+    : [geplanterStandortZiel, musterSchritt, jsonSchritt, btxStandortPfad, altePfadeZiel];
 
   // myhb-os#643: alter Hautanalyse-Prototyp -> Analyse in der App.
   const hautanalyse = hautanalysePrototypZiel(pathname, search);
@@ -41,8 +42,9 @@ export default defineEventHandler(async (event) => {
   const result = await resolveRedirect(pathname, search);
   if (!result) {
     // E24 #445: alte /btx/-Pfade einer Filiale ohne eigenen Eintrag -> /botox/.
-    const btx = btxStandortPfad(pathname, search);
-    if (btx) return sendRedirect(event, await endziel(btx, schritte), 301);
+    // Danach weitere alte Muster (shared/altePfade.ts).
+    const alt = btxStandortPfad(pathname, search) ?? altePfadeZiel(pathname, search);
+    if (alt) return sendRedirect(event, await endziel(alt, schritte), 301);
     return;
   }
   // TSEO-11: entfernte Seiten mit 410 statt 404, damit Google sie schneller

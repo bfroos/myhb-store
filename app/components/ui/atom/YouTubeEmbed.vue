@@ -172,7 +172,7 @@ const previewSrc = computed(() => {
   gap: var(--space-300);
   padding: var(--space-400);
   text-align: center;
-  color: var(--color-text-muted);
+  color: var(--color-white);
   background-color: rgba(0, 0, 0, 0.72);
   overflow: hidden;
 }
@@ -210,8 +210,9 @@ const previewSrc = computed(() => {
   }
 }
 
-.youTubeEmbed__overlay :deep(svg) {
-  color: var(--color-text-muted);
+.youTubeEmbed__overlay :deep(svg),
+.youTubeEmbed__overlay :deep(button) {
+  color: var(--color-white);
 }
 
 .youTubeEmbed__overlay h3 {
