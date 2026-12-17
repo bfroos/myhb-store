@@ -1,8 +1,9 @@
 /**
- * Vorstellungsvideos der Ärzte auf /aerzte/<slug>.
+ * Videos der Ärzte auf /aerzte/<slug>: Vorstellung und Erklärvideos.
  *
- * Neues Video: auf dem YouTube-Kanal hochladen, hier Slug und Short-Link
- * eintragen. Verlässt ein Arzt MYHB, muss nur sein Profil offline gehen.
+ * Neues Video: auf dem YouTube-Kanal veröffentlichen, hier Slug und Short-Link
+ * eintragen. Private Videos gehören nicht hierher, sie bleiben auf der Seite
+ * schwarz. Verlässt ein Arzt MYHB, muss nur sein Profil offline gehen.
  */
 const ARZT_VIDEOS: Record<string, string> = {
   "dr-gero-ruppert": "https://www.youtube.com/shorts/gGbCpUey3EA",
@@ -13,9 +14,45 @@ const ARZT_VIDEOS: Record<string, string> = {
   burhan: "https://www.youtube.com/shorts/GSJopePdBiA",
 };
 
-export function arztVideo(slug: unknown): string | null {
-  const key = String(slug ?? "");
-  return Object.hasOwn(ARZT_VIDEOS, key) ? ARZT_VIDEOS[key]! : null;
+export interface ArztVideo {
+  titel: string;
+  link: string;
 }
 
-export const arztVideoLinks = Object.values(ARZT_VIDEOS);
+const ERKLAERVIDEOS: Record<string, ArztVideo[]> = {
+  burhan: [
+    {
+      titel: "Woran erkenne ich eine gute ästhetische Behandlung?",
+      link: "https://www.youtube.com/shorts/bavuNJDeTbQ",
+    },
+  ],
+  ricarda: [
+    {
+      titel: "Worauf sollte ich vor der Behandlung achten?",
+      link: "https://www.youtube.com/shorts/8wI_0B2Qszc",
+    },
+  ],
+  noura: [
+    {
+      titel: "Sehen Filler immer unnatürlich aus? 3 Mythen",
+      link: "https://www.youtube.com/shorts/wf62OzMMw-k",
+    },
+  ],
+};
+
+/** Alle Videos eines Arztes, die Vorstellung zuerst. */
+export function arztVideos(slug: unknown, name: string): ArztVideo[] {
+  const key = String(slug ?? "");
+  const vorstellung = Object.hasOwn(ARZT_VIDEOS, key)
+    ? [{ titel: `${name} stellt sich vor`, link: ARZT_VIDEOS[key]! }]
+    : [];
+  const erklaerung = Object.hasOwn(ERKLAERVIDEOS, key)
+    ? ERKLAERVIDEOS[key]!
+    : [];
+  return [...vorstellung, ...erklaerung];
+}
+
+export const arztVideoLinks = [
+  ...Object.values(ARZT_VIDEOS),
+  ...Object.values(ERKLAERVIDEOS).flatMap((videos) => videos.map((v) => v.link)),
+];
