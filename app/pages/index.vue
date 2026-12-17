@@ -1,16 +1,19 @@
 <template>
-  <BlockRenderer v-if="blocks && blocks.length > 0" :blocks="blocks" schwebende-leiste>
-    <!-- myhb-os#1445: sichtbarer Link zur kostenlosen Hautanalyse direkt unter dem ersten Block -->
-    <template v-if="zeigeHautanalyse" #nach-erstem-block>
-      <BlockHautanalyseTeaser />
-    </template>
-  </BlockRenderer>
-  <BlockLocationTeasers
-    v-if="homepageLocations.length > 0"
-    :headline="$t('locations.discoverLocations')"
-    :locations="homepageLocations"
-    :show-filters="true"
-  />
+  <!-- Bewegung nur auf www, siehe assets/css/startseite-motion.css -->
+  <div :class="{ 'start-bewegt': !isAdsMode }">
+    <BlockRenderer v-if="blocks && blocks.length > 0" :blocks="blocks" schwebende-leiste>
+      <!-- myhb-os#1445: sichtbarer Link zur kostenlosen Hautanalyse direkt unter dem ersten Block -->
+      <template v-if="zeigeHautanalyse" #nach-erstem-block>
+        <BlockHautanalyseTeaser />
+      </template>
+    </BlockRenderer>
+    <BlockLocationTeasers
+      v-if="homepageLocations.length > 0"
+      :headline="$t('locations.discoverLocations')"
+      :locations="homepageLocations"
+      :show-filters="true"
+    />
+  </div>
 </template>
 
 <script setup lang="ts">
@@ -57,3 +60,5 @@ const homeFaqSchema = computed(() => {
 });
 useSchemaOrg(homeFaqSchema);
 </script>
+
+<style src="~/assets/css/startseite-motion.css"></style>

@@ -16,8 +16,31 @@
         {{ $t("blocks.locationMap.map.description") }}
       </desc>
       <g v-html="locationMapPaths"></g>
+      <!-- Nur auf der bewegten Startseite sichtbar (startseite-motion.css) -->
+      <g class="locationMap__wege" aria-hidden="true">
+        <path
+          v-for="(d, index) in wege"
+          :key="d"
+          class="locationMap__weg"
+          pathLength="1"
+          :d="d"
+          :style="{ '--i': index }"
+        />
+      </g>
       <g id="locations" aria-hidden="true">
-        <g v-for="p in locationPoints" :key="p.id">
+        <g
+          v-for="(p, index) in locationPoints"
+          :key="p.id"
+          class="locationMap__punkt"
+          :style="{ '--i': index }"
+        >
+          <circle
+            v-if="p.status === 'open'"
+            class="locationMap__ring"
+            :cx="p.x"
+            :cy="p.y"
+            :r="MARKER.circleR"
+          />
           <circle
             v-if="p.status === 'open'"
             :cx="p.x"
@@ -110,16 +133,19 @@
 <script setup lang="ts">
 import type { LocationMapPoint } from "~/utils/locationMapProjection";
 import {
+  getLocationMapRoutes,
   LOCATION_MAP_MARKER as MARKER,
   trianglePoints,
 } from "~/utils/locationMapProjection";
 import locationMapPaths from "~/assets/images/location-map-paths.svg?raw";
 
-defineProps<{
+const props = defineProps<{
   locationPoints: LocationMapPoint[];
   svgTitleId: string;
   svgDescId: string;
 }>();
+
+const wege = computed(() => getLocationMapRoutes(props.locationPoints));
 </script>
 <style scoped>
 .locationMap__map {
@@ -128,6 +154,11 @@ defineProps<{
 
 .locationMap__map path {
   fill: var(--locationMap-land-fill);
+}
+
+.locationMap__wege,
+.locationMap__ring {
+  display: none;
 }
 
 .locationMap__srOnly {

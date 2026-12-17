@@ -332,6 +332,19 @@
               <IconBrandTiktok />
             </UiAtomBaseButton>
           </li>
+          <li>
+            <UiAtomBaseButton
+              as="a"
+              icon-only
+              variant="quaternary"
+              href="https://www.youtube.com/@myhealthandbeautyoffical"
+              target="_blank"
+              rel="noopener noreferrer nofollow"
+              aria-label="YouTube"
+            >
+              <IconBrandYoutube />
+            </UiAtomBaseButton>
+          </li>
         </ul>
       </nav>
     </div>
@@ -343,6 +356,7 @@ import {
   IconBrandInstagram,
   IconBrandLinkedin,
   IconBrandTiktok,
+  IconBrandYoutube,
 } from "@tabler/icons-vue";
 import { footerCityLinks, type BookableLocation } from "#shared/cityLinks";
 

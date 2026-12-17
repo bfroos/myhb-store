@@ -5,6 +5,13 @@
     v-if="fixedBlocks.textContent"
     v-bind="fixedBlocks.textContent"
   />
+  <BlockYouTubeVideoBlock
+    v-if="video"
+    :headline="`${fixedBlocks.hero?.headline} stellt sich vor`"
+    :video="video"
+    aspect-ratio="9-16"
+    :poster="fixedBlocks.hero?.media"
+  />
   <BlockEmployeeQualifications
     v-if="fixedBlocks.qualifications"
     v-bind="fixedBlocks.qualifications"
@@ -21,6 +28,7 @@
 </template>
 <script setup lang="ts">
 import { mapDoctorReviewsBlock } from "~/lib/strapi/mapper/mapDoctorPageBlocks";
+import { arztVideo } from "#shared/arztVideos";
 
 const globals = useGlobals();
 
@@ -41,6 +49,7 @@ if (pageLoaded) {
 // #308: Schema.org IndividualPhysician (Name wie auf der Seite, ohne Nachnamen)
 const config = useRuntimeConfig();
 const route = useRoute();
+const video = arztVideo(route.params.slug);
 const { brandName } = useBrand();
 const physicianSchema = computed(() =>
   buildPhysicianSchema({

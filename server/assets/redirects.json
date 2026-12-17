@@ -11866,5 +11866,435 @@
     "from": "/standorte/saarbruecken/europa-galerie/schoenheitsoperationen/lidstraffung",
     "to": "/standorte/koeln/mediapark-klinik/schoenheitsoperationen/lidstraffung",
     "code": 301
+  },
+  {
+    "from": "/pages/hangover-infusion",
+    "to": "/behandlungen/infusionen",
+    "code": 301
+  },
+  {
+    "from": "/pages/jawline-und-kinnkorrektur-mit-hyaluron-in-koln",
+    "to": "/standorte/koeln/koeln-arcaden/hyaluron/jawline",
+    "code": 301
+  },
+  {
+    "from": "/pages/krahenfusse",
+    "to": "/behandlungen/botox/kraehenfuesse",
+    "code": 301
+  },
+  {
+    "from": "/pages/lemon-bottle",
+    "to": "/behandlungen/fettwegspritze",
+    "code": 301
+  },
+  {
+    "from": "/pages/lipflip-botox-moenchengladbach",
+    "to": "/standorte/moenchengladbach/minto/botox/lipflip",
+    "code": 301
+  },
+  {
+    "from": "/pages/masseter",
+    "to": "/behandlungen/botox/masseter",
+    "code": 301
+  },
+  {
+    "from": "/pages/meso-hair",
+    "to": "/behandlungen/anti-haarausfall/mesotherapie-haare",
+    "code": 301
+  },
+  {
+    "from": "/pages/meso",
+    "to": "/behandlungen/skinbooster/mesotherapie-nctf-135-ha",
+    "code": 301
+  },
+  {
+    "from": "/pages/nasolabialfalte-mit-hyaluron-unterspritzen-recklinghausen",
+    "to": "/standorte/recklinghausen/palais-vest/hyaluron/nasolabialfalte",
+    "code": 301
+  },
+  {
+    "from": "/pages/profhilo%C2%AE-behandlung-in-recklinghausen",
+    "to": "/standorte/recklinghausen/palais-vest/skinbooster/profhilo",
+    "code": 301
+  },
+  {
+    "from": "/pages/vitamin-c-2",
+    "to": "/behandlungen/infusionen/vitamin-c-infusion",
+    "code": 301
+  },
+  {
+    "from": "/collections/myh-b-hair-treatments/products/hairtreatments-low-laser-level-therapie",
+    "to": "/behandlungen/anti-haarausfall",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lemon-bottle-dubbele-kin",
+    "to": "/nl/behandelingen/vetoplossende-injectie/lemon-bottle-dubbele-kin",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lemon-bottle-wangen",
+    "to": "/nl/behandelingen/vetoplossende-injectie/lemon-bottle-backen",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lemon-bottle-buik",
+    "to": "/nl/behandelingen/vetoplossende-injectie/lemon-bottle-buik",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lemon-bottle-knie",
+    "to": "/nl/behandelingen/vetoplossende-injectie/lemon-bottle-knie",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lemon-bottle-dijen",
+    "to": "/nl/behandelingen/vetoplossende-injectie/lemon-bottle-bovenbenen",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lemon-bottle-heup",
+    "to": "/nl/behandelingen/vetoplossende-injectie/lemon-bottle-heup",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lemon-bottle-bovenarm",
+    "to": "/nl/behandelingen/vetoplossende-injectie",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lumi-eyes-polynukleotide",
+    "to": "/nl/behandelingen/skinbooster/lumi-eyes-polynucleotiden",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/vampir-lifting-prp",
+    "to": "/nl/behandelingen/skinbooster/vampir-lifting-prp",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/profhilo",
+    "to": "/nl/behandelingen/skinbooster/profhilo",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/polynucleotiden-zalmsperma",
+    "to": "/nl/behandelingen/skinbooster/polynucleotiden-zalmsperma",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/barbie-botox",
+    "to": "/nl/behandelingen/botox/barbie-botox",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/halsrimpels-platysma",
+    "to": "/nl/behandelingen/botox/nekrimpels-platysma",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/fronsrimpel",
+    "to": "/nl/behandelingen/botox/fronsrimpel",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/masseter",
+    "to": "/nl/behandelingen/botox/masseter",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/kraaienpootjes",
+    "to": "/nl/behandelingen/botox/kraaienpootjes",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/hyperhidrose-overmatig-zweten",
+    "to": "/nl/behandelingen/botox/hyperhidrose-overmatig-zweten",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/bunny-lines",
+    "to": "/nl/behandelingen/botox/bunny-lines",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/migraenebehandlung",
+    "to": "/nl/behandelingen/botox/migraenebehandeling",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lippen-opvullen",
+    "to": "/nl/behandelingen/hyaluron/lippen-aufspritzen",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/hylase",
+    "to": "/nl/behandelingen/hyaluron/hylase",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/plisseefalten",
+    "to": "/nl/behandelingen/hyaluron/rokersrimpels",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/decollete",
+    "to": "/nl/behandelingen/hyaluron/decollete",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/augenringe-unterspritzen",
+    "to": "/nl/behandelingen/hyaluron/donkere-kringen-onder-de-ogen-behandelen",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lipcorrectie",
+    "to": "/nl/behandelingen/hyaluron/lipcorrectie",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/handen",
+    "to": "/nl/behandelingen/hyaluron/handen",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/prp-haartherapie",
+    "to": "/nl/behandelingen/anti-haaruitval/prp-haartherapie",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/haarversterkende-infusie4",
+    "to": "/nl/behandelingen/anti-haaruitval/hair-boost-infusion4",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/gratis-haaranalyse",
+    "to": "/nl/behandelingen/anti-haaruitval/gratis-haaranalyse",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/vitamin-c-infusion",
+    "to": "/nl/behandelingen/infusies/vitamine-c-infusie",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/anti-aging-infusion",
+    "to": "/nl/behandelingen/infusies/anti-aging-infusion",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/relax-infusion",
+    "to": "/nl/behandelingen/infusies/relax-infusie",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/power-infusie-glutathion",
+    "to": "/nl/behandelingen/infusies/power-infusie-glutathion",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/lidstraffung",
+    "to": "/nl/behandelingen/schoonheidsoperaties/bovenooglidcorrectie",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/haartransplantatie",
+    "to": "/nl/behandelingen/schoonheidsoperaties/haartransplantatie",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/facelift",
+    "to": "/nl/behandelingen/schoonheidsoperaties/facelift",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/dijbeenlift",
+    "to": "/nl/behandelingen/schoonheidsoperaties/dijbeenlift",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/bovenarmlift",
+    "to": "/nl/behandelingen/schoonheidsoperaties/bovenarmlift",
+    "code": 301
+  },
+  {
+    "from": "/nl/behandelingen/borstlift",
+    "to": "/nl/behandelingen/schoonheidsoperaties/borstlift",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/brustvergroesserung",
+    "to": "/fr/traitements/schoenheitsoperationen/augmentation-mammaire",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/bruststraffung",
+    "to": "/fr/traitements/schoenheitsoperationen/lifting-mammaire",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/immun-infusion",
+    "to": "/fr/traitements/perfusions/immun-infusion",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/haende",
+    "to": "/fr/traitements/hyaluron/mains",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/full-face-botox",
+    "to": "/fr/traitements/botox/botox-visage-complet",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/kraehenfuesse",
+    "to": "/fr/traitements/botox/pattes-doie",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/plisseefalten",
+    "to": "/fr/traitements/hyaluron/rides-code-barres",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/kostenlose-haaranalyse",
+    "to": "/fr/traitements/anti-chute-cheveux/analyse-capillaire-gratuite",
+    "code": 301
+  },
+  {
+    "from": "/fr/traitements/profhilo",
+    "to": "/fr/traitements/skinbooster/profhilo",
+    "code": 301
+  },
+  {
+    "from": "/en/treatments/lipflip",
+    "to": "/en/treatments/botox/lipflip",
+    "code": 301
+  },
+  {
+    "from": "/en/treatments/botox/neck-wrinkles-platysma",
+    "to": "/en/treatments/botox/halsfalten-platysma",
+    "code": 301
+  },
+  {
+    "from": "/en/treatments/botox/teeth-grinding-bruxism",
+    "to": "/en/treatments/botox/bruxism-teeth-grinding",
+    "code": 301
+  },
+  {
+    "from": "/en/treatments/botox/3-zones-botox-prices",
+    "to": "/en/treatments/botox/3-zone-botox-prices",
+    "code": 301
+  },
+  {
+    "from": "/en/treatments/mesotherapie-haare",
+    "to": "/en/treatments/anti-haarausfall/mesotherapie-haare",
+    "code": 301
+  },
+  {
+    "from": "/behandlungen/vetoplossende-injectie",
+    "to": "/behandlungen/fettwegspritze",
+    "code": 301
+  },
+  {
+    "from": "/behandlungen/infusies",
+    "to": "/behandlungen/infusionen",
+    "code": 301
+  },
+  {
+    "from": "/behandlungen/perfusions",
+    "to": "/behandlungen/infusionen",
+    "code": 301
+  },
+  {
+    "from": "/behandlungen/schoonheidsoperaties",
+    "to": "/behandlungen/schoenheitsoperationen",
+    "code": 301
+  },
+  {
+    "from": "/standorte/koeln/mediapark-klinik/skinbooster",
+    "to": "/standorte/koeln/koeln-arcaden/skinbooster",
+    "code": 301
+  },
+  {
+    "from": "/standorte/magdeburg/allee-center-magdeburg",
+    "to": "/standorte/leipzig/hoefe-am-bruehl",
+    "code": 301
+  },
+  {
+    "from": "/standorte/cologne/koeln-arcaden",
+    "to": "/standorte/koeln/koeln-arcaden",
+    "code": 301
+  },
+  {
+    "from": "/blog/vitamin-c-infusion-der-booster-fur-dein-immunsystem",
+    "to": "/blog/vitamin-c-infusion-wirkung",
+    "code": 301
+  },
+  {
+    "from": "/blog/muttertagsgeschenk-schoenheitsbehandlung",
+    "to": "/blog/muttertagsgeschenk-schoenheit-beautygutschein",
+    "code": 301
+  },
+  {
+    "from": "/blog/zornesfalte-enternen-kosten",
+    "to": "/blog/zornesfalte-entfernen-kosten",
+    "code": 301
+  },
+  {
+    "from": "/blog/Zornesfalte-enternen-kosten",
+    "to": "/blog/zornesfalte-entfernen-kosten",
+    "code": 301
+  },
+  {
+    "from": "/en/blog/zornesfalte-enternen-kosten",
+    "to": "/en/blog/zornesfalte-entfernen-kosten",
+    "code": 301
+  },
+  {
+    "from": "/en/blog/botox-vs-hyaluron-what-differentiates-and-unites-the-two-miracle-cures",
+    "to": "/en/blog/botox-vs-hyaluron-was-unterscheidet-und-eint-die-beiden-wundermittel",
+    "code": 301
+  },
+  {
+    "from": "/p/3-zonen-botox-preise-preise",
+    "to": "/behandlungen/botox/3-zonen-botox-preise",
+    "code": 301
+  },
+  {
+    "from": "/p/lippen-aufspritzen-kosten",
+    "to": "/behandlungen/hyaluron/lippen-aufspritzen",
+    "code": 301
+  },
+  {
+    "from": "/p/prp",
+    "to": "/behandlungen/anti-haarausfall/prp-haartherapie",
+    "code": 301
+  },
+  {
+    "from": "/p/botox_meta",
+    "to": "/behandlungen/botox",
+    "code": 301
+  },
+  {
+    "from": "/p/lippen-aufpolsterung-landing",
+    "to": "/behandlungen/hyaluron/lippen-aufspritzen",
+    "code": 301
+  },
+  {
+    "from": "/p/lip-filler-lp",
+    "to": "/behandlungen/hyaluron/lippen-aufspritzen",
+    "code": 301
+  },
+  {
+    "from": "/produkte/botox/btx",
+    "to": "/behandlungen/botox",
+    "code": 301
+  },
+  {
+    "from": "/produkte/hyaluron-und-filler/juvederm-ultra-smile",
+    "to": "/behandlungen/hyaluron/lippen-aufspritzen",
+    "code": 301
   }
 ]
