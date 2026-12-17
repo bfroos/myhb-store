@@ -1112,9 +1112,8 @@
       "ende": 58.4
     },
     "text": [
-      "Faltenbehandlung wird heute deutlich häufiger gesucht als 2022, gemessen am Anteil an allen Google-Suchen in Deutschland. Beim Aufspritzen der Lippen ist es umgekehrt: Das Interesse sinkt Jahr für Jahr.",
-      "Der Anstieg zeigt sich in allen 16 Bundesländern.",
-      "Am meisten wird von Januar bis April gesucht, am wenigsten im Sommer. Zuletzt hat der Anstieg nachgelassen: Von September bis November 2026 lag das Interesse an Faltenbehandlung etwas unter dem Vorjahr."
+      "Gemessen an allen Google-Suchen in Deutschland wird heute deutlich häufiger nach Faltenbehandlung gesucht als 2022, und zwar in allen 16 Bundesländern. Das Interesse am Aufspritzen der Lippen sinkt dagegen Jahr für Jahr.",
+      "Die meisten Suchen fallen in die Monate Januar bis April, die wenigsten in den Sommer. Von September bis November 2026 lag das Interesse an Faltenbehandlung etwas unter dem Vorjahr."
     ]
   },
   "markt": {
@@ -1420,7 +1419,7 @@
     },
     {
       "zahl": "+64 %",
-      "titel": "Das Interesse an Faltenbehandlung steigt",
+      "titel": "Das Interesse an Faltenbehandlung ist gestiegen",
       "text": "So stark ist der Anteil an allen Google-Suchen in Deutschland von 2022 bis 2026 gewachsen. Zuletzt ließ der Anstieg nach."
     },
     {
@@ -1431,12 +1430,12 @@
     {
       "zahl": "331",
       "titel": "Frankfurt führt den Glow-Index an",
-      "text": "Auf 100.000 Einwohner kommen dort 331 Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen. Dahinter folgen Düsseldorf (262) und Hannover (241). Am Ende der 30 größten Städte steht Chemnitz (73)."
+      "text": "Auf 100.000 Einwohner kommen dort 331 Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen. In Düsseldorf sind es 262, in Hannover 241. Am wenigsten sucht von den 30 größten Städten Chemnitz (73)."
     },
     {
       "zahl": "13,4",
       "titel": "Düsseldorf hat die höchste Praxisdichte",
-      "text": "Auf 100.000 Einwohner kommen in Düsseldorf 13,4 Praxen, die Faltenbehandlung oder Filler anbieten. Dahinter folgen München (11,1) und Frankfurt (10,5). In Berlin sind es 4,9."
+      "text": "Auf 100.000 Einwohner kommen in Düsseldorf 13,4 Praxen, die Faltenbehandlung oder Filler anbieten. München kommt auf 11,1, Frankfurt auf 10,5 und Berlin auf 4,9."
     },
     {
       "zahl": "32,7",
@@ -1512,15 +1511,13 @@
     "name": "Schönheitsatlas",
     "untertitel": "Studienreihe zur ästhetischen Medizin in Deutschland",
     "was": [
-      "Der Schönheitsatlas ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er geht vom Großen ins Kleine: vom Markt über die 30 größten Städte bis zu den Terminen in unseren eigenen Praxen.",
-      "Markt und Interesse: Zahlen von Fachverbänden zeigen, wie sich der Markt seit 2019 entwickelt. Google Trends zeigt, wonach seit 2022 mehr und weniger gesucht wird.",
-      "Nachfrage: Der Glow-Index zeigt, wo gemessen an der Einwohnerzahl am meisten nach Faltenbehandlung und aufgespritzten Lippen gegoogelt wird.",
-      "Angebot: Die Praxisdichte zeigt, wie viele Praxen je 100.000 Einwohner Faltenbehandlung oder Filler anbieten.",
-      "Behandlungen: Anonym ausgewertete Termine von 6.765 Kunden unserer ärztlich geführten Praxen in neun Städten zeigen, wer sich wofür entscheidet.",
+      "Der Schönheitsatlas ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Wie sich der Markt seit 2019 entwickelt, zeigen Zahlen von Fachverbänden. Google Trends zeigt, wonach seit 2022 mehr und wonach weniger gesucht wird.",
+      "Für die 30 größten Städte gibt es zwei Ranglisten. Der Glow-Index zeigt, wo gemessen an der Einwohnerzahl am meisten nach Faltenbehandlung und aufgespritzten Lippen gegoogelt wird. Die Praxisdichte zeigt, wie viele Praxen je 100.000 Einwohner Faltenbehandlung oder Filler anbieten.",
+      "Wer sich wofür entscheidet, wissen wir aus den Terminen von 6.765 Kunden unserer ärztlich geführten Praxen in neun Städten. Sie sind anonym ausgewertet.",
       "Weitere Ausgaben und Auswertungen zu einzelnen Themen sind geplant."
     ],
     "hintergrund": [
-      "Zur ästhetischen Medizin gibt es vor allem Befragungen, zum Beispiel von Fachgesellschaften unter Patienten und Ärzten. Der Schönheitsatlas stellt Google-Suchen, Praxen und echte Termine je Stadt nebeneinander. So lassen sich Städte direkt vergleichen."
+      "Zur ästhetischen Medizin gibt es vor allem Befragungen, zum Beispiel von Fachgesellschaften unter Patienten und Ärzten. Der Schönheitsatlas zählt stattdessen, was in den einzelnen Städten gesucht, angeboten und gebucht wird: Google-Suchen, Praxen und echte Termine."
     ],
     "ausgaben": [
       {

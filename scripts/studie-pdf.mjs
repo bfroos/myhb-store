@@ -82,7 +82,7 @@ h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 .klein{font-size:8pt;color:#6a6070}
 .quelle{background:${F.hell};border-left:1.2mm solid ${F.akzent};padding:4mm 5mm;margin-top:6mm;break-inside:avoid}
 .quellen{overflow-wrap:anywhere;line-height:1.45}
-.methode p{margin:0 0 2mm;font-size:8.8pt;line-height:1.42;color:${F.text}}
+.methode p{margin:0 0 1.6mm;font-size:8.3pt;line-height:1.36;color:${F.text}}
 </style></head><body>
 
 <section class="titel">
@@ -137,7 +137,7 @@ ${kopf("Nachfrage und Angebot", "Suchen und Praxen im Städtevergleich")}
 <section class="abschnitt">
 ${kopf("Nachfrage und Angebot", "Wo auf eine Praxis die meisten Suchen kommen")}
 <div class="raster">${grafik(G.jePraxis)}<div class="text">
-<p>Teilt man die Suchen durch die Zahl der Praxen, liegt <b>${esc(jp[0].stadt)}</b> vorn: Auf jede Praxis kommen ${komma(jp[0].wert)} Google-Suchen im Monat. Es folgen ${esc(jp[1].stadt)} (${komma(jp[1].wert)}) und ${esc(jp[2].stadt)} (${komma(jp[2].wert)}).</p>
+<p>Die meisten Suchen je Praxis hat <b>${esc(jp[0].stadt)}</b>: Auf jede Praxis kommen dort ${komma(jp[0].wert)} Google-Suchen im Monat. Es folgen ${esc(jp[1].stadt)} (${komma(jp[1].wert)}) und ${esc(jp[2].stadt)} (${komma(jp[2].wert)}).</p>
 <p>Am wenigsten Suchen je Praxis haben ${esc(jp.at(-3).stadt)} (${komma(jp.at(-3).wert)}), ${esc(jp.at(-2).stadt)} (${komma(jp.at(-2).wert)}) und ${esc(jp.at(-1).stadt)} (${komma(jp.at(-1).wert)}). Im Schnitt aller ${jp.length} Städte sind es ${komma(jp.reduce((a, p) => a + p.suchen, 0) / jp.reduce((a, p) => a + p.praxen, 0))}.</p>
 </div></div>
 </section>

@@ -5,9 +5,9 @@
         <p class="pp__eyebrow">{{ R.reihe.untertitel }}</p>
         <h1>{{ R.titel }}</h1>
         <p class="pp__lead">
-          Wie entwickelt sich der Markt für ästhetische Medizin, und wonach wird immer häufiger gegoogelt? Die Studie beginnt
-          mit den Zahlen für die Welt und für Deutschland. Dann vergleicht sie Suchen und Praxen in den {{ R.glowIndex.length }} größten
-          Städten. Zum Schluss zeigen Termine von {{ R.kunden.toLocaleString("de-DE") }} Kunden unserer Praxen in neun Städten, wer sich wofür entscheidet.
+          Wie wächst der Markt für ästhetische Medizin? In welcher der {{ R.glowIndex.length }} größten deutschen Städte wird am meisten
+          nach Faltenbehandlung gegoogelt, und wo gibt es die meisten Praxen? Dazu haben wir die Termine von {{ R.kunden.toLocaleString("de-DE") }} Kunden
+          unserer Praxen in neun Städten ausgewertet: Wer kommt, in welchem Alter und wofür?
         </p>
         <div class="pp__knoepfe">
           <a :href="R.pdf" class="pp__knopf" download @click="klick('pdf_hero')">Ausgabe 2026 als PDF</a>
@@ -98,12 +98,12 @@
         </div>
         <div class="pp__text studie__erklaerung">
           <p>
-            <strong>Suchen:</strong> {{ platz1.stadt }} liegt vorn. Auf 100.000 Einwohner kommen dort {{ platz1.wert }} Google-Suchen
-            im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt {{ platz2.stadt }} mit {{ platz2.wert }}.
+            In {{ platz1.stadt }} wird am meisten gesucht: Auf 100.000 Einwohner kommen dort {{ platz1.wert }} Google-Suchen
+            im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 liegt {{ platz2.stadt }} mit {{ platz2.wert }}.
           </p>
           <p>
-            <strong>Praxen:</strong> Gemessen an der Einwohnerzahl hat {{ dichte1.stadt }} die meisten. Auf 100.000 Einwohner kommen dort
-            {{ komma(dichte1.wert) }} Praxen, die Faltenbehandlung oder Filler anbieten. Auf Platz 2 folgt {{ dichte2.stadt }} mit {{ komma(dichte2.wert) }}.
+            Die meisten Praxen hat, gemessen an der Einwohnerzahl, {{ dichte1.stadt }}: {{ komma(dichte1.wert) }} je 100.000 Einwohner
+            bieten dort Faltenbehandlung oder Filler an. In {{ dichte2.stadt }} sind es {{ komma(dichte2.wert) }}.
           </p>
         </div>
         <h3 class="studie__unter">Wo auf eine Praxis die meisten Suchen kommen</h3>
@@ -111,7 +111,7 @@
           <StudieGrafik :d="G.jePraxis" />
           <div class="pp__text">
             <p>
-              Teilt man die Suchen durch die Zahl der Praxen, liegt {{ jePraxisOben[0]!.stadt }} vorn: Auf jede Praxis kommen
+              Die meisten Suchen je Praxis hat {{ jePraxisOben[0]!.stadt }}: Auf jede Praxis kommen dort
               {{ komma(jePraxisOben[0]!.wert) }} Google-Suchen im Monat. Es folgen {{ jePraxisOben[1]!.stadt }}
               ({{ komma(jePraxisOben[1]!.wert) }}) und {{ jePraxisOben[2]!.stadt }} ({{ komma(jePraxisOben[2]!.wert) }}).
             </p>
