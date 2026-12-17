@@ -342,10 +342,133 @@ export function praxisdichte(d: Bericht): Diagramm {
     "Praxen mit Faltenbehandlung oder Filler je 100.000 Einwohner");
 }
 
+/** Suchen je Praxis: Google-Suchen im Monat geteilt durch erfasste Praxen (siehe Methode). */
+export function suchenJePraxis(d: Bericht): Diagramm {
+  return rangliste(d, "dia-jepraxis", d.suchenJePraxis, "Suchen je Praxis", "Google-Suchen im Monat geteilt durch Anzahl Praxen",
+    "Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen je gezählter Praxis");
+}
+
+/** Veränderung in Prozent, gerundet, mit Vorzeichen: 100 → 155 = "+55 %". */
+export function veraenderung(start: number, ende: number): string {
+  const p = Math.round((ende / start - 1) * 100);
+  return `${p > 0 ? "+" : p < 0 ? "−" : ""}${Math.abs(p)} %`;
+}
+
+type Reihe = { farbe: string; werte: number[] };
+/** Liniengrafik mit fester Achse: Gitter, Beschriftung links, Punkt am Ende jeder Linie. */
+function linien(reihen: Reihe[], o: { L: number; R: number; top: number; unten: number; min: number; max: number; schritt: number; basis: number }) {
+  const x = (i: number, n: number) => o.L + (i / (n - 1)) * (o.R - o.L);
+  const y = (v: number) => o.unten - ((v - o.min) / (o.max - o.min)) * (o.unten - o.top);
+  let s = "";
+  for (let v = o.min; v <= o.max; v += o.schritt) {
+    s += `<line x1="${o.L}" y1="${r(y(v))}" x2="${o.R}" y2="${r(y(v))}" stroke="${v === o.basis ? F.grau : F.linie}" stroke-width="${v === o.basis ? 1.5 : 1}"/>`;
+    s += t(o.L - 8, y(v) + 4, v, { size: 12, anchor: "end", fill: F.text });
+  }
+  for (const z of reihen) {
+    const n = z.werte.length;
+    s += `<polyline points="${z.werte.map((v, i) => `${r(x(i, n))},${r(y(v))}`).join(" ")}" fill="none" stroke="${z.farbe}" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>`;
+    s += `<circle cx="${r(x(n - 1, n))}" cy="${r(y(z.werte[n - 1]!))}" r="5" fill="${z.farbe}" stroke="#fff" stroke-width="2"/>`;
+  }
+  return { s, x, y };
+}
+
+/** Interesse laut Google Trends, Monatswerte, Durchschnitt 2022 = 100. */
+export function suchtrend(d: Bericht): Diagramm {
+  const id = "dia-suchtrend";
+  const { monate, jahre } = d.suchtrend;
+  const a = jahre[0], b = jahre[jahre.length - 1];
+  const h = 302, unten = h - 28;
+  const l = linien([{ farbe: F.akzent, werte: monate.map((m: any) => m.falten) }, { farbe: F.dunkel, werte: monate.map((m: any) => m.lippen) }],
+    { L: 34, R: 388, top: 40, unten, min: 0, max: 220, schritt: 50, basis: 100 });
+  let s = legende(12, [[F.akzent, "Faltenbehandlung"], [F.dunkel, "Lippen aufspritzen"]]) + l.s;
+  monate.forEach((m: any, i: number) => {
+    if (m.monat.endsWith("-01")) s += t(l.x(i, monate.length), h - 8, m.monat.slice(0, 4), { size: 12, fill: F.text, anchor: i ? "middle" : "start" });
+  });
+  const vf = veraenderung(a.falten, b.falten), vl = veraenderung(a.lippen, b.lippen);
+  s += t(388, l.y(212), `Schnitt ${b.jahr}: ${vf}`, { size: 14, weight: 700, anchor: "end", halo: true });
+  s += t(388, l.y(22), `Schnitt ${b.jahr}: ${vl}`, { size: 14, weight: 700, anchor: "end", halo: true });
+  const ix = (v: number, s0: number) => Math.round((v / s0) * 100);
+  const beschreibung = `Anteil an allen Google-Suchen in Deutschland, ${a.jahr} gleich 100: ${jahre
+    .map((j: any) => `${j.jahr} Faltenbehandlung ${ix(j.falten, a.falten)}, Lippen aufspritzen ${ix(j.lippen, a.lippen)}`)
+    .join("; ")}. Veränderung ${a.jahr} bis ${b.jahr}: Faltenbehandlung ${vf}, Lippen ${vl}.`;
+  const titel = "Wonach mehr und weniger gesucht wird";
+  return { id, titel, unter: `Anteil an allen Google-Suchen, Schnitt ${a.jahr} = 100`, beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+}
+
+/** Zuwachs beim Interesse an Faltenbehandlung je Bundesland. */
+export function suchtrendLaender(d: Bericht): Diagramm {
+  const id = "dia-laender";
+  const laender = d.suchtrend.laender;
+  const a = d.suchtrend.jahre[0].jahr, b = d.suchtrend.jahre[d.suchtrend.jahre.length - 1].jahr;
+  const L = 162, top = 4, row = 27;
+  const plus = (z: any) => z.ende / z.start - 1;
+  const sk = (W - L - 58) / Math.max(...laender.map(plus));
+  let s = "";
+  laender.forEach((z: any, i: number) => {
+    const y = top + i * row;
+    s += t(L - 8, y + 18, z.land, { anchor: "end", fill: F.text });
+    s += balken(L, y + 4, plus(z) * sk, 19, F.akzent);
+    s += t(L + plus(z) * sk + 6, y + 19, veraenderung(z.start, z.ende), { weight: 700 });
+  });
+  const beschreibung = `Zuwachs beim Anteil der Suchen nach Faltenbehandlung von ${a} bis ${b}: ${laender.map((z: any) => `${z.land} ${veraenderung(z.start, z.ende)}`).join(", ")}.`;
+  const titel = "Mehr Interesse in jedem Bundesland";
+  return { id, titel, unter: `Suchen nach Faltenbehandlung, Veränderung ${a} bis ${b}`, beschreibung, svg: rahmen(id, 302, titel, beschreibung, s) };
+}
+
+const mio = (n: number) => (n / 1e6).toFixed(2).replace(".", ",");
+
+/** Operationen und Behandlungen ohne Operation in Deutschland, gestapelt je Jahr. */
+export function marktDeutschland(d: Bericht): Diagramm {
+  const id = "dia-markt";
+  const j = d.markt.jahre;
+  const h = 270, unten = h - 26, top = 54, bw = 38;
+  const ges = (z: any) => z.operativ + z.ohneOp;
+  const sk = (unten - top) / Math.max(...j.map(ges));
+  const schritt = W / j.length;
+  let s = legende(12, [[F.akzent, "ohne Operation"], [F.dunkel, "Operation"]]);
+  j.forEach((z: any, i: number) => {
+    const cx = schritt * (i + 0.5), ho = z.operativ * sk, hn = z.ohneOp * sk;
+    s += `<rect x="${r(cx - bw / 2)}" y="${r(unten - ho)}" width="${bw}" height="${r(ho)}" fill="${F.dunkel}"/>`;
+    s += balken(cx - bw / 2, unten - ho - hn, bw, r(hn - 2), F.akzent);
+    s += t(cx, unten - ho - hn - 7, mio(ges(z)), { weight: 700, anchor: "middle" });
+    s += t(cx, h - 8, z.jahr, { size: 13, anchor: "middle", fill: F.text });
+  });
+  s += `<line x1="0" y1="${unten}" x2="${W}" y2="${unten}" stroke="${F.grau}" stroke-width="1"/>`;
+  const beschreibung = `Operationen und Behandlungen bei Fachärzten für Plastische Chirurgie in Deutschland, Hochrechnung der ISAPS: ${j
+    .map((z: any) => `${z.jahr} ${mio(ges(z))} Millionen, davon ${mio(z.ohneOp)} ohne Operation`)
+    .join("; ")}.`;
+  const titel = "Eingriffe in Deutschland";
+  return { id, titel, unter: "In Millionen, Hochrechnung der ISAPS", beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+}
+
+/** Dieselben Zahlen als Entwicklung, Deutschland gegen die ganze Welt. */
+export function marktVergleich(d: Bericht): Diagramm {
+  const id = "dia-marktwelt";
+  const j = d.markt.jahre, a = j[0], b = j[j.length - 1];
+  const de0 = a.operativ + a.ohneOp;
+  const dtl = j.map((z: any) => ((z.operativ + z.ohneOp) / de0) * 100);
+  const welt = j.map((z: any) => (z.welt / a.welt) * 100);
+  const h = 270, unten = h - 26, R = 344;
+  const l = linien([{ farbe: F.dunkel, werte: welt }, { farbe: F.akzent, werte: dtl }], { L: 34, R, top: 34, unten, min: 80, max: 160, schritt: 20, basis: 100 });
+  let s = legende(12, [[F.akzent, "Deutschland"], [F.dunkel, "weltweit"]]) + l.s;
+  j.forEach((z: any, i: number) => { s += t(l.x(i, j.length), h - 8, z.jahr, { size: 13, anchor: "middle", fill: F.text }); });
+  const vd = veraenderung(dtl[0], dtl[dtl.length - 1]), vw = veraenderung(welt[0], welt[welt.length - 1]);
+  s += t(W, l.y(dtl[dtl.length - 1]) + 5, vd, { weight: 700, anchor: "end" });
+  s += t(W, l.y(welt[welt.length - 1]) + 5, vw, { weight: 700, anchor: "end" });
+  const beschreibung = `Entwicklung der Operationen und Behandlungen, ${a.jahr} gleich 100: ${j.map((z: any, i: number) => `${z.jahr} Deutschland ${Math.round(dtl[i])}, weltweit ${Math.round(welt[i])}`).join("; ")}.`;
+  const titel = "Deutschland und die Welt";
+  return { id, titel, unter: `Eingriffe, ${a.jahr} = 100 (Achse ab 80)`, beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+}
+
 export function alleDiagramme(d: Bericht) {
   return {
     glow: glowIndex(d),
     praxen: praxisdichte(d),
+    jePraxis: suchenJePraxis(d),
+    suchtrend: suchtrend(d),
+    laender: suchtrendLaender(d),
+    markt: marktDeutschland(d),
+    marktWelt: marktVergleich(d),
     maenner: maennerJeStadt(d),
     alter: alterJeStadt(d),
     fm: frauenMaenner(d),

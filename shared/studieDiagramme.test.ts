@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
-import { alleDiagramme, prozent } from "./studieDiagramme.ts";
+import { alleDiagramme, prozent, veraenderung } from "./studieDiagramme.ts";
 
 const d = JSON.parse(readFileSync(new URL("./studie2026.json", import.meta.url), "utf8"));
 const G = alleDiagramme(d);
@@ -64,6 +64,43 @@ test("Praxisdichte: Praxen je 100.000 Einwohner, absteigend, dieselben Städte w
     assert.ok(G.praxen.svg.includes(`>${p.wert.toFixed(1).replace(".", ",")}<`), p.stadt);
   });
   assert.equal(d.praxisdichte.length, d.glowIndex.length);
+});
+
+test("Suchen je Praxis: Suchen geteilt durch Praxen, absteigend, gleiche Werte teilen sich den Platz", () => {
+  const roh = (p: any) => p.suchen / p.praxen;
+  d.suchenJePraxis.forEach((p: any, i: number) => {
+    assert.equal(p.suchen, d.glowIndex.find((g: any) => g.stadt === p.stadt)?.suchen, p.stadt);
+    assert.equal(p.praxen, d.praxisdichte.find((x: any) => x.stadt === p.stadt)?.praxen, p.stadt);
+    assert.ok(Math.abs(p.wert - roh(p)) <= 0.051, p.stadt);
+    assert.equal(p.platz, d.suchenJePraxis.findIndex((x: any) => roh(x) === roh(p)) + 1, p.stadt);
+    if (i > 0) assert.ok(roh(d.suchenJePraxis[i - 1]) >= roh(p), p.stadt);
+  });
+  assert.equal(new Set(d.suchenJePraxis.map((p: any) => p.stadt)).size, d.glowIndex.length);
+  const karte = d.ergebnisse.find((e: any) => /Suchen je Praxis/.test(e.titel));
+  assert.equal(karte.zahl, String(d.suchenJePraxis[0].wert).replace(".", ","));
+  assert.ok(karte.titel.startsWith(d.suchenJePraxis[0].stadt));
+});
+
+test("Suchtrend: Prozentangaben auf den Karten passen zu den Jahreswerten", () => {
+  const j = d.suchtrend.jahre, a = j[0], b = j[j.length - 1];
+  const zahl = (re: RegExp) => d.ergebnisse.find((e: any) => re.test(e.titel)).zahl;
+  assert.equal(zahl(/Interesse an Faltenbehandlung/), veraenderung(a.falten, b.falten));
+  assert.equal(zahl(/Interesse an aufgespritzten Lippen/), veraenderung(a.lippen, b.lippen));
+  assert.equal(d.suchtrend.monate.length, 59);
+  for (const l of d.suchtrend.laender) assert.ok(l.ende > l.start, l.land);
+});
+
+test("Markt: Werte stimmen mit Karte und Tabelle überein, jede Zeile hat eine Quelle", () => {
+  const j = d.markt.jahre, a = j[0], b = j[j.length - 1], v = j[j.length - 2];
+  const ges = (z: any) => z.operativ + z.ohneOp;
+  const plus = veraenderung(ges(a), ges(b));
+  assert.equal(d.ergebnisse.find((e: any) => /Plastische Chirurgen/.test(e.titel)).zahl, plus);
+  // Die ISAPS druckt die Summe gerundet, sie darf um eins von den beiden Teilen abweichen.
+  const [va, vb] = [...d.markt.zeilen[0].wert.matchAll(/: ([\d.]+)/g)].map((m: any) => Number(m[1].replace(/\./g, "")));
+  assert.ok(Math.abs(va - ges(a)) <= 1 && Math.abs(vb - ges(b)) <= 1);
+  assert.equal(d.markt.zeilen[0].veraenderung, `${plus} seit ${a.jahr}, ${veraenderung(ges(v), ges(b))} zum Vorjahr`);
+  assert.ok(d.markt.zeilen[1].veraenderung.startsWith(veraenderung(a.welt, b.welt)));
+  for (const z of d.markt.zeilen) for (const q of z.quelle.split(", ")) assert.ok(d.markt.quellen[Number(q) - 1]?.url.startsWith("https://"), z.thema);
 });
 
 test("Name der Studie steht nur in der JSON", () => {

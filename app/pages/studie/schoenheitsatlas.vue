@@ -44,21 +44,107 @@
             und die Liste der Praxen ist nicht vollständig.
           </p>
         </div>
+        <h3 class="studie__unter">Wo auf eine Praxis die meisten Suchen kommen</h3>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.jePraxis" />
+          <div class="pp__text">
+            <p>
+              Teilt man die Suchen durch die Zahl der Praxen, liegt {{ jePraxisOben[0]!.stadt }} vorn: Auf jede Praxis kommen
+              {{ komma(jePraxisOben[0]!.wert) }} Google-Suchen im Monat. Es folgen {{ jePraxisOben[1]!.stadt }}
+              ({{ komma(jePraxisOben[1]!.wert) }}) und {{ jePraxisOben[2]!.stadt }} ({{ komma(jePraxisOben[2]!.wert) }}).
+            </p>
+            <p>
+              Am wenigsten Suchen je Praxis haben {{ jePraxisUnten[2]!.stadt }} ({{ komma(jePraxisUnten[2]!.wert) }}),
+              {{ jePraxisUnten[1]!.stadt }} ({{ komma(jePraxisUnten[1]!.wert) }}) und {{ jePraxisUnten[0]!.stadt }}
+              ({{ komma(jePraxisUnten[0]!.wert) }}). Im Schnitt aller {{ R.glowIndex.length }} Städte sind es {{ komma(jePraxisSchnitt) }}.
+            </p>
+            <p>
+              Das ist ein Hinweis, kein Urteil über eine Stadt: Nicht alle Praxen sind erfasst, unsere eigenen zählen nicht mit,
+              und in Städten mit wenigen Praxen verändert schon eine weitere das Ergebnis deutlich.
+            </p>
+          </div>
+        </div>
         <details class="studie__details">
           <summary>Alle Werte zu Suchen und Praxen</summary>
           <div class="studie__scroll">
             <table class="studie__tabelle">
-              <thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen</th><th>je 100.000</th></tr></thead>
+              <thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen</th><th>je 100.000</th><th>Suchen je Praxis</th></tr></thead>
               <tbody>
                 <tr v-for="g in staedteWerte" :key="g.stadt">
                   <td>{{ g.stadt }}</td><td>{{ g.einwohner.toLocaleString("de-DE") }}</td>
                   <td>{{ g.suchen.toLocaleString("de-DE") }}</td><td>{{ g.wert }}</td>
-                  <td>{{ g.praxen }}</td><td>{{ komma(g.dichte) }}</td>
+                  <td>{{ g.praxen }}</td><td>{{ komma(g.dichte) }}</td><td>{{ komma(g.jePraxis) }}</td>
                 </tr>
               </tbody>
             </table>
           </div>
         </details>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--hell">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Suchtrend</p>
+        <h2>Wie sich das Interesse verändert</h2>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.suchtrend" />
+          <StudieGrafik :d="G.laender" />
+        </div>
+        <div class="pp__text studie__erklaerung">
+          <p v-for="t in R.suchtrend.text" :key="t">{{ t }}</p>
+        </div>
+        <details class="studie__details">
+          <summary>Alle Werte zum Suchtrend</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle">
+              <thead><tr><th>Jahr (Dezember bis November)</th><th>Faltenbehandlung</th><th>Lippen aufspritzen</th></tr></thead>
+              <tbody>
+                <tr v-for="j in R.suchtrend.jahre" :key="j.jahr">
+                  <td>{{ j.jahr }}</td><td>{{ index(j.falten, R.suchtrend.jahre[0]!.falten) }}</td><td>{{ index(j.lippen, R.suchtrend.jahre[0]!.lippen) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pp__hinweis">
+            Anteil an allen Google-Suchen in Deutschland, 2022 = 100. Quelle: Google Trends, Abruf 17.12.2026.
+            Die beiden Werte eines Jahres zeigen nicht, welcher Begriff häufiger gesucht wird.
+          </p>
+        </details>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Markt</p>
+        <h2>Wie sich der Markt entwickelt</h2>
+        <div class="studie__raster">
+          <StudieGrafik :d="G.markt" />
+          <StudieGrafik :d="G.marktWelt" />
+        </div>
+        <div class="pp__text studie__erklaerung">
+          <p v-for="t in R.markt.text" :key="t">{{ t }}</p>
+        </div>
+        <details class="studie__details" open>
+          <summary>Markt im Überblick: Deutschland, Europa und die Welt</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle studie__tabelle--text">
+              <thead><tr><th>Was gezählt wird</th><th>Art der Zahl</th><th>Wert</th><th>Veränderung</th><th>Quelle</th></tr></thead>
+              <tbody v-for="g in marktGruppen" :key="g.name">
+                <tr class="studie__gruppe"><th colspan="5" scope="rowgroup">{{ g.name }}</th></tr>
+                <tr v-for="z in g.zeilen" :key="z.thema">
+                  <td>{{ z.thema }}</td><td>{{ z.art }}</td><td>{{ z.wert }}</td><td>{{ z.veraenderung }}</td><td>({{ z.quelle }})</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="pp__hinweis">{{ R.markt.widersprueche }}</p>
+        </details>
+        <h3 class="studie__unter">Quellen</h3>
+        <ol class="studie__quellen">
+          <li v-for="q in R.markt.quellen" :key="q.url">
+            {{ q.name }}. <a class="studie__link" :href="q.url" target="_blank" rel="noopener">{{ q.url.replace(/^https:\/\//, "") }}</a>
+          </li>
+        </ol>
       </div>
     </section>
 
@@ -340,9 +426,18 @@ const dichte2 = R.praxisdichte[1]!;
 const komma = (x: number) => x.toFixed(1).replace(".", ",");
 const staedteWerte = R.glowIndex.map((g) => {
   const p = R.praxisdichte.find((x) => x.stadt === g.stadt)!;
-  return { ...g, praxen: p.praxen, dichte: p.wert };
+  const j = R.suchenJePraxis.find((x) => x.stadt === g.stadt)!;
+  return { ...g, praxen: p.praxen, dichte: p.wert, jePraxis: j.wert };
 });
+const jePraxisOben = R.suchenJePraxis.slice(0, 3);
+const jePraxisUnten = R.suchenJePraxis.slice(-3).reverse();
+const index = (wert: number, start: number) => Math.round((wert / start) * 100);
+const marktGruppen = [
+  { name: "Ästhetische Medizin", zeilen: R.markt.zeilen.filter((z) => z.gruppe === "Ästhetische Medizin") },
+  { name: "Zum Vergleich: Kosmetik und Körperpflege, keine Medizin", zeilen: R.markt.zeilen.filter((z) => z.gruppe === "Kosmetik") },
+];
 const suchenGesamt = R.glowIndex.reduce((a, g) => a + g.suchen, 0);
+const jePraxisSchnitt = suchenGesamt / R.praxisdichte.reduce((a, p) => a + p.praxen, 0);
 const { trackEvent } = useGoogleAnalytics();
 const { isAdsMode } = useSiteModeFlags();
 const kopiert = ref(false);
@@ -371,7 +466,7 @@ useSchemaOrg(
     description: BESCHREIBUNG,
     url,
     creator: { "@type": "Organization", name: "MY HEALTH & BEAUTY", url: SITE },
-    temporalCoverage: "2025-12/2026-12",
+    temporalCoverage: "2019/2026-12",
     spatialCoverage: [...new Set([...R.glowIndex, ...R.staedte].map((s) => s.stadt))].join(", "),
     isAccessibleForFree: true,
     distribution: [{ "@type": "DataDownload", encodingFormat: "application/pdf", contentUrl: `${SITE}${R.pdf}` }],
@@ -427,6 +522,7 @@ async function kopieren() {
 .studie__tabelle--text th {
   text-align: left;
 }
+.studie__tabelle .studie__gruppe th { padding-top: 22px; text-align: left; color: var(--st-akzent); }
 .studie__quellen {
   font-size: 0.9rem;
   padding-left: 1.2rem;
