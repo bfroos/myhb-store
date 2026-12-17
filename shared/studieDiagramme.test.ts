@@ -39,21 +39,17 @@ test("prozent liest deutsche Angaben", () => {
   assert.equal(prozent("unter 0,1 %"), 0.05);
 });
 
-test("Glow-Index in der JSON folgt der Formel aus der Methode", () => {
-  const hya = Object.fromEntries(d.stadtGeschlecht.map((s: any) => [s.stadt, s.hyaF]));
-  const teile = [(s: any) => s.maenner, (s: any) => s.unter30, (s: any) => hya[s.stadt]];
-  const skal = teile.map((f) => {
-    const v = d.staedte.map(f);
-    const lo = Math.min(...v), hi = Math.max(...v);
-    return (s: any) => ((f(s) - lo) / (hi - lo)) * 100;
+test("Glow-Index: Suchen je 100.000 Einwohner, absteigend, alle eigenen Städte dabei", () => {
+  const roh = (g: any) => (g.suchen / g.einwohner) * 100000;
+  d.glowIndex.forEach((g: any, i: number) => {
+    assert.equal(g.wert, Math.round(roh(g)), g.stadt);
+    assert.equal(g.platz, i + 1, g.stadt);
+    if (i > 0) assert.ok(roh(d.glowIndex[i - 1]) > roh(g), g.stadt);
+    assert.ok(G.glow.svg.includes(`>${g.wert}<`), g.stadt);
   });
-  for (const s of d.staedte) {
-    const soll = Math.round(skal.reduce((a, f) => a + f(s), 0) / 3);
-    const ist = d.glowIndex.find((g: any) => g.stadt === s.stadt);
-    assert.equal(ist.wert, soll, s.stadt);
-    assert.equal(ist.platz, 1 + d.glowIndex.filter((g: any) => g.wert > ist.wert).length, s.stadt);
-  }
+  for (const s of d.staedte) assert.ok(d.glowIndex.some((g: any) => g.stadt === s.stadt), s.stadt);
   assert.ok(d.methode.some((m: string) => m.startsWith("Der Glow-Index ist")));
+  assert.doesNotMatch(JSON.stringify(d), /botox/i);
 });
 
 test("Name der Studie steht nur in der JSON", () => {

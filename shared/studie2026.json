@@ -90,49 +90,137 @@
   ],
   "glowIndex": [
     {
-      "stadt": "Aachen",
-      "wert": 75,
-      "platz": 1
-    },
-    {
-      "stadt": "Leipzig",
-      "wert": 50,
-      "platz": 2
-    },
-    {
-      "stadt": "Köln",
-      "wert": 44,
-      "platz": 3
-    },
-    {
-      "stadt": "Duisburg",
-      "wert": 42,
-      "platz": 4
-    },
-    {
-      "stadt": "Berlin",
-      "wert": 36,
-      "platz": 5
-    },
-    {
-      "stadt": "Kaiserslautern",
-      "wert": 36,
-      "platz": 5
+      "stadt": "Frankfurt am Main",
+      "platz": 1,
+      "wert": 331,
+      "suchen": 2520,
+      "einwohner": 760656
     },
     {
       "stadt": "Düsseldorf",
-      "wert": 24,
-      "platz": 7
+      "platz": 2,
+      "wert": 262,
+      "suchen": 1620,
+      "einwohner": 619444
     },
     {
-      "stadt": "Recklinghausen",
-      "wert": 11,
-      "platz": 8
+      "stadt": "Hannover",
+      "platz": 3,
+      "wert": 241,
+      "suchen": 1260,
+      "einwohner": 522803
+    },
+    {
+      "stadt": "Stuttgart",
+      "platz": 4,
+      "wert": 238,
+      "suchen": 1450,
+      "einwohner": 609365
+    },
+    {
+      "stadt": "Köln",
+      "platz": 5,
+      "wert": 224,
+      "suchen": 2300,
+      "einwohner": 1025523
+    },
+    {
+      "stadt": "Nürnberg",
+      "platz": 6,
+      "wert": 205,
+      "suchen": 1090,
+      "einwohner": 531159
+    },
+    {
+      "stadt": "München",
+      "platz": 7,
+      "wert": 172,
+      "suchen": 2590,
+      "einwohner": 1505036
+    },
+    {
+      "stadt": "Kaiserslautern",
+      "platz": 8,
+      "wert": 170,
+      "suchen": 170,
+      "einwohner": 100247
+    },
+    {
+      "stadt": "Dortmund",
+      "platz": 9,
+      "wert": 165,
+      "suchen": 990,
+      "einwohner": 600880
+    },
+    {
+      "stadt": "Hamburg",
+      "platz": 10,
+      "wert": 143,
+      "suchen": 2680,
+      "einwohner": 1869473
     },
     {
       "stadt": "Mönchengladbach",
-      "wert": 7,
-      "platz": 9
+      "platz": 11,
+      "wert": 135,
+      "suchen": 360,
+      "einwohner": 267176
+    },
+    {
+      "stadt": "Berlin",
+      "platz": 12,
+      "wert": 130,
+      "suchen": 4810,
+      "einwohner": 3700577
+    },
+    {
+      "stadt": "Aachen",
+      "platz": 13,
+      "wert": 125,
+      "suchen": 330,
+      "einwohner": 263703
+    },
+    {
+      "stadt": "Leipzig",
+      "platz": 14,
+      "wert": 123,
+      "suchen": 760,
+      "einwohner": 615932
+    },
+    {
+      "stadt": "Recklinghausen",
+      "platz": 15,
+      "wert": 122,
+      "suchen": 140,
+      "einwohner": 114851
+    },
+    {
+      "stadt": "Essen",
+      "platz": 16,
+      "wert": 119,
+      "suchen": 680,
+      "einwohner": 573618
+    },
+    {
+      "stadt": "Bremen",
+      "platz": 17,
+      "wert": 105,
+      "suchen": 620,
+      "einwohner": 588413
+    },
+    {
+      "stadt": "Duisburg",
+      "platz": 18,
+      "wert": 94,
+      "suchen": 470,
+      "einwohner": 500810
+    },
+    {
+      "stadt": "Dresden",
+      "platz": 19,
+      "wert": 87,
+      "suchen": 490,
+      "einwohner": 562764
     }
   ],
   "gesamt": {
@@ -149,32 +237,32 @@
     },
     {
       "merkmal": "Anteil Faltenbehandlung mit Muskelrelaxans an den Terminen",
-      "frauen": "63 %",
-      "maenner": "65 %"
+      "frauen": "57 %",
+      "maenner": "56 %"
     },
     {
       "merkmal": "Anteil Hyaluron (Lippen, Konturen)",
-      "frauen": "23 %",
-      "maenner": "8 %"
+      "frauen": "27 %",
+      "maenner": "9 %"
     },
     {
       "merkmal": "Anteil Infusionen",
       "frauen": "4 %",
-      "maenner": "12 %"
+      "maenner": "15 %"
     },
     {
       "merkmal": "Anteil Behandlung bei Haarausfall",
-      "frauen": "0,9 %",
-      "maenner": "6,5 %"
+      "frauen": "1 %",
+      "maenner": "8 %"
     },
     {
       "merkmal": "Alter bei Hyaluron (Median)",
       "frauen": "31",
-      "maenner": "40"
+      "maenner": "40,5"
     },
     {
       "merkmal": "Alter bei Faltenbehandlung (Median)",
-      "frauen": "43",
+      "frauen": "42",
       "maenner": "44"
     },
     {
@@ -186,100 +274,100 @@
   "stadtGeschlecht": [
     {
       "stadt": "Aachen",
-      "faltenF": 51,
-      "faltenM": 46,
-      "hyaF": 39,
-      "hyaM": 18,
+      "faltenF": 42,
+      "faltenM": 38,
+      "hyaF": 45,
+      "hyaM": 21,
       "alterF": 42,
       "alterM": 42,
       "klein": true
     },
     {
       "stadt": "Berlin",
-      "faltenF": 67,
-      "faltenM": 66,
-      "hyaF": 19,
-      "hyaM": 8,
+      "faltenF": 62,
+      "faltenM": 58,
+      "hyaF": 22,
+      "hyaM": 10,
       "alterF": 43,
       "alterM": 44,
       "klein": false
     },
     {
       "stadt": "Duisburg",
-      "faltenF": 61,
-      "faltenM": 78,
-      "hyaF": 30,
-      "hyaM": 2,
-      "alterF": 42,
+      "faltenF": 53,
+      "faltenM": 70,
+      "hyaF": 36,
+      "hyaM": 3,
+      "alterF": 41,
       "alterM": 43,
       "klein": true
     },
     {
       "stadt": "Düsseldorf",
-      "faltenF": 68,
-      "faltenM": 70,
-      "hyaF": 17,
-      "hyaM": 5,
-      "alterF": 42.5,
-      "alterM": 43.5,
+      "faltenF": 63,
+      "faltenM": 61,
+      "hyaF": 20,
+      "hyaM": 7,
+      "alterF": 42,
+      "alterM": 42,
       "klein": false
     },
     {
       "stadt": "Kaiserslautern",
-      "faltenF": 63,
-      "faltenM": 67,
-      "hyaF": 21,
-      "hyaM": 9,
-      "alterF": 41,
+      "faltenF": 53,
+      "faltenM": 54,
+      "hyaF": 27,
+      "hyaM": 13,
+      "alterF": 40,
       "alterM": 48,
       "klein": false
     },
     {
       "stadt": "Köln",
-      "faltenF": 58,
-      "faltenM": 68,
-      "hyaF": 26,
-      "hyaM": 6,
+      "faltenF": 53,
+      "faltenM": 60,
+      "hyaF": 30,
+      "hyaM": 8,
       "alterF": 43,
-      "alterM": 45,
+      "alterM": 44,
       "klein": false
     },
     {
       "stadt": "Leipzig",
-      "faltenF": 56,
-      "faltenM": 49,
-      "hyaF": 27,
-      "hyaM": 14,
-      "alterF": 43,
+      "faltenF": 50,
+      "faltenM": 43,
+      "hyaF": 31,
+      "hyaM": 15,
+      "alterF": 42,
       "alterM": 40,
       "klein": false
     },
     {
       "stadt": "Mönchengladbach",
-      "faltenF": 70,
-      "faltenM": 61,
-      "hyaF": 19,
-      "hyaM": 2,
+      "faltenF": 66,
+      "faltenM": 50,
+      "hyaF": 22,
+      "hyaM": 6,
       "alterF": 43,
       "alterM": 47,
       "klein": true
     },
     {
       "stadt": "Recklinghausen",
-      "faltenF": 69,
-      "faltenM": 64,
-      "hyaF": 19,
+      "faltenF": 64,
+      "faltenM": 59,
+      "hyaF": 23,
       "hyaM": 6,
       "alterF": 43,
-      "alterM": 45,
+      "alterM": 41,
       "klein": true
     }
   ],
   "ergebnisse": [
     {
-      "zahl": "75",
-      "titel": "Platz 1 im Glow-Index: Aachen",
-      "text": "Aachen hat die jüngsten Kunden und den höchsten Hyaluron-Anteil bei Frauen (39 %). Dahinter folgen Leipzig (50) und Köln (44), am Ende Mönchengladbach (7)."
+      "zahl": "331",
+      "titel": "Frankfurt führt den Glow-Index an",
+      "text": "Auf 100.000 Einwohner kommen dort 331 Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen. Dahinter folgen Düsseldorf (262) und Hannover (241), am Ende der 19 Städte steht Dresden (87)."
     },
     {
       "zahl": "15,7 %",
@@ -299,12 +387,12 @@
     {
       "zahl": "3 ×",
       "titel": "Frauen wählen Hyaluron, Männer Infusionen",
-      "text": "Frauen wählen Hyaluron für Lippen und Konturen dreimal so oft wie Männer. Männer kommen dreimal so oft für eine Infusion."
+      "text": "Frauen wählen Hyaluron für Lippen und Konturen rund dreimal so oft wie Männer. Männer kommen mehr als dreimal so oft für eine Infusion."
     },
     {
       "zahl": "31",
       "titel": "Bei Hyaluron sind Frauen fast zehn Jahre jünger",
-      "text": "Frauen, die Hyaluron wählen, sind im Mittel 31 Jahre alt, Männer 40. Bei der Faltenbehandlung liegen beide bei Mitte 40."
+      "text": "Frauen, die Hyaluron wählen, sind im Mittel 31 Jahre alt, Männer gut 40. Bei der Faltenbehandlung liegen beide dicht beieinander: Frauen bei 42, Männer bei 44 Jahren."
     },
     {
       "zahl": "76 %",
@@ -318,7 +406,7 @@
     },
     {
       "zahl": "22 %",
-      "titel": "Der Lippen-Trend ist nicht vorbei",
+      "titel": "Lippen bleiben gefragt",
       "text": "Die Fachgesellschaft DGÄPC sieht den Trend zu vollen Lippen abebben. In unseren Praxen ist Hyaluron an den Lippen dagegen die zweithäufigste Behandlung: gut jeder fünfte Termin von Frauen (22 %)."
     },
     {
@@ -329,10 +417,10 @@
   ],
   "methode": [
     "Ausgewertet wurden die abgeschlossenen Termine in der Software von MY HEALTH & BEAUTY an neun Standorten: in Köln ab Januar 2026, an den übrigen Standorten ab August 2026, Stand Dezember 2026.",
-    "Jede Person zählt einmal, an dem Standort ihres ersten abgeschlossenen Termins. Das Alter ist das Alter an diesem Tag. Personen ohne Angabe zu Geschlecht oder Geburtsdatum (rund 20 %) sind nicht mitgezählt. Grundlage sind 6.765 Kunden.",
-    "Anteile der Behandlungen und Alter je Behandlung beruhen auf allen abgeschlossenen Terminen ohne kostenlose Beratung (rund 6.000 Termine von Frauen und 700 von Männern). Die Zahl der Besuche im Jahr stammt aus den Kassendaten der letzten zwölf Monate, Stichprobe von je 600 zufällig gewählten Kunden mit Angabe zum Geschlecht.",
+    "Jede Person zählt einmal, an dem Standort ihres ersten abgeschlossenen Termins im Zeitraum. Das Alter ist das Alter an diesem Tag. Grundlage sind 6.765 Kunden. Alter und Geschlecht sind für rund 5.500 von ihnen bekannt, nur darauf beziehen sich Männeranteil und Altersangaben.",
+    "Anteile der Behandlungen und Alter je Behandlung beruhen auf allen abgeschlossenen Terminen ohne kostenlose Beratungen und ohne kostenlose Nachbehandlungen (rund 5.200 Termine von Frauen und 560 von Männern). Die Zahl der Besuche im Jahr stammt aus den Kassendaten der letzten zwölf Monate, Stichprobe von je 600 zufällig gewählten Kunden mit Angabe zum Geschlecht.",
     "Die Rangliste der Behandlungen beruht auf den abgerechneten Leistungen von 7.287 abgeschlossenen Terminen (Januar bis Dezember 2026, ohne kostenlose Nachbehandlungen); ein Termin kann mehrere Behandlungen enthalten. Die behandelten Zonen stammen aus 2.739 Terminen, bei denen der Arzt die Zonen im Foto markiert hat. Wo Hyaluron gespritzt wurde, ist aus dem verwendeten Präparat abgeleitet (Lippen-, Volumen- oder Faltenpräparat) und daher eine Näherung.",
-    "Der Glow-Index ist der Mittelwert aus drei Anteilen je Stadt: Männeranteil, Anteil der Kunden unter 30 und Hyaluron-Anteil an den Terminen von Frauen, jeweils auf 0 (niedrigster Wert der neun Städte) bis 100 (höchster Wert) umgerechnet. Er beruht bewusst nur auf Anteilen und nicht auf Kundenzahlen, weil die Standorte unterschiedlich lange erfasst sind (Köln ab Januar, die übrigen ab August). Werte, die nur Männer betreffen, gehen nicht ein; der Hinweis auf kleine Männerzahlen betrifft ihn daher nicht.",
+    "Der Glow-Index ist die Zahl der Google-Suchen im Monat je 100.000 Einwohner. Gezählt sind vier Suchbegriffe, je einer zur Faltenbehandlung und zum Aufspritzen der Lippen, jeweils mit und ohne Namen der Stadt, gesucht in der jeweiligen Stadt (Google Keyword-Planer, Monatsdurchschnitt Dezember 2025 bis November 2026). Die Einwohnerzahlen gelten für den 31.12.2025 (Wikipedia, Liste der Groß- und Mittelstädte in Deutschland). Enthalten sind die 15 größten Städte Deutschlands und vier weitere Städte mit einer Praxis von MY HEALTH & BEAUTY. Google rundet die Werte und zählt auch Suchen von Pendlern und Besuchern mit, kleine Abstände sagen daher wenig aus. Der Index hat nichts mit unseren Kundenzahlen zu tun.",
     "Alle Zahlen sind Summen. Es wurden keine Daten einzelner Personen weitergegeben. Werte für Männer in Städten mit weniger als 40 Männern mit Termin sind markiert, sie schwanken stark."
   ],
   "zitat": "Quelle: MY HEALTH & BEAUTY, Schönheitsatlas Deutschland 2026",
@@ -345,7 +433,7 @@
     "untertitel": "Studienreihe zur ästhetischen Medizin in Deutschland",
     "was": [
       "Der Schönheitsatlas ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er zeigt anonym, wer sich in welcher Stadt für welche Behandlung entscheidet: Frauen und Männer, Alter, Behandlungen und die Unterschiede zwischen den Städten.",
-      "Grundlage sind echte Termine in den ärztlich geführten Praxen von MY HEALTH & BEAUTY, keine Umfrage. Die erste Ausgabe umfasst 6.765 Kunden in neun Städten. Die Studie erscheint regelmäßig, dazu kommen Sonderauswertungen zu einzelnen Themen."
+      "Grundlage sind echte Termine in den ärztlich geführten Praxen von MY HEALTH & BEAUTY, keine Umfrage. Die erste Ausgabe umfasst 6.765 Kunden in neun Städten. Der Glow-Index ergänzt sie um die Google-Suchen in 19 Städten. Die Studie erscheint regelmäßig, dazu kommen Sonderauswertungen zu einzelnen Themen."
     ],
     "hintergrund": [
       "Behandlungen wie Faltenbehandlung oder Hyaluron sind längst kein Nischenthema mehr. Trotzdem gibt es wenig Zahlen dazu, wer sich tatsächlich behandeln lässt. Umfragen erfassen meist, was Menschen vorhaben, nicht, was sie wirklich tun.",
@@ -356,7 +444,7 @@
         "jahr": "2026",
         "eintraege": [
           {
-            "titel": "Schönheitsatlas Deutschland 2026: Glow-Index der Städte, Frauen und Männer in neun Städten – Alter, Behandlungen, Männeranteil",
+            "titel": "Schönheitsatlas Deutschland 2026: Glow-Index für 19 Städte, Frauen und Männer in neun Städten – Alter, Behandlungen, Männeranteil",
             "pdf": "/studie/myhb-schoenheitsatlas-2026.pdf"
           }
         ]
