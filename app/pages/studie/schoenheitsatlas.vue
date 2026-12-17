@@ -25,37 +25,42 @@
     <section class="pp__abschnitt">
       <div class="pp__breite">
         <p class="pp__eyebrow">Glow-Index</p>
-        <h2>Wo am meisten danach gegoogelt wird</h2>
+        <h2>Suchen und Praxen im Städtevergleich</h2>
         <div class="studie__raster">
           <StudieGrafik :d="G.glow" />
-          <div class="pp__text">
-            <p>
-              Platz 1: <strong>{{ platz1.stadt }}</strong>. Auf 100.000 Einwohner kommen dort {{ platz1.wert }} Google-Suchen
-              im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt {{ platz2.stadt }} mit {{ platz2.wert }}.
-            </p>
-            <p>
-              Verglichen sind die 15 größten Städte Deutschlands und vier weitere Städte, in denen wir eine Praxis haben.
-              Die dunklen Balken sind die neun Städte, aus denen auch die Kundenzahlen dieser Studie stammen.
-            </p>
-            <p>
-              Google zählt auch Suchen von Pendlern und Besuchern mit und rundet die Werte. Kleine Abstände sagen daher wenig aus.
-            </p>
-            <details class="studie__details">
-              <summary>Alle Werte zum Glow-Index</summary>
-              <div class="studie__scroll">
-                <table class="studie__tabelle">
-                  <thead><tr><th>Stadt</th><th>Suchen im Monat</th><th>Einwohner</th><th>je 100.000</th></tr></thead>
-                  <tbody>
-                    <tr v-for="g in R.glowIndex" :key="g.stadt">
-                      <td>{{ g.platz }}. {{ g.stadt }}</td><td>{{ g.suchen.toLocaleString("de-DE") }}</td>
-                      <td>{{ g.einwohner.toLocaleString("de-DE") }}</td><td>{{ g.wert }}</td>
-                    </tr>
-                  </tbody>
-                </table>
-              </div>
-            </details>
-          </div>
+          <StudieGrafik :d="G.praxen" />
         </div>
+        <div class="pp__text studie__erklaerung">
+          <p>
+            <strong>Suchen:</strong> {{ platz1.stadt }} liegt vorn. Auf 100.000 Einwohner kommen dort {{ platz1.wert }} Google-Suchen
+            im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt {{ platz2.stadt }} mit {{ platz2.wert }}.
+          </p>
+          <p>
+            <strong>Praxen:</strong> Gemessen an der Einwohnerzahl hat {{ dichte1.stadt }} die meisten. Auf 100.000 Einwohner kommen dort mindestens
+            {{ komma(dichte1.wert) }} Praxen, die Faltenbehandlung oder Filler anbieten. Auf Platz 2 folgt {{ dichte2.stadt }} mit {{ komma(dichte2.wert) }}.
+          </p>
+          <p>
+            Verglichen sind die 15 größten Städte Deutschlands und vier weitere Städte, in denen wir eine Praxis haben.
+            Die dunklen Balken sind die neun Städte, aus denen auch die Kundenzahlen dieser Studie stammen.
+            Google zählt auch Suchen von Pendlern und Besuchern mit, und unsere Liste der Praxen ist nicht vollständig.
+            Kleine Abstände sagen daher wenig aus.
+          </p>
+        </div>
+        <details class="studie__details">
+          <summary>Alle Werte zu Suchen und Praxen</summary>
+          <div class="studie__scroll">
+            <table class="studie__tabelle">
+              <thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen (mindestens)</th><th>je 100.000</th></tr></thead>
+              <tbody>
+                <tr v-for="g in staedteWerte" :key="g.stadt">
+                  <td>{{ g.stadt }}</td><td>{{ g.einwohner.toLocaleString("de-DE") }}</td>
+                  <td>{{ g.suchen.toLocaleString("de-DE") }}</td><td>{{ g.wert }}</td>
+                  <td>{{ g.praxen }}</td><td>{{ komma(g.dichte) }}</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </details>
       </div>
     </section>
 
@@ -332,13 +337,20 @@ const de = (x: number) => String(x).replace(".", ",");
 const G = alleDiagramme(R);
 const platz1 = R.glowIndex[0]!;
 const platz2 = R.glowIndex[1]!;
+const dichte1 = R.praxisdichte[0]!;
+const dichte2 = R.praxisdichte[1]!;
+const komma = (x: number) => x.toFixed(1).replace(".", ",");
+const staedteWerte = R.glowIndex.map((g) => {
+  const p = R.praxisdichte.find((x) => x.stadt === g.stadt)!;
+  return { ...g, praxen: p.praxen, dichte: p.wert };
+});
 const { trackEvent } = useGoogleAnalytics();
 const { isAdsMode } = useSiteModeFlags();
 const kopiert = ref(false);
 
 const TITEL = `${R.titel}: Glow-Index der Städte, Frauen, Männer und Alter`;
 const BESCHREIBUNG =
-  `Studie zur ästhetischen Medizin mit Glow-Index für ${R.glowIndex.length} Städte: anonyme Auswertung von ${R.kunden.toLocaleString("de-DE")} Kunden in neun Städten. Männeranteil, Alter und Behandlungen von Frauen und Männern, mit PDF zum Download.`;
+  `Studie zur ästhetischen Medizin mit Glow-Index für ${R.glowIndex.length} Städte: anonyme Auswertung von ${R.kunden.toLocaleString("de-DE")} Kunden in neun Städten. Praxen je Stadt, Männeranteil, Alter und Behandlungen von Frauen und Männern, mit PDF zum Download.`;
 
 useHead({
   title: TITEL,
@@ -398,6 +410,7 @@ async function kopieren() {
 .studie__link { color: inherit; text-decoration: underline; overflow-wrap: anywhere; }
 .studie__zitat { overflow-wrap: anywhere; }
 .studie .pp__zwei > * { min-width: 0; }
+.studie__erklaerung { max-width: 46rem; margin-top: 1.5rem; }
 .studie__einleitung {
   max-width: 46rem;
   margin: 0 0 1.5rem;

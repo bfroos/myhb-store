@@ -309,13 +309,12 @@ export function vergleich(d: Bericht): Diagramm {
   return { id, titel, unter: "Unterschiedliche Grundlagen, siehe Tabelle", beschreibung, svg: rahmen(id, y - 10, titel, beschreibung, s) };
 }
 
-/** Glow-Index: Google-Suchen im Monat je 100.000 Einwohner (Formel in der Methode). */
-export function glowIndex(d: Bericht): Diagramm {
-  const id = "dia-glow";
-  const zeilen = d.glowIndex;
+/** Rangliste der Städte mit Wert je 100.000 Einwohner; Städte mit Kundendaten farblich abgesetzt. */
+function rangliste(d: Bericht, id: string, zeilen: any[], titel: string, unter: string, einleitung: string): Diagramm {
   const eigene = new Set(d.staedte.map((s: any) => s.stadt));
   const L = 162, row = 27, top = 26;
   const sk = (W - L - 40) / Math.max(...zeilen.map((z: any) => z.wert));
+  const zahl = (n: number) => (Number.isInteger(zeilen[0].wert) ? String(n) : n.toFixed(1).replace(".", ","));
   let s = legende(12, [[F.akzent, "Stadt mit Kundendaten"], [F.sanft, "weitere Stadt"]]);
   zeilen.forEach((z: any, i: number) => {
     const y = top + i * row;
@@ -323,17 +322,28 @@ export function glowIndex(d: Bericht): Diagramm {
     s += t(0, y + 18, `${z.platz}.`, { weight: 700, fill: F.text });
     s += t(L - 8, y + 18, z.stadt, { anchor: "end", weight: fett ? 700 : 400, fill: fett ? F.dunkel : F.text });
     s += balken(L, y + 5, z.wert * sk, 18, eigene.has(z.stadt) ? F.akzent : F.sanft);
-    s += t(L + z.wert * sk + 6, y + 19, z.wert, { weight: 700 });
+    s += t(L + z.wert * sk + 6, y + 19, zahl(z.wert), { weight: 700 });
   });
-  const h = top + zeilen.length * row + 4;
-  const beschreibung = `Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen je 100.000 Einwohner: ${zeilen.map((z: any) => `Platz ${z.platz} ${z.stadt} ${z.wert}`).join(", ")}.`;
-  const titel = "Glow-Index der Städte";
-  return { id, titel, unter: "Google-Suchen im Monat je 100.000 Einwohner", beschreibung, svg: rahmen(id, h, titel, beschreibung, s) };
+  const beschreibung = `${einleitung}: ${zeilen.map((z: any) => `Platz ${z.platz} ${z.stadt} ${zahl(z.wert)}`).join(", ")}.`;
+  return { id, titel, unter, beschreibung, svg: rahmen(id, top + zeilen.length * row + 4, titel, beschreibung, s) };
+}
+
+/** Glow-Index: Google-Suchen im Monat je 100.000 Einwohner (Formel in der Methode). */
+export function glowIndex(d: Bericht): Diagramm {
+  return rangliste(d, "dia-glow", d.glowIndex, "Glow-Index der Städte", "Google-Suchen im Monat je 100.000 Einwohner",
+    "Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen je 100.000 Einwohner");
+}
+
+/** Praxisdichte: erfasste Praxen je 100.000 Einwohner (Mindestwerte, siehe Methode). */
+export function praxisdichte(d: Bericht): Diagramm {
+  return rangliste(d, "dia-praxen", d.praxisdichte, "Praxen je Stadt", "Mindestens so viele Praxen je 100.000 Einwohner",
+    "Praxen mit Faltenbehandlung oder Filler je 100.000 Einwohner, Mindestwerte");
 }
 
 export function alleDiagramme(d: Bericht) {
   return {
     glow: glowIndex(d),
+    praxen: praxisdichte(d),
     maenner: maennerJeStadt(d),
     alter: alterJeStadt(d),
     fm: frauenMaenner(d),
