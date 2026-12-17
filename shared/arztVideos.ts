@@ -20,10 +20,40 @@ export interface ArztVideo {
 }
 
 const ERKLAERVIDEOS: Record<string, ArztVideo[]> = {
+  "dr-gero-ruppert": [
+    {
+      titel: "Wie läuft eine Oberlidstraffung ab?",
+      link: "https://www.youtube.com/shorts/qTSweRdwUTY",
+    },
+    {
+      titel: "Für wen ist eine Oberlidstraffung geeignet?",
+      link: "https://www.youtube.com/shorts/jPdlNbmfUg0",
+    },
+    {
+      titel: "Wie lange falle ich nach einer Brust-OP aus?",
+      link: "https://www.youtube.com/shorts/12lxhyLT1fA",
+    },
+    {
+      titel: "Welche Brustimplantate gibt es und welche Größe passt?",
+      link: "https://www.youtube.com/shorts/NkhI68UcjHk",
+    },
+    {
+      titel: "Brustimplantat über oder unter dem Muskel?",
+      link: "https://www.youtube.com/shorts/25BCRpVIdGU",
+    },
+    {
+      titel: "Bin ich für eine Fettabsaugung geeignet?",
+      link: "https://www.youtube.com/shorts/yOD2XUHroY4",
+    },
+  ],
   burhan: [
     {
       titel: "Woran erkenne ich eine gute ästhetische Behandlung?",
       link: "https://www.youtube.com/shorts/bavuNJDeTbQ",
+    },
+    {
+      titel: "Warum sollten nur Ärzte Botox und Hyaluron spritzen?",
+      link: "https://www.youtube.com/shorts/nyzlBV1fTaE",
     },
   ],
   ricarda: [
