@@ -88,9 +88,9 @@
     <!-- 3. Team vor Ort -->
     <UiLayoutSectionBlock spacing="sibling">
       <div class="seo-card" data-track-placement="seo_team">
-        <h2 class="seo-h2">Deine Ärztinnen und Ärzte in den {{ content.center }}</h2>
+        <h2 class="seo-h2">Deine Ärzte in den {{ content.center }}</h2>
         <p>
-          Bei uns behandeln ausschließlich approbierte Ärztinnen und Ärzte – von der Beratung bis zur Nachkontrolle.
+          Bei uns behandeln ausschließlich approbierte Ärzte – von der Beratung bis zur Nachkontrolle.
           {{ content.languages }}
         </p>
         <ul v-if="doctors.length" class="seo-team" role="list">
@@ -151,7 +151,7 @@
             <p class="seo-muted">{{ wayClip.caption }}</p>
           </div>
         </div>
-        <h3 class="seo-h3">Aus diesen Stadtteilen und Orten kommen Kundinnen zu uns</h3>
+        <h3 class="seo-h3">Aus diesen Stadtteilen und Orten kommen Kunden zu uns</h3>
         <p>{{ content.serviceAreaText }}</p>
         <ul class="seo-places" role="list">
           <li v-for="p in content.serviceArea" :key="p">{{ p }}</li>

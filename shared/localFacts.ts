@@ -142,7 +142,8 @@ export function applyLocalFacts(
     whereSteps: lines(facts.wayInCenter) ?? content.whereSteps,
     parking: lines(facts.parking) ?? content.parking,
     accessibility: text(facts.accessibility) ?? content.accessibility,
-    serviceAreaText: text(facts.serviceAreaText) ?? content.serviceAreaText,
+    // Schreibweise auf der Website: "Kunden" (in Strapi steht teils noch "Kundinnen").
+    serviceAreaText: text(facts.serviceAreaText)?.replace(/\bKundinnen\b/g, "Kunden") ?? content.serviceAreaText,
     serviceArea: list(facts.serviceArea) ?? content.serviceArea,
     languages: languagesSentence(facts.languages) ?? content.languages,
     factsSource: factsSourceSentence(facts.factsSource, facts.checkedAt) ?? content.factsSource,

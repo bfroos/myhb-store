@@ -13,7 +13,7 @@
  * Lage) nach Strapi (#312, Abschnitt 3.2 des Konzepts).
  *
  * Regeln fuer alle Texte: du-Form, kein Vorher-Nachher (auch nicht als
- * Text), keine Heilversprechen ("kann", "meist"), Aerzt:innen nur mit
+ * Text), keine Heilversprechen ("kann", "meist"), Aerzte nur mit
  * Vornamen, kein "Dr." ausser Dr. Gero Ruppert, nie "MYH&B", kein
  * Markenname des Muskelrelaxans, kein Neukundenrabatt auf www, Preise
  * immer "149,99 €". Jede Stadtseite lebt von Fakten, die es nur dort gibt.
@@ -70,7 +70,7 @@ export const SEO_HUB_LIPPEN: SeoHubContent = {
   h1: "Lippen aufspritzen mit Hyaluron",
   subline: "Ärztlich geplant, ab 149,99 € – an 9 Standorten in Deutschland",
   answer:
-    "Beim Lippen aufspritzen setzt eine Ärztin oder ein Arzt Hyaluronsäure gezielt in Kontur und Lippenkörper, um Form und Volumen zu betonen. Bei MY HEALTH & BEAUTY kostet die Behandlung 149,99 € für 0,5 ml und 199,99 € für 1 ml, Beratung und Nachkontrolle nach 14 Tagen inklusive. Sie dauert 30–45 Minuten, das Ergebnis hält meist 6–12 Monate.",
+    "Beim Lippen aufspritzen setzt ein Arzt Hyaluronsäure gezielt in Kontur und Lippenkörper, um Form und Volumen zu betonen. Bei MY HEALTH & BEAUTY kostet die Behandlung 149,99 € für 0,5 ml und 199,99 € für 1 ml, Beratung und Nachkontrolle nach 14 Tagen inklusive. Sie dauert 30–45 Minuten, das Ergebnis hält meist 6–12 Monate.",
   costIntro:
     "Der Preis richtet sich nach der Menge Hyaluron. Für einen ersten, natürlichen Effekt reichen oft 0,5 ml; für mehr Volumen oder eine deutlichere Kontur wird häufiger 1 ml verwendet. Die Menge legt ihr im Beratungsgespräch gemeinsam fest – du zahlst nur, was tatsächlich gespritzt wird.",
   costInclusive: [
@@ -80,7 +80,7 @@ export const SEO_HUB_LIPPEN: SeoHubContent = {
     "Hyaluron von Aliaxin® (IBSA)",
   ],
   costMarket: [
-    "Warum die Preise am Markt so unterschiedlich sind: Entscheidend sind die Menge (0,5 oder 1 ml), das verwendete Präparat und ob eine Ärztin oder ein Arzt behandelt. Lippen aufspritzen ist eine ärztliche Behandlung – bei uns behandeln ausschließlich approbierte Ärztinnen und Ärzte. Lieber in Raten zahlen? Das geht über einen ",
+    "Warum die Preise am Markt so unterschiedlich sind: Entscheidend sind die Menge (0,5 oder 1 ml), das verwendete Präparat und ob ein Arzt behandelt. Lippen aufspritzen ist eine ärztliche Behandlung – bei uns behandeln ausschließlich approbierte Ärzte. Lieber in Raten zahlen? Das geht über einen ",
     { text: "Gutschein", href: "/gutschein" },
     ", den du beim Kauf mit Klarna oder PayPal in Raten bezahlst.",
   ],
@@ -120,7 +120,7 @@ export const SEO_HUB_LIPPEN: SeoHubContent = {
   ],
   riskSide: [
     [
-      "In den ersten Tagen sind Schwellung, Rötung und kleine blaue Flecken normal. Selten entstehen tastbare Knötchen, die sich bei der Nachkontrolle behandeln lassen. Sehr selten kann Hyaluron ein Blutgefäß beeinträchtigen – deshalb gehört die Behandlung in ärztliche Hände. Über alle Risiken klärt dich die Ärztin oder der Arzt vorher auf.",
+      "In den ersten Tagen sind Schwellung, Rötung und kleine blaue Flecken normal. Selten entstehen tastbare Knötchen, die sich bei der Nachkontrolle behandeln lassen. Sehr selten kann Hyaluron ein Blutgefäß beeinträchtigen – deshalb gehört die Behandlung in ärztliche Hände. Über alle Risiken klärt dich der Arzt vorher auf.",
     ],
     [
       "Und wenn dir das Ergebnis nicht gefällt? Hyaluron lässt sich mit dem Enzym Hyaluronidase gezielt wieder auflösen – mehr dazu unter ",
@@ -131,7 +131,7 @@ export const SEO_HUB_LIPPEN: SeoHubContent = {
   whoHeadline: "Wer behandelt dich?",
   who: [
     [
-      "Bei MY HEALTH & BEAUTY behandeln ausschließlich approbierte Ärztinnen und Ärzte – von der Beratung bis zur Nachkontrolle. Medizinisch verantwortlich ist unser Chefarzt Dr. Gero Ruppert. Wer an deinem Standort behandelt, siehst du auf der Seite deiner Stadt.",
+      "Bei MY HEALTH & BEAUTY behandeln ausschließlich approbierte Ärzte – von der Beratung bis zur Nachkontrolle. Medizinisch verantwortlich ist unser Chefarzt Dr. Gero Ruppert. Wer an deinem Standort behandelt, siehst du auf der Seite deiner Stadt.",
     ],
   ],
   faqs: [
@@ -162,7 +162,7 @@ export const SEO_HUB_LIPPEN: SeoHubContent = {
     {
       question: "Kann man Hyaluron in den Lippen wieder auflösen?",
       answer: [
-        "Ja. Mit dem Enzym Hyaluronidase lässt sich Hyaluron gezielt auflösen, auch wenn du woanders behandelt wurdest. Die Ärztin oder der Arzt schaut sich das vorher genau an. Mehr unter ",
+        "Ja. Mit dem Enzym Hyaluronidase lässt sich Hyaluron gezielt auflösen, auch wenn du woanders behandelt wurdest. Der Arzt schaut sich das vorher genau an. Mehr unter ",
         { text: "Hyaluron auflösen", href: "/behandlungen/hyaluron/hylase" },
         ".",
       ],
@@ -302,7 +302,7 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
         "Du möchtest deine Lippen in Köln aufspritzen lassen, ärztlich und ohne lange Wartezeit? Unsere Lounge liegt auf Ebene −1 der Köln Arcaden in Kalk, zwischen dm und Apollo Optik. Von der Stadtbahn-Haltestelle Kalk Post (Linien 1 und 9) gehst du direkt über den Haupteingang ins Center, mit dem Auto parkst du im Parkhaus der Arcaden – die ersten beiden Stunden kosten dort je 1 €.",
       ],
       [
-        "Vor jeder Behandlung steht das Gespräch mit deiner Ärztin oder deinem Arzt: Ihr schaut euch Lippenform und Proportionen an und legt fest, ob 0,5 ml oder 1 ml sinnvoll sind. Oft ist weniger der bessere Start, denn bei der Nachkontrolle nach etwa zwei Wochen kann ergänzt werden. Freitags und samstags haben wir bis 21 Uhr geöffnet – gut, wenn du nach der Arbeit kommen möchtest. Alles Grundsätzliche zu Wirkung, Risiken und Kosten findest du auf unserer Seite ",
+        "Vor jeder Behandlung steht das Gespräch mit deinem Arzt: Ihr schaut euch Lippenform und Proportionen an und legt fest, ob 0,5 ml oder 1 ml sinnvoll sind. Oft ist weniger der bessere Start, denn bei der Nachkontrolle nach etwa zwei Wochen kann ergänzt werden. Freitags und samstags haben wir bis 21 Uhr geöffnet – gut, wenn du nach der Arbeit kommen möchtest. Alles Grundsätzliche zu Wirkung, Risiken und Kosten findest du auf unserer Seite ",
         { text: "Lippen aufspritzen mit Hyaluron", href: HUB },
         ".",
       ],
@@ -330,7 +330,7 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
     accessibility: "Vom Parkhaus kommst du barrierefrei ins Center, Aufzüge fahren auf jede Ebene. Die Haltestelle Kalk Post ist barrierefrei.",
     factsSource: "Parken und Linien laut Köln Arcaden, Stand Oktober 2026. Angaben ohne Gewähr.",
     serviceAreaText:
-      "Zu uns kommen Kundinnen aus ganz Köln und dem rechtsrheinischen Umland – viele ohne Umsteigen:",
+      "Zu uns kommen Kunden aus ganz Köln und dem rechtsrheinischen Umland – viele ohne Umsteigen:",
     serviceArea: [
       "Kalk",
       "Deutz (Linie 1 und 9)",
@@ -379,7 +379,7 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
       {
         question: "Wer behandelt in Köln?",
         answer: [
-          "Ausschließlich approbierte Ärztinnen und Ärzte. Wer hier in den Köln Arcaden behandelt, siehst du weiter oben auf dieser Seite.",
+          "Ausschließlich approbierte Ärzte. Wer hier in den Köln Arcaden behandelt, siehst du weiter oben auf dieser Seite.",
         ],
       },
       {
@@ -410,10 +410,10 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
     subline: "Ärztlich geplant · Ebene −1 gegenüber ALDI · direkt am S-Bahnhof Düsseldorf-Bilk",
     intro: [
       [
-        "Du willst deine Lippen in Düsseldorf aufspritzen lassen, ärztlich und gut erreichbar? Unsere Lounge findest du in den Düsseldorf Arcaden in Bilk, auf Ebene −1 direkt gegenüber von ALDI. S-Bahn, Stadtbahn, Busse und Regionalzüge halten am Bahnhof Düsseldorf-Bilk direkt vor dem Center, mit dem Auto fährst du über die Bachstraße ins Parkhaus der Arcaden.",
+        "Du willst deine Lippen in Düsseldorf aufspritzen lassen, ärztlich und gut erreichbar? Für mehr Volumen und Kontur setzen unsere Ärzte Hyaluronsäure in die Lippen; viele nennen das auch Lippenvergrößerung oder Lippenunterspritzung. Unsere Lounge findest du in den Düsseldorf Arcaden in Bilk, auf Ebene −1 direkt gegenüber von ALDI. S-Bahn, Stadtbahn, Busse und Regionalzüge halten am Bahnhof Düsseldorf-Bilk direkt vor dem Center, mit dem Auto fährst du über die Bachstraße ins Parkhaus der Arcaden.",
       ],
       [
-        "Bei uns behandeln ausschließlich approbierte Ärztinnen und Ärzte. Im Beratungsgespräch klärt ihr, ob eine klassische Lippenunterspritzung, Russian Lips oder ein Lip Flip zu deinem Wunsch passt und wie viel Hyaluron sinnvoll ist. Und falls eine frühere Behandlung nicht so geworden ist wie gewünscht: Ob sich das Hyaluron auflösen oder die Form korrigieren lässt, wird hier vorher ärztlich untersucht. Alles Grundsätzliche zu Ablauf, Risiken und Kosten findest du auf unserer Seite ",
+        "Bei uns behandeln ausschließlich approbierte Ärzte. Im Beratungsgespräch klärt ihr, ob eine klassische Lippenunterspritzung, Russian Lips oder ein Lip Flip zu deinem Wunsch passt und wie viel Hyaluron sinnvoll ist. Und falls eine frühere Behandlung nicht so geworden ist wie gewünscht: Ob sich das Hyaluron auflösen oder die Form korrigieren lässt, wird hier vorher ärztlich untersucht. Alles Grundsätzliche zu Ablauf, Risiken und Kosten findest du auf unserer Seite ",
         { text: "Lippen aufspritzen mit Hyaluron", href: HUB },
         ".",
       ],
@@ -442,7 +442,7 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
     ],
     accessibility: "Das Center ist barrierefrei, Aufzüge verbinden alle Ebenen. Am Bahnhof Bilk gibt es Aufzüge zu den Gleisen.",
     factsSource: "Parken und Linien laut Düsseldorf Arcaden, Stand Oktober 2026. Angaben ohne Gewähr.",
-    serviceAreaText: "Zu uns kommen Kundinnen aus ganz Düsseldorf und vom linken Niederrhein – viele ohne Umsteigen:",
+    serviceAreaText: "Zu uns kommen Kunden aus ganz Düsseldorf und vom linken Niederrhein – viele ohne Umsteigen:",
     serviceArea: [
       "Bilk, Unterbilk und Friedrichstadt",
       "Oberbilk und Medienhafen",
@@ -457,7 +457,7 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
     profileHeadline: "Lässt sich Hyaluron in den Lippen wieder auflösen?",
     profile: [
       [
-        "Ja. Hyaluron lässt sich mit dem Enzym Hyaluronidase gezielt abbauen. Das kann sinnvoll sein, wenn ein früheres Ergebnis ungleichmäßig ist, verrutscht wirkt oder dir einfach zu viel ist – egal, wo du behandelt wurdest. Die Ärztin oder der Arzt schaut sich die Lippen vorher genau an und bespricht mit dir, ob Auflösen, eine Korrektur oder beides sinnvoll ist.",
+        "Ja. Hyaluron lässt sich mit dem Enzym Hyaluronidase gezielt abbauen. Das kann sinnvoll sein, wenn ein früheres Ergebnis ungleichmäßig ist, verrutscht wirkt oder dir einfach zu viel ist – egal, wo du behandelt wurdest. Der Arzt schaut sich die Lippen vorher genau an und bespricht mit dir, ob Auflösen, eine Korrektur oder beides sinnvoll ist.",
       ],
       [
         "Das Enzym wirkt meist innerhalb von ein bis zwei Tagen. Ist alles abgeklungen, kann nach etwa zwei Wochen neu aufgebaut werden. Mehr dazu unter ",
@@ -485,6 +485,20 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
         ],
       },
       {
+        // Grenzt die Nachbarseiten ab: fuer "lippen aufspritzen düsseldorf"
+        // rankten auch Lippenkorrektur und Lip Flip (SISTRIX, 17.12.2026).
+        question: "Lippen aufspritzen, Lippenkorrektur oder Lip Flip: Was passt zu mir?",
+        answer: [
+          "Du möchtest mehr Volumen oder eine klarere Kontur? Dann ist Lippen aufspritzen mit Hyaluron meist der richtige Weg. Eine ",
+          { text: "Lippenkorrektur", href: "/standorte/duesseldorf/duesseldorf-arcaden/hyaluron/lippenkorrektur" },
+          " ist gedacht, wenn eine frühere Behandlung nicht so geworden ist wie gewünscht. Beim ",
+          { text: "Lip Flip", href: "/standorte/duesseldorf/duesseldorf-arcaden/botox/lipflip" },
+          " kommt kein Hyaluron in die Lippe: Ein Muskel wird entspannt, die Oberlippe dreht sich leicht nach außen. ",
+          { text: "Russian Lips", href: "/standorte/duesseldorf/duesseldorf-arcaden/hyaluron/russian-lips" },
+          " sind eine besondere Technik beim Aufspritzen. Was zu dir passt, klärst du mit dem Arzt in der Beratung.",
+        ],
+      },
+      {
         question: "Kann ich eine Lippenbehandlung von woanders bei euch korrigieren oder auflösen lassen?",
         answer: [
           "Ja, nach ärztlicher Untersuchung. Je nach Befund wird das Hyaluron aufgelöst, die Form korrigiert oder beides. Siehe ",
@@ -496,7 +510,7 @@ export const SEO_CITY_LIPPEN: Record<string, SeoCityContent> = {
       {
         question: "Wer behandelt in Düsseldorf?",
         answer: [
-          "Ausschließlich approbierte Ärztinnen und Ärzte. Wer hier in den Düsseldorf Arcaden behandelt, siehst du weiter oben auf dieser Seite.",
+          "Ausschließlich approbierte Ärzte. Wer hier in den Düsseldorf Arcaden behandelt, siehst du weiter oben auf dieser Seite.",
         ],
       },
       {
