@@ -95,11 +95,13 @@ test("Markt: Werte stimmen mit Karte und Tabelle überein, jede Zeile hat eine Q
   const ges = (z: any) => z.operativ + z.ohneOp;
   const plus = veraenderung(ges(a), ges(b));
   assert.equal(d.ergebnisse.find((e: any) => /Plastische Chirurgen/.test(e.titel)).zahl, plus);
+  const zeile = (thema: string) => d.markt.zeilen.find((z: any) => z.thema === thema);
+  const land = zeile("Operationen und Behandlungen in Deutschland"), welt = zeile("Operationen und Behandlungen weltweit");
   // Die ISAPS druckt die Summe gerundet, sie darf um eins von den beiden Teilen abweichen.
-  const [va = 0, vb = 0] = [...d.markt.zeilen[0].wert.matchAll(/: ([\d.]+)/g)].map((m: any) => Number(m[1].replace(/\./g, "")));
+  const [va = 0, vb = 0] = [...land.wert.matchAll(/: ([\d.]+)/g)].map((m: any) => Number(m[1].replace(/\./g, "")));
   assert.ok(Math.abs(va - ges(a)) <= 1 && Math.abs(vb - ges(b)) <= 1);
-  assert.equal(d.markt.zeilen[0].veraenderung, `${plus} seit ${a.jahr}, ${veraenderung(ges(v), ges(b))} zum Vorjahr`);
-  assert.ok(d.markt.zeilen[1].veraenderung.startsWith(veraenderung(a.welt, b.welt)));
+  assert.equal(land.veraenderung, `${plus} seit ${a.jahr}, ${veraenderung(ges(v), ges(b))} zum Vorjahr`);
+  assert.ok(welt.veraenderung.startsWith(veraenderung(a.welt, b.welt)));
   for (const z of d.markt.zeilen) for (const q of z.quelle.split(", ")) assert.ok(d.markt.quellen[Number(q) - 1]?.url.startsWith("https://"), z.thema);
 });
 

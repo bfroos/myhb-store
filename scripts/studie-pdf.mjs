@@ -19,7 +19,6 @@ const G = alleDiagramme(d);
 const de = (x) => String(x).replace(".", ",");
 const komma = (x) => x.toFixed(1).replace(".", ",");
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;");
-const url = `https://www.myhealthandbeauty.com${d.pfad}`;
 const F = FARBEN;
 
 const grafik = (g, note = "") =>
@@ -93,12 +92,12 @@ h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 <p class="lead">${esc(d.untertitel)}.</p>
 <div class="luft"></div>
 <div class="kpis">
+<div><b>${d.praxenBundesweit.toLocaleString("de-DE")}</b><span>Praxen bundesweit gezählt</span></div>
 <div><b>${d.glowIndex.length}</b><span>Städte im Vergleich</span></div>
 <div><b>${d.glowIndex.reduce((a, g) => a + g.suchen, 0).toLocaleString("de-DE")}</b><span>Google-Suchen im Monat</span></div>
-<div><b>${d.praxenBundesweit.toLocaleString("de-DE")}</b><span>Praxen bundesweit gezählt</span></div>
 <div><b>${d.kunden.toLocaleString("de-DE")}</b><span>Kunden in neun Städten</span></div>
 </div>
-<p class="klein">Grundlage: Google Keyword-Planer, Google Trends, Zahlen von Fachverbänden, eigene Zählung der Praxen und anonym ausgewertete Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY. ${esc(d.zitat)}, ${esc(url)}</p>
+<p class="klein">Grundlage: Google Keyword-Planer, Google Trends, Zahlen von Fachverbänden, eigene Zählung der Praxen und anonym ausgewertete Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY. ${esc(d.zitat)}, ${esc(d.kurzadresse)}</p>
 </section>
 
 <section>
@@ -109,18 +108,14 @@ ${d.ergebnisse.map((e) => `<div class="ergebnis"><b>${esc(e.zahl)}</b><h3>${esc(
 </section>
 
 <section class="abschnitt">
-${kopf("Nachfrage und Angebot", "Suchen und Praxen im Städtevergleich")}
-<div class="raster">${grafik(G.glow)}${grafik(G.praxen)}</div>
-<p class="text breit">Auf 100.000 Einwohner kommen in <b>${esc(d.glowIndex[0].stadt)}</b> ${d.glowIndex[0].wert} Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen, so viele wie in keiner anderen der ${d.glowIndex.length} größten Städte. Gemessen an der Einwohnerzahl hat <b>${esc(d.praxisdichte[0].stadt)}</b> die meisten Praxen: ${komma(d.praxisdichte[0].wert)} je 100.000 Einwohner. Kleine Abstände sagen wenig aus, mehr dazu in der Methode.</p>
-</section>
-
-<section class="abschnitt">
-${kopf("Nachfrage und Angebot", "Wo auf eine Praxis die meisten Suchen kommen")}
-<div class="raster">${grafik(G.jePraxis)}<div class="text">
-<p>Teilt man die Suchen durch die Zahl der Praxen, liegt <b>${esc(jp[0].stadt)}</b> vorn: Auf jede Praxis kommen ${komma(jp[0].wert)} Google-Suchen im Monat. Es folgen ${esc(jp[1].stadt)} (${komma(jp[1].wert)}) und ${esc(jp[2].stadt)} (${komma(jp[2].wert)}).</p>
-<p>Am wenigsten Suchen je Praxis haben ${esc(jp.at(-3).stadt)} (${komma(jp.at(-3).wert)}), ${esc(jp.at(-2).stadt)} (${komma(jp.at(-2).wert)}) und ${esc(jp.at(-1).stadt)} (${komma(jp.at(-1).wert)}). Im Schnitt aller ${jp.length} Städte sind es ${komma(jp.reduce((a, p) => a + p.suchen, 0) / jp.reduce((a, p) => a + p.praxen, 0))}.</p>
-<p>Das ist ein Hinweis, kein Urteil über eine Stadt: Nicht alle Praxen sind erfasst, unsere eigenen zählen nicht mit, und in Städten mit wenigen Praxen verändert schon eine weitere das Ergebnis deutlich.</p>
-</div></div>
+${kopf("Markt", "Wie sich der Markt entwickelt")}
+<div class="raster">${grafik(G.marktWelt)}${grafik(G.markt)}</div>
+<div class="text knapp">${d.markt.text.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
+<table class="text markt"><thead><tr><th style="width:26%">Was gezählt wird</th><th style="width:17%">Art der Zahl</th><th style="width:26%">Wert</th><th>Veränderung</th><th>Quelle</th></tr></thead><tbody>
+${[["Ästhetische Medizin", "Ästhetische Medizin"], ["Kosmetik", "Zum Vergleich: Kosmetik und Körperpflege, keine Medizin"]].map(([g, n]) => `<tr class="gruppe"><td colspan="5">${esc(n)}</td></tr>${d.markt.zeilen.filter((z) => z.gruppe === g).map((z) => `<tr><td>${esc(z.thema)}</td><td>${esc(z.art)}</td><td>${esc(z.wert)}</td><td>${esc(z.veraenderung)}</td><td>(${esc(z.quelle)})</td></tr>`).join("")}`).join("")}
+</tbody></table>
+<p class="klein">${esc(d.markt.widersprueche)}</p>
+<p class="klein quellen"><b>Quellen:</b><br>${d.markt.quellen.map((q, i) => `(${i + 1}) ${esc(q.name)}, ${esc(q.url)}`).join("<br>")}</p>
 </section>
 
 <section class="abschnitt">
@@ -134,14 +129,17 @@ ${[["Faltenbehandlung", "falten"], ["Lippen aufspritzen", "lippen"]].map(([n, k]
 </section>
 
 <section class="abschnitt">
-${kopf("Markt", "Wie sich der Markt entwickelt")}
-<div class="raster">${grafik(G.markt)}${grafik(G.marktWelt)}</div>
-<div class="text knapp">${d.markt.text.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
-<table class="text markt"><thead><tr><th style="width:26%">Was gezählt wird</th><th style="width:17%">Art der Zahl</th><th style="width:26%">Wert</th><th>Veränderung</th><th>Quelle</th></tr></thead><tbody>
-${[["Ästhetische Medizin", "Ästhetische Medizin"], ["Kosmetik", "Zum Vergleich: Kosmetik und Körperpflege, keine Medizin"]].map(([g, n]) => `<tr class="gruppe"><td colspan="5">${esc(n)}</td></tr>${d.markt.zeilen.filter((z) => z.gruppe === g).map((z) => `<tr><td>${esc(z.thema)}</td><td>${esc(z.art)}</td><td>${esc(z.wert)}</td><td>${esc(z.veraenderung)}</td><td>(${esc(z.quelle)})</td></tr>`).join("")}`).join("")}
-</tbody></table>
-<p class="klein">${esc(d.markt.widersprueche)}</p>
-<p class="klein quellen"><b>Quellen:</b><br>${d.markt.quellen.map((q, i) => `(${i + 1}) ${esc(q.name)}, ${esc(q.url)}`).join("<br>")}</p>
+${kopf("Nachfrage und Angebot", "Suchen und Praxen im Städtevergleich")}
+<div class="raster">${grafik(G.glow)}${grafik(G.praxen)}</div>
+<p class="text breit">Auf 100.000 Einwohner kommen in <b>${esc(d.glowIndex[0].stadt)}</b> ${d.glowIndex[0].wert} Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen, so viele wie in keiner anderen der ${d.glowIndex.length} größten Städte. Gemessen an der Einwohnerzahl hat <b>${esc(d.praxisdichte[0].stadt)}</b> die meisten Praxen: ${komma(d.praxisdichte[0].wert)} je 100.000 Einwohner.</p>
+</section>
+
+<section class="abschnitt">
+${kopf("Nachfrage und Angebot", "Wo auf eine Praxis die meisten Suchen kommen")}
+<div class="raster">${grafik(G.jePraxis)}<div class="text">
+<p>Teilt man die Suchen durch die Zahl der Praxen, liegt <b>${esc(jp[0].stadt)}</b> vorn: Auf jede Praxis kommen ${komma(jp[0].wert)} Google-Suchen im Monat. Es folgen ${esc(jp[1].stadt)} (${komma(jp[1].wert)}) und ${esc(jp[2].stadt)} (${komma(jp[2].wert)}).</p>
+<p>Am wenigsten Suchen je Praxis haben ${esc(jp.at(-3).stadt)} (${komma(jp.at(-3).wert)}), ${esc(jp.at(-2).stadt)} (${komma(jp.at(-2).wert)}) und ${esc(jp.at(-1).stadt)} (${komma(jp.at(-1).wert)}). Im Schnitt aller ${jp.length} Städte sind es ${komma(jp.reduce((a, p) => a + p.suchen, 0) / jp.reduce((a, p) => a + p.praxen, 0))}.</p>
+</div></div>
 </section>
 
 <section class="abschnitt">
@@ -209,7 +207,7 @@ ${d.glowIndex.map((g) => { const p = d.praxisdichte.find((x) => x.stadt === g.st
 <section class="abschnitt methode">
 ${kopf("Methode", "So haben wir gezählt")}
 ${d.methode.map((m) => `<p>${esc(m)}</p>`).join("")}
-<div class="quelle"><b>So zitieren Sie die Studie:</b> ${esc(d.zitat)}, ${esc(url)}<br>
+<div class="quelle"><b>So zitieren Sie die Studie:</b> ${esc(d.zitat)}, ${esc(d.kurzadresse)}<br>
 Alle Zahlen und Tabellen dürfen mit Quellenangabe frei verwendet werden.<br>
 Pressekontakt: ${esc(d.kontakt.name)}, ${esc(d.kontakt.mail)}</div>
 </section>
