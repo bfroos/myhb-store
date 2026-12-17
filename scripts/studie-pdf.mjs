@@ -56,13 +56,13 @@ h2{font-size:20pt;line-height:1.15;letter-spacing:-.4pt;margin:0 0 5mm;break-aft
 .ergebnis b{display:block;font-size:17pt;line-height:1.05;color:${F.akzent};letter-spacing:-.4pt;margin-bottom:1.5mm}
 .ergebnis h3{font-size:9.5pt;line-height:1.28;margin:0 0 1.2mm}
 .ergebnis p{margin:0;font-size:8.1pt;line-height:1.4;color:${F.text}}
-.raster{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:start}
-.spalte{display:grid;gap:6mm}
-.grafik{margin:0;border:.3mm solid #e6ddd5;border-radius:3mm;padding:4.5mm 4.5mm 4mm;break-inside:avoid}
+.raster{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:stretch}
+.spalte{display:flex;flex-direction:column;gap:6mm}.spalte>.grafik{flex:1 0 auto}
+.grafik{margin:0;border:.3mm solid #e6ddd5;border-radius:3mm;padding:4.5mm 4.5mm 4mm;break-inside:avoid;display:flex;flex-direction:column}
 .grafik h3{font-size:11pt;margin:0 0 .5mm}
 .grafik .unter{font-size:8pt;color:#7a7080;margin:0 0 3mm}
 .grafik svg{display:block;width:100%;height:auto;overflow:visible}
-figcaption{font-size:7.8pt;color:#7a7080;margin-top:2.5mm;line-height:1.4}
+figcaption{font-size:7.8pt;color:#7a7080;margin-top:auto;padding-top:2.5mm;line-height:1.4}
 .mt{margin-top:6mm}
 table{width:100%;border-collapse:collapse;font-size:8.6pt;break-inside:avoid;margin-bottom:2mm}
 th,td{padding:1.4mm 2mm;border-bottom:.25mm solid #e3dcd6;text-align:right}
@@ -70,7 +70,7 @@ th:first-child,td:first-child{text-align:left}
 thead th{background:${F.hell};font-weight:700}
 .breit{max-width:none;font-size:8.6pt;line-height:1.4;margin:4mm 0 3mm}
 table.eng{font-size:7.6pt;line-height:1.2}
-table.eng td,table.eng th{padding:.4mm 2mm}
+table.eng td,table.eng th{padding:.3mm 2mm}
 tr.summe td{font-weight:700;border-top:.4mm solid ${F.dunkel}}
 table.text td,table.text th{text-align:left;vertical-align:top}
 h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
@@ -87,28 +87,25 @@ h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 <p class="lead">${esc(d.untertitel)}.</p>
 <div class="luft"></div>
 <div class="kpis">
-<div><b>${d.kunden.toLocaleString("de-DE")}</b><span>Kunden ausgewertet</span></div>
-<div><b>${d.staedte.length}</b><span>Städte</span></div>
-<div><b>${de(d.gesamt.maenner)} %</b><span>Männer insgesamt</span></div>
-<div><b>${d.gesamt.median}</b><span>Jahre mittleres Alter (Median)</span></div>
+<div><b>${d.glowIndex.length}</b><span>Städte im Vergleich</span></div>
+<div><b>${d.glowIndex.reduce((a, g) => a + g.suchen, 0).toLocaleString("de-DE")}</b><span>Google-Suchen im Monat</span></div>
+<div><b>${d.praxenBundesweit.toLocaleString("de-DE")}</b><span>Praxen bundesweit gezählt</span></div>
+<div><b>${d.kunden.toLocaleString("de-DE")}</b><span>Kunden in neun Städten</span></div>
 </div>
-<p class="klein">Anonyme Auswertung echter Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY, keine Umfrage. ${esc(d.zitat)}, ${esc(url)}</p>
+<p class="klein">Grundlage: Google Keyword-Planer, eigene Zählung der Praxen und anonym ausgewertete Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY. ${esc(d.zitat)}, ${esc(url)}</p>
 </section>
 
 <section>
-${kopf("Über die Studie", "Die wichtigsten Ergebnisse 2026")}
+${kopf(`Ausgabe ${d.stand}`, "Die wichtigsten Ergebnisse 2026")}
 <div class="ergebnisse">
 ${d.ergebnisse.map((e) => `<div class="ergebnis"><b>${esc(e.zahl)}</b><h3>${esc(e.titel)}</h3><p>${esc(e.text)}</p></div>`).join("")}
 </div>
 </section>
 
 <section class="abschnitt">
-${kopf("Glow-Index und Praxen", "Suchen und Praxen im Städtevergleich")}
+${kopf("Nachfrage und Angebot", "Suchen und Praxen im Städtevergleich")}
 <div class="raster">${grafik(G.glow)}${grafik(G.praxen)}</div>
-<p class="text breit">Auf 100.000 Einwohner kommen in <b>${esc(d.glowIndex[0].stadt)}</b> ${d.glowIndex[0].wert} Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen, so viele wie in keiner anderen der 19 Städte. Gemessen an der Einwohnerzahl hat <b>${esc(d.praxisdichte[0].stadt)}</b> die meisten Praxen: mindestens ${komma(d.praxisdichte[0].wert)} je 100.000 Einwohner. Dunkle Balken: Städte, aus denen auch die Kundenzahlen stammen. Wie gezählt wurde, steht in der Methode.</p>
-<table class="eng"><thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen (mindestens)</th><th>je 100.000</th></tr></thead><tbody>
-${d.glowIndex.map((g) => { const p = d.praxisdichte.find((x) => x.stadt === g.stadt); return `<tr><td>${esc(g.stadt)}</td><td>${g.einwohner.toLocaleString("de-DE")}</td><td>${g.suchen.toLocaleString("de-DE")}</td><td>${g.wert}</td><td>${p.praxen}</td><td>${komma(p.wert)}</td></tr>`; }).join("")}
-</tbody></table>
+<p class="text breit">Auf 100.000 Einwohner kommen in <b>${esc(d.glowIndex[0].stadt)}</b> ${d.glowIndex[0].wert} Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen, so viele wie in keiner anderen der ${d.glowIndex.length} größten Städte. Gemessen an der Einwohnerzahl hat <b>${esc(d.praxisdichte[0].stadt)}</b> die meisten Praxen: ${komma(d.praxisdichte[0].wert)} je 100.000 Einwohner. Kleine Abstände sagen wenig aus, mehr dazu in der Methode.</p>
 </section>
 
 <section class="abschnitt">
@@ -166,6 +163,10 @@ ${d.zonen.zeilen.map((z) => `<tr><td>${esc(z.name)}</td><td>${esc(z.alle)}</td><
 <p class="klein">Anteil an ${d.zonen.termine.toLocaleString("de-DE")} Terminen mit dokumentierten Zonen. Häufigste Kombinationen: ${esc(kombis)}.</p>
 <table><thead><tr><th>Hyaluron: Bereich</th><th>Anteil</th></tr></thead><tbody>
 ${d.hyaluronOrte.map((h) => `<tr><td>${esc(h.ort)}</td><td>${esc(h.anteil)}</td></tr>`).join("")}
+</tbody></table>
+<h4>Suchen und Praxen in den ${d.glowIndex.length} größten Städten</h4>
+<table class="eng"><thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen</th><th>je 100.000</th></tr></thead><tbody>
+${d.glowIndex.map((g) => { const p = d.praxisdichte.find((x) => x.stadt === g.stadt); return `<tr><td>${esc(g.stadt)}</td><td>${g.einwohner.toLocaleString("de-DE")}</td><td>${g.suchen.toLocaleString("de-DE")}</td><td>${g.wert}</td><td>${p.praxen}</td><td>${komma(p.wert)}</td></tr>`; }).join("")}
 </tbody></table>
 </section>
 

@@ -69,12 +69,12 @@ export type Diagramm = { id: string; titel: string; unter: string; svg: string; 
 export function maennerJeStadt(d: Bericht): Diagramm {
   const id = "dia-maenner";
   const staedte = [...d.staedte].sort((a: any, b: any) => b.maenner - a.maenner);
-  const L = 126, top = 4, row = 30, max = 16.5;
+  const L = 126, top = 50, row = 30, max = 16.5; // top und row wie alterJeStadt: die Zeilen liegen nebeneinander auf einer Höhe
   const sk = (W - L - 52) / max;
   type Zeile = { name: string; v: number; farbe: string; y: number; fett?: boolean };
   const zeilen: Zeile[] = [...staedte.map((st: any, i: number) => ({ name: st.stadt, v: st.maenner, farbe: i === 0 ? F.akzent : F.sanft, y: top + i * row })),
     { name: "Alle Städte", v: d.gesamt.maenner, farbe: F.dunkel, y: top + staedte.length * row + 10, fett: true }];
-  let s = "";
+  let s = legende(14, [[F.akzent, "höchster Anteil"], [F.sanft, "weitere Städte"], [F.dunkel, "alle"]]);
   for (const z of zeilen) {
     s += t(L - 8, z.y + 19, z.name, { anchor: "end", fill: z.fett ? F.dunkel : F.text, weight: z.fett ? 700 : 400 });
     s += balken(L, z.y + 6, z.v * sk, 18, z.farbe);
@@ -91,7 +91,8 @@ export function maennerJeStadt(d: Bericht): Diagramm {
 /** Gestapelte Balken: unter 30 / dazwischen / ab 50, dazu das Median-Alter. */
 export function alterJeStadt(d: Bericht): Diagramm {
   const id = "dia-alter";
-  const staedte = [...d.staedte].sort((a: any, b: any) => b.unter30 - a.unter30 || a.median - b.median);
+  // gleiche Reihenfolge wie maennerJeStadt, damit man eine Stadt quer über beide Grafiken lesen kann
+  const staedte = [...d.staedte].sort((a: any, b: any) => b.maenner - a.maenner);
   const L = 126, R = 342, top = 50, row = 30;
   const bw = R - L;
   let s = legende(14, [[F.akzent, "unter 30"], [F.sanft, "30 bis 49"], [F.dunkel, "ab 50 Jahre"]]);
@@ -115,7 +116,7 @@ export function alterJeStadt(d: Bericht): Diagramm {
     .map((x: any) => `${x.stadt} ${x.unter30} % unter 30, ${x.ab50} % ab 50, Median ${de(x.median)} Jahre`)
     .join("; ")}. Alle Städte: ${d.gesamt.unter30} % unter 30, ${d.gesamt.ab50} % ab 50, Median ${d.gesamt.median} Jahre.`;
   const titel = "Wie alt die Kunden sind";
-  return { id, titel, unter: "Alter der Kunden, je Stadt", beschreibung, svg: rahmen(id, top + staedte.length * row + 10 + row + 6, titel, beschreibung, s) };
+  return { id, titel, unter: "Anteil unter 30 und ab 50, dazu der Median", beschreibung, svg: rahmen(id, top + staedte.length * row + 10 + row + 6, titel, beschreibung, s) };
 }
 
 const merkmalName = (m: string) => {
@@ -155,7 +156,7 @@ export function alterBehandlung(d: Bericht): Diagramm {
   const zeilen = d.geschlecht
     .filter((g: any) => /^Alter bei /.test(g.merkmal))
     .map((g: any) => ({ name: g.merkmal.replace(/^Alter bei /, "").replace(/ \(Median\)$/, ""), f: prozent(g.frauen), m: prozent(g.maenner), tf: g.frauen, tm: g.maenner }));
-  const x0 = 24, x1 = 384, a = 25, b = 50, top = 36, row = 58;
+  const x0 = 24, x1 = 384, a = 25, b = 50, top = 36, row = 68; // row so, dass die Grafik so hoch ist wie frauenMaenner
   const x = (v: number) => x0 + ((v - a) / (b - a)) * (x1 - x0);
   const h = top + zeilen.length * row + 26;
   let s = `<circle cx="6" cy="10" r="6" fill="${F.akzent}"/>` + t(18, 15, "Frauen", { size: 13, fill: F.text });
@@ -184,7 +185,7 @@ export function alterBehandlung(d: Bericht): Diagramm {
 export function behandlungen(d: Bericht): Diagramm {
   const id = "dia-behandlungen";
   const zeilen = d.behandlungen.zeilen;
-  const top = 30, row = 40;
+  const top = 34, row = 61; // so hoch wie Zonen und Hyaluron zusammen
   const max = Math.max(...zeilen.map((z: any) => prozent(z.alle)));
   const sk = (W - 52) / max;
   const farbe = (n: string) => (/^Faltenbehandlung/.test(n) ? F.akzent : /^Hyaluron/.test(n) ? F.dunkel : F.grau);
@@ -192,9 +193,9 @@ export function behandlungen(d: Bericht): Diagramm {
   zeilen.forEach((z: any, i: number) => {
     const y = top + i * row;
     const w = prozent(z.alle) * sk;
-    s += t(0, y + 13, z.name, { size: 13, fill: F.text });
-    s += balken(0, y + 19, w, 14, farbe(z.name), 3);
-    s += t(Math.max(w, 2) + 6, y + 31, z.alle, { size: 13, weight: 700 });
+    s += t(0, y + 16, z.name, { fill: F.text });
+    s += balken(0, y + 24, w, 22, farbe(z.name));
+    s += t(Math.max(w, 2) + 6, y + 40, z.alle, { weight: 700 });
   });
   const beschreibung = `Anteil an ${d.behandlungen.termine.toLocaleString("de-DE")} abgeschlossenen Terminen: ${zeilen.map((z: any) => `${z.name} ${z.alle}`).join(", ")}.`;
   const titel = "Die häufigsten Behandlungen";
@@ -258,7 +259,7 @@ export function hyaluronDonut(d: Bericht): Diagramm {
   const id = "dia-hyaluron";
   const orte = d.hyaluronOrte;
   const farben = [F.akzent, F.dunkel, F.sanft, F.grau];
-  const cx = 200, cy = 100, rr = 76, sw = 30;
+  const cx = 88, cy = 92, rr = 72, sw = 30;
   const U = 2 * Math.PI * rr;
   const summe = orte.reduce((a: number, o: any) => a + prozent(o.anteil), 0);
   let s = "", lauf = 0;
@@ -270,16 +271,17 @@ export function hyaluronDonut(d: Bericht): Diagramm {
   });
   s += t(cx, cy + 4, orte[0].anteil, { size: 28, weight: 700, anchor: "middle" });
   s += t(cx, cy + 24, orte[0].ort, { size: 13, anchor: "middle", fill: F.text });
-  const y0 = 214;
+  const y0 = cy + 5 - ((orte.length - 1) * 32) / 2;
   orte.forEach((o: any, i: number) => {
-    const y = y0 + i * 24;
-    s += `<rect x="40" y="${y - 11}" width="12" height="12" rx="3" fill="${farben[i % farben.length]}"/>`;
-    s += t(60, y, o.ort, { size: 13, fill: F.text });
-    s += t(360, y, o.anteil, { size: 13, weight: 700, anchor: "end" });
+    const y = y0 + i * 32;
+    s += `<rect x="182" y="${r(y - 11)}" width="12" height="12" rx="3" fill="${farben[i % farben.length]}"/>`;
+    // Zusatz in Klammern steht in der Tabelle, hier ist dafür kein Platz
+    s += t(200, y, o.ort.replace(/ \(.*\)$/, ""), { size: 13, fill: F.text });
+    s += t(W, y, o.anteil, { size: 13, weight: 700, anchor: "end" });
   });
   const beschreibung = `Wo Hyaluron gespritzt wird, Anteil der Hyaluron-Behandlungen: ${orte.map((o: any) => `${o.ort} ${o.anteil}`).join(", ")}.`;
   const titel = "Wo Hyaluron gespritzt wird";
-  return { id, titel, unter: "Anteil der Hyaluron-Behandlungen", beschreibung, svg: rahmen(id, y0 + orte.length * 24 - 6, titel, beschreibung, s) };
+  return { id, titel, unter: "Anteil der Hyaluron-Behandlungen", beschreibung, svg: rahmen(id, 184, titel, beschreibung, s) };
 }
 
 /** Vergleich mit DGÄPC, VDÄPC und UKE: Balkengruppen mit eigenem Maßstab. */
@@ -305,14 +307,14 @@ export function vergleich(d: Bericht): Diagramm {
   const beschreibung = gruppen
     .map((g: any) => `${g.titel}: ${g.balken.map((b: any) => `${name(b)} ${b.text ?? `${de(b.wert)} %`}`).join(", ")}`)
     .join(". ") + ". Die Erhebungen zählen unterschiedlich und sind nicht eins zu eins vergleichbar.";
-  const titel = "Drei Werte im Vergleich";
+  const titel = "Männer, Lippen und Schwitzen im Vergleich";
   return { id, titel, unter: "Unterschiedliche Grundlagen, siehe Tabelle", beschreibung, svg: rahmen(id, y - 10, titel, beschreibung, s) };
 }
 
 /** Rangliste der Städte mit Wert je 100.000 Einwohner; Städte mit Kundendaten farblich abgesetzt. */
 function rangliste(d: Bericht, id: string, zeilen: any[], titel: string, unter: string, einleitung: string): Diagramm {
   const eigene = new Set(d.staedte.map((s: any) => s.stadt));
-  const L = 162, row = 27, top = 26;
+  const L = 162, row = 24, top = 26;
   const sk = (W - L - 40) / Math.max(...zeilen.map((z: any) => z.wert));
   const zahl = (n: number) => (Number.isInteger(zeilen[0].wert) ? String(n) : n.toFixed(1).replace(".", ","));
   let s = legende(12, [[F.akzent, "Stadt mit Kundendaten"], [F.sanft, "weitere Stadt"]]);
@@ -336,8 +338,8 @@ export function glowIndex(d: Bericht): Diagramm {
 
 /** Praxisdichte: erfasste Praxen je 100.000 Einwohner (Mindestwerte, siehe Methode). */
 export function praxisdichte(d: Bericht): Diagramm {
-  return rangliste(d, "dia-praxen", d.praxisdichte, "Praxen je Stadt", "Mindestens so viele Praxen je 100.000 Einwohner",
-    "Praxen mit Faltenbehandlung oder Filler je 100.000 Einwohner, Mindestwerte");
+  return rangliste(d, "dia-praxen", d.praxisdichte, "Praxen je Stadt", "Anzahl Praxen je 100.000 Einwohner",
+    "Praxen mit Faltenbehandlung oder Filler je 100.000 Einwohner");
 }
 
 export function alleDiagramme(d: Bericht) {
