@@ -42,6 +42,8 @@
       </div>
     </UiLayoutSectionBlock>
 
+    <BlockHyaluronAktion />
+
     <!-- 1. Auf einen Blick: Kurzantwort + Steckbrief -->
     <UiLayoutSectionBlock spacing="sibling">
       <div class="seo-card" data-track-placement="seo_facts">

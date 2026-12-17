@@ -7,6 +7,7 @@ import { sanitizeReviewsDeep } from "#shared/reviewPrivacy";
 import { rewriteBeforeAfterDeep, rewritesBeforeAfterFor } from "#shared/beforeAfterWording";
 import { normalizePriceWordingDeep } from "#shared/priceWording";
 import { btxToBotoxDeep } from "#shared/seoTerms";
+import { hyaluronAktionFuerStrapiPfad, wendeHyaluronAktionAn } from "#shared/wwwHyaluronAktion";
 import { applyTextCorrections, correctionsFor, type TextCorrection } from "#shared/textCorrections";
 import textCorrections from "../../assets/text-corrections.json";
 import { startguthabenDeep } from "#shared/startguthabenText";
@@ -232,7 +233,12 @@ async function fetchFromStrapiProcessed(
   // rechnet Neukundenpreise selbst um (shared/newCustomerOffer.ts).
   const config = useRuntimeConfig(event);
   const siteMode = config.siteMode || config.public.siteMode;
-  return siteMode === 'ads' ? rewritten : normalizePriceWordingDeep(rewritten);
+  if (siteMode === 'ads') return rewritten;
+  const normalized = normalizePriceWordingDeep(rewritten);
+  // Aktionspreis Hyaluron 99,99 € (Benjamin 17.12.2026), nur deutsche Seiten.
+  const locale = proxyQuery(event).get('locale');
+  const aktion = !locale || locale === 'de' ? hyaluronAktionFuerStrapiPfad(strapiPath) : null;
+  return aktion ? wendeHyaluronAktionAn(normalized, aktion.preisCent) : normalized;
 }
 
 async function fetchFromStrapiByMode(

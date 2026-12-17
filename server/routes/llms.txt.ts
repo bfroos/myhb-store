@@ -7,6 +7,7 @@
  * einem Strapi-Fehler der letzte gute Stand (stale). Auf go. aus wie die
  * Sitemap.
  */
+import { hyaluronAktion, wendeHyaluronAktionAn } from "#shared/wwwHyaluronAktion";
 import qs from "qs";
 import { buildLlmsText } from "#shared/llmsText";
 
@@ -41,7 +42,14 @@ export default defineCachedEventHandler(
       $fetch<{ data: any[] }>(`${base}/api/locations?${locQuery}`),
       $fetch<{ data: { productCategories?: any[] } }>(`${base}/api/prices-page/with-product-categories?locale=de`),
     ]);
-    const body = buildLlmsText(siteUrl, locs?.data ?? [], prices?.data?.productCategories ?? []);
+    // Aktionspreis Hyaluron wie auf den Seiten (shared/wwwHyaluronAktion.ts).
+    const aktion = hyaluronAktion();
+    const kategorien = prices?.data?.productCategories ?? [];
+    const body = buildLlmsText(
+      siteUrl,
+      locs?.data ?? [],
+      aktion ? wendeHyaluronAktionAn(kategorien, aktion.preisCent) : kategorien,
+    );
     setHeader(event, "Content-Type", "text/plain; charset=utf-8");
     return body;
   },

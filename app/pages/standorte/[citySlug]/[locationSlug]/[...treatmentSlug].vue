@@ -27,6 +27,7 @@
       :hidden-blocks="(treatmentPage as any)?.hiddenBlocks"
     >
       <template #afterHero>
+        <BlockHyaluronAktion v-if="hyaluronHinweisZeigen" :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
         <BlockTreatmentAnswer
           v-if="answer"
           :headline="answerHeadline((treatmentPage as any)?.pathKey, treatmentPage?.name, location?.city?.name)"
@@ -96,6 +97,7 @@ import { ADS_NO_DISCOUNT, ADS_OFFER_AB_ENABLED, ADS_OFFER_REDIRECT_SCRIPT } from
 import { rememberOfferVariant } from "~/lib/offerVariant";
 import { seoPilotCity } from "#shared/seoPilotLippen";
 import { applyLocalFacts } from "#shared/localFacts";
+import { aktionspreisDeep, hyaluronAktion, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
 import { extraFaqsForSchema, seoCityExtra } from "#shared/seoCityExtras";
 import { applyLocalText, localTextKey, type SeoLocalText } from "#shared/seoLocalTexts";
 import { applyHeadlineFixes, type HeadlineFixes } from "#shared/headlineFixes";
@@ -141,8 +143,14 @@ const seoPilot = computed(() => {
   const slug = Array.isArray(p.treatmentSlug) ? p.treatmentSlug.join("/") : String(p.treatmentSlug ?? "");
   const city = seoPilotCity(String(p.citySlug ?? ""), String(p.locationSlug ?? ""), slug);
   // #312: Standortfakten aus Strapi gewinnen, sonst Text im Code.
-  return city ? applyLocalFacts(city, location.value?.localFacts) : null;
+  if (!city) return null;
+  const page = applyLocalFacts(city, location.value?.localFacts);
+  const aktion = hyaluronAktion(city.citySlug, city.locationSlug);
+  return aktion ? aktionspreisDeep(page, aktion.preisCent) : page;
 });
+const hyaluronHinweisZeigen = computed(
+  () => !isAdsMode.value && zeigtHyaluronHinweis((treatmentPage.value as any)?.pathKey),
+);
 // www: E24 #346, lokale Ergaenzung unter der Strapi-Seite. Nicht neben dem
 // Pilot und nicht auf go.
 const cityExtra = computed(() => {

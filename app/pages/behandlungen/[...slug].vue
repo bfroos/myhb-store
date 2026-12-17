@@ -5,7 +5,7 @@
     v-if="seoPilotHub && fixedBlocks.hero"
     :hero="fixedBlocks.hero"
     :treatment-page="treatmentPage"
-    :content="SEO_HUB_LIPPEN"
+    :content="hubContent"
   />
   <template v-else>
   <BlockTreatmentHero
@@ -13,6 +13,7 @@
     v-bind="heroWithSeoH1"
     show-floating-cta
   />
+  <BlockHyaluronAktion v-if="zeigtHyaluronHinweis(treatmentPage?.pathKey)" />
   <BlockRenderer v-if="promoBlocks.length" :blocks="promoBlocks" />
   <BlockTreatmentAnswer
     v-if="answer"
@@ -69,11 +70,16 @@ import { SEO_HUB_LIPPEN, isSeoPilotHub } from "#shared/seoPilotLippen";
 import { answerHeadline, treatmentAnswer } from "#shared/treatmentAnswer";
 import { purchaseFaqs } from "#shared/purchaseFaq";
 import { seoTitleFor } from "#shared/seoTitles";
+import { aktionspreisDeep, hyaluronAktion, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
 import { anfrageZiel, isKlinikBehandlung } from "#shared/klinik";
 import { hatHautanalyseBlock, seitenSlug } from "#shared/hautanalyseCta";
 
 const config = useRuntimeConfig();
 const { isAdsMode } = useSiteModeFlags();
+const hubContent = computed(() => {
+  const aktion = hyaluronAktion();
+  return aktion ? aktionspreisDeep(SEO_HUB_LIPPEN, aktion.preisCent) : SEO_HUB_LIPPEN;
+});
 const { t } = useI18n();
 const {
   fetchTreatment,
@@ -178,7 +184,7 @@ if (treatmentPageLoaded) {
   usePageI18nParams(localizations.value, "pathKey");
   await setPageSeo(
     seoPilotHub.value
-      ? { ...(seo.value ?? {}), metaTitle: SEO_HUB_LIPPEN.metaTitle, metaDescription: SEO_HUB_LIPPEN.metaDescription }
+      ? { ...(seo.value ?? {}), metaTitle: hubContent.value.metaTitle, metaDescription: hubContent.value.metaDescription }
       : seoTitle.value
         ? ({ ...(seo.value ?? {}), metaTitle: seoTitle.value.title } as any)
         : seo.value,

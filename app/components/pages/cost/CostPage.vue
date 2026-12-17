@@ -14,6 +14,8 @@
       </div>
     </UiLayoutSectionBlock>
 
+    <BlockHyaluronAktion v-if="config.slug === 'hyaluron-spritzen-kosten'" />
+
     <!-- Zonen (Muskelrelaxans) -->
     <UiLayoutSectionBlock v-if="zoneRows.length" spacing="sibling">
       <div class="cost-card cost-card--soft" data-track-placement="cost_zones">
