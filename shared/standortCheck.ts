@@ -1,5 +1,5 @@
 /**
- * Standort-Check für die Praxissoftware (E34, myhb-app/myhb-os#2441).
+ * Standort-Check für die Praxissoftware (E34, myhb-app/myhb-os#2471).
  * Einfaches Modell mit vier Faktoren und offenen Gewichten. Verglichen werden nur
  * die 30 größten Städte, weil es nur dort Google-Suchen UND Praxiszahlen gibt
  * (shared/studie2026.json). Für alle anderen Orte: keine Aussage, nur amtliche Werte.
@@ -11,19 +11,29 @@
  */
 export type FaktorId = "jePraxis" | "je100k" | "einkommen" | "alter2564";
 
-export const FAKTOREN: { id: FaktorId; name: string; gewicht: number; einheit: string; stellen: number; warum: string; hoch: string; tief: string }[] = [
-  { id: "jePraxis", name: "Suchen je Praxis", gewicht: 40, einheit: "Suchen im Monat je Praxis", stellen: 0,
-    warum: "Wie viele Google-Suchen nach Faltenbehandlung und Lippen auf eine gezählte Praxis kommen. Je mehr, desto größer die Lücke.",
+export type Faktor = {
+  id: FaktorId; name: string; gewicht: number; stellen: number;
+  /** Zeile unter dem Namen in der Tabelle */ einheit: string;
+  /** Text hinter der Zahl im Satz und hinter dem Median */ nach: string; nachMedian: string;
+  warum: string; hoch: string; tief: string;
+};
+export const FAKTOREN: Faktor[] = [
+  { id: "jePraxis", name: "Suchen je Praxis", gewicht: 40, stellen: 0,
+    einheit: "Google-Suchen im Monat je gezählter Praxis", nach: " im Monat", nachMedian: "",
+    warum: "So viele Google-Suchen nach Faltenbehandlung und Lippen kommen im Monat auf jede gezählte Praxis. Je höher der Wert, desto weniger Praxen stehen der Nachfrage gegenüber.",
     hoch: "Auf jede Praxis kommen viele Suchen", tief: "Auf jede Praxis kommen wenige Suchen" },
-  { id: "je100k", name: "Interesse", gewicht: 25, einheit: "Suchen im Monat je 100.000 Einwohner", stellen: 0,
-    warum: "Wie oft gemessen an der Einwohnerzahl gesucht wird.",
+  { id: "je100k", name: "Interesse", gewicht: 25, stellen: 0,
+    einheit: "Google-Suchen im Monat je 100.000 Einwohner", nach: " Suchen im Monat je 100.000 Einwohner", nachMedian: "",
+    warum: "So oft wird im Verhältnis zur Einwohnerzahl nach den Behandlungen gesucht.",
     hoch: "Das Interesse ist hoch", tief: "Das Interesse ist gering" },
-  { id: "einkommen", name: "Einkommen", gewicht: 20, einheit: "€ verfügbares Einkommen je Einwohner und Jahr", stellen: 0,
-    warum: "Was den Menschen nach Steuern und Abgaben bleibt. Ästhetische Behandlungen zahlen sie selbst.",
-    hoch: "Die Menschen haben mehr Geld zur Verfügung", tief: "Die Menschen haben weniger Geld zur Verfügung" },
-  { id: "alter2564", name: "Altersgruppe 25 bis 64", gewicht: 15, einheit: "% der Einwohner sind 25 bis 64 Jahre alt", stellen: 1,
+  { id: "einkommen", name: "Einkommen", gewicht: 20, stellen: 0,
+    einheit: "Verfügbares Einkommen je Einwohner und Jahr in €", nach: " € je Einwohner und Jahr", nachMedian: " €",
+    warum: "So viel Geld bleibt den Menschen nach Steuern und Abgaben. Das ist wichtig, weil sie ästhetische Behandlungen selbst bezahlen.",
+    hoch: "Das verfügbare Einkommen ist hoch", tief: "Das verfügbare Einkommen ist niedrig" },
+  { id: "alter2564", name: "Altersgruppe 25 bis 64", gewicht: 15, stellen: 1,
+    einheit: "Anteil der 25- bis 64-Jährigen in %", nach: " %", nachMedian: " %",
     warum: "In diesem Alter sind die meisten Kunden ästhetischer Praxen.",
-    hoch: "Viele Einwohner sind im passenden Alter", tief: "Weniger Einwohner sind im passenden Alter" },
+    hoch: "Viele Einwohner sind zwischen 25 und 64 Jahre alt", tief: "Wenige Einwohner sind zwischen 25 und 64 Jahre alt" },
 ];
 
 export type Ort = {
@@ -123,9 +133,9 @@ export function spannen(z: Zeile[], durchlaeufe = 2000, saat = 2026): Spanne[] {
 }
 
 export const GRUPPEN: Record<Gruppe, { titel: string; satz: string }> = {
-  vorn: { titel: "Vorn im Städtevergleich", satz: "Die Stadt bleibt auch dann unter den ersten zehn, wenn wir mit anderen Annahmen rechnen." },
-  mitte: { titel: "Im Mittelfeld", satz: "Hier entscheidet die Lage in der Stadt mehr als die Stadt selbst." },
-  hinten: { titel: "Hinten im Städtevergleich", satz: "Die Zahlen sprechen eher für andere Städte. Ein guter Standort kann trotzdem funktionieren." },
+  vorn: { titel: "Vorn im Städtevergleich", satz: "Auch mit anderen Annahmen bleibt die Stadt unter den ersten zehn." },
+  mitte: { titel: "Im Mittelfeld", satz: "Die Abstände zu den anderen Städten im Mittelfeld sind klein." },
+  hinten: { titel: "Hinten im Städtevergleich", satz: "Die Zahlen sprechen eher für andere Städte. Ein guter Standort kann hier trotzdem funktionieren." },
 };
 
 /** Stärken und Schwächen: nur das obere und untere Viertel der Skala, damit kleine Abstände nicht zählen. */
@@ -135,6 +145,13 @@ export function staerkenSchwaechen(e: Ergebnis) {
     schwaechen: FAKTOREN.filter((f) => e.teil[f.id] <= 25),
   };
 }
+
+/** "A, B und C" */
+export const aufzaehlung = (w: string[]) => (w.length < 2 ? w.join("") : `${w.slice(0, -1).join(", ")} und ${w.at(-1)}`);
+
+/** z. B. "30 im Monat (Median: 23)", steht hinter hoch/tief und einem Doppelpunkt. */
+export const faktorSatz = (f: Faktor, wert: number, median: number) =>
+  `${zahl(wert, f.stellen)}${f.nach} (Median: ${zahl(median, f.stellen)}${f.nachMedian})`;
 
 export const zahl = (x: number, stellen = 0) =>
   x.toLocaleString("de-DE", { minimumFractionDigits: stellen, maximumFractionDigits: stellen });
@@ -158,8 +175,8 @@ export const QUELLEN = [
   { name: "Einwohner, Alter und Arbeitslose 2024: Statistische Ämter der Länder und Bundesagentur für Arbeit, aufbereitet von der Bertelsmann Stiftung, www.wegweiser-kommune.de (CC0)", url: "https://www.wegweiser-kommune.de" },
 ];
 export const GRENZEN = [
-  "Der Check vergleicht Städte. Er sagt nicht, ob sich deine Praxis rechnet. Miete, Lage, Team, Preise und dein Können stecken nicht darin.",
-  "Unsere Praxisliste ist nicht vollständig. Wir schätzen, dass sie 55 bis 85 % aller Praxen enthält.",
-  "Google zählt auch Suchen von Pendlern und Besuchern mit. Städte mit großem Umland wirken dadurch stärker.",
+  "Der Check vergleicht Städte. Ob sich deine Praxis rechnet, sagt er nicht, denn Miete, Lage, Team, Preise und dein Können sind nicht berücksichtigt.",
+  "Unsere Praxisliste ist nicht vollständig. Wir schätzen, dass darin 55 bis 85 % aller Praxen stehen.",
+  "Google zählt auch Suchen von Pendlern und Besuchern mit. Städte mit großem Umland schneiden dadurch besser ab.",
   "Kleine Abstände sagen nichts aus. Deshalb runden wir auf 5 Punkte und zeigen eine Spanne.",
 ];

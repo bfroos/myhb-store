@@ -2,7 +2,7 @@ import { test } from "node:test";
 import assert from "node:assert/strict";
 import studie from "./studie2026.json" with { type: "json" };
 import daten from "./standortCheckDaten.json" with { type: "json" };
-import { bewerte, FAKTOREN, GRENZEN, GRUPPEN, spannen, sucheOrte, zeilen, type Ort, type Zeile } from "./standortCheck.ts";
+import { faktorSatz, bewerte, FAKTOREN, GRENZEN, GRUPPEN, spannen, sucheOrte, zeilen, type Ort, type Zeile } from "./standortCheck.ts";
 
 const orte = daten.orte as Ort[];
 const z = zeilen(studie, orte);
@@ -37,4 +37,10 @@ test("Ortssuche: Umlaute, Anfang, größte Stadt zuerst", () => {
 test("keine Markennamen, kein Versprechen", () => {
   const text = JSON.stringify([FAKTOREN, GRUPPEN, GRENZEN]);
   assert.doesNotMatch(text, /botox|dysport|garantier|rentab/i);
+});
+
+test("Faktor-Sätze lesen sich als ganzer Satz", () => {
+  const f = (id: string) => FAKTOREN.find((x) => x.id === id)!;
+  assert.equal(faktorSatz(f("jePraxis"), 30.2, 23.1), "30 im Monat (Median: 23)");
+  assert.equal(faktorSatz(f("alter2564"), 57.2, 55), "57,2 % (Median: 55,0 %)");
 });

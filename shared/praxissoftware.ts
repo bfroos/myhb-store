@@ -26,6 +26,8 @@
 import preise from "./praxissoftwarePreise.json" with { type: "json" };
 
 export const SW_BASIS = "/praxissoftware-aesthetische-medizin";
+/** Standort-Check fuer Aerzte, die gruenden (docs/standort-check.md). */
+export const SW_STANDORT_CHECK = `${SW_BASIS}/standort-check`;
 export const SW_SITE = "https://www.myhealthandbeauty.com";
 export const SW_PREISE = preise;
 export const SW_FREIGEGEBEN: boolean = preise.freigegeben === true;
