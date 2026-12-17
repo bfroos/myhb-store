@@ -170,7 +170,7 @@ export function sucheOrte(orte: Ort[], eingabe: string, max = 8): Ort[] {
 
 export const QUELLEN = [
   { name: "Google-Suchen: Google Keyword-Planer, vier Suchbegriffe, Monatsdurchschnitt Dezember 2025 bis November 2026", url: "https://www.myhealthandbeauty.com/studie/schoenheitsatlas" },
-  { name: "Praxen: eigene Zählung, Dezember 2026, ohne Heilpraktiker, Kosmetikstudios und die Praxen von MY HEALTH & BEAUTY", url: "https://www.myhealthandbeauty.com/studie/schoenheitsatlas" },
+  { name: "Praxen: eigene Zählung, Dezember 2026, ohne Heilpraktiker, Kosmetikstudios und die Standorte von MY HEALTH & BEAUTY", url: "https://www.myhealthandbeauty.com/studie/schoenheitsatlas" },
   { name: "Verfügbares Einkommen je Einwohner 2024: Arbeitskreis „Volkswirtschaftliche Gesamtrechnungen der Länder“, Reihe 2 Band 3, November 2026", url: "https://www.statistikportal.de/de/vgrdl/ergebnisse-kreisebene/einkommen-kreise" },
   { name: "Einwohner, Alter und Arbeitslose 2024: Statistische Ämter der Länder und Bundesagentur für Arbeit, aufbereitet von der Bertelsmann Stiftung, www.wegweiser-kommune.de (CC0)", url: "https://www.wegweiser-kommune.de" },
 ];

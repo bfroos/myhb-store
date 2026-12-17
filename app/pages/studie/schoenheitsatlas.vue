@@ -7,7 +7,7 @@
         <p class="pp__lead">
           Wie wächst der Markt für ästhetische Medizin? In welcher der {{ R.glowIndex.length }} größten deutschen Städte wird am meisten
           nach Faltenbehandlung gegoogelt, und wo gibt es die meisten Praxen? Dazu haben wir die Termine von {{ R.kunden.toLocaleString("de-DE") }} Kunden
-          unserer Praxen in neun Städten ausgewertet: Wer kommt, in welchem Alter und wofür?
+          an unseren Standorten in neun Städten ausgewertet: Wer kommt, in welchem Alter und wofür?
         </p>
         <div class="pp__knoepfe">
           <a :href="R.pdf" class="pp__knopf" download @click="klick('pdf_hero')">Ausgabe 2026 als PDF</a>
@@ -18,6 +18,20 @@
           <li><strong>{{ R.glowIndex.length }}</strong><span>Städte im Vergleich</span></li>
           <li><strong>{{ suchenGesamt.toLocaleString("de-DE") }}</strong><span>Google-Suchen im Monat</span></li>
           <li><strong>{{ R.kunden.toLocaleString("de-DE") }}</strong><span>Kunden in neun Städten</span></li>
+        </ul>
+      </div>
+    </section>
+
+    <section class="pp__abschnitt pp__abschnitt--hell">
+      <div class="pp__breite">
+        <p class="pp__eyebrow">Ausgabe {{ R.stand }}</p>
+        <h2>Die wichtigsten Ergebnisse 2026</h2>
+        <ul class="pp__karten pp__karten--drei studie__ergebnisse" role="list">
+          <li v-for="e in R.ergebnisse" :key="e.titel" class="pp__karte">
+            <span class="studie__zahl">{{ e.zahl }}</span>
+            <h3>{{ e.titel }}</h3>
+            <p>{{ e.text }}</p>
+          </li>
         </ul>
       </div>
     </section>
@@ -175,20 +189,6 @@
 
     <section class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Ausgabe {{ R.stand }}</p>
-        <h2>Die wichtigsten Ergebnisse 2026</h2>
-        <ul class="pp__karten pp__karten--drei studie__ergebnisse" role="list">
-          <li v-for="e in R.ergebnisse" :key="e.titel" class="pp__karte">
-            <span class="studie__zahl">{{ e.zahl }}</span>
-            <h3>{{ e.titel }}</h3>
-            <p>{{ e.text }}</p>
-          </li>
-        </ul>
-      </div>
-    </section>
-
-    <section class="pp__abschnitt">
-      <div class="pp__breite">
         <p class="pp__eyebrow">Die Städte</p>
         <h2>Männeranteil und Alter je Stadt</h2>
         <div class="studie__raster">
@@ -218,7 +218,7 @@
       </div>
     </section>
 
-    <section class="pp__abschnitt pp__abschnitt--hell">
+    <section class="pp__abschnitt">
       <div class="pp__breite">
         <p class="pp__eyebrow">Frauen und Männer</p>
         <h2>Frauen und Männer im Vergleich</h2>
@@ -261,7 +261,7 @@
       </div>
     </section>
 
-    <section class="pp__abschnitt">
+    <section class="pp__abschnitt pp__abschnitt--hell">
       <div class="pp__breite">
         <p class="pp__eyebrow">Behandlungen</p>
         <h2>Was behandelt wird</h2>
@@ -319,7 +319,7 @@
       </div>
     </section>
 
-    <section class="pp__abschnitt pp__abschnitt--hell">
+    <section class="pp__abschnitt">
       <div class="pp__breite">
         <p class="pp__eyebrow">Einordnung</p>
         <h2>Im Vergleich mit anderen Erhebungen</h2>
