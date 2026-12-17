@@ -2,29 +2,29 @@
   <div class="pp studie">
     <section class="pp__hero">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Studienreihe</p>
+        <p class="pp__eyebrow">{{ R.reihe.untertitel }}</p>
         <h1>{{ R.titel }}</h1>
         <p class="pp__lead">
-          {{ R.reihe.untertitel }}. Wer lässt sich in welcher Stadt behandeln? Frauen und Männer, Alter und
-          Behandlungen, ausgewertet aus echten Terminen. Neu: die Ausgabe {{ R.stand }} mit
-          {{ R.kunden.toLocaleString("de-DE") }} Kunden in neun Städten.
+          Die Studie vergleicht die {{ R.glowIndex.length }} größten Städte Deutschlands: Wo wird am meisten nach
+          Faltenbehandlung und Lippen gegoogelt, und wo gibt es die meisten Praxen? Dazu zeigen Termine von
+          {{ R.kunden.toLocaleString("de-DE") }} Kunden unserer Praxen in neun Städten, wer sich wofür entscheidet.
         </p>
         <div class="pp__knoepfe">
           <a :href="R.pdf" class="pp__knopf" download @click="klick('pdf_hero')">Ausgabe 2026 als PDF</a>
           <a href="#zitieren" class="pp__knopf pp__knopf--rand">Für die Presse</a>
         </div>
         <ul class="studie__kpis" role="list">
-          <li><strong>{{ R.kunden.toLocaleString("de-DE") }}</strong><span>Kunden ausgewertet</span></li>
-          <li><strong>{{ R.staedte.length }}</strong><span>Städte</span></li>
-          <li><strong>{{ de(R.gesamt.maenner) }} %</strong><span>Männer insgesamt</span></li>
-          <li><strong>{{ R.gesamt.median }}</strong><span>Jahre mittleres Alter (Median)</span></li>
+          <li><strong>{{ R.glowIndex.length }}</strong><span>Städte im Vergleich</span></li>
+          <li><strong>{{ suchenGesamt.toLocaleString("de-DE") }}</strong><span>Google-Suchen im Monat</span></li>
+          <li><strong>{{ R.praxenBundesweit.toLocaleString("de-DE") }}</strong><span>Praxen bundesweit gezählt</span></li>
+          <li><strong>{{ R.kunden.toLocaleString("de-DE") }}</strong><span>Kunden in neun Städten</span></li>
         </ul>
       </div>
     </section>
 
     <section class="pp__abschnitt">
       <div class="pp__breite">
-        <p class="pp__eyebrow">Glow-Index</p>
+        <p class="pp__eyebrow">Nachfrage und Angebot</p>
         <h2>Suchen und Praxen im Städtevergleich</h2>
         <div class="studie__raster">
           <StudieGrafik :d="G.glow" />
@@ -36,21 +36,19 @@
             im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt {{ platz2.stadt }} mit {{ platz2.wert }}.
           </p>
           <p>
-            <strong>Praxen:</strong> Gemessen an der Einwohnerzahl hat {{ dichte1.stadt }} die meisten. Auf 100.000 Einwohner kommen dort mindestens
+            <strong>Praxen:</strong> Gemessen an der Einwohnerzahl hat {{ dichte1.stadt }} die meisten. Auf 100.000 Einwohner kommen dort
             {{ komma(dichte1.wert) }} Praxen, die Faltenbehandlung oder Filler anbieten. Auf Platz 2 folgt {{ dichte2.stadt }} mit {{ komma(dichte2.wert) }}.
           </p>
           <p>
-            Verglichen sind die 15 größten Städte Deutschlands und vier weitere Städte, in denen wir eine Praxis haben.
-            Die dunklen Balken sind die neun Städte, aus denen auch die Kundenzahlen dieser Studie stammen.
-            Google zählt auch Suchen von Pendlern und Besuchern mit, und unsere Liste der Praxen ist nicht vollständig.
-            Kleine Abstände sagen daher wenig aus.
+            Kleine Abstände sagen wenig aus: Google zählt auch Suchen von Pendlern und Besuchern mit,
+            und die Liste der Praxen ist nicht vollständig.
           </p>
         </div>
         <details class="studie__details">
           <summary>Alle Werte zu Suchen und Praxen</summary>
           <div class="studie__scroll">
             <table class="studie__tabelle">
-              <thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen (mindestens)</th><th>je 100.000</th></tr></thead>
+              <thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen</th><th>je 100.000</th></tr></thead>
               <tbody>
                 <tr v-for="g in staedteWerte" :key="g.stadt">
                   <td>{{ g.stadt }}</td><td>{{ g.einwohner.toLocaleString("de-DE") }}</td>
@@ -344,13 +342,14 @@ const staedteWerte = R.glowIndex.map((g) => {
   const p = R.praxisdichte.find((x) => x.stadt === g.stadt)!;
   return { ...g, praxen: p.praxen, dichte: p.wert };
 });
+const suchenGesamt = R.glowIndex.reduce((a, g) => a + g.suchen, 0);
 const { trackEvent } = useGoogleAnalytics();
 const { isAdsMode } = useSiteModeFlags();
 const kopiert = ref(false);
 
-const TITEL = `${R.titel}: Glow-Index der Städte, Frauen, Männer und Alter`;
+const TITEL = `${R.titel}: Google-Suchen, Praxen und Behandlungen`;
 const BESCHREIBUNG =
-  `Studie zur ästhetischen Medizin mit Glow-Index für ${R.glowIndex.length} Städte: anonyme Auswertung von ${R.kunden.toLocaleString("de-DE")} Kunden in neun Städten. Praxen je Stadt, Männeranteil, Alter und Behandlungen von Frauen und Männern, mit PDF zum Download.`;
+`Wo wird am meisten nach Faltenbehandlung gegoogelt, wo gibt es die meisten Praxen? ${R.glowIndex.length} Städte im Vergleich, dazu Termine von ${R.kunden.toLocaleString("de-DE")} Kunden. Mit PDF.`;
 
 useHead({
   title: TITEL,
@@ -372,8 +371,8 @@ useSchemaOrg(
     description: BESCHREIBUNG,
     url,
     creator: { "@type": "Organization", name: "MY HEALTH & BEAUTY", url: SITE },
-    temporalCoverage: "2026-01/2026-12",
-    spatialCoverage: R.staedte.map((s) => s.stadt).join(", "),
+    temporalCoverage: "2025-12/2026-12",
+    spatialCoverage: [...new Set([...R.glowIndex, ...R.staedte].map((s) => s.stadt))].join(", "),
     isAccessibleForFree: true,
     distribution: [{ "@type": "DataDownload", encodingFormat: "application/pdf", contentUrl: `${SITE}${R.pdf}` }],
   })),
@@ -455,11 +454,14 @@ async function kopieren() {
 .studie__kpis span { font-size: 14px; line-height: 1.4; color: var(--pp-leise); }
 .studie__ergebnisse .pp__karte { border-top: 4px solid var(--st-akzent); border-radius: 0 0 20px 20px; }
 .studie .studie__zahl { color: var(--st-akzent); font-size: 40px; letter-spacing: -1px; }
-.studie__raster { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: start; margin-top: 8px; }
-.studie__spalte { display: grid; gap: 20px; min-width: 0; }
+.studie__raster { display: grid; gap: 20px; grid-template-columns: minmax(0, 1fr); align-items: stretch; margin-top: 8px; }
+.studie__spalte { display: flex; flex-direction: column; gap: 20px; min-width: 0; }
+.studie__spalte > .studie__grafik { flex: 1 0 auto; }
 .studie__grafik {
   margin: 0;
   min-width: 0;
+  display: flex;
+  flex-direction: column;
   background: #fff;
   border: 1px solid var(--pp-linie);
   border-radius: 20px;
@@ -469,7 +471,7 @@ async function kopieren() {
 .studie__gunter { margin: 0 0 18px; font-size: 14px; color: var(--pp-leise); }
 .studie__svg svg { display: block; width: 100%; height: auto; overflow: visible; }
 .studie__svg text { font-family: inherit; }
-.studie__gnote { margin: 16px 0 0; font-size: 14px; line-height: 1.5; color: var(--pp-leise); }
+.studie__gnote { margin: auto 0 0; padding-top: 16px; font-size: 14px; line-height: 1.5; color: var(--pp-leise); }
 .studie__raster > .pp__text { align-self: center; }
 .studie__details { margin-top: 20px; border-top: 1px solid var(--pp-linie); }
 .studie__details + .studie__details { margin-top: 0; }

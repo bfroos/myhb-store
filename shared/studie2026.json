@@ -1,6 +1,6 @@
 {
   "titel": "Schönheitsatlas Deutschland 2026",
-  "untertitel": "Wer lässt sich in welcher Stadt behandeln? Frauen und Männer, Alter und Behandlungen in neun deutschen Städten",
+  "untertitel": "Wonach die Menschen in den 30 größten Städten googeln, wie viele Praxen es dort gibt und wofür sich 6.765 Kunden in neun Städten entscheiden",
   "pfad": "/studie/schoenheitsatlas",
   "pdf": "/studie/myhb-schoenheitsatlas-2026.pdf",
   "stand": "Dezember 2026",
@@ -118,109 +118,186 @@
       "einwohner": 609365
     },
     {
-      "stadt": "Köln",
+      "stadt": "Mannheim",
       "platz": 5,
+      "wert": 238,
+      "suchen": 760,
+      "einwohner": 319536
+    },
+    {
+      "stadt": "Köln",
+      "platz": 6,
       "wert": 224,
       "suchen": 2300,
       "einwohner": 1025523
     },
     {
       "stadt": "Nürnberg",
-      "platz": 6,
+      "platz": 7,
       "wert": 205,
       "suchen": 1090,
       "einwohner": 531159
     },
     {
       "stadt": "München",
-      "platz": 7,
+      "platz": 8,
       "wert": 172,
       "suchen": 2590,
       "einwohner": 1505036
     },
     {
-      "stadt": "Kaiserslautern",
-      "platz": 8,
-      "wert": 170,
-      "suchen": 170,
-      "einwohner": 100247
+      "stadt": "Münster",
+      "platz": 9,
+      "wert": 166,
+      "suchen": 510,
+      "einwohner": 306368
     },
     {
       "stadt": "Dortmund",
-      "platz": 9,
+      "platz": 10,
       "wert": 165,
       "suchen": 990,
       "einwohner": 600880
     },
     {
+      "stadt": "Karlsruhe",
+      "platz": 11,
+      "wert": 158,
+      "suchen": 490,
+      "einwohner": 309247
+    },
+    {
+      "stadt": "Bonn",
+      "platz": 12,
+      "wert": 145,
+      "suchen": 470,
+      "einwohner": 323587
+    },
+    {
       "stadt": "Hamburg",
-      "platz": 10,
+      "platz": 13,
       "wert": 143,
       "suchen": 2680,
       "einwohner": 1869473
     },
     {
+      "stadt": "Augsburg",
+      "platz": 14,
+      "wert": 139,
+      "suchen": 420,
+      "einwohner": 301786
+    },
+    {
       "stadt": "Mönchengladbach",
-      "platz": 11,
+      "platz": 15,
       "wert": 135,
       "suchen": 360,
       "einwohner": 267176
     },
     {
+      "stadt": "Braunschweig",
+      "platz": 16,
+      "wert": 134,
+      "suchen": 340,
+      "einwohner": 252811
+    },
+    {
       "stadt": "Berlin",
-      "platz": 12,
+      "platz": 17,
       "wert": 130,
       "suchen": 4810,
       "einwohner": 3700577
     },
     {
+      "stadt": "Wiesbaden",
+      "platz": 18,
+      "wert": 128,
+      "suchen": 370,
+      "einwohner": 288584
+    },
+    {
+      "stadt": "Bochum",
+      "platz": 19,
+      "wert": 128,
+      "suchen": 460,
+      "einwohner": 358880
+    },
+    {
       "stadt": "Aachen",
-      "platz": 13,
+      "platz": 20,
       "wert": 125,
       "suchen": 330,
       "einwohner": 263703
     },
     {
+      "stadt": "Bielefeld",
+      "platz": 21,
+      "wert": 124,
+      "suchen": 410,
+      "einwohner": 331419
+    },
+    {
       "stadt": "Leipzig",
-      "platz": 14,
+      "platz": 22,
       "wert": 123,
       "suchen": 760,
       "einwohner": 615932
     },
     {
-      "stadt": "Recklinghausen",
-      "platz": 15,
-      "wert": 122,
-      "suchen": 140,
-      "einwohner": 114851
-    },
-    {
       "stadt": "Essen",
-      "platz": 16,
+      "platz": 23,
       "wert": 119,
       "suchen": 680,
       "einwohner": 573618
     },
     {
+      "stadt": "Wuppertal",
+      "platz": 24,
+      "wert": 118,
+      "suchen": 420,
+      "einwohner": 357243
+    },
+    {
+      "stadt": "Kiel",
+      "platz": 25,
+      "wert": 115,
+      "suchen": 290,
+      "einwohner": 251842
+    },
+    {
       "stadt": "Bremen",
-      "platz": 17,
+      "platz": 26,
       "wert": 105,
       "suchen": 620,
       "einwohner": 588413
     },
     {
+      "stadt": "Gelsenkirchen",
+      "platz": 27,
+      "wert": 98,
+      "suchen": 260,
+      "einwohner": 266199
+    },
+    {
       "stadt": "Duisburg",
-      "platz": 18,
+      "platz": 28,
       "wert": 94,
       "suchen": 470,
       "einwohner": 500810
     },
     {
       "stadt": "Dresden",
-      "platz": 19,
+      "platz": 29,
       "wert": 87,
       "suchen": 490,
       "einwohner": 562764
+    },
+    {
+      "stadt": "Chemnitz",
+      "platz": 30,
+      "wert": 73,
+      "suchen": 180,
+      "einwohner": 247252
     }
   ],
   "praxisdichte": [
@@ -253,109 +330,186 @@
       "einwohner": 609365
     },
     {
-      "stadt": "Aachen",
+      "stadt": "Augsburg",
       "platz": 5,
+      "wert": 10.3,
+      "praxen": 31,
+      "einwohner": 301786
+    },
+    {
+      "stadt": "Wiesbaden",
+      "platz": 6,
+      "wert": 10.0,
+      "praxen": 29,
+      "einwohner": 288584
+    },
+    {
+      "stadt": "Mannheim",
+      "platz": 7,
+      "wert": 9.7,
+      "praxen": 31,
+      "einwohner": 319536
+    },
+    {
+      "stadt": "Karlsruhe",
+      "platz": 8,
+      "wert": 9.7,
+      "praxen": 30,
+      "einwohner": 309247
+    },
+    {
+      "stadt": "Bonn",
+      "platz": 9,
+      "wert": 9.0,
+      "praxen": 29,
+      "einwohner": 323587
+    },
+    {
+      "stadt": "Aachen",
+      "platz": 10,
       "wert": 8.3,
       "praxen": 22,
       "einwohner": 263703
     },
     {
       "stadt": "Nürnberg",
-      "platz": 6,
+      "platz": 11,
       "wert": 8.3,
       "praxen": 44,
       "einwohner": 531159
     },
     {
       "stadt": "Hannover",
-      "platz": 7,
+      "platz": 12,
       "wert": 8.0,
       "praxen": 42,
       "einwohner": 522803
     },
     {
       "stadt": "Köln",
-      "platz": 8,
+      "platz": 13,
       "wert": 7.8,
       "praxen": 80,
       "einwohner": 1025523
     },
     {
+      "stadt": "Münster",
+      "platz": 14,
+      "wert": 7.5,
+      "praxen": 23,
+      "einwohner": 306368
+    },
+    {
       "stadt": "Leipzig",
-      "platz": 9,
+      "platz": 15,
       "wert": 7.1,
       "praxen": 44,
       "einwohner": 615932
     },
     {
+      "stadt": "Bochum",
+      "platz": 16,
+      "wert": 6.4,
+      "praxen": 23,
+      "einwohner": 358880
+    },
+    {
       "stadt": "Hamburg",
-      "platz": 10,
+      "platz": 17,
       "wert": 6.4,
       "praxen": 119,
       "einwohner": 1869473
     },
     {
       "stadt": "Essen",
-      "platz": 11,
+      "platz": 18,
       "wert": 6.3,
       "praxen": 36,
       "einwohner": 573618
     },
     {
+      "stadt": "Braunschweig",
+      "platz": 19,
+      "wert": 5.9,
+      "praxen": 15,
+      "einwohner": 252811
+    },
+    {
+      "stadt": "Bielefeld",
+      "platz": 20,
+      "wert": 5.7,
+      "praxen": 19,
+      "einwohner": 331419
+    },
+    {
       "stadt": "Dortmund",
-      "platz": 12,
+      "platz": 21,
       "wert": 5.5,
       "praxen": 33,
       "einwohner": 600880
     },
     {
-      "stadt": "Kaiserslautern",
-      "platz": 13,
-      "wert": 5.0,
-      "praxen": 5,
-      "einwohner": 100247
-    },
-    {
       "stadt": "Berlin",
-      "platz": 14,
+      "platz": 22,
       "wert": 4.9,
       "praxen": 180,
       "einwohner": 3700577
     },
     {
       "stadt": "Bremen",
-      "platz": 15,
+      "platz": 23,
       "wert": 4.6,
       "praxen": 27,
       "einwohner": 588413
     },
     {
+      "stadt": "Gelsenkirchen",
+      "platz": 24,
+      "wert": 4.5,
+      "praxen": 12,
+      "einwohner": 266199
+    },
+    {
       "stadt": "Mönchengladbach",
-      "platz": 16,
+      "platz": 25,
       "wert": 4.1,
       "praxen": 11,
       "einwohner": 267176
     },
     {
       "stadt": "Dresden",
-      "platz": 17,
+      "platz": 26,
       "wert": 4.1,
       "praxen": 23,
       "einwohner": 562764
     },
     {
       "stadt": "Duisburg",
-      "platz": 18,
+      "platz": 27,
       "wert": 4.0,
       "praxen": 20,
       "einwohner": 500810
     },
     {
-      "stadt": "Recklinghausen",
-      "platz": 19,
-      "wert": 3.5,
-      "praxen": 4,
-      "einwohner": 114851
+      "stadt": "Wuppertal",
+      "platz": 28,
+      "wert": 3.9,
+      "praxen": 14,
+      "einwohner": 357243
+    },
+    {
+      "stadt": "Kiel",
+      "platz": 29,
+      "wert": 3.6,
+      "praxen": 9,
+      "einwohner": 251842
+    },
+    {
+      "stadt": "Chemnitz",
+      "platz": 30,
+      "wert": 3.2,
+      "praxen": 8,
+      "einwohner": 247252
     }
   ],
   "gesamt": {
@@ -502,27 +656,27 @@
     {
       "zahl": "331",
       "titel": "Frankfurt führt den Glow-Index an",
-      "text": "Auf 100.000 Einwohner kommen dort 331 Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen. Dahinter folgen Düsseldorf (262) und Hannover (241), am Ende der 19 Städte steht Dresden (87)."
+      "text": "Auf 100.000 Einwohner kommen dort 331 Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen. Dahinter folgen Düsseldorf (262) und Hannover (241). Am Ende der 30 größten Städte steht Chemnitz (73)."
     },
     {
       "zahl": "13,4",
       "titel": "Düsseldorf hat die höchste Praxisdichte",
-      "text": "Auf 100.000 Einwohner kommen in Düsseldorf mindestens 13,4 Praxen, die Faltenbehandlung oder Filler anbieten. Dahinter folgen München (11,1) und Frankfurt (10,5). In Berlin sind es 4,9."
+      "text": "Auf 100.000 Einwohner kommen in Düsseldorf 13,4 Praxen, die Faltenbehandlung oder Filler anbieten. Dahinter folgen München (11,1) und Frankfurt (10,5). In Berlin sind es 4,9."
     },
     {
       "zahl": "15,7 %",
-      "titel": "Berlin hat die meisten Männer",
+      "titel": "In Berlin ist der Männeranteil am höchsten",
       "text": "Fast jeder sechste Kunde in Berlin ist ein Mann. In Mönchengladbach ist es nur jeder zwanzigste (5,3 %)."
     },
     {
       "zahl": "33 %",
-      "titel": "Aachen ist am jüngsten",
-      "text": "Jeder dritte Kunde in Aachen ist unter 30. Auch in Leipzig und Kaiserslautern ist es jeder vierte."
+      "titel": "Aachen hat die jüngsten Kunden",
+      "text": "Jeder dritte Kunde in Aachen ist unter 30. In Leipzig und Kaiserslautern ist es jeder vierte."
     },
     {
       "zahl": "28 %",
-      "titel": "Recklinghausen ist am reifsten",
-      "text": "Mehr als jeder vierte Kunde ist 50 oder älter, ebenso in Köln und Mönchengladbach (je 27 %)."
+      "titel": "Recklinghausen hat den höchsten Anteil ab 50",
+      "text": "Mehr als jeder vierte Kunde in Recklinghausen ist 50 oder älter. Köln und Mönchengladbach liegen mit je 27 % knapp dahinter."
     },
     {
       "zahl": "3 ×",
@@ -530,9 +684,9 @@
       "text": "Frauen wählen Hyaluron für Lippen und Konturen rund dreimal so oft wie Männer. Männer kommen mehr als dreimal so oft für eine Infusion."
     },
     {
-      "zahl": "31",
+      "zahl": "31 Jahre",
       "titel": "Bei Hyaluron sind Frauen fast zehn Jahre jünger",
-      "text": "Frauen, die Hyaluron wählen, sind im Mittel 31 Jahre alt, Männer gut 40. Bei der Faltenbehandlung liegen beide dicht beieinander: Frauen bei 42, Männer bei 44 Jahren."
+      "text": "Frauen, die Hyaluron wählen, sind im Median 31 Jahre alt, Männer gut 40. Bei der Faltenbehandlung ist der Abstand klein: Frauen sind 42, Männer 44."
     },
     {
       "zahl": "76 %",
@@ -542,27 +696,27 @@
     {
       "zahl": "2 von 3",
       "titel": "Hyaluron geht vor allem in die Lippen",
-      "text": "Zwei von drei Hyaluron-Behandlungen gelten den Lippen. Bei Frauen ist jeder fünfte Termin eine Lippenbehandlung, bei Männern nur jeder fünfzigste."
+      "text": "Der Rest verteilt sich vor allem auf Wangen, Kinn und Kontur (22 %) und auf Falten (12 %). Bei Männern ist nur jeder fünfzigste Termin eine Lippenbehandlung."
     },
     {
       "zahl": "22 %",
-      "titel": "Lippen bleiben gefragt",
-      "text": "Die Fachgesellschaft DGÄPC sieht den Trend zu vollen Lippen abebben. In unseren Praxen ist Hyaluron an den Lippen dagegen die zweithäufigste Behandlung: gut jeder fünfte Termin von Frauen (22 %)."
+      "titel": "Lippen sind bei uns Behandlung Nummer zwei",
+      "text": "Bei Frauen gehört Hyaluron an den Lippen zu 22 % der Termine. Die Fachgesellschaft DGÄPC sieht den Trend zu vollen Lippen dagegen abebben."
     },
     {
       "zahl": "16 %",
-      "titel": "Viele schwitzen zu stark, kaum jemand lässt es behandeln",
-      "text": "16 % der Erwachsenen berichten von übermäßigem Schwitzen, Männer öfter als Frauen (UKE Hamburg). Behandelt wird es selten: bei uns in weniger als 0,1 % der Termine."
+      "titel": "Starkes Schwitzen ist verbreitet, wird bei uns aber selten behandelt",
+      "text": "In einer Studie des UKE Hamburg berichten 16 % der befragten Beschäftigten von übermäßigem Schwitzen, Männer öfter als Frauen. In unseren Praxen geht es in weniger als 0,1 % der Termine darum."
     }
   ],
   "methode": [
     "Ausgewertet wurden die abgeschlossenen Termine in der Software von MY HEALTH & BEAUTY an neun Standorten: in Köln ab Januar 2026, an den übrigen Standorten ab August 2026, Stand Dezember 2026.",
-    "Jede Person zählt einmal, an dem Standort ihres ersten abgeschlossenen Termins im Zeitraum. Das Alter ist das Alter an diesem Tag. Grundlage sind 6.765 Kunden. Alter und Geschlecht sind für rund 5.500 von ihnen bekannt, nur darauf beziehen sich Männeranteil und Altersangaben.",
+    "Jede Person zählt einmal, an dem Standort ihres ersten abgeschlossenen Termins im Zeitraum. Das Alter ist das Alter an diesem Tag. Grundlage sind 6.765 Kunden. Alter und Geschlecht sind für rund 5.500 von ihnen bekannt. Männeranteil und Altersangaben beziehen sich nur auf diese Gruppe.",
     "Anteile der Behandlungen und Alter je Behandlung beruhen auf allen abgeschlossenen Terminen ohne kostenlose Beratungen und ohne kostenlose Nachbehandlungen (rund 5.200 Termine von Frauen und 560 von Männern). Die Zahl der Besuche im Jahr stammt aus den Kassendaten der letzten zwölf Monate, Stichprobe von je 600 zufällig gewählten Kunden mit Angabe zum Geschlecht.",
     "Die Rangliste der Behandlungen beruht auf den abgerechneten Leistungen von 7.287 abgeschlossenen Terminen (Januar bis Dezember 2026, ohne kostenlose Nachbehandlungen); ein Termin kann mehrere Behandlungen enthalten. Die behandelten Zonen stammen aus 2.739 Terminen, bei denen der Arzt die Zonen im Foto markiert hat. Wo Hyaluron gespritzt wurde, ist aus dem verwendeten Präparat abgeleitet (Lippen-, Volumen- oder Faltenpräparat) und daher eine Näherung.",
-    "Der Glow-Index ist die Zahl der Google-Suchen im Monat je 100.000 Einwohner. Gezählt sind vier Suchbegriffe, je einer zur Faltenbehandlung und zum Aufspritzen der Lippen, jeweils mit und ohne Namen der Stadt, gesucht in der jeweiligen Stadt (Google Keyword-Planer, Monatsdurchschnitt Dezember 2025 bis November 2026). Die Einwohnerzahlen gelten für den 31.12.2025 (Wikipedia, Liste der Groß- und Mittelstädte in Deutschland). Enthalten sind die 15 größten Städte Deutschlands und vier weitere Städte mit einer Praxis von MY HEALTH & BEAUTY. Google rundet die Werte und zählt auch Suchen von Pendlern und Besuchern mit, kleine Abstände sagen daher wenig aus. Der Index hat nichts mit unseren Kundenzahlen zu tun.",
-    "Die Praxisdichte ist die Zahl der ärztlich geführten Praxen mit Faltenbehandlung (Muskelrelaxans) oder Filler je 100.000 Einwohner. Grundlage ist eine eigene Erhebung vom Dezember 2026 aus Arztsuchen von Fachgesellschaften und Herstellern, OpenStreetMap und Websuche, ohne Doppelungen: bundesweit 3.296 Praxen, davon 1.083 in den 19 Städten. Heilpraktiker, Kosmetikstudios und die Praxen von MY HEALTH & BEAUTY sind nicht mitgezählt. Die Liste ist nicht vollständig, wir schätzen, dass sie 55 bis 85 % aller Praxen enthält. Die Zahlen sind daher Mindestwerte, und kleine Abstände sagen wenig aus.",
-    "Alle Zahlen sind Summen. Es wurden keine Daten einzelner Personen weitergegeben. Werte für Männer in Städten mit weniger als 40 Männern mit Termin sind markiert, sie schwanken stark."
+    "Der Glow-Index ist die Zahl der Google-Suchen im Monat je 100.000 Einwohner. Gezählt sind vier Suchbegriffe, je einer zur Faltenbehandlung und zum Aufspritzen der Lippen, jeweils mit und ohne Namen der Stadt, gesucht in der jeweiligen Stadt (Google Keyword-Planer, Monatsdurchschnitt Dezember 2025 bis November 2026). Die Einwohnerzahlen gelten für den 31.12.2025 (Wikipedia, Liste der Groß- und Mittelstädte in Deutschland). Verglichen sind die 30 größten Städte Deutschlands. Kaiserslautern und Recklinghausen sind kleiner und fehlen deshalb in dieser Rangliste. Google rundet die Werte und zählt auch Suchen von Pendlern und Besuchern mit. Kleine Abstände sagen daher wenig aus. Unsere Kundenzahlen fließen nicht in den Index ein.",
+    "Die Praxisdichte ist die Zahl der ärztlich geführten Praxen mit Faltenbehandlung (Muskelrelaxans) oder Filler je 100.000 Einwohner. Grundlage ist eine eigene Erhebung vom Dezember 2026 aus Arztsuchen von Fachgesellschaften und Herstellern, OpenStreetMap und Websuche, ohne Doppelungen: bundesweit 3.296 Praxen, davon 1.347 in den 30 Städten. Heilpraktiker, Kosmetikstudios und die Praxen von MY HEALTH & BEAUTY sind nicht mitgezählt. Die Liste ist nicht vollständig. Wir schätzen, dass sie 55 bis 85 % aller Praxen enthält. Die Zahlen sind daher Mindestwerte, kleine Abstände sagen wenig aus.",
+    "Veröffentlicht sind nur zusammengefasste Werte, keine Angaben zu einzelnen Personen. In Städten mit weniger als 40 Männern mit Termin schwanken die Werte für Männer stark. Sie sind mit * markiert."
   ],
   "zitat": "Quelle: MY HEALTH & BEAUTY, Schönheitsatlas Deutschland 2026",
   "kontakt": {
@@ -573,19 +727,21 @@
     "name": "Schönheitsatlas",
     "untertitel": "Studienreihe zur ästhetischen Medizin in Deutschland",
     "was": [
-      "Der Schönheitsatlas ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er zeigt anonym, wer sich in welcher Stadt für welche Behandlung entscheidet: Frauen und Männer, Alter, Behandlungen und die Unterschiede zwischen den Städten.",
-      "Grundlage sind echte Termine in den ärztlich geführten Praxen von MY HEALTH & BEAUTY, keine Umfrage. Die erste Ausgabe umfasst 6.765 Kunden in neun Städten. Der Glow-Index ergänzt sie um die Google-Suchen in 19 Städten, dazu kommt die Zahl der Praxen je Stadt. Die Studie erscheint regelmäßig, dazu kommen Sonderauswertungen zu einzelnen Themen."
+      "Der Schönheitsatlas ist eine Studienreihe von MY HEALTH & BEAUTY zur ästhetischen Medizin in Deutschland. Er wertet nicht nur Termine in den eigenen Praxen aus, sondern auch Google-Suchen und das Angebot an Praxen in den 30 größten Städten.",
+      "Nachfrage: Der Glow-Index zeigt, wo gemessen an der Einwohnerzahl am meisten nach Faltenbehandlung und aufgespritzten Lippen gegoogelt wird.",
+      "Angebot: Die Praxisdichte zeigt, wie viele Praxen je 100.000 Einwohner Faltenbehandlung oder Filler anbieten.",
+      "Behandlungen: Anonym ausgewertete Termine von 6.765 Kunden unserer ärztlich geführten Praxen in neun Städten zeigen, wer sich wofür entscheidet.",
+      "Weitere Ausgaben und Auswertungen zu einzelnen Themen sind geplant."
     ],
     "hintergrund": [
-      "Behandlungen wie Faltenbehandlung oder Hyaluron sind längst kein Nischenthema mehr. Trotzdem gibt es wenig Zahlen dazu, wer sich tatsächlich behandeln lässt. Umfragen erfassen meist, was Menschen vorhaben, nicht, was sie wirklich tun.",
-      "Der Schönheitsatlas setzt hier an und zählt echte Termine statt Absichten: Wie alt sind die Kunden wirklich? Wie viele Männer lassen sich behandeln? Und unterscheiden sich Berlin, Köln oder Leipzig? Jede Ausgabe beantwortet solche Fragen mit Zahlen je Stadt."
+      "Zur ästhetischen Medizin gibt es vor allem Befragungen, zum Beispiel von Fachgesellschaften unter Patienten und Ärzten. Der Schönheitsatlas stellt Google-Suchen, Praxen und echte Termine je Stadt nebeneinander. So lassen sich Städte direkt vergleichen."
     ],
     "ausgaben": [
       {
         "jahr": "2026",
         "eintraege": [
           {
-            "titel": "Schönheitsatlas Deutschland 2026: Glow-Index für 19 Städte, Frauen und Männer in neun Städten – Alter, Behandlungen, Männeranteil",
+            "titel": "Schönheitsatlas Deutschland 2026: Suchen und Praxen in den 30 größten Städten, Alter, Männeranteil und Behandlungen",
             "pdf": "/studie/myhb-schoenheitsatlas-2026.pdf"
           }
         ]
@@ -737,7 +893,7 @@
     }
   ],
   "einordnung": {
-    "text": "Unsere Zahlen stammen aus echten Terminen, nicht aus einer Umfrage. Andere Erhebungen zählen anders: Die DGÄPC befragt Patienten bei Fachärzten für Plastische und Ästhetische Chirurgie, die VDÄPC ihre Mitglieder, die Studien zum Schwitzen Erwachsene allgemein. Die Werte sind darum nicht eins zu eins vergleichbar, zeigen aber, wo unsere Praxen dem Trend folgen und wo nicht.",
+    "text": "Unsere Behandlungszahlen stammen aus Terminen, nicht aus einer Umfrage. Die DGÄPC befragt Patienten bei Fachärzten für Plastische und Ästhetische Chirurgie, die VDÄPC ihre Mitglieder. Die Zahlen zum Schwitzen kommen aus einer Befragung von Beschäftigten und aus Krankenkassendaten. Der Vergleich zeigt deshalb nur die Richtung.",
     "zeilen": [
       {
         "thema": "Häufigste Behandlung",
@@ -761,7 +917,7 @@
       },
       {
         "thema": "Starkes Schwitzen",
-        "andere": "16 % der Erwachsenen berichten davon, 6 % stark (UKE Hamburg 2013). Nur 0,7 % haben eine Diagnose, davon bekommen 0,8 % eine Spritzen-Behandlung (Krankenkassendaten, UKE Hamburg 2024)",
+        "andere": "16 % der befragten Beschäftigten berichten davon, 6 % stark (UKE Hamburg 2013). Nur 0,7 % haben eine Diagnose, davon bekommen 0,8 % eine Spritzen-Behandlung (Krankenkassendaten, UKE Hamburg 2024)",
         "wir": "unter 0,1 % der Termine"
       }
     ],
@@ -808,7 +964,7 @@
         "titel": "Starkes Schwitzen",
         "balken": [
           {
-            "name": "Erwachsene, die davon berichten (UKE Hamburg 2013)",
+            "name": "Beschäftigte, die davon berichten (UKE Hamburg 2013)",
             "wert": 16
           },
           {
@@ -838,5 +994,6 @@
         "url": "https://pubmed.ncbi.nlm.nih.gov/39134433/"
       }
     ]
-  }
+  },
+  "praxenBundesweit": 3296
 }

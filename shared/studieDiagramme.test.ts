@@ -39,7 +39,7 @@ test("prozent liest deutsche Angaben", () => {
   assert.equal(prozent("unter 0,1 %"), 0.05);
 });
 
-test("Glow-Index: Suchen je 100.000 Einwohner, absteigend, alle eigenen Städte dabei", () => {
+test("Glow-Index: Suchen je 100.000 Einwohner, absteigend, die 30 größten Städte", () => {
   const roh = (g: any) => (g.suchen / g.einwohner) * 100000;
   d.glowIndex.forEach((g: any, i: number) => {
     assert.equal(g.wert, Math.round(roh(g)), g.stadt);
@@ -47,7 +47,9 @@ test("Glow-Index: Suchen je 100.000 Einwohner, absteigend, alle eigenen Städte 
     if (i > 0) assert.ok(roh(d.glowIndex[i - 1]) > roh(g), g.stadt);
     assert.ok(G.glow.svg.includes(`>${g.wert}<`), g.stadt);
   });
-  for (const s of d.staedte) assert.ok(d.glowIndex.some((g: any) => g.stadt === s.stadt), s.stadt);
+  assert.equal(d.glowIndex.length, 30);
+  // Platz 31 in Deutschland (Magdeburg) hat 244.494 Einwohner, alle 30 müssen darüber liegen.
+  for (const g of d.glowIndex) assert.ok(g.einwohner > 244494, g.stadt);
   assert.ok(d.methode.some((m: string) => m.startsWith("Der Glow-Index ist")));
   assert.doesNotMatch(JSON.stringify(d), /botox/i);
 });
