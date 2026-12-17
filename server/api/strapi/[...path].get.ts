@@ -10,6 +10,7 @@ import { btxToBotoxDeep } from "#shared/seoTerms";
 import { applyTextCorrections, correctionsFor, type TextCorrection } from "#shared/textCorrections";
 import textCorrections from "../../assets/text-corrections.json";
 import { startguthabenDeep } from "#shared/startguthabenText";
+import { kundenzahlDeep } from "#shared/kundenzahl";
 import { stripCalendlyDeep } from "#shared/noCalendly";
 import { sanitizeIconDataDeep } from "#shared/svgSanitize";
 import {
@@ -248,7 +249,9 @@ async function fetchFromStrapiByMode(
   );
   // TSEO-08: eigene Links mit Weiterleitung gleich aufs Ziel (www).
   // E24: auf www "Botox" statt "BTX" (shared/seoTerms.ts).
-  if (siteMode !== 'ads') return btxToBotoxDeep(await rewriteRedirectedLinks(raw));
+  if (siteMode !== 'ads') {
+    return kundenzahlDeep(btxToBotoxDeep(await rewriteRedirectedLinks(raw)), proxyRestPath(event));
+  }
   const url = getRequestURL(event);
   const locale = proxyQuery(event).get('locale');
   // go.-Standortseite: Behandlungskacheln und Bewertungen zurueck (Inhaber,

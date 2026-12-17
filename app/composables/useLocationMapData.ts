@@ -1,17 +1,16 @@
 import type { LocationForMapInput } from "~/utils/locationMapProjection";
+import { KUNDEN_MINDESTENS } from "#shared/kundenzahl";
 import { AERZTE_MINDESTENS, zaehleOffeneStandorte } from "#shared/offeneStandorte";
 
 export async function useLocationMapData() {
   const { formatInteger, localeIso } = useFormatInteger();
 
-  const [globals, counts, locationsForMap] = await Promise.all([
-    useGlobals(),
+  const [counts, locationsForMap] = await Promise.all([
     useCounts(),
     useLocationsForMap(),
   ]);
 
-  const customersCount =
-    Number(globals.value?.marketing?.customersCount ?? 0) || 0;
+  const customersCount = KUNDEN_MINDESTENS;
   // Nur geoeffnete Standorte; ohne Standortdaten die Zaehlung des CMS.
   const heute = new Intl.DateTimeFormat("en-CA", { timeZone: "Europe/Berlin" }).format(new Date());
   const offen = zaehleOffeneStandorte(locationsForMap.locations.value, heute);
