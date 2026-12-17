@@ -175,8 +175,8 @@ const route = useRoute();
 const router = useRouter();
 const { trackEvent } = useGoogleAnalytics();
 const ergebnisEl = ref<HTMLElement | null>(null);
-const ort = ref<Ort | undefined>(orte.find((o) => o.slug === String(route.query.ort ?? "")));
-const eingabe = ref(ort.value?.name ?? "");
+const ort = ref<Ort | undefined>();
+const eingabe = ref("");
 const offen = ref(false);
 const gesucht = ref(false);
 
@@ -192,6 +192,15 @@ const hilfe = computed(() =>
 );
 const satz = (f: (typeof FAKTOREN)[number]) =>
   `${zahl(stadt.value![f.id], f.stellen)} ${f.einheit}, in der Mitte der 30 Städte ${zahl(mitte[f.id], f.stellen)}.`;
+
+// Erst im Browser lesen: Die Seite kommt aus dem ISR-Cache, der Server sieht ?ort= nicht.
+// Sonst passen Server- und Browser-Fassung nicht zusammen (Hydration-Fehler).
+onMounted(() => {
+  const o = orte.find((x) => x.slug === String(route.query.ort ?? ""));
+  if (!o) return;
+  ort.value = o;
+  eingabe.value = o.name;
+});
 
 async function waehle(o: Ort) {
   ort.value = o;
