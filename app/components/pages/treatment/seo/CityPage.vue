@@ -53,6 +53,8 @@
       </div>
     </UiLayoutSectionBlock>
 
+    <BlockHyaluronAktion :city-slug="content.citySlug" :location-slug="content.locationSlug" />
+
     <!-- 1. Einleitung (eigener Text dieses Standorts, Link auf den Hub) -->
     <UiLayoutSectionBlock spacing="sibling">
       <div class="seo-card">

@@ -20,6 +20,7 @@
       </NuxtLinkLocale>
     </nav>
   </UiLayoutSectionBlock>
+  <BlockHyaluronAktion />
   <BlockProductCategoryPriceOverview :productCategories="shownCategories" />
   <BlockRenderer v-if="bottomBlocks" :blocks="bottomBlocks" />
 </template>
