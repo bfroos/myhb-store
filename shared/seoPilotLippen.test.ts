@@ -81,3 +81,14 @@ test("Meta-Angaben in sinnvoller Laenge", () => {
     assert.ok(c.metaDescription.length >= 120 && c.metaDescription.length <= 160, `Description: ${c.metaDescription.length}`);
   }
 });
+
+test("Schreibweise: nur Kunden und Ärzte", () => {
+  for (const [name, text] of PAGES) assert.doesNotMatch(text, /Kundin|Ärztin/, name);
+});
+
+test("Düsseldorf: Hauptseite grenzt Lippenkorrektur, Lip Flip und Russian Lips ab und verlinkt sie", () => {
+  const faq = SEO_CITY_LIPPEN["duesseldorf/duesseldorf-arcaden"]!.faqs.find((f) => f.question.includes("Lippenkorrektur oder Lip Flip"));
+  assert.ok(faq);
+  const hrefs = faq.answer.flatMap((p) => (typeof p === "string" ? [] : [p.href.split("/").pop()]));
+  assert.deepEqual(hrefs, ["lippenkorrektur", "lipflip", "russian-lips"]);
+});
