@@ -25,6 +25,7 @@ const F = FARBEN;
 const grafik = (g, note = "") =>
   `<figure class="grafik"><h3>${esc(g.titel)}</h3><p class="unter">${esc(g.unter)}</p>${g.svg}${note ? `<figcaption>${esc(note)}</figcaption>` : ""}</figure>`;
 const kopf = (eyebrow, titel) => `<p class="eyebrow">${esc(eyebrow)}</p><h2>${esc(titel)}</h2>`;
+const jp = d.suchenJePraxis;
 const kombis = d.zonen.kombis.map((k) => `${k.name} (${k.anteil})`).join(", ");
 
 const html = `<!DOCTYPE html><html lang="de"><head><meta charset="utf-8"><title>${esc(d.titel)}</title>
@@ -51,11 +52,11 @@ svg text{font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 h2{font-size:20pt;line-height:1.15;letter-spacing:-.4pt;margin:0 0 5mm;break-after:avoid}
 .abschnitt{break-before:page}
 .text{max-width:170mm;color:${F.text}}
-.ergebnisse{display:grid;grid-template-columns:repeat(3,1fr);gap:4mm}
-.ergebnis{border-top:1mm solid ${F.akzent};background:#faf7f4;padding:3mm 3.5mm 3.5mm;break-inside:avoid}
+.ergebnisse{display:grid;grid-template-columns:repeat(3,1fr);gap:3mm 4mm}
+.ergebnis{border-top:1mm solid ${F.akzent};background:#faf7f4;padding:2.5mm 3.5mm 2.5mm;break-inside:avoid}
 .ergebnis b{display:block;font-size:17pt;line-height:1.05;color:${F.akzent};letter-spacing:-.4pt;margin-bottom:1.5mm}
 .ergebnis h3{font-size:9.5pt;line-height:1.28;margin:0 0 1.2mm}
-.ergebnis p{margin:0;font-size:8.1pt;line-height:1.4;color:${F.text}}
+.ergebnis p{margin:0;font-size:8pt;line-height:1.36;color:${F.text}}
 .raster{display:grid;grid-template-columns:1fr 1fr;gap:6mm;align-items:stretch}
 .spalte{display:flex;flex-direction:column;gap:6mm}.spalte>.grafik{flex:1 0 auto}
 .grafik{margin:0;border:.3mm solid #e6ddd5;border-radius:3mm;padding:4.5mm 4.5mm 4mm;break-inside:avoid;display:flex;flex-direction:column}
@@ -73,11 +74,16 @@ table.eng{font-size:7.6pt;line-height:1.2}
 table.eng td,table.eng th{padding:.3mm 2mm}
 tr.summe td{font-weight:700;border-top:.4mm solid ${F.dunkel}}
 table.text td,table.text th{text-align:left;vertical-align:top}
+table.markt{font-size:7.1pt;line-height:1.25;max-width:none}
+table.markt td{padding:.8mm 2mm}
+.knapp{font-size:8.6pt;line-height:1.4;max-width:none;margin:4mm 0 3mm}.knapp p{margin:0 0 1.5mm}
+.knapp~.klein{font-size:6.8pt;line-height:1.32;margin:1.6mm 0 0}
+tr.gruppe td{font-weight:700;color:${F.akzent};padding-top:2.5mm}
 h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 .klein{font-size:8pt;color:#6a6070}
 .quelle{background:${F.hell};border-left:1.2mm solid ${F.akzent};padding:4mm 5mm;margin-top:6mm;break-inside:avoid}
 .quellen{overflow-wrap:anywhere;line-height:1.45}
-.methode p{margin:0 0 2.5mm;color:${F.text}}
+.methode p{margin:0 0 2mm;font-size:8.8pt;line-height:1.42;color:${F.text}}
 </style></head><body>
 
 <section class="titel">
@@ -92,7 +98,7 @@ h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 <div><b>${d.praxenBundesweit.toLocaleString("de-DE")}</b><span>Praxen bundesweit gezählt</span></div>
 <div><b>${d.kunden.toLocaleString("de-DE")}</b><span>Kunden in neun Städten</span></div>
 </div>
-<p class="klein">Grundlage: Google Keyword-Planer, eigene Zählung der Praxen und anonym ausgewertete Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY. ${esc(d.zitat)}, ${esc(url)}</p>
+<p class="klein">Grundlage: Google Keyword-Planer, Google Trends, Zahlen von Fachverbänden, eigene Zählung der Praxen und anonym ausgewertete Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY. ${esc(d.zitat)}, ${esc(url)}</p>
 </section>
 
 <section>
@@ -106,6 +112,36 @@ ${d.ergebnisse.map((e) => `<div class="ergebnis"><b>${esc(e.zahl)}</b><h3>${esc(
 ${kopf("Nachfrage und Angebot", "Suchen und Praxen im Städtevergleich")}
 <div class="raster">${grafik(G.glow)}${grafik(G.praxen)}</div>
 <p class="text breit">Auf 100.000 Einwohner kommen in <b>${esc(d.glowIndex[0].stadt)}</b> ${d.glowIndex[0].wert} Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen, so viele wie in keiner anderen der ${d.glowIndex.length} größten Städte. Gemessen an der Einwohnerzahl hat <b>${esc(d.praxisdichte[0].stadt)}</b> die meisten Praxen: ${komma(d.praxisdichte[0].wert)} je 100.000 Einwohner. Kleine Abstände sagen wenig aus, mehr dazu in der Methode.</p>
+</section>
+
+<section class="abschnitt">
+${kopf("Nachfrage und Angebot", "Wo auf eine Praxis die meisten Suchen kommen")}
+<div class="raster">${grafik(G.jePraxis)}<div class="text">
+<p>Teilt man die Suchen durch die Zahl der Praxen, liegt <b>${esc(jp[0].stadt)}</b> vorn: Auf jede Praxis kommen ${komma(jp[0].wert)} Google-Suchen im Monat. Es folgen ${esc(jp[1].stadt)} (${komma(jp[1].wert)}) und ${esc(jp[2].stadt)} (${komma(jp[2].wert)}).</p>
+<p>Am wenigsten Suchen je Praxis haben ${esc(jp.at(-3).stadt)} (${komma(jp.at(-3).wert)}), ${esc(jp.at(-2).stadt)} (${komma(jp.at(-2).wert)}) und ${esc(jp.at(-1).stadt)} (${komma(jp.at(-1).wert)}). Im Schnitt aller ${jp.length} Städte sind es ${komma(jp.reduce((a, p) => a + p.suchen, 0) / jp.reduce((a, p) => a + p.praxen, 0))}.</p>
+<p>Das ist ein Hinweis, kein Urteil über eine Stadt: Nicht alle Praxen sind erfasst, unsere eigenen zählen nicht mit, und in Städten mit wenigen Praxen verändert schon eine weitere das Ergebnis deutlich.</p>
+</div></div>
+</section>
+
+<section class="abschnitt">
+${kopf("Suchtrend", "Wie sich das Interesse verändert")}
+<div class="raster">${grafik(G.suchtrend)}${grafik(G.laender)}</div>
+<div class="text mt">${d.suchtrend.text.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
+<table><thead><tr><th>Anteil an allen Google-Suchen, 2022 = 100</th>${d.suchtrend.jahre.map((j) => `<th>${j.jahr}</th>`).join("")}</tr></thead><tbody>
+${[["Faltenbehandlung", "falten"], ["Lippen aufspritzen", "lippen"]].map(([n, k]) => `<tr><td>${n}</td>${d.suchtrend.jahre.map((j) => `<td>${Math.round((j[k] / d.suchtrend.jahre[0][k]) * 100)}</td>`).join("")}</tr>`).join("")}
+</tbody></table>
+<p class="klein">Quelle: Google Trends, Abruf 17.12.2026. Ein Jahr reicht von Dezember bis November. Die beiden Werte eines Jahres zeigen nicht, welcher Begriff häufiger gesucht wird.</p>
+</section>
+
+<section class="abschnitt">
+${kopf("Markt", "Wie sich der Markt entwickelt")}
+<div class="raster">${grafik(G.markt)}${grafik(G.marktWelt)}</div>
+<div class="text knapp">${d.markt.text.map((x) => `<p>${esc(x)}</p>`).join("")}</div>
+<table class="text markt"><thead><tr><th style="width:26%">Was gezählt wird</th><th style="width:17%">Art der Zahl</th><th style="width:26%">Wert</th><th>Veränderung</th><th>Quelle</th></tr></thead><tbody>
+${[["Ästhetische Medizin", "Ästhetische Medizin"], ["Kosmetik", "Zum Vergleich: Kosmetik und Körperpflege, keine Medizin"]].map(([g, n]) => `<tr class="gruppe"><td colspan="5">${esc(n)}</td></tr>${d.markt.zeilen.filter((z) => z.gruppe === g).map((z) => `<tr><td>${esc(z.thema)}</td><td>${esc(z.art)}</td><td>${esc(z.wert)}</td><td>${esc(z.veraenderung)}</td><td>(${esc(z.quelle)})</td></tr>`).join("")}`).join("")}
+</tbody></table>
+<p class="klein">${esc(d.markt.widersprueche)}</p>
+<p class="klein quellen"><b>Quellen:</b><br>${d.markt.quellen.map((q, i) => `(${i + 1}) ${esc(q.name)}, ${esc(q.url)}`).join("<br>")}</p>
 </section>
 
 <section class="abschnitt">
@@ -165,8 +201,8 @@ ${d.zonen.zeilen.map((z) => `<tr><td>${esc(z.name)}</td><td>${esc(z.alle)}</td><
 ${d.hyaluronOrte.map((h) => `<tr><td>${esc(h.ort)}</td><td>${esc(h.anteil)}</td></tr>`).join("")}
 </tbody></table>
 <h4>Suchen und Praxen in den ${d.glowIndex.length} größten Städten</h4>
-<table class="eng"><thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen</th><th>je 100.000</th></tr></thead><tbody>
-${d.glowIndex.map((g) => { const p = d.praxisdichte.find((x) => x.stadt === g.stadt); return `<tr><td>${esc(g.stadt)}</td><td>${g.einwohner.toLocaleString("de-DE")}</td><td>${g.suchen.toLocaleString("de-DE")}</td><td>${g.wert}</td><td>${p.praxen}</td><td>${komma(p.wert)}</td></tr>`; }).join("")}
+<table class="eng"><thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>je 100.000</th><th>Praxen</th><th>je 100.000</th><th>Suchen je Praxis</th></tr></thead><tbody>
+${d.glowIndex.map((g) => { const p = d.praxisdichte.find((x) => x.stadt === g.stadt); return `<tr><td>${esc(g.stadt)}</td><td>${g.einwohner.toLocaleString("de-DE")}</td><td>${g.suchen.toLocaleString("de-DE")}</td><td>${g.wert}</td><td>${p.praxen}</td><td>${komma(p.wert)}</td><td>${komma(jp.find((x) => x.stadt === g.stadt).wert)}</td></tr>`; }).join("")}
 </tbody></table>
 </section>
 
