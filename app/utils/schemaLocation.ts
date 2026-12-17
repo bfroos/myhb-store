@@ -80,7 +80,7 @@ export const GOOGLE_RATINGS: Record<string, { rating: string; count: string }> =
   },
   "ChIJuVWkFmyZwEcRM9nuZ1SejT4": {
     "rating": "4.9",
-    "count": "58"
+    "count": "57"
   },
   "ChIJScBd156_uEcRPHWNSbioDlo": {
     "rating": "5.0",
