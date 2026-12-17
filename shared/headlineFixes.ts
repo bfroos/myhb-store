@@ -13,8 +13,21 @@ export type HeadlineFixes = Record<string, string>;
 /** Ersetzt in einem Block-Baum jeden String, der exakt einer Korrektur entspricht. */
 export function applyHeadlineFixes<T>(value: T, fixes: HeadlineFixes | null | undefined): T {
   if (!fixes || !Object.keys(fixes).length) return value;
+  // Der Aktionspreis (99,99 €) steht schon im Text, die Schluessel nennen den
+  // Listenpreis: ohne Betrag vergleichen und den Preis der Seite behalten.
+  const PREIS = /\d+,\d{2}\s?€/;
+  const ohnePreis = (s: string) => s.trim().replace(PREIS, "#");
+  const mitPreis = new Map(
+    Object.entries(fixes).filter(([k, v]) => PREIS.test(k) && PREIS.test(v)).map(([k, v]) => [ohnePreis(k), v]),
+  );
   const walk = (v: any): any => {
-    if (typeof v === "string") return fixes[v.trim()] ?? v;
+    if (typeof v === "string") {
+      const direkt = fixes[v.trim()];
+      if (direkt !== undefined) return direkt;
+      const preis = PREIS.exec(v)?.[0];
+      const fix = preis ? mitPreis.get(ohnePreis(v)) : undefined;
+      return fix !== undefined ? fix.replace(PREIS, preis!) : v;
+    }
     if (Array.isArray(v)) return v.map(walk);
     if (v && typeof v === "object") {
       const out: Record<string, any> = {};

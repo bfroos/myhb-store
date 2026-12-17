@@ -37,7 +37,10 @@ type ParamName =
   | "fields"
   | "populate"
   | "pagination"
-  | "sort";
+  | "sort"
+  // Nur Proxy, geht nicht an Strapi: Listenpreis statt Aktionspreis (Meta-Seiten
+  // /aktion/*, die das Startguthaben auf den regulaeren Preis rechnen).
+  | "listenpreis";
 
 interface Route {
   pattern: RegExp;
@@ -71,7 +74,7 @@ export const STRAPI_PROXY_ROUTES: Route[] = [
   r(`/city-page/${SEG}/with-locations`),
   // Behandlungen: by-path/<pathKey>, <stadt>/<standort>/<pathKey>
   r("/treatment-pages/listed-grouped"),
-  r(`/treatment-pages/by-path/${MULTI}`),
+  r(`/treatment-pages/by-path/${MULTI}`, ["locale", "listenpreis"]),
   r(`/treatment-pages/${SEG}/${SEG}/${MULTI}`),
   // Slug-Seiten
   r(`/pages/by-slug/${SEG}`),
@@ -134,6 +137,7 @@ function normalizeParam(
   if (key === "fields" || key === "populate" || key === "sort" || key === "pagination") {
     return key === "populate" && value === "*" ? [key, value] : null;
   }
+  if (key === "listenpreis") return value === "1" ? [key, value] : null;
   return SIMPLE_VALUE.test(value) ? [key, value] : null;
 }
 

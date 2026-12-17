@@ -8,6 +8,7 @@ import { rewriteBeforeAfterDeep, rewritesBeforeAfterFor } from "#shared/beforeAf
 import { normalizePriceWordingDeep } from "#shared/priceWording";
 import { btxToBotoxDeep } from "#shared/seoTerms";
 import { hyaluronAktionFuerStrapiPfad, wendeHyaluronAktionAn } from "#shared/wwwHyaluronAktion";
+import { wendeZonenAktionAn } from "#shared/wwwBotoxAktion";
 import { applyTextCorrections, correctionsFor, type TextCorrection } from "#shared/textCorrections";
 import textCorrections from "../../assets/text-corrections.json";
 import { startguthabenDeep } from "#shared/startguthabenText";
@@ -229,20 +230,25 @@ async function fetchFromStrapiProcessed(
   const strapiPath = getRequestURL(event).pathname.replace(/^\/api\/strapi/, '');
   const modus = useRuntimeConfig(event).siteMode || useRuntimeConfig(event).public.siteMode;
   if (!rewritesBeforeAfterFor(strapiPath)) {
-    // Ratgeber: nur der Aktionspreis Hyaluron, alle Sprachen (Benjamin 17.12.2026).
+    // Ratgeber: nur der Aktionspreis (Hyaluron, 1 Zone Botox), alle Sprachen (Benjamin 17.12.2026).
     const blogAktion =
       modus !== 'ads' && strapiPath.startsWith('/blog-articles/') ? hyaluronAktionFuerStrapiPfad(strapiPath) : null;
-    return blogAktion ? wendeHyaluronAktionAn(result, blogAktion.preisCent) : result;
+    return blogAktion
+      ? wendeZonenAktionAn(wendeHyaluronAktionAn(result, blogAktion.preisCent), blogAktion.preisCent, strapiPath)
+      : result;
   }
   const rewritten = rewriteBeforeAfterDeep(result);
   // #313: einheitliche Preisschreibweise ("ab 149,99 €") - nur www; go.
   // rechnet Neukundenpreise selbst um (shared/newCustomerOffer.ts).
   if (modus === 'ads') return rewritten;
   const normalized = normalizePriceWordingDeep(rewritten);
-  // Aktionspreis Hyaluron 99,99 € (Benjamin 17.12.2026), nur deutsche Seiten.
-  const locale = proxyQuery(event).get('locale');
-  const aktion = !locale || locale === 'de' ? hyaluronAktionFuerStrapiPfad(strapiPath) : null;
-  return aktion ? wendeHyaluronAktionAn(normalized, aktion.preisCent) : normalized;
+  // Aktionspreis 99,99 € fuer Hyaluron und 1 Zone Botox (Benjamin 17.12.2026), nur deutsche Seiten.
+  const query = proxyQuery(event);
+  const locale = query.get('locale');
+  const aktion = (!locale || locale === 'de') && !query.has('listenpreis') ? hyaluronAktionFuerStrapiPfad(strapiPath) : null;
+  return aktion
+    ? wendeZonenAktionAn(wendeHyaluronAktionAn(normalized, aktion.preisCent), aktion.preisCent, strapiPath)
+    : normalized;
 }
 
 async function fetchFromStrapiByMode(
@@ -338,6 +344,7 @@ async function fetchFromStrapiRaw(
   const strapiBase = config.public.strapiUrl.replace(/\/+$/, '');
 
   const params = proxyQuery(event);
+  params.delete('listenpreis'); // nur fuer den Proxy
   if (preview) {
     params.set('status', previewStatus);
   }

@@ -88,8 +88,10 @@ if (!cfg || isAdsMode.value) {
   throw createError({ statusCode: 404, statusMessage: "Not found", fatal: true });
 }
 
+// Listenpreis: Die Seite wirbt mit dem Startguthaben, das es auf den
+// Aktionspreis (99,99 €) nicht gibt, und nennt den Preis "regulär".
 const { data } = await useAsyncData(`aktion:${slug}`, () =>
-  strapiFetch<any>(`/treatment-pages/by-path/${cfg.strapiPath}`, { query: { locale: "de" } }),
+  strapiFetch<any>(`/treatment-pages/by-path/${cfg.strapiPath}`, { query: { locale: "de", listenpreis: "1" } }),
 );
 const treatmentPage = computed<TreatmentPageDto | null>(() => (data.value?.data as TreatmentPageDto) ?? null);
 if (!treatmentPage.value) {
