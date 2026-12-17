@@ -67,11 +67,12 @@ function knotenBuendeln(knoten: Knoten): Knoten[] {
   }
   if (knoten.type === "text" && knoten.text?.includes(LIPPEN)) {
     const stelle = knoten.text.indexOf(LIPPEN);
-    return [
+    const teile: Knoten[] = [
       { ...knoten, text: knoten.text.slice(0, stelle) },
       { type: "link", url: `${BASIS}hyaluron/lippen-aufspritzen`, children: [{ ...knoten, text: LIPPEN }] },
       { ...knoten, text: knoten.text.slice(stelle + LIPPEN.length) },
-    ].filter((k) => k.type === "link" || k.text) as Knoten[];
+    ];
+    return teile.filter((k) => k.type === "link" || k.text);
   }
   return knoten.children ? [{ ...knoten, children: knoten.children.flatMap(knotenBuendeln) }] : [knoten];
 }
