@@ -22,6 +22,7 @@
     v-if="fixedBlocks.locations"
     v-bind="fixedBlocks.locations"
   />
+  <BlockHautanalyseCta :content="`arzt-${$route.params.slug}`" medium="seite" titel="Deine Hautanalyse per Selfie" />
   <BlockReviewsBlock v-if="reviewsBlock" v-bind="reviewsBlock" />
 </template>
 <script setup lang="ts">

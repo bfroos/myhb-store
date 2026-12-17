@@ -24,6 +24,8 @@
         :alt="title ?? ''"
         loading="lazy"
         decoding="async"
+        @load="checkPreview"
+        @error="previewFailed = true"
       />
 
       <div v-if="!isReady && !didTimeout" class="youTubeEmbed__overlay">
@@ -121,13 +123,29 @@ const tracking = useYouTubeTracking(frameRef, () => ({
 watch(frameRef, (el) => (el ? tracking.attach() : tracking.detach()));
 onBeforeUnmount(() => tracking.detach());
 
+const previewFailed = ref(false);
+watch(videoId, () => (previewFailed.value = false));
+
 // The CMS poster is served from our own CDN, so it may render before consent; the
 // YouTube thumbnail is a Google request and waits for it.
 const previewSrc = computed(() => {
   if (props.poster) return getMediaUrl(props.poster, ImageFormat.LARGE);
   if (!hasMarketingConsent.value || !videoId.value) return undefined;
-  return `https://i.ytimg.com/vi/${videoId.value}/maxresdefault.jpg`;
+  // maxresdefault gibt es nur fuer Videos ab 720p, hqdefault immer. Shorts haben
+  // mit oardefault ein eigenes Hochkantbild.
+  const file = previewFailed.value
+    ? "hqdefault"
+    : isPortrait.value
+      ? "oardefault"
+      : "maxresdefault";
+  return `https://i.ytimg.com/vi/${videoId.value}/${file}.jpg`;
 });
+
+/** Fehlt ein Bild, schickt YouTube statt eines Fehlers einen grauen Platzhalter (120x90). */
+function checkPreview(event: Event) {
+  if (props.poster) return;
+  if ((event.target as HTMLImageElement).naturalWidth <= 120) previewFailed.value = true;
+}
 </script>
 
 <style scoped>

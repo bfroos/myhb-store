@@ -17,7 +17,7 @@
           <li><strong>{{ R.kunden.toLocaleString("de-DE") }}</strong><span>Kunden ausgewertet</span></li>
           <li><strong>{{ R.staedte.length }}</strong><span>Städte</span></li>
           <li><strong>{{ de(R.gesamt.maenner) }} %</strong><span>Männer insgesamt</span></li>
-          <li><strong>{{ R.gesamt.median }}</strong><span>Jahre beim ersten Termin (Median)</span></li>
+          <li><strong>{{ R.gesamt.median }}</strong><span>Jahre mittleres Alter (Median)</span></li>
         </ul>
       </div>
     </section>
@@ -25,15 +25,35 @@
     <section class="pp__abschnitt">
       <div class="pp__breite">
         <p class="pp__eyebrow">Glow-Index</p>
-        <h2>Die Städte im Glow-Index</h2>
+        <h2>Wo am meisten danach gegoogelt wird</h2>
         <div class="studie__raster">
           <StudieGrafik :d="G.glow" />
           <div class="pp__text">
             <p>
-              Platz 1 im Glow-Index: <strong>{{ platz1.stadt }}</strong> mit {{ platz1.wert }} von 100 Punkten.
-              Der Index zeigt, wo junge Kunden, Männer und Hyaluron-Behandlungen am stärksten vertreten sind.
+              Platz 1: <strong>{{ platz1.stadt }}</strong>. Auf 100.000 Einwohner kommen dort {{ platz1.wert }} Google-Suchen
+              im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt {{ platz2.stadt }} mit {{ platz2.wert }}.
             </p>
-            <p>{{ glowFormel }}</p>
+            <p>
+              Verglichen sind die 15 größten Städte Deutschlands und vier weitere Städte, in denen wir eine Praxis haben.
+              Die dunklen Balken sind die neun Städte, aus denen auch die Kundenzahlen dieser Studie stammen.
+            </p>
+            <p>
+              Google zählt auch Suchen von Pendlern und Besuchern mit und rundet die Werte. Kleine Abstände sagen daher wenig aus.
+            </p>
+            <details class="studie__details">
+              <summary>Alle Werte zum Glow-Index</summary>
+              <div class="studie__scroll">
+                <table class="studie__tabelle">
+                  <thead><tr><th>Stadt</th><th>Suchen im Monat</th><th>Einwohner</th><th>je 100.000</th></tr></thead>
+                  <tbody>
+                    <tr v-for="g in R.glowIndex" :key="g.stadt">
+                      <td>{{ g.platz }}. {{ g.stadt }}</td><td>{{ g.suchen.toLocaleString("de-DE") }}</td>
+                      <td>{{ g.einwohner.toLocaleString("de-DE") }}</td><td>{{ g.wert }}</td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </details>
           </div>
         </div>
       </div>
@@ -311,14 +331,14 @@ const url = `${SITE}${R.pfad}`;
 const de = (x: number) => String(x).replace(".", ",");
 const G = alleDiagramme(R);
 const platz1 = R.glowIndex[0]!;
-const glowFormel = R.methode.find((m) => m.startsWith("Der Glow-Index ist"))?.split(". ")[0] + ".";
+const platz2 = R.glowIndex[1]!;
 const { trackEvent } = useGoogleAnalytics();
 const { isAdsMode } = useSiteModeFlags();
 const kopiert = ref(false);
 
 const TITEL = `${R.titel}: Glow-Index der Städte, Frauen, Männer und Alter`;
 const BESCHREIBUNG =
-  `Studie zur ästhetischen Medizin mit Glow-Index der Städte: anonyme Auswertung von ${R.kunden.toLocaleString("de-DE")} Kunden in neun Städten. Männeranteil, Alter und Behandlungen von Frauen und Männern, mit PDF zum Download.`;
+  `Studie zur ästhetischen Medizin mit Glow-Index für ${R.glowIndex.length} Städte: anonyme Auswertung von ${R.kunden.toLocaleString("de-DE")} Kunden in neun Städten. Männeranteil, Alter und Behandlungen von Frauen und Männern, mit PDF zum Download.`;
 
 useHead({
   title: TITEL,

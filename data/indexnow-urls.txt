@@ -18,7 +18,6 @@ https://www.myhealthandbeauty.com/aerzte/iqra
 https://www.myhealthandbeauty.com/aerzte/jenniffer-bauer
 https://www.myhealthandbeauty.com/aerzte/katharina
 https://www.myhealthandbeauty.com/aerzte/khaled
-https://www.myhealthandbeauty.com/aerzte/laura
 https://www.myhealthandbeauty.com/aerzte/mamdoh
 https://www.myhealthandbeauty.com/aerzte/noura
 https://www.myhealthandbeauty.com/aerzte/oumayma
@@ -273,7 +272,6 @@ https://www.myhealthandbeauty.com/en/doctors/iqra
 https://www.myhealthandbeauty.com/en/doctors/jenniffer-bauer
 https://www.myhealthandbeauty.com/en/doctors/katharina
 https://www.myhealthandbeauty.com/en/doctors/khaled
-https://www.myhealthandbeauty.com/en/doctors/laura
 https://www.myhealthandbeauty.com/en/doctors/mamdoh
 https://www.myhealthandbeauty.com/en/doctors/noura
 https://www.myhealthandbeauty.com/en/doctors/oumayma

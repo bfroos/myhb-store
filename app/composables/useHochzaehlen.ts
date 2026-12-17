@@ -2,7 +2,7 @@ import type { Ref } from "vue";
 
 /**
  * Laesst Zahlen einmal hochzaehlen, sobald sie ins Bild scrollen. Nur auf der
- * bewegten Startseite (.start-bewegt). Im HTML steht immer der Endwert, ohne
+ * bewegten Seiten von www (.seite-bewegt). Im HTML steht immer der Endwert, ohne
  * JavaScript oder bei reduzierter Bewegung bleibt er einfach stehen.
  */
 export function useHochzaehlen(wurzel: Ref<HTMLElement | null>, auswahl: string) {
@@ -12,7 +12,7 @@ export function useHochzaehlen(wurzel: Ref<HTMLElement | null>, auswahl: string)
 
   onMounted(() => {
     const el = wurzel.value;
-    if (!el?.closest(".start-bewegt") || !("IntersectionObserver" in window)) return;
+    if (!el?.closest(".seite-bewegt") || !("IntersectionObserver" in window)) return;
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     // Schon sichtbar oder weiter oben: nicht nachtraeglich auf 0 springen.
     if (el.getBoundingClientRect().top < window.innerHeight) return;

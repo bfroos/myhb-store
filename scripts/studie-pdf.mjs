@@ -67,6 +67,8 @@ table{width:100%;border-collapse:collapse;font-size:8.6pt;break-inside:avoid;mar
 th,td{padding:1.4mm 2mm;border-bottom:.25mm solid #e3dcd6;text-align:right}
 th:first-child,td:first-child{text-align:left}
 thead th{background:${F.hell};font-weight:700}
+table.eng{font-size:7.8pt;line-height:1.25}
+table.eng td,table.eng th{padding:.55mm 2mm}
 tr.summe td{font-weight:700;border-top:.4mm solid ${F.dunkel}}
 table.text td,table.text th{text-align:left;vertical-align:top}
 h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
@@ -86,7 +88,7 @@ h4{font-size:10.5pt;margin:6mm 0 2mm;break-after:avoid}
 <div><b>${d.kunden.toLocaleString("de-DE")}</b><span>Kunden ausgewertet</span></div>
 <div><b>${d.staedte.length}</b><span>Städte</span></div>
 <div><b>${de(d.gesamt.maenner)} %</b><span>Männer insgesamt</span></div>
-<div><b>${d.gesamt.median}</b><span>Jahre beim ersten Termin (Median)</span></div>
+<div><b>${d.gesamt.median}</b><span>Jahre mittleres Alter (Median)</span></div>
 </div>
 <p class="klein">Anonyme Auswertung echter Termine in den ärztlich geführten Praxen von MY HEALTH &amp; BEAUTY, keine Umfrage. ${esc(d.zitat)}, ${esc(url)}</p>
 </section>
@@ -99,15 +101,19 @@ ${d.ergebnisse.map((e) => `<div class="ergebnis"><b>${esc(e.zahl)}</b><h3>${esc(
 </section>
 
 <section class="abschnitt">
-${kopf("Glow-Index", "Die Städte im Glow-Index")}
-<div class="raster">${grafik(G.glow)}<div><p class="text">Platz 1 im Glow-Index: <b>${esc(d.glowIndex[0].stadt)}</b> mit ${d.glowIndex[0].wert} von 100 Punkten. Der Index zeigt, wo junge Kunden, Männer und Hyaluron-Behandlungen am stärksten vertreten sind.</p>
+${kopf("Glow-Index", "Wo am meisten danach gegoogelt wird")}
+<div class="raster">${grafik(G.glow)}<div><p class="text">Platz 1: <b>${esc(d.glowIndex[0].stadt)}</b>. Auf 100.000 Einwohner kommen dort ${d.glowIndex[0].wert} Google-Suchen im Monat nach Faltenbehandlung und aufgespritzten Lippen. Auf Platz 2 folgt ${esc(d.glowIndex[1].stadt)} mit ${d.glowIndex[1].wert}. Die dunklen Balken sind die neun Städte, aus denen auch die Kundenzahlen dieser Studie stammen.</p>
 <p class="text">${esc(d.methode.find((m) => m.startsWith("Der Glow-Index ist")))}</p></div></div>
-<div class="mt">${kopf("Die Städte", "Männeranteil und Alter je Stadt")}</div>
-<div class="raster">${grafik(G.maenner)}${grafik(G.alter)}</div>
+<h4>Alle Werte zum Glow-Index</h4>
+<table class="eng"><thead><tr><th>Stadt</th><th>Suchen im Monat</th><th>Einwohner</th><th>je 100.000 Einwohner</th></tr></thead><tbody>
+${d.glowIndex.map((g) => `<tr><td>${g.platz}. ${esc(g.stadt)}</td><td>${g.suchen.toLocaleString("de-DE")}</td><td>${g.einwohner.toLocaleString("de-DE")}</td><td>${g.wert}</td></tr>`).join("")}
+</tbody></table>
 </section>
 
 <section class="abschnitt">
-${kopf("Frauen und Männer", "Frauen und Männer im Vergleich")}
+${kopf("Die Städte", "Männeranteil und Alter je Stadt")}
+<div class="raster">${grafik(G.maenner)}${grafik(G.alter)}</div>
+<div class="mt">${kopf("Frauen und Männer", "Frauen und Männer im Vergleich")}</div>
 <div class="raster">${grafik(G.fm)}${grafik(G.alterBeh)}</div>
 </section>
 

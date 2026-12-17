@@ -32,6 +32,8 @@
       <BlockHautanalyseCta :content="`ratgeber-${slug}`" medium="ratgeber" />
     </template>
   </PagesBlogArticleBlock>
+  <!-- Bedingungen zum Aktionspreis Hyaluron (shared/wwwHyaluronAktion.ts) -->
+  <BlockHyaluronAktion v-if="zeigeHyaluronAktion" ratgeber />
   <BlogTreatmentBox v-if="bookingPathKey" :path-key="bookingPathKey" />
   <BlogKlinikBox v-else-if="zeigeKlinikBox" :behandlung="klinikBehandlung!" />
 </template>
@@ -41,6 +43,7 @@ import { blogKlinikBehandlung, blogTreatmentPathKey } from "#shared/blogTreatmen
 import { ANFRAGE_MODAL_PREFIX } from "#shared/klinik";
 import { hatHautanalyseBlock } from "#shared/hautanalyseCta";
 import { blogBilder } from "#shared/blogBilder";
+import { enthaeltAktionsBehandlung, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
 
 const { fetchPage, seo, article, breadcrumbItems, localizations } = useBlogArticlePage();
 const { isAdsMode } = useSiteModeFlags();
@@ -69,6 +72,13 @@ provideKlinikSeite(() =>
   klinikBehandlung.value === null ? null : `${ANFRAGE_MODAL_PREFIX}${klinikBehandlung.value}`,
 );
 const zeigeKlinikBox = computed(() => klinikBehandlung.value !== null && blogLocale.value === "de");
+
+const zeigeHyaluronAktion = computed(
+  () =>
+    zeigtHyaluronHinweis(bookingPathKey.value) ||
+    // englische Artikel haben keine Buchungsbox
+    zeigtHyaluronHinweis(blogTreatmentPathKey(String(blogRoute.params.slug ?? ""))) || enthaeltAktionsBehandlung(article.value?.components),
+);
 
 const pageLoaded = await fetchPage();
 

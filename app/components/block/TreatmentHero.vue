@@ -376,6 +376,7 @@ import { IconAsterisk, IconPhone, IconShieldCheck } from "@tabler/icons-vue";
 import { isMediaImage } from "~/utils/media";
 import type { AdsClip } from "#shared/adsClips";
 import { ADS_NO_DISCOUNT } from "#shared/adsOfferVariant";
+import { hyaluronAktion, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
 
 const { isAdsMode: siteIsAdsMode } = useSiteModeFlags();
 
@@ -511,7 +512,17 @@ const bookingButtonVisible = computed(
 // Google ohne Rabatt (#2042): auf go.* kein "25 € Startguthaben sichern".
 // Benjamin 06.11.2026: den Guthaben-Knopf sieht nur, wer ueber eine Meta-Anzeige
 // kam (shared/rabattBerechtigt.ts). Vorher sah ihn jeder www-Besucher.
-const rabattBerechtigt = useRabattBerechtigt();
+const darfRabattSehen = useRabattBerechtigt();
+// www: Auf den Aktionspreis (99,99 €) gibt es kein Startguthaben, also auch
+// keinen Guthaben-Knopf daneben (shared/wwwHyaluronAktion.ts). Wie auf go.
+const route = useRoute();
+const hyaluronAktionspreis = computed(
+  () =>
+    !isAdsMode.value &&
+    zeigtHyaluronHinweis(props.treatmentPathKey) &&
+    !!hyaluronAktion(route.params.citySlug as string, route.params.locationSlug as string),
+);
+const rabattBerechtigt = computed(() => darfRabattSehen.value && !hyaluronAktionspreis.value);
 const rabattSeite = computed(
   () =>
     !klinik.value &&

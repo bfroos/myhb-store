@@ -17,6 +17,7 @@
       :show-short-descriptions="true"
       :card-settings="{ colorTheme: themeOrder[index % themeOrder.length] }"
     />
+    <BlockHautanalyseCta content="behandlungen" medium="seite" titel="Deine Hautanalyse per Selfie" />
   </template>
 </template>
 <script setup lang="ts">

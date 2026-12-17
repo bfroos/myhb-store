@@ -27,6 +27,10 @@ export function lipPrices(treatment: any): LipPrice[] {
     out.push({ label, value: euro(v.priceInEuroCent), cent: v.priceInEuroCent });
   }
   out.sort((a, b) => a.cent - b.cent);
+  // Aktion (shared/wwwHyaluronAktion.ts): 0,5 und 1 ml kosten gleich viel.
+  if (out.length > 1 && out.every((p) => p.cent === out[0]!.cent)) {
+    return [{ ...out[0]!, label: "0,5 oder 1 ml" }];
+  }
   if (!out.length && treatment?.priceInEuroCent) {
     out.push({ label: "Behandlung", value: `ab ${euro(treatment.priceInEuroCent)}`, cent: treatment.priceInEuroCent });
   }

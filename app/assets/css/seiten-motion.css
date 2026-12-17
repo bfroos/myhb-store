@@ -1,14 +1,16 @@
 /*
- * Bewegung auf der Startseite (www). Alles haengt am Scrollen und laeuft ohne
+ * Bewegung auf allen Seiten von www (seit 17.12.2026, vorher nur Startseite).
+ * Die Klasse .seite-bewegt setzt layouts/default.vue; go. und die Landingpages
+ * mit eigenem Rahmen bleiben ruhig. Alles haengt am Scrollen und laeuft ohne
  * JavaScript; nur die Zahlen zaehlen per useHochzaehlen hoch.
  *
  * Regeln:
- * - Der Hero bleibt unangetastet (groesstes Bild beim Laden, LCP).
+ * - Hero und Seitenkopf bleiben unangetastet (groesstes Bild beim Laden, LCP).
  * - Fliesstexte bleiben stehen. Ueberschriften gleiten nur und werden nicht
  *   eingeblendet, sonst reicht der Kontrast unterwegs nicht (Barrierefreiheit).
  * - Nur transform/translate/scale/opacity und clip-path, kein Layout-Sprung.
  * - Keine Endlosschleifen: steht die Seite, steht auch die Bewegung.
- * - Doppelte Klasse .start-bewegt.start-bewegt: schlaegt die scoped Styles der
+ * - Doppelte Klasse .seite-bewegt.seite-bewegt: schlaegt die scoped Styles der
  *   Bausteine unabhaengig von der Reihenfolge im Bundle.
  * - Ohne Browser-Unterstuetzung oder bei reduzierter Bewegung: wie bisher.
  */
@@ -16,14 +18,14 @@
   @media (prefers-reduced-motion: no-preference) {
     /* overflow: hidden waere ein eigener Scroll-Container und wuerde die
        Zeitleisten darin anhalten. clip schneidet genauso ab. */
-    .start-bewegt.start-bewegt .trust__list,
-    .start-bewegt.start-bewegt .stats,
-    .start-bewegt.start-bewegt .reviews__body--grid {
+    .seite-bewegt.seite-bewegt .trust__list,
+    .seite-bewegt.seite-bewegt .stats,
+    .seite-bewegt.seite-bewegt .reviews__body--grid {
       overflow: clip;
     }
 
     /* --- Ueberschriften steigen leicht auf --- */
-    .start-bewegt.start-bewegt :is(
+    .seite-bewegt.seite-bewegt :is(
       .locationMap__headline,
       .reviews__header--static h2,
       .stories__heading,
@@ -40,29 +42,29 @@
     }
 
     /* --- Deutschlandkarte --- */
-    .start-bewegt.start-bewegt .locationMap__figure {
+    .seite-bewegt.seite-bewegt .locationMap__figure {
       view-timeline: --karte block;
     }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path {
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path {
       --i: 0;
       animation: start-land auto ease-out both;
       animation-timeline: --karte;
       animation-range: cover calc(8% + var(--i) * 2%) cover calc(22% + var(--i) * 2%);
     }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path:nth-child(2) { --i: 1; }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path:nth-child(3) { --i: 2; }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path:nth-child(4) { --i: 3; }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path:nth-child(5) { --i: 4; }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path:nth-child(6) { --i: 5; }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path:nth-child(7) { --i: 6; }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path:nth-child(8) { --i: 7; }
-    .start-bewegt.start-bewegt .locationMap__mapShapes path:nth-child(n + 9) { --i: 8; }
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path:nth-child(2) { --i: 1; }
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path:nth-child(3) { --i: 2; }
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path:nth-child(4) { --i: 3; }
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path:nth-child(5) { --i: 4; }
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path:nth-child(6) { --i: 5; }
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path:nth-child(7) { --i: 6; }
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path:nth-child(8) { --i: 7; }
+    .seite-bewegt.seite-bewegt .locationMap__mapShapes path:nth-child(n + 9) { --i: 8; }
 
-    .start-bewegt.start-bewegt .locationMap__wege,
-    .start-bewegt.start-bewegt .locationMap__ring {
+    .seite-bewegt.seite-bewegt .locationMap__wege,
+    .seite-bewegt.seite-bewegt .locationMap__ring {
       display: inline;
     }
-    .start-bewegt.start-bewegt .locationMap__weg {
+    .seite-bewegt.seite-bewegt .locationMap__weg {
       fill: none;
       stroke: var(--color-gray-700);
       stroke-width: 1.1;
@@ -71,14 +73,14 @@
       animation-timeline: --karte;
       animation-range: cover calc(34% + var(--i) * 1.2%) cover calc(46% + var(--i) * 1.2%);
     }
-    .start-bewegt.start-bewegt .locationMap__punkt {
+    .seite-bewegt.seite-bewegt .locationMap__punkt {
       transform-box: fill-box;
       transform-origin: center;
       animation: start-punkt auto ease-out both;
       animation-timeline: --karte;
       animation-range: cover calc(28% + var(--i) * 1%) cover calc(36% + var(--i) * 1%);
     }
-    .start-bewegt.start-bewegt .locationMap__ring {
+    .seite-bewegt.seite-bewegt .locationMap__ring {
       fill: none;
       stroke: var(--color-black);
       stroke-width: 1;
@@ -89,7 +91,7 @@
       animation-timeline: --karte;
       animation-range: cover calc(40% + var(--i) * 0.6%) cover calc(78% + var(--i) * 0.6%);
     }
-    .start-bewegt.start-bewegt .locationMap__benefits > li {
+    .seite-bewegt.seite-bewegt .locationMap__benefits > li {
       animation: start-von-rechts auto ease-out both;
       animation-timeline: view();
       animation-range: entry 0% cover 22%;
@@ -98,18 +100,18 @@
     /* --- Kartenreihen: Bewertungen, Videos, Behandlungen, Standorte ---
        Beim Herunterscrollen faehrt die Reihe von rechts herein, beim Wischen
        wachsen die Karten auf volle Groesse. */
-    .start-bewegt.start-bewegt .horizontalScroll {
+    .seite-bewegt.seite-bewegt .horizontalScroll {
       view-timeline: --reihe block;
       overflow-x: clip;
     }
     /* Die Reihe als Ganzes verschieben, nicht die Karten: verschobene Karten
        wuerden den Einrastpunkt (scroll-snap) mitnehmen. */
-    .start-bewegt.start-bewegt .horizontalScroll__container {
+    .seite-bewegt.seite-bewegt .horizontalScroll__container {
       animation: start-hereinfahren auto ease-out both;
       animation-timeline: --reihe;
       animation-range: cover 0% cover 38%;
     }
-    .start-bewegt.start-bewegt .horizontalScroll__container > * {
+    .seite-bewegt.seite-bewegt .horizontalScroll__container > * {
       transform-origin: left center;
       animation-name: start-hereinwischen, start-hinauswischen;
       animation-duration: auto;
@@ -120,36 +122,36 @@
     }
 
     /* Bewertungen: Desktop-Raster steigt versetzt auf, Sterne fuellen sich */
-    .start-bewegt.start-bewegt .reviews__body--grid > article {
+    .seite-bewegt.seite-bewegt .reviews__body--grid > article {
       animation: start-aufsteigen auto ease-out both;
       animation-timeline: view();
       animation-range: entry 0% cover 30%;
     }
-    .start-bewegt.start-bewegt .reviews__body--grid > article:nth-child(odd) {
+    .seite-bewegt.seite-bewegt .reviews__body--grid > article:nth-child(odd) {
       animation-range: entry 15% cover 38%;
     }
-    .start-bewegt.start-bewegt .reviews__body article {
+    .seite-bewegt.seite-bewegt .reviews__body article {
       view-timeline: --bewertung block;
     }
-    .start-bewegt.start-bewegt .reviews__body--grid .reviewsBadge__icons__rating > [role="img"] {
+    .seite-bewegt.seite-bewegt .reviews__body--grid .reviewsBadge__icons__rating > [role="img"] {
       animation: start-sterne auto linear both;
       animation-timeline: --bewertung;
       animation-range: cover 18% cover 42%;
     }
-    .start-bewegt.start-bewegt .reviews__body--scroll .reviewsBadge__icons__rating > [role="img"] {
+    .seite-bewegt.seite-bewegt .reviews__body--scroll .reviewsBadge__icons__rating > [role="img"] {
       animation: start-sterne auto linear both;
       animation-timeline: --reihe;
       animation-range: cover 18% cover 42%;
     }
 
     /* Videos: Standbild zoomt langsam heraus, der Abspielknopf sendet Ringe */
-    .start-bewegt.start-bewegt .videoTile:not(.videoTile--playing) .videoTile__video,
-    .start-bewegt.start-bewegt .treatment__picture img {
+    .seite-bewegt.seite-bewegt .videoTile:not(.videoTile--playing) .videoTile__video,
+    .seite-bewegt.seite-bewegt .treatment__picture img {
       animation: start-herauszoomen auto linear both;
       animation-timeline: --reihe;
       animation-range: cover 0% cover 70%;
     }
-    .start-bewegt.start-bewegt .videoTile__cta::before {
+    .seite-bewegt.seite-bewegt .videoTile__cta::before {
       content: "";
       position: absolute;
       inset: 0;
@@ -162,51 +164,57 @@
     }
 
     /* --- Arztfotos: Bild oeffnet sich und zoomt heraus --- */
-    .start-bewegt.start-bewegt :is(.mediaCard__media__container, .mediaBento__media__container) {
+    .seite-bewegt.seite-bewegt :is(
+      .mediaCard:not(.mediaCard--fixedImageAspectRatio, :has(.pageHeader)) .mediaCard__media__container,
+      .mediaBento__media__container
+    ) {
       view-timeline: --foto block;
       overflow: clip;
       border-radius: var(--border-radius-card-figure);
     }
-    .start-bewegt.start-bewegt :is(.mediaCard__media__container, .mediaBento__media__container) img {
+    .seite-bewegt.seite-bewegt :is(
+      .mediaCard:not(.mediaCard--fixedImageAspectRatio, :has(.pageHeader)) .mediaCard__media__container,
+      .mediaBento__media__container
+    ) img {
       animation: start-herauszoomen auto linear both;
       animation-timeline: --foto;
       animation-range: cover 0% cover 60%;
     }
 
     /* --- Standards: Symbole zeichnen sich selbst --- */
-    .start-bewegt.start-bewegt .trust__item {
+    .seite-bewegt.seite-bewegt .trust__item {
       view-timeline: --punkt block;
     }
-    .start-bewegt.start-bewegt .trust__item > svg * {
+    .seite-bewegt.seite-bewegt .trust__item > svg * {
       stroke-dasharray: 80;
       animation: start-symbol auto ease-in-out both;
       animation-timeline: --punkt;
       animation-range: cover 8% cover 42%;
     }
-    .start-bewegt.start-bewegt .trust__item-heading {
+    .seite-bewegt.seite-bewegt .trust__item-heading {
       animation: start-von-rechts auto ease-out both;
       animation-timeline: --punkt;
       animation-range: cover 4% cover 28%;
     }
 
     /* --- MY Club und Gutschein --- */
-    .start-bewegt.start-bewegt .myClub__benefit {
+    .seite-bewegt.seite-bewegt .myClub__benefit {
       animation: start-aufsteigen auto ease-out both;
       animation-timeline: view();
       animation-range: entry 0% cover 20%;
     }
-    .start-bewegt.start-bewegt .myClub__groupon-image {
+    .seite-bewegt.seite-bewegt .myClub__groupon-image {
       view-timeline: --gutschein block;
     }
     /* Kein overflow: clip hier: vor dem Laden ist das Bild 0 px hoch und der
        Browser wuerde es dann nie nachladen (loading="lazy"). */
-    .start-bewegt.start-bewegt .myClub__groupon-image picture {
+    .seite-bewegt.seite-bewegt .myClub__groupon-image picture {
       position: relative;
       animation: start-gutschein auto ease-out both;
       animation-timeline: --gutschein;
       animation-range: cover 0% cover 45%;
     }
-    .start-bewegt.start-bewegt .myClub__groupon-image picture::after {
+    .seite-bewegt.seite-bewegt .myClub__groupon-image picture::after {
       content: "";
       position: absolute;
       inset: 0;
@@ -219,7 +227,7 @@
     }
 
     /* --- Haeufige Fragen --- */
-    .start-bewegt.start-bewegt .faq__list .collabsibleItem {
+    .seite-bewegt.seite-bewegt .faq__list .collabsibleItem {
       animation: start-von-rechts auto ease-out both;
       animation-timeline: view();
       animation-range: entry 0% entry 100%;
@@ -284,68 +292,11 @@
 
 /* Lesbarkeit der Behandlungskacheln: weisse Schrift stand auf hellen Fotos
    (weisser Kittel). Verlauf statt schmalem Unschaerfe-Streifen. */
-.start-bewegt.start-bewegt .treatment__overlay::before {
+.seite-bewegt.seite-bewegt .treatment__overlay::before {
   mask: none;
   backdrop-filter: none;
   background: linear-gradient(to bottom, rgba(0, 0, 0, 0.78) 0%, rgba(0, 0, 0, 0.5) 24%, transparent 50%);
 }
-.start-bewegt.start-bewegt .treatment__overlayContent p {
+.seite-bewegt.seite-bewegt .treatment__overlayContent p {
   opacity: 1;
-}
-
-/* --- Arztbloecke (Benjamin 17.12.2026): Bild immer ueber dem Text, nie daneben.
-   Ab 900 px stehen die zwei Bloecke als gleich breite Spalten nebeneinander. --- */
-.start-bewegt.start-bewegt .mediaCard {
-  flex-direction: column;
-}
-.start-bewegt.start-bewegt .mediaCard__media {
-  flex: none;
-  max-height: none;
-  aspect-ratio: auto;
-  padding: var(--space-card-figure-pad) var(--space-card-figure-pad) 0;
-}
-.start-bewegt.start-bewegt .mediaCard__body {
-  flex: none;
-}
-.start-bewegt.start-bewegt .mediaBento.mediaBento {
-  display: flex;
-  flex-direction: column;
-  flex: 1;
-}
-.start-bewegt.start-bewegt :is(.mediaCard__media__container, .mediaBento__media__container) {
-  height: auto;
-  min-height: 0;
-  aspect-ratio: 4 / 3;
-}
-.start-bewegt.start-bewegt .mediaBento__media__container img {
-  position: absolute;
-  inset: 0;
-  height: 100%;
-  object-position: 50% 22%;
-}
-@media (min-width: 900px) {
-  .start-bewegt:has(.mediaCard):has(.mediaBento) {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-  }
-  .start-bewegt:has(.mediaCard):has(.mediaBento) > * {
-    grid-column: 1 / -1;
-    min-width: 0;
-  }
-  .start-bewegt.start-bewegt:has(.mediaBento) > :has(.mediaCard) {
-    display: flex;
-    grid-column: 1;
-    padding-right: calc(var(--space-bento-gap) / 2);
-  }
-  .start-bewegt.start-bewegt:has(.mediaCard) > :has(.mediaBento) {
-    display: flex;
-    grid-column: 2;
-    padding-left: calc(var(--space-bento-gap) / 2);
-  }
-  .start-bewegt.start-bewegt > :has(.mediaCard) > * {
-    flex: 1;
-  }
-  .start-bewegt.start-bewegt .mediaBento > :last-child {
-    flex: 1;
-  }
 }

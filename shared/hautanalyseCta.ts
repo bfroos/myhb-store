@@ -29,13 +29,15 @@ export function hatHautanalyseBlock(pathKey?: string | null): boolean {
   return slug != null && SLUGS.has(slug);
 }
 
+export type HautanalyseMedium = "behandlungsseite" | "startseite" | "ratgeber" | "standortseite" | "seite";
+
 /**
  * Deeplink in die Analyse der App. Eigene Quelle je Einstieg, damit myhb-os#254
  * die Starts je Seite zeigt: `utm_content` ist der Seiten-Slug bzw. `startseite`.
  */
 export function hautanalyseDeeplink(
   content: string,
-  medium: "behandlungsseite" | "startseite" | "ratgeber" = "behandlungsseite",
+  medium: HautanalyseMedium = "behandlungsseite",
 ): string {
   const url = new URL(HAUTANALYSE_APP_URL);
   url.searchParams.set("utm_source", "website");

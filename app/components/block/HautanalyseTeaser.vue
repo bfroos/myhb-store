@@ -1,56 +1,38 @@
 <template>
   <!-- myhb-os#1445: Startseiten-Teaser der kostenlosen Hautanalyse, bebildert
-       (Benjamin 30.10.2026: Text plus Knopf war zu lieblos). Die Chips nennen
-       nur, WAS die Analyse anschaut, keine Ergebnisse und keine Behandlung (HWG). -->
+       (Benjamin 30.10.2026: Text plus Knopf war zu lieblos). Die Beschriftungen
+       nennen nur, WAS die Analyse anschaut, keine Werte und keine Behandlung (HWG). -->
   <UiLayoutSectionBlock spacing="sibling">
     <section class="ha-teaser" data-track-placement="hautanalyse_cta">
-      <figure class="ha-teaser__media">
+      <!-- Das Selfie in der Mitte, die vier Auswertungen gleiten beim Scrollen
+           dahinter hervor und bleiben stehen. Reines CSS, siehe unten. -->
+      <div class="ha-teaser__media">
+        <figure
+          v-for="karte in KARTEN"
+          :key="karte.art"
+          class="ha-teaser__karte"
+          :class="`ha-teaser__karte--${karte.art}`"
+        >
+          <img
+            :src="`${BILDER}/karte-${karte.art}.webp`"
+            width="448"
+            height="640"
+            loading="lazy"
+            decoding="async"
+            alt=""
+          />
+          <figcaption class="ha-teaser__label">{{ karte.name }}</figcaption>
+        </figure>
         <img
-          class="ha-teaser__img"
-          :src="BILD.large"
-          :srcset="`${BILD.large} 800w, ${BILD.original} 1600w`"
-          sizes="(min-width: 900px) 50vw, 100vw"
-          width="800"
-          height="533"
+          class="ha-teaser__selfie"
+          :src="`${BILDER}/selfie.webp`"
+          width="630"
+          height="900"
           loading="lazy"
           decoding="async"
-          alt="Frau macht ein Selfie mit dem Handy"
+          alt="Selfie einer Frau, umgeben von den vier Auswertungen ihrer Hautanalyse"
         />
-        <span class="ha-teaser__frame" aria-hidden="true">
-          <span class="ha-teaser__scan" />
-        </span>
-        <!-- Exploded View: Beim Scrollen loest sich der Gesichtsausschnitt in vier
-             beschriftete Ebenen und setzt sich wieder zusammen. Reines CSS, siehe
-             unten. Foto plus drei echte Ergebnisbilder der App. -->
-        <div class="ha-teaser__layers" aria-hidden="true">
-          <div
-            v-for="ebene in EBENEN"
-            :key="ebene.art"
-            class="ha-teaser__layer"
-            :class="`ha-teaser__layer--${ebene.art}`"
-          >
-            <div class="ha-teaser__sheet">
-              <div class="ha-teaser__zoom">
-                <img :src="`${ERGEBNIS}/foto.webp`" width="448" height="640" loading="lazy" decoding="async" alt="" />
-                <img
-                  v-if="ebene.art !== 'foto'"
-                  class="ha-teaser__ergebnis"
-                  :src="`${ERGEBNIS}/${ebene.art}.webp`"
-                  width="448"
-                  height="640"
-                  loading="lazy"
-                  decoding="async"
-                  alt=""
-                />
-              </div>
-            </div>
-            <span class="ha-teaser__label">{{ ebene.name }}</span>
-          </div>
-        </div>
-        <ul class="ha-teaser__chips" aria-label="Was die Analyse anschaut">
-          <li v-for="chip in CHIPS" :key="chip">{{ chip }}</li>
-        </ul>
-      </figure>
+      </div>
 
       <div class="ha-teaser__body">
         <p class="ha-teaser__kicker">Neu · kostenlos</p>
@@ -79,30 +61,7 @@
 
 <script setup lang="ts">
 import { hautanalyseDeeplink } from "#shared/hautanalyseCta";
-
-/** Strapi-Mediathek, Datei 876 (Selfie-Motiv). */
-const BILD = {
-  large:
-    "https://media.myhealthandbeauty.app/large_attractive_young_woman_holding_camera_stretched_hand_taking_selfie_making_her_photo_mobile_phone_smiling_standing_white_background_1_1f47acbb21.webp",
-  original:
-    "https://media.myhealthandbeauty.app/attractive_young_woman_holding_camera_stretched_hand_taking_selfie_making_her_photo_mobile_phone_smiling_standing_white_background_1_1f47acbb21.webp",
-};
-/**
- * Echte Ergebnisbilder der Hautanalyse (Messung vom 17.12.2026 mit genau diesem
- * Foto), gleicher Ausschnitt wie der Scan-Rahmen. Die App zeigt dieselben Karten
- * zum Umschalten. Fuer die kleine Darstellung sind Linien und Hautbild kraeftiger
- * nachgezeichnet und alle drei auf das Foto gelegt; Lage und Form sind gemessen.
- * Neues Foto: neu messen, nicht von Hand malen.
- */
-const ERGEBNIS = "/images/hautanalyse";
-const EBENEN = [
-  { art: "foto", name: "Foto" },
-  { art: "linien", name: "Linien" },
-  { art: "pigment", name: "Pigment" },
-  { art: "hautbild", name: "Hautbild" },
-] as const;
-/** Was die Analyse insgesamt anschaut (mehr als die drei gezeigten Karten). */
-const CHIPS = ["Linien", "Feuchtigkeit", "Poren", "Hautbild"];
+import { HAUTANALYSE_BILDER as BILDER, HAUTANALYSE_KARTEN as KARTEN } from "#shared/hautanalyseBilder";
 
 const href = hautanalyseDeeplink("startseite", "startseite");
 </script>
@@ -125,238 +84,109 @@ const href = hautanalyseDeeplink("startseite", "startseite");
   }
 }
 
+/* Grundzustand = fertig aufgefaechert. So sehen ihn auch Browser ohne
+   scroll-gesteuerte Animationen und Nutzer mit reduzierter Bewegung. */
 .ha-teaser__media {
+  --karte: 35%;
+  --selfie: 35%;
   position: relative;
-  /* Festes Seitenverhaeltnis wie das Foto: kein Zuschnitt, der Rahmen sitzt
-     dadurch bei jeder Breite auf dem Gesicht. */
-  align-self: center;
-  margin: 0;
-  aspect-ratio: 3 / 2;
-  background: var(--color-gray-100, #f2f2f2);
+  overflow: hidden;
+  overflow: clip;
+  aspect-ratio: 4 / 5;
+  background: #f4f1ec;
+  color: var(--color-gray-950, #0b0b0b);
+  view-timeline-name: --ha-foto;
+  view-timeline-axis: block;
 }
-.ha-teaser__img {
+@media (min-width: 900px) {
+  .ha-teaser__media {
+    --karte: 27%;
+    --selfie: 32%;
+    aspect-ratio: 1;
+  }
+}
+.ha-teaser__karte {
+  position: absolute;
+  width: var(--karte);
+  margin: 0;
+}
+.ha-teaser__karte img,
+.ha-teaser__selfie {
   display: block;
   width: 100%;
-  height: 100%;
+  height: auto;
+  aspect-ratio: 7 / 10;
   object-fit: cover;
-  object-position: center;
-}
-
-/* Scan-Rahmen ums Gesicht: vier Ecken plus eine langsam laufende Linie. */
-.ha-teaser__frame {
-  position: absolute;
-  left: 45%;
-  top: 12%;
-  width: 28%;
-  height: 60%;
-  --ecke: 22px;
-  background:
-    linear-gradient(#fff, #fff) left top / var(--ecke) 2px,
-    linear-gradient(#fff, #fff) left top / 2px var(--ecke),
-    linear-gradient(#fff, #fff) right top / var(--ecke) 2px,
-    linear-gradient(#fff, #fff) right top / 2px var(--ecke),
-    linear-gradient(#fff, #fff) left bottom / var(--ecke) 2px,
-    linear-gradient(#fff, #fff) left bottom / 2px var(--ecke),
-    linear-gradient(#fff, #fff) right bottom / var(--ecke) 2px,
-    linear-gradient(#fff, #fff) right bottom / 2px var(--ecke);
-  background-repeat: no-repeat;
-  filter: drop-shadow(0 0 4px rgba(0, 0, 0, 0.35));
-  overflow: hidden;
-}
-.ha-teaser__scan {
-  position: absolute;
-  left: 6%;
-  right: 6%;
-  top: 0;
-  height: 2px;
-  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.9), transparent);
-  animation: ha-scan 3.2s ease-in-out infinite alternate;
-}
-@keyframes ha-scan {
-  from { top: 8%; }
-  to { top: 92%; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .ha-teaser__scan { animation: none; top: 50%; }
-}
-
-.ha-teaser__chips {
-  position: absolute;
-  left: var(--space-300);
-  right: var(--space-300);
-  bottom: var(--space-300);
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-100);
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-.ha-teaser__chips li {
-  padding: 4px 10px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.9);
-  backdrop-filter: blur(6px);
-  color: var(--color-gray-900, #111);
-  font-size: var(--font-xs);
-  font-weight: var(--font-bold);
-  line-height: 1.4;
-  white-space: nowrap;
-}
-@media (min-width: 600px) {
-  .ha-teaser__chips {
-    left: var(--space-400);
-    bottom: var(--space-400);
-    gap: var(--space-200);
-  }
-  .ha-teaser__chips li {
-    padding: 6px 12px;
-    font-size: var(--font-sm);
-  }
-}
-
-/* Exploded View. Nur transform und opacity, kein JavaScript. Browser ohne
-   scroll-gesteuerte Animationen und Nutzer mit reduzierter Bewegung sehen den
-   Teaser wie bisher (Foto, Scan-Rahmen, Chips). */
-.ha-teaser__layers {
-  display: none;
-}
-@supports (animation-timeline: view()) {
-  @media (prefers-reduced-motion: no-preference) {
-    .ha-teaser__media {
-      overflow: clip;
-      view-timeline-name: --ha-foto;
-      view-timeline-axis: block;
-    }
-    .ha-teaser__media::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: rgba(11, 11, 11, 0.78);
-      opacity: 0;
-      animation-name: ha-einblenden;
-    }
-    .ha-teaser__layers {
-      position: absolute;
-      inset: 0;
-      z-index: 1;
-      display: block;
-      perspective: 1100px;
-      pointer-events: none;
-    }
-    /* Startlage = Scan-Rahmen auf dem Gesicht; --x schiebt die Ebene an ihren Platz. */
-    .ha-teaser__layer {
-      position: absolute;
-      left: 45%;
-      top: 12%;
-      width: 28%;
-      height: 60%;
-      opacity: 0;
-      animation-name: ha-ebene;
-    }
-    .ha-teaser__layer--foto { --x: -162%; }
-    .ha-teaser__layer--linien { --x: -76%; }
-    .ha-teaser__layer--pigment { --x: 10%; }
-    .ha-teaser__layer--hautbild { --x: 95%; }
-
-    /* Beschriftung erst, wenn die Ebenen auseinander sind (sonst ueberlappt sie). */
-    .ha-teaser__label {
-      animation-name: ha-beschriften;
-    }
-
-    .ha-teaser__zoom {
-      animation-name: ha-zoom;
-    }
-    /* Das Ergebnis laeuft wie ein Scan von oben ueber das Foto. */
-    .ha-teaser__ergebnis {
-      animation-name: ha-aufdecken;
-    }
-    .ha-teaser__frame,
-    .ha-teaser__chips {
-      animation-name: ha-ausblenden;
-    }
-    .ha-teaser__media::after,
-    .ha-teaser__layer,
-    .ha-teaser__label,
-    .ha-teaser__zoom,
-    .ha-teaser__ergebnis,
-    .ha-teaser__frame,
-    .ha-teaser__chips {
-      animation-duration: auto;
-      animation-timing-function: ease-in-out;
-      animation-fill-mode: both;
-      animation-timeline: --ha-foto;
-      animation-range: cover 20% cover 85%;
-    }
-  }
-}
-.ha-teaser__sheet {
-  position: relative;
-  width: 100%;
-  height: 100%;
-  overflow: hidden;
   border-radius: 12px;
-  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.45), 0 14px 30px rgba(0, 0, 0, 0.45);
 }
-.ha-teaser__zoom {
+.ha-teaser__karte img {
+  background: #fff;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+}
+.ha-teaser__selfie {
   position: absolute;
-  inset: 0;
-  transform-origin: 49% 49%;
+  left: 50%;
+  top: 50%;
+  width: var(--selfie);
+  transform: translate(-50%, -50%);
+  box-shadow: 0 14px 36px rgba(0, 0, 0, 0.22);
 }
-.ha-teaser__zoom img {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
+/* --x/--y: Weg vom Platz der Karte zurueck hinter das Selfie. */
+.ha-teaser__karte--feuchtigkeit { left: 5%; top: 9%; --x: 85%; --y: 48%; }
+.ha-teaser__karte--roetungen { right: 5%; top: 9%; --x: -85%; --y: 48%; }
+.ha-teaser__karte--pigment { left: 5%; bottom: 9%; --x: 85%; --y: -48%; }
+.ha-teaser__karte--linien { right: 5%; bottom: 9%; --x: -85%; --y: -48%; }
+
 .ha-teaser__label {
   position: absolute;
-  top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%);
-  color: var(--color-white, #fff);
+  left: 0;
+  right: 0;
+  top: calc(100% + 6px);
+  text-align: center;
   font-size: var(--font-xs);
   font-weight: var(--font-bold);
   line-height: 1.4;
   white-space: nowrap;
+}
+.ha-teaser__karte--feuchtigkeit .ha-teaser__label,
+.ha-teaser__karte--roetungen .ha-teaser__label {
+  top: auto;
+  bottom: calc(100% + 6px);
 }
 @media (min-width: 600px) {
   .ha-teaser__label {
     font-size: var(--font-sm);
   }
 }
-@keyframes ha-ebene {
-  0%, 8% { opacity: 0; transform: none; }
-  14% { opacity: 1; transform: none; }
-  38%, 66% { opacity: 1; transform: translateX(var(--x)) rotateY(-12deg) scale(0.83); }
-  90% { opacity: 1; transform: none; }
-  96%, 100% { opacity: 0; transform: none; }
+
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .ha-teaser__karte { animation-name: ha-karte; }
+    .ha-teaser__selfie { animation-name: ha-selfie; }
+    .ha-teaser__label { animation-name: ha-label; }
+    .ha-teaser__karte,
+    .ha-teaser__selfie,
+    .ha-teaser__label {
+      animation-duration: auto;
+      animation-timing-function: ease-out;
+      animation-fill-mode: both;
+      animation-timeline: --ha-foto;
+      animation-range: cover 22% cover 50%;
+    }
+  }
 }
-@keyframes ha-einblenden {
-  0%, 12% { opacity: 0; }
-  34%, 70% { opacity: 1; }
-  92%, 100% { opacity: 0; }
+@keyframes ha-karte {
+  0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(0.9); }
+  15% { opacity: 1; }
+  100% { opacity: 1; transform: none; }
 }
-@keyframes ha-zoom {
-  0%, 14% { transform: none; }
-  38%, 66% { transform: scale(1.12); }
-  90%, 100% { transform: none; }
+@keyframes ha-selfie {
+  from { transform: translate(-50%, -50%) scale(1.5); }
+  to { transform: translate(-50%, -50%); }
 }
-@keyframes ha-aufdecken {
-  0%, 30% { clip-path: inset(0 0 100% 0); }
-  46%, 64% { clip-path: inset(0); }
-  76%, 100% { clip-path: inset(0 0 100% 0); }
-}
-@keyframes ha-beschriften {
-  0%, 32% { opacity: 0; }
-  40%, 64% { opacity: 1; }
-  71%, 100% { opacity: 0; }
-}
-@keyframes ha-ausblenden {
-  0%, 10% { opacity: 1; }
-  24%, 80% { opacity: 0; }
-  94%, 100% { opacity: 1; }
+@keyframes ha-label {
+  0%, 70% { opacity: 0; }
+  100% { opacity: 1; }
 }
 
 .ha-teaser__body {

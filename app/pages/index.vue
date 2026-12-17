@@ -1,5 +1,5 @@
 <template>
-  <!-- Bewegung nur auf www, siehe assets/css/startseite-motion.css -->
+  <!-- Anordnung der Arztbloecke, siehe assets/css/startseite.css (Bewegung: seiten-motion.css) -->
   <div :class="{ 'start-bewegt': !isAdsMode }">
     <BlockRenderer v-if="blocks && blocks.length > 0" :blocks="sichtbareBloecke" schwebende-leiste>
       <!-- myhb-os#1445: sichtbarer Link zur kostenlosen Hautanalyse direkt unter dem ersten Block -->
@@ -73,4 +73,4 @@ const homeFaqSchema = computed(() => {
 useSchemaOrg(homeFaqSchema);
 </script>
 
-<style src="~/assets/css/startseite-motion.css"></style>
+<style src="~/assets/css/startseite.css"></style>
