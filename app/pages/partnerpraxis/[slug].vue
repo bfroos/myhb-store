@@ -39,6 +39,15 @@
       </div>
     </section>
 
+    <section v-if="artikel.slug === 'privatpraxis-eroeffnen'" class="pp__abschnitt rg__standort">
+      <div class="pp__breite rg__inhalt">
+        <p class="pp__eyebrow">Standort-Check</p>
+        <h2>Wo lohnt sich ein genauer Blick?</h2>
+        <p class="pp__text">Gib deinen Ort ein. Für die 30 größten Städte siehst du, wie sie bei Nachfrage, Zahl der Praxen und Einkommen abschneiden. Eine Anmeldung brauchst du nicht.</p>
+        <NuxtLink :to="SW_STANDORT_CHECK" class="pp__knopf pp__knopf--rand">Ort prüfen</NuxtLink>
+      </div>
+    </section>
+
     <section v-if="software" class="pp__abschnitt rg__software">
       <div class="pp__breite rg__inhalt">
         <p class="pp__eyebrow">Das kann unsere Software</p>
@@ -111,7 +120,7 @@ import {
   ratgeberSchema,
 } from "#shared/partnerRatgeber";
 import { PARTNER_SITE } from "#shared/partnerProgramm";
-import { swPfad, swSeiteFuerRatgeber } from "#shared/praxissoftware";
+import { SW_STANDORT_CHECK, swPfad, swSeiteFuerRatgeber } from "#shared/praxissoftware";
 
 const route = useRoute();
 const artikel = computed(() => findeRatgeber(String(route.params.slug)));
@@ -186,7 +195,7 @@ function klick() {
 .rg .pp__karte h3 a { color: inherit; text-decoration: none; }
 .rg .pp__karte h3 a:hover { text-decoration: underline; }
 .rg__software { padding-top: 0; }
-.rg__software .pp__knopf { margin-top: 12px; }
+.rg__software .pp__knopf, .rg__standort .pp__knopf { margin-top: 12px; }
 .rg__quellen { margin-top: 40px; font-size: 14px; }
 .rg__quellen h2 { font-size: 18px; }
 .rg__quellen a { color: inherit; text-decoration: underline; }

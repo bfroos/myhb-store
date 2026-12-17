@@ -39,7 +39,7 @@ import { withAncestorPathKeys } from "#shared/sitemapPathKeys";
 import { istIndexierbarerGeplanterStandort } from "#shared/geplanteStandorte";
 import { VIDEOS_PATH } from "#shared/storyVideos";
 import { RATGEBER, ratgeberPfad } from "#shared/partnerRatgeber";
-import { SW_FREIGEGEBEN, SW_SEITEN, swPfad } from "#shared/praxissoftware";
+import { SW_FREIGEGEBEN, SW_SEITEN, SW_STANDORT_CHECK, swPfad } from "#shared/praxissoftware";
 import { fetchStoryVideos } from "./storyVideos";
 
 type StrapiPagination = {
@@ -431,6 +431,7 @@ const SEGMENT_BUILDERS: Record<
           for (const s of SW_SEITEN) {
             out.add("praxissoftware", s.slug || "start", locale, swPfad(s.slug));
           }
+          out.add("praxissoftware", "standort-check", locale, SW_STANDORT_CHECK);
         }
       }
 

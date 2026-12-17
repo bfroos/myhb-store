@@ -8,7 +8,7 @@
         <p class="pp__eyebrow">Für Ärzte, die gründen</p>
         <h1>Standort-Check: Wo lohnt sich ein genauer Blick?</h1>
         <p class="pp__lead">
-          Gib deinen Ort ein. Für die 30 größten Städte siehst du, wie Nachfrage, Praxen und Einkommen im Vergleich stehen.
+          Gib deinen Ort ein. Für die 30 größten Städte siehst du, wie sie bei Nachfrage, Zahl der Praxen und Einkommen abschneiden.
         </p>
         <form class="sc__suche" role="search" @submit.prevent="nimmErsten">
           <label for="sc-ort">Dein Ort</label>
@@ -41,25 +41,26 @@
                 <span class="sc__punkt" :style="{ left: `${stadt.gerundet}%` }" />
               </div>
               <div class="sc__enden"><span>0</span><span>100</span></div>
-              <p>Wahrscheinlicher Bereich: {{ spanne.von }} bis {{ spanne.bis }} Punkte. {{ GRUPPEN[spanne.gruppe].satz }}</p>
+              <p>Der Wert liegt wahrscheinlich zwischen {{ spanne.von }} und {{ spanne.bis }} Punkten. {{ GRUPPEN[spanne.gruppe].satz }}</p>
             </div>
             <div class="sc__karte">
               <h3>Das spricht dafür</h3>
               <ul class="sc__liste sc__liste--plus">
-                <li v-for="f in urteil.staerken" :key="f.id"><strong>{{ f.hoch }}.</strong> {{ satz(f) }}</li>
-                <li v-if="!urteil.staerken.length">Kein Faktor liegt deutlich über den anderen Städten.</li>
+                <li v-for="f in urteil.staerken" :key="f.id"><strong>{{ f.hoch }}:</strong> {{ satz(f) }}</li>
+                <li v-if="!urteil.staerken.length">Bei keinem Faktor liegt {{ ort.name }} deutlich über den anderen Städten.</li>
               </ul>
               <h3>Das spricht dagegen</h3>
               <ul class="sc__liste sc__liste--minus">
-                <li v-for="f in urteil.schwaechen" :key="f.id"><strong>{{ f.tief }}.</strong> {{ satz(f) }}</li>
-                <li v-if="!urteil.schwaechen.length">Kein Faktor liegt deutlich unter den anderen Städten.</li>
+                <li v-for="f in urteil.schwaechen" :key="f.id"><strong>{{ f.tief }}:</strong> {{ satz(f) }}</li>
+                <li v-if="!urteil.schwaechen.length">Bei keinem Faktor liegt {{ ort.name }} deutlich unter den anderen Städten.</li>
               </ul>
+              <p class="sc__median">Median heißt: Die eine Hälfte der 30 Städte liegt darüber, die andere darunter.</p>
             </div>
           </div>
           <h3 class="sc__unter">So setzt sich der Score zusammen</h3>
           <div class="sc__scroll">
             <table class="sc__tabelle">
-              <thead><tr><th>Faktor</th><th>Gewicht</th><th>{{ ort.name }}</th><th>Mitte der 30 Städte</th><th>Punkte</th></tr></thead>
+              <thead><tr><th>Faktor</th><th>Gewicht</th><th>{{ ort.name }}</th><th>Median der 30 Städte</th><th>Punkte</th></tr></thead>
               <tbody>
                 <tr v-for="f in FAKTOREN" :key="f.id">
                   <td><strong>{{ f.name }}</strong><small>{{ f.einheit }}</small></td>
@@ -70,16 +71,16 @@
             </table>
           </div>
           <p class="pp__hinweis">
-            Gezählt: {{ zahl(stadt.suchen) }} Google-Suchen im Monat und {{ zahl(stadt.praxen) }} Praxen mit Faltenbehandlung oder Filler.
-            <template v-if="eigene"> MY HEALTH &amp; BEAUTY betreibt in {{ ort.name }} selbst eine Praxis. Sie ist in der Zahl nicht enthalten.</template>
+            Grundlage sind {{ zahl(stadt.suchen) }} Google-Suchen im Monat und {{ zahl(stadt.praxen) }} Praxen, die Faltenbehandlung oder Filler anbieten.
+            <template v-if="eigene"> MY HEALTH &amp; BEAUTY betreibt in {{ ort.name }} selbst eine Praxis. Sie ist nicht mitgezählt.</template>
           </p>
         </template>
 
         <div v-else class="sc__karte sc__karte--hell">
-          <h3>Für {{ ort.name }} geben wir keinen Score</h3>
+          <h3>Für {{ ort.name }} gibt es keinen Score</h3>
           <p>
-            Wie oft hier gesucht wird und wie viele Praxen es gibt, haben wir nur in den 30 größten Städten gezählt.
-            Ohne diese Zahlen wäre ein Score geraten. Die amtlichen Werte siehst du unten.
+            Google-Suchen und Praxen haben wir nur für die 30 größten Städte gezählt.
+            Ohne diese Zahlen wäre ein Score geraten. Die amtlichen Werte findest du weiter unten.
           </p>
           <p v-if="eigene">MY HEALTH &amp; BEAUTY betreibt in {{ ort.name }} selbst eine Praxis.</p>
         </div>
@@ -90,11 +91,11 @@
           <div><dt>Durchschnittsalter</dt><dd>{{ zahl(ort.alter, 1) }} Jahre</dd></div>
           <div><dt>25 bis 64 Jahre alt</dt><dd>{{ zahl(ort.alter2564, 1) }} %</dd></div>
           <div><dt>Verfügbares Einkommen je Einwohner und Jahr<template v-if="ort.einkommenGebiet !== ort.name"> ({{ ort.einkommenGebiet }})</template></dt><dd>{{ zahl(ort.einkommen) }} €</dd></div>
-          <div><dt>Arbeitslose, gemessen an Beschäftigten und Arbeitslosen</dt><dd>{{ zahl(ort.arbeitslos, 1) }} %</dd></div>
+          <div><dt>Anteil der Arbeitslosen</dt><dd>{{ zahl(ort.arbeitslos, 1) }} %</dd></div>
         </dl>
         <p class="pp__hinweis">
-          Stand {{ D.jahr }}. Alter, Einwohnerzahl und Arbeitslose stehen zur Einordnung hier und zählen nicht extra im Score.
-          Der Anteil der Arbeitslosen ist anders berechnet als die amtliche Arbeitslosenquote und liegt meist etwas höher.
+          Stand {{ D.jahr }}. Einwohnerzahl, Durchschnittsalter und Arbeitslose dienen der Einordnung und sind keine eigenen Faktoren im Score.
+          Der Anteil der Arbeitslosen bezieht sich auf Beschäftigte und Arbeitslose zusammen. Er ist deshalb nicht die amtliche Arbeitslosenquote und liegt meist etwas höher.
         </p>
       </div>
     </section>
@@ -106,8 +107,8 @@
           <h2>Alle 30 Städte im Vergleich als PDF</h2>
         </div>
         <div class="pp__text">
-          <p>Diese {{ vorn.length }} Städte liegen auch mit anderen Annahmen vorn: {{ vorn.join(", ") }}.</p>
-          <p>Im PDF stehen die Werte aller Städte, die Spannen und die Methode. Ohne Anmeldung.</p>
+          <p>Auch wenn wir mit anderen Annahmen rechnen, liegen diese {{ vorn.length }} Städte vorn: {{ aufzaehlung(vorn) }}.</p>
+          <p>Im PDF findest du die Werte aller Städte, die Spannen und die Methode. Du brauchst dafür keine Anmeldung.</p>
           <a :href="PDF" class="pp__knopf" download @click="trackEvent('standortcheck_pdf', { event_category: 'engagement' })">Mini-Marktanalyse laden (PDF)</a>
         </div>
       </div>
@@ -121,7 +122,7 @@
         </div>
         <div class="pp__text">
           <p v-for="f in FAKTOREN" :key="f.id"><strong>{{ f.name }} ({{ f.gewicht }} %):</strong> {{ f.warum }}</p>
-          <p>0 Punkte heißt: wie die schwächsten drei der 30 Städte. 100 Punkte heißt: wie die stärksten drei. Die Gewichte haben wir selbst festgelegt. Darum rechnen wir 2.000-mal mit leicht anderen Annahmen und zeigen den Bereich, in dem die meisten Ergebnisse liegen.</p>
+          <p>Für jeden Faktor gibt es 0 bis 100 Punkte: 0 Punkte für die drei schwächsten der 30 Städte, 100 Punkte für die drei stärksten. Aus den Punkten und den Gewichten ergibt sich der Score. Die Gewichte haben wir selbst festgelegt. Deshalb rechnen wir 2.000-mal mit anderen Annahmen und zeigen dir den Bereich, in dem die meisten Ergebnisse liegen.</p>
           <h3>Was der Check nicht kann</h3>
           <ul><li v-for="g in GRENZEN" :key="g">{{ g }}</li></ul>
           <h3>Quellen</h3>
@@ -151,7 +152,7 @@
 <script setup lang="ts">
 /**
  * Standort-Check (E34, Werbemittel für die Praxissoftware). Freigegeben am
- * 17.12.2026, aber nur per direktem Link erreichbar: noindex, nirgends verlinkt.
+ * 17.12.2026, verlinkt von der Praxissoftware-Seite und vom Ratgeber „Privatpraxis eröffnen“.
  * Modell: shared/standortCheck.ts, Methode: docs/standort-check.md.
  * Keine Kontaktdaten, kein Formular an uns. Der Ort steht in der Adresse (?ort=), damit
  * man das Ergebnis teilen kann. Öffentliche Seite, daher keine Markennamen und
@@ -159,9 +160,9 @@
  */
 import R from "#shared/studie2026.json";
 import D from "#shared/standortCheckDaten.json";
-import { SW_BASIS } from "#shared/praxissoftware";
+import { SW_BASIS, SW_SITE, SW_STANDORT_CHECK, swRobots } from "#shared/praxissoftware";
 import {
-  bewerte, FAKTOREN, GRENZEN, GRUPPEN, QUELLEN, quantil, staerkenSchwaechen, sucheOrte, zahl, zeilen,
+  aufzaehlung, bewerte, FAKTOREN, faktorSatz, GRENZEN, GRUPPEN, QUELLEN, quantil, staerkenSchwaechen, sucheOrte, zahl, zeilen,
   type FaktorId, type Ort, type Spanne,
 } from "#shared/standortCheck";
 
@@ -187,11 +188,11 @@ const urteil = computed(() => (stadt.value ? staerkenSchwaechen(stadt.value) : {
 const eigene = computed(() => R.staedte.some((s) => s.stadt === ort.value?.name));
 const hilfe = computed(() =>
   (gesucht.value || eingabe.value.trim().length > 3) && !treffer.value.length
-    ? "Diesen Ort haben wir nicht. Der Check kennt Orte ab 20.000 Einwohnern. Probier die nächste größere Stadt."
-    : "Orte ab 20.000 Einwohnern. Ohne Anmeldung.",
+    ? "Diesen Ort haben wir nicht gefunden. Der Check umfasst Orte ab 20.000 Einwohnern. Versuch es mit der nächsten größeren Stadt."
+    : "Du findest hier Orte ab 20.000 Einwohnern. Eine Anmeldung brauchst du nicht.",
 );
 const satz = (f: (typeof FAKTOREN)[number]) =>
-  `${zahl(stadt.value![f.id], f.stellen)} ${f.einheit}, in der Mitte der 30 Städte ${zahl(mitte[f.id], f.stellen)}.`;
+  `${faktorSatz(f, stadt.value![f.id], mitte[f.id])}.`;
 
 // Erst im Browser lesen: Die Seite kommt aus dem ISR-Cache, der Server sieht ?ort= nicht.
 // Sonst passen Server- und Browser-Fassung nicht zusammen (Hydration-Fehler).
@@ -218,12 +219,21 @@ function nimmErsten() {
 }
 
 const TITEL = "Standort-Check für ästhetische Praxen | MYHB";
+const BESCHREIBUNG = "Wo lohnt sich ein genauer Blick für eine neue ästhetische Praxis? 30 Städte im Vergleich, mit Methode und PDF.";
+const URL_WWW = `${SW_SITE}${SW_STANDORT_CHECK}`;
+// Auf go. (Ads) nie in den Index, wie die anderen Softwareseiten.
+const { isAdsMode } = useSiteModeFlags();
+const robots = swRobots(isAdsMode.value);
 useHead({
   title: TITEL,
+  // Ohne ?ort=, damit die Stadt-Links nicht als eigene Seiten zählen.
+  link: [{ rel: "canonical", href: URL_WWW }],
   meta: [
-    { name: "description", content: "Wo lohnt sich ein genauer Blick für eine neue ästhetische Praxis? 30 Städte im Vergleich, mit Methode und PDF." },
-    // Erst entfernen, wenn die Seite verlinkt und bei Google gefunden werden soll
-    { name: "robots", content: "noindex, nofollow" },
+    { name: "description", content: BESCHREIBUNG },
+    { property: "og:title", content: TITEL },
+    { property: "og:description", content: BESCHREIBUNG },
+    { property: "og:url", content: URL_WWW },
+    ...(robots ? [{ name: "robots", content: robots }] : []),
   ],
 });
 </script>
@@ -259,7 +269,7 @@ useHead({
 .sc__liste li { padding-left: 28px; position: relative; }
 .sc__liste li::before { position: absolute; left: 4px; font-weight: 700; color: var(--sc-akzent); content: "+"; }
 .sc__liste--minus li::before { content: "–"; }
-.sc__liste:last-child { margin-bottom: 0; }
+.sc__median { margin: 0; font-size: 14px; color: var(--pp-leise, #666); }
 .pp h3.sc__unter { margin: 36px 0 12px; }
 .sc__scroll { overflow-x: auto; }
 .sc__tabelle { width: 100%; min-width: 600px; border-collapse: collapse; font-size: 15px; }

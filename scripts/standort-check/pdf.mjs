@@ -7,7 +7,7 @@ import { execFileSync } from "node:child_process";
 import { tmpdir } from "node:os";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { bewerte, zeilen, zahl, staerkenSchwaechen, FAKTOREN, GRENZEN, GRUPPEN, QUELLEN } from "../../shared/standortCheck.ts";
+import { aufzaehlung, bewerte, zeilen, zahl, staerkenSchwaechen, FAKTOREN, GRENZEN, GRUPPEN, QUELLEN } from "../../shared/standortCheck.ts";
 import { FARBEN as F } from "../../shared/studieDiagramme.ts";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "../..");
@@ -46,16 +46,16 @@ tr.g td{background:${F.dunkel};color:#fff;font-weight:700;text-align:left}
 </style></head><body>
 <p class="marke">MY HEALTH &amp; BEAUTY</p>
 <h1>Mini-Marktanalyse 2026:<br>30 Städte für ästhetische Praxen</h1>
-<p class="lead">Wo treffen viele Google-Suchen auf wenige Praxen, und wo haben die Menschen Geld für Behandlungen, die sie selbst zahlen?</p>
-<div class="kasten"><p><b>Vorn liegen ${vorn.map((e) => esc(e.stadt)).join(", ")}.</b></p><p>Diese ${vorn.length} Städte bleiben auch dann unter den ersten zehn, wenn wir mit anderen Annahmen rechnen. Im Mittelfeld sind die Abstände zu klein für eine genaue Reihenfolge.</p></div>
+<p class="lead">Wo treffen viele Google-Suchen auf wenige Praxen? Und wo haben die Menschen mehr Geld für Behandlungen, die sie selbst bezahlen?</p>
+<div class="kasten"><p><b>Vorn liegen ${esc(aufzaehlung(vorn.map((e) => e.stadt)))}.</b></p><p>Diese ${vorn.length} Städte bleiben auch dann unter den ersten zehn, wenn wir mit anderen Annahmen rechnen. Im Mittelfeld sind die Abstände zu klein für eine genaue Reihenfolge.</p></div>
 <table><thead><tr><th>Stadt</th><th style="text-align:left">Score und wahrscheinlicher Bereich (0 bis 100)</th><th>Score</th><th>Bereich</th></tr></thead><tbody>
 ${["vorn", "mitte", "hinten"].map((g) => `<tr class="g"><td colspan="4">${GRUPPEN[g].titel}</td></tr>${gruppe(g).map(balken).join("")}`).join("")}
 </tbody></table>
 
 <section class="seite"><h2>Die Städte, die vorn liegen</h2><div class="karten">
 ${vorn.map((e) => { const u = staerkenSchwaechen(e); return `<div class="karte"><h3>${esc(e.stadt)}: ${e.gerundet} Punkte (${e.von}–${e.bis})</h3><ul>
-<li>${zahl(e.suchen)} Suchen im Monat, ${zahl(e.praxen)} gezählte Praxen</li><li>${zahl(e.jePraxis)} Suchen je Praxis</li><li>${zahl(e.einkommen)} € verfügbares Einkommen je Einwohner</li><li>${zahl(e.alter2564, 1)} % sind 25 bis 64 Jahre alt</li></ul>
-<p style="margin-top:2mm"><b>Dafür:</b> ${u.staerken.map((f) => f.name).join(", ") || "kein Faktor deutlich über den anderen"}</p><p><b>Dagegen:</b> ${u.schwaechen.map((f) => f.name).join(", ") || "kein Faktor deutlich unter den anderen"}</p></div>`; }).join("")}
+<li>${zahl(e.suchen)} Suchen im Monat, ${zahl(e.praxen)} gezählte Praxen</li><li>${zahl(e.jePraxis)} Suchen je Praxis</li><li>${zahl(e.einkommen)} € verfügbares Einkommen je Einwohner</li><li>${zahl(e.alter2564, 1)} % der Einwohner sind zwischen 25 und 64 Jahre alt</li></ul>
+<p style="margin-top:2mm"><b>Stärken:</b> ${u.staerken.map((f) => f.name).join(", ") || "keine deutlichen"}</p><p><b>Schwächen:</b> ${u.schwaechen.map((f) => f.name).join(", ") || "keine deutlichen"}</p></div>`; }).join("")}
 </div>
 <div class="kasten"><p><b>Was der Vergleich nicht kann</b></p><ul>${GRENZEN.map((g) => `<li>${esc(g)}</li>`).join("")}</ul></div></section>
 
@@ -63,13 +63,13 @@ ${vorn.map((e) => { const u = staerkenSchwaechen(e); return `<div class="karte">
 <table style="font-size:8pt"><thead><tr><th>Stadt</th><th>Einwohner</th><th>Suchen im Monat</th><th>Praxen</th><th>Suchen je Praxis</th><th>Suchen je 100.000</th><th>Einkommen €</th><th>25–64 %</th><th>Alter Ø</th><th>Arbeitslose %</th></tr></thead><tbody>
 ${alle.sort((a, b) => a.stadt.localeCompare(b.stadt, "de")).map((e) => `<tr><td>${esc(e.stadt)}</td><td>${zahl(e.einwohner)}</td><td>${zahl(e.suchen)}</td><td>${e.praxen}</td><td>${zahl(e.jePraxis)}</td><td>${zahl(e.je100k)}</td><td>${zahl(e.einkommen)}</td><td>${zahl(e.alter2564, 1)}</td><td>${zahl(e.ort.alter, 1)}</td><td>${zahl(e.ort.arbeitslos, 1)}</td></tr>`).join("")}
 </tbody></table>
-<p class="klein" style="margin-top:2mm">Einkommen in Aachen und Hannover: Wert der Städteregion und der Region. Arbeitslose gemessen an Beschäftigten und Arbeitslosen am Wohnort, das ist nicht die amtliche Arbeitslosenquote. Durchschnittsalter und Arbeitslose stehen zur Einordnung hier und zählen nicht im Score.</p></section>
+<p class="klein" style="margin-top:2mm">Das Einkommen gilt bei Aachen für die ganze Städteregion und bei Hannover für die ganze Region. Der Anteil der Arbeitslosen bezieht sich auf Beschäftigte und Arbeitslose am Wohnort zusammen und ist nicht die amtliche Arbeitslosenquote. Durchschnittsalter und Arbeitslose dienen der Einordnung und zählen nicht im Score.</p></section>
 
 <section class="seite"><h2>So haben wir gerechnet</h2>
 ${FAKTOREN.map((f) => `<p><b>${f.name} (${f.gewicht} %):</b> ${esc(f.warum)}</p>`).join("")}
-<p>0 Punkte heißt: wie die schwächsten drei der 30 Städte. 100 Punkte heißt: wie die stärksten drei. Die Gewichte haben wir selbst festgelegt.</p>
-<p>Für den Bereich rechnen wir 2.000-mal mit anderen Annahmen: Die Praxisliste deckt je Stadt zufällig 55 bis 85 % ab, die Suchen liegen bis zu 15 % daneben, jedes Gewicht bis zur Hälfte. Der Bereich enthält die mittleren 80 % der Ergebnisse. Vorn steht eine Stadt nur, wenn sie in mindestens 80 % der Durchläufe unter den ersten zehn liegt.</p>
-<p>MY HEALTH &amp; BEAUTY betreibt selbst Praxen in ${studie.staedte.map((s) => s.stadt).sort((a, b) => a.localeCompare(b, "de")).join(", ")}. Sie sind in den Praxiszahlen nicht enthalten. Unsere Kundenzahlen fließen nicht ein.</p>
+<p>Für jeden Faktor gibt es 0 bis 100 Punkte: 0 Punkte für die drei schwächsten der 30 Städte, 100 Punkte für die drei stärksten. Aus den Punkten und den Gewichten ergibt sich der Score. Die Gewichte haben wir selbst festgelegt.</p>
+<p>Für den wahrscheinlichen Bereich rechnen wir 2.000-mal mit anderen Annahmen. Dabei nehmen wir für jede Stadt zufällig an, dass unsere Praxisliste 55 bis 85 % der Praxen enthält. Die Suchzahlen verändern wir um bis zu 15 %, jedes Gewicht um bis zu 50 %. Der Bereich enthält die mittleren 80 % der Ergebnisse. Vorn steht eine Stadt nur, wenn sie in mindestens 80 % der Durchläufe unter den ersten zehn liegt.</p>
+<p>MY HEALTH &amp; BEAUTY betreibt selbst Praxen in ${aufzaehlung(studie.staedte.map((s) => s.stadt).sort((a, b) => a.localeCompare(b, "de")))}. Sie sind in den Praxiszahlen nicht enthalten. Unsere Kundenzahlen fließen nicht ein.</p>
 <h2 style="margin-top:8mm">Quellen</h2><ul class="klein">${QUELLEN.map((q) => `<li>${esc(q.name)}. ${esc(q.url)}</li>`).join("")}</ul>
 <div class="kasten"><p><b>Du planst eine eigene Praxis?</b></p><p>Unsere Praxissoftware bringt Termine, Fragebogen, Einwilligung, Fotos, Chargen und Rechnung in einer App zusammen. Wir arbeiten damit an unseren eigenen 9 Standorten.<br>www.myhealthandbeauty.com/praxissoftware-aesthetische-medizin</p></div></section>
 </body></html>`;
