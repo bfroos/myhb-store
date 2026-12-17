@@ -1006,7 +1006,7 @@ export function swFaqSchema(fragen: Frage[]) {
   };
 }
 
-export function swBreadcrumbSchema(seite: SwSeite, siteUrl: string = SW_SITE) {
+export function swBreadcrumbSchema(seite: Pick<SwSeite, "slug" | "kurz">, siteUrl: string = SW_SITE) {
   const basis = siteUrl.replace(/\/$/, "");
   const items = [{ name: "Praxissoftware", url: `${basis}${SW_BASIS}` }];
   if (seite.slug) items.push({ name: seite.kurz, url: `${basis}${swPfad(seite.slug)}` });

@@ -10,7 +10,7 @@
  */
 import { openingHoursSummary } from "./adsTemplateV2.ts";
 import { RATGEBER, ratgeberPfad } from "./partnerRatgeber.ts";
-import { swLlmsZeilen } from "./praxissoftware.ts";
+import { SW_FREIGEGEBEN, SW_STANDORT_CHECK, swLlmsZeilen } from "./praxissoftware.ts";
 
 type Loc = {
   name?: string;
@@ -112,6 +112,9 @@ export function buildLlmsText(siteUrl: string, locations: Loc[], categories: Cat
   }
   // Praxissoftware im Abo (E34): leer, bis die Preise freigegeben sind.
   lines.push(...swLlmsZeilen(siteUrl));
+  if (SW_FREIGEGEBEN) {
+    lines.push(`- [Standortanalyse für ästhetische Arztpraxen](${siteUrl.replace(/\/$/, "")}${SW_STANDORT_CHECK}): Die 30 größten deutschen Städte im Vergleich nach Google-Suchen, Zahl der Praxen, Einkommen und Altersgruppe, mit Methode und PDF.`);
+  }
   lines.push(`- [Karriere für Ärzte](${siteUrl}/karriere/aerzte): Anstellung in der Facharztweiterbildung`);
   lines.push("");
   return lines.join("\n");

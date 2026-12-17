@@ -120,6 +120,11 @@
               {{ jePraxisUnten[1]!.stadt }} ({{ komma(jePraxisUnten[1]!.wert) }}) und {{ jePraxisUnten[0]!.stadt }}
               ({{ komma(jePraxisUnten[0]!.wert) }}). Im Schnitt aller {{ R.glowIndex.length }} Städte sind es {{ komma(jePraxisSchnitt) }}.
             </p>
+            <p>
+              Du planst eine eigene Praxis? In der
+              <NuxtLink to="/praxissoftware-aesthetische-medizin/standort-check" class="studie__link">Standortanalyse für 30 Städte</NuxtLink>
+              siehst du zusätzlich Einkommen und Altersgruppe.
+            </p>
           </div>
         </div>
         <details class="studie__details">
