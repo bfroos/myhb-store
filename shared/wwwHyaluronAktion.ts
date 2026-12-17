@@ -63,7 +63,7 @@ export function hyaluronAktion(
 
 /** Aktion fuer einen Strapi-Pfad ("/treatment-pages/<stadt>/<standort>/..."). */
 export function hyaluronAktionFuerStrapiPfad(pfad: string, jetzt: Date = new Date()): GoPreisAktionDef | null {
-  if (/^\/(?:employees|job-pages|landing-pages|product-pages)/.test(pfad)) return null;
+  if (/^\/(?:job-pages|landing-pages)/.test(pfad)) return null;
   const m = /^\/(?:treatment-pages|locations)\/([^/]+)\/([^/]+)\/.+/.exec(pfad);
   return m && m[1] !== "by-path" ? hyaluronAktion(m[1], m[2], jetzt) : hyaluronAktion(null, null, jetzt);
 }

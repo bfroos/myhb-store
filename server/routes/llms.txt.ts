@@ -8,6 +8,7 @@
  * Sitemap.
  */
 import { hyaluronAktion, wendeHyaluronAktionAn } from "#shared/wwwHyaluronAktion";
+import { wendeZonenAktionAn } from "#shared/wwwBotoxAktion";
 import qs from "qs";
 import { buildLlmsText } from "#shared/llmsText";
 
@@ -42,13 +43,13 @@ export default defineCachedEventHandler(
       $fetch<{ data: any[] }>(`${base}/api/locations?${locQuery}`),
       $fetch<{ data: { productCategories?: any[] } }>(`${base}/api/prices-page/with-product-categories?locale=de`),
     ]);
-    // Aktionspreis Hyaluron wie auf den Seiten (shared/wwwHyaluronAktion.ts).
+    // Aktionspreis Hyaluron und 1 Zone Botox wie auf den Seiten (shared/wwwHyaluronAktion.ts).
     const aktion = hyaluronAktion();
     const kategorien = prices?.data?.productCategories ?? [];
     const body = buildLlmsText(
       siteUrl,
       locs?.data ?? [],
-      aktion ? wendeHyaluronAktionAn(kategorien, aktion.preisCent) : kategorien,
+      aktion ? wendeZonenAktionAn(wendeHyaluronAktionAn(kategorien, aktion.preisCent), aktion.preisCent) : kategorien,
     );
     setHeader(event, "Content-Type", "text/plain; charset=utf-8");
     return body;

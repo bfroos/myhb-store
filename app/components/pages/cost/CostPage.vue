@@ -15,12 +15,13 @@
     </UiLayoutSectionBlock>
 
     <BlockHyaluronAktion v-if="config.slug === 'hyaluron-spritzen-kosten'" />
+    <BlockHyaluronAktion v-if="config.slug === 'botox-kosten'" art="zone" />
 
     <!-- Zonen (Muskelrelaxans) -->
     <UiLayoutSectionBlock v-if="zoneRows.length" spacing="sibling">
       <div class="cost-card cost-card--soft" data-track-placement="cost_zones">
         <h2 class="cost-h2">{{ config.zoneTable!.headline }}</h2>
-        <p>{{ config.zoneTable!.intro }}</p>
+        <p v-if="!zonenAktion">{{ config.zoneTable!.intro }}</p>
         <div class="cost-table-wrap">
           <table class="cost-table">
             <thead><tr><th scope="col">Zonen</th><th scope="col">Preis</th><th scope="col">je Zone</th></tr></thead>
@@ -123,6 +124,7 @@
 </template>
 
 <script setup lang="ts">
+import { hyaluronAktion } from "#shared/wwwHyaluronAktion";
 import { SharedButtonAction, SharedButtonMethod } from "~/lib/strapi/dto/enums";
 import {
   costPagePrices,
@@ -188,7 +190,14 @@ const productRows = computed(() =>
   ),
 );
 
-const factors = computed(() => props.config.factors.map(fill).filter(Boolean));
+// In der Aktion kostet 1 Zone 99,99 €: "drei Zonen statt dreimal 1 Zone" und
+// "je mehr Zonen, desto guenstiger" stimmen dann nicht (shared/wwwBotoxAktion.ts).
+const zonenAktion = computed(() => !!props.config.zoneTable && !!hyaluronAktion());
+const factors = computed(() =>
+  props.config.factors
+    .map((f) => fill(zonenAktion.value ? f.replace(/; drei Zonen kosten \{z3\} statt dreimal \{z1\}/, "") : f))
+    .filter(Boolean),
+);
 const faqs = computed(() =>
   props.config.faqs.map((f) => ({ question: f.question, answer: fill(f.answer) })).filter((f) => f.answer),
 );

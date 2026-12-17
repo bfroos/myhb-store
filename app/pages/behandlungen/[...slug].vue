@@ -13,7 +13,7 @@
     v-bind="heroWithSeoH1"
     show-floating-cta
   />
-  <BlockHyaluronAktion v-if="zeigtHyaluronHinweis(treatmentPage?.pathKey)" />
+  <BlockHyaluronAktion v-if="aktionsArt" :art="aktionsArt" />
   <BlockRenderer v-if="promoBlocks.length" :blocks="promoBlocks" />
   <BlockTreatmentAnswer
     v-if="answer"
@@ -71,6 +71,7 @@ import { answerHeadline, treatmentAnswer } from "#shared/treatmentAnswer";
 import { purchaseFaqs } from "#shared/purchaseFaq";
 import { seoTitleFor } from "#shared/seoTitles";
 import { aktionspreisDeep, hyaluronAktion, zeigtHyaluronHinweis } from "#shared/wwwHyaluronAktion";
+import { hinweisArt, zeigtZonenHinweis } from "#shared/wwwBotoxAktion";
 import { anfrageZiel, isKlinikBehandlung } from "#shared/klinik";
 import { hatHautanalyseBlock, seitenSlug } from "#shared/hautanalyseCta";
 
@@ -90,6 +91,9 @@ const {
   blocks,
   treatmentPage,
 } = useTreatmentPage();
+const aktionsArt = computed(() =>
+  hinweisArt(zeigtHyaluronHinweis(treatmentPage.value?.pathKey), zeigtZonenHinweis(treatmentPage.value?.pathKey)),
+);
 const { locations: treatmentLocations, fetchLocations } = useLocationFinder();
 const { articles: relatedArticles, fetchRelated: fetchRelatedArticles } =
   useRelatedArticles();
