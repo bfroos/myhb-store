@@ -227,13 +227,17 @@ async function fetchFromStrapiProcessed(
   // #307: kein "Vorher-Nachher" bei Unterspritzungen (BGH I ZR 170/24) -
   // Behandlungs-, Standort- und freie Seiten, nicht der Ratgeber.
   const strapiPath = getRequestURL(event).pathname.replace(/^\/api\/strapi/, '');
-  if (!rewritesBeforeAfterFor(strapiPath)) return result;
+  const modus = useRuntimeConfig(event).siteMode || useRuntimeConfig(event).public.siteMode;
+  if (!rewritesBeforeAfterFor(strapiPath)) {
+    // Ratgeber: nur der Aktionspreis Hyaluron, alle Sprachen (Benjamin 17.12.2026).
+    const blogAktion =
+      modus !== 'ads' && strapiPath.startsWith('/blog-articles/') ? hyaluronAktionFuerStrapiPfad(strapiPath) : null;
+    return blogAktion ? wendeHyaluronAktionAn(result, blogAktion.preisCent) : result;
+  }
   const rewritten = rewriteBeforeAfterDeep(result);
   // #313: einheitliche Preisschreibweise ("ab 149,99 €") - nur www; go.
   // rechnet Neukundenpreise selbst um (shared/newCustomerOffer.ts).
-  const config = useRuntimeConfig(event);
-  const siteMode = config.siteMode || config.public.siteMode;
-  if (siteMode === 'ads') return rewritten;
+  if (modus === 'ads') return rewritten;
   const normalized = normalizePriceWordingDeep(rewritten);
   // Aktionspreis Hyaluron 99,99 € (Benjamin 17.12.2026), nur deutsche Seiten.
   const locale = proxyQuery(event).get('locale');

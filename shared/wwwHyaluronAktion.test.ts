@@ -22,12 +22,13 @@ test("Laufzeit: Dezember, Januar, danach nicht mehr", () => {
   assert.equal(hyaluronAktion("koeln", "mediapark", DEZ), null);
 });
 
-test("Strapi-Pfade: Standort, bundesweit, Ratgeber ausgenommen", () => {
+test("Strapi-Pfade: Standort, bundesweit, Ratgeber", () => {
   assert.ok(hyaluronAktionFuerStrapiPfad("/treatment-pages/berlin/gesundbrunnencenter/hyaluron/jawline", DEZ));
   assert.equal(hyaluronAktionFuerStrapiPfad("/treatment-pages/koeln/mediapark/hyaluron/jawline", DEZ), null);
   assert.ok(hyaluronAktionFuerStrapiPfad("/treatment-pages/by-path/hyaluron/jawline", DEZ));
   assert.ok(hyaluronAktionFuerStrapiPfad("/prices-page/with-product-categories", DEZ));
-  assert.equal(hyaluronAktionFuerStrapiPfad("/blog-articles/by-slug/x", DEZ), null);
+  assert.ok(hyaluronAktionFuerStrapiPfad("/blog-articles/by-slug/x", DEZ));
+  assert.equal(hyaluronAktionFuerStrapiPfad("/employees/by-slug/x", DEZ), null);
 });
 
 test("Texte: Hyaluron ja, andere Behandlungen nein", () => {
@@ -99,4 +100,12 @@ test("Kategorieseite Hyaluron: ab-Preis und Fliesstext, andere Kacheln nicht", (
   assert.match(n(aus.data.seo.metaDescription), /ab 99,99 €/);
   assert.equal(t.relatedTreatments.treatmentPages[0].treatment.priceInEuroCent, 19999);
   assert.equal(t.relatedTreatments.treatmentPages[0].hero.subline, "ab 199,99 €");
+});
+
+test("Ratgeber: Fliesstext und Titel", () => {
+  const aus: any = wendeHyaluronAktionAn({ data: { seo: { metaTitle: "Jawline Vorher Nachher ab 149,99€" }, components: [
+    { text: "0,5 ml Hyaluron ab 149,99 €" }, { text: "1 ml Hyaluron ab 199,99 €" }, { text: "Botox ab 149,99 €" },
+  ] } }, 9999);
+  assert.match(n(aus.data.seo.metaTitle), /ab 99,99 €/);
+  assert.deepEqual(aus.data.components.map((c: any) => n(c.text)), ["0,5 ml Hyaluron ab 99,99 €", "1 ml Hyaluron ab 99,99 €", "Botox ab 149,99 €"]);
 });

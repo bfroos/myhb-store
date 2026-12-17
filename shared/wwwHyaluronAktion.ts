@@ -63,7 +63,7 @@ export function hyaluronAktion(
 
 /** Aktion fuer einen Strapi-Pfad ("/treatment-pages/<stadt>/<standort>/..."). */
 export function hyaluronAktionFuerStrapiPfad(pfad: string, jetzt: Date = new Date()): GoPreisAktionDef | null {
-  if (/^\/(?:blog|employees|job-pages|landing-pages|product-pages)/.test(pfad)) return null;
+  if (/^\/(?:employees|job-pages|landing-pages|product-pages)/.test(pfad)) return null;
   const m = /^\/(?:treatment-pages|locations)\/([^/]+)\/([^/]+)\/.+/.exec(pfad);
   return m && m[1] !== "by-path" ? hyaluronAktion(m[1], m[2], jetzt) : hyaluronAktion(null, null, jetzt);
 }
@@ -72,7 +72,13 @@ const euro = (cent: number) => `${Math.floor(cent / 100)},${String(cent % 100).p
 const LISTENPREIS = /(?:149|199),99(?:\s|&nbsp;)?€/g;
 /** Andere Behandlung davor im Satz oder im selben Satzteil: dann nicht anfassen. */
 const ANDERES = /botox|muskelrelax|lip\s?flip|hylase|auflös|teosyal|teoxane|lippenkorrektur|infusion|profhilo|skinbooster|plissé|dekollet/i;
-const AKTION_NAME = /lippen\s?aufspritzen|aufspritzen der lippen|jawline|wangenaufbau|marionettenfalte|nasolabialfalte|kinnkorrektur/i;
+const AKTION_NAME = /lippen\s?aufspritzen|aufspritzen der lippen|jawline|wangenaufbau|marionettenfalte|nasolabialfalte|kinnkorrektur|(?:0,5|1) ml hyaluron/i;
+
+/** Ratgeber: Artikel zeigt eine Behandlung mit Aktionspreis (Kachel)? */
+export function enthaeltAktionsBehandlung(x: unknown): boolean {
+  const t = JSON.stringify(x ?? null);
+  return Object.keys(AKTION_BEHANDLUNGEN).some((id) => t.includes(`"${id}"`));
+}
 
 /** Aktionspreis in einen Text einsetzen, Satz fuer Satz. */
 export function aktionspreisText(text: string, cent: number): string {
@@ -165,8 +171,18 @@ export function wendeHyaluronAktionAn<T>(antwort: T, cent: number): T {
 }
 
 /** Hinweis direkt unter dem Seitenkopf; erklaert den Preis. */
-export function hyaluronHinweis(def: GoPreisAktionDef): { eyebrow: string; titel: string; preis: string; text: string } {
+export function hyaluronHinweis(def: GoPreisAktionDef, englisch = false): { eyebrow: string; titel: string; preis: string; text: string } {
   const [y, m, d] = def.bis.split("-");
+  if (englisch) {
+    return {
+      eyebrow: "Special offer",
+      titel: "Hyaluronic acid (ALIAXIN): 0.5 or 1 ml",
+      preis: euro(def.preisCent),
+      text:
+        `Offer price per syringe for treatments until ${d}.${m}.${y}, also for several syringes. ` +
+        "Cannot be combined with other discounts or the starter credit.",
+    };
+  }
   return {
     eyebrow: def.name,
     titel: "Hyaluron (ALIAXIN): 0,5 oder 1 ml",
