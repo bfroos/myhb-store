@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { startseiteBloecke, textBuendeln } from "./startseiteLinks.ts";
+import { startseiteBloecke, startseiteStadtLinks, textBuendeln } from "./startseiteLinks.ts";
 import { zaehleOffeneStandorte } from "./offeneStandorte.ts";
 
 const B = "https://www.myhealthandbeauty.com/behandlungen/";
@@ -50,4 +50,35 @@ test("nur geoeffnete Standorte zaehlen", () => {
     { type: "clinic", newOpeningDate: "2026-01-01" },
   ];
   assert.deepEqual(zaehleOffeneStandorte(s, "2026-12-17"), { lounges: 1, kliniken: 1 });
+});
+
+test("jedes Ziel nur einmal im Text, auch ueber Bloecke und FAQ hinweg", () => {
+  const absatz = (...k: any[]) => [{ type: "paragraph", children: k }];
+  const r = startseiteBloecke([
+    { __component: "blocks.employee", content: absatz(link("botox", "Botox"), link("hyaluron/lippen-aufspritzen", "Lippen aufspritzen")) },
+    { __component: "blocks.media-bento", content: absatz({ type: "text", text: "Lippen aufspritzen" }) },
+    { __component: "blocks.faq", faqs: [], faqSets: [{ faqs: [{ answer: absatz(link("botox", "Botox"), { type: "link", url: "/aerzte", children: [{ type: "text", text: "Ärzten" }] }, { type: "link", url: "/preise", children: [{ type: "text", text: "Preisen" }] }) }] }] },
+  ]) as any;
+  const typen = (b: any) => b[0].children.map((k: any) => k.type);
+  assert.deepEqual(typen(r[0].content), ["link", "link"]);
+  assert.deepEqual(typen(r[1].content), ["text"]);
+  assert.deepEqual(typen(r[2].faqSets[0].faqs[0].answer), ["text", "text", "link"]);
+});
+
+test("Stadtlinks: Botox und Lippen fuer Köln, Berlin, Düsseldorf, ohne Klinik", () => {
+  const ort = (name: string, stadt: string, slug: string, type = "lounge") => ({ slug, type, city: { name, slug: stadt } });
+  const r = startseiteStadtLinks([
+    ort("Aachen", "aachen", "aquis-plaza"),
+    ort("Düsseldorf", "duesseldorf", "duesseldorf-arcaden"),
+    ort("Köln", "koeln", "mediapark-klinik", "clinic"),
+    ort("Köln", "koeln", "koeln-arcaden"),
+    ort("Berlin", "berlin", "gesundbrunnencenter"),
+  ]);
+  assert.deepEqual(r.map((s) => s.links.map((l) => l.label)), [
+    ["Botox Köln", "Lippen aufspritzen Köln"],
+    ["Botox Berlin", "Lippen aufspritzen Berlin"],
+    ["Botox Düsseldorf", "Lippen aufspritzen Düsseldorf"],
+  ]);
+  assert.equal(r[0]!.links[0]!.href, "/standorte/koeln/koeln-arcaden/botox");
+  assert.deepEqual(startseiteStadtLinks(null), []);
 });

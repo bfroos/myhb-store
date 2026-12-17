@@ -7,17 +7,19 @@
         <BlockHautanalyseTeaser />
       </template>
     </BlockRenderer>
+    <BlockStadtBehandlungen v-if="stadtLinks.length" :staedte="stadtLinks" />
     <BlockLocationTeasers
       v-if="homepageLocations.length > 0"
       :headline="$t('locations.discoverLocations')"
       :locations="homepageLocations"
       :show-filters="true"
+      ein-link
     />
   </div>
 </template>
 
 <script setup lang="ts">
-import { startseiteBloecke } from "#shared/startseiteLinks";
+import { startseiteBloecke, startseiteStadtLinks } from "#shared/startseiteLinks";
 
 const { fetchHomepage, seo, blocks } = useHomepage();
 const { fetchWithLocations, locations } = useLocationsPage();
@@ -40,6 +42,10 @@ const zeigeHautanalyse = computed(() => !isAdsMode.value && locale.value === "de
 // Links auf Lippen, Botox und Hyaluron buendeln, Arztbloecke nebeneinander
 const sichtbareBloecke = computed(() =>
   !isAdsMode.value && locale.value === "de" ? startseiteBloecke(blocks.value as any[]) : blocks.value,
+);
+
+const stadtLinks = computed(() =>
+  !isAdsMode.value && locale.value === "de" ? startseiteStadtLinks(homepageLocations.value as any[]) : [],
 );
 
 const logoUrl = appConfig.seo?.organization?.logo?.url

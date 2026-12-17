@@ -18,6 +18,7 @@
         main-information="city"
         :treatment-name="treatmentName"
         show-building-image
+        :ein-link="einLink"
         :on-book="() => handleLocationBook(location)"
       />
     </UiOrganismLocationsCard>
@@ -36,6 +37,8 @@ const props = defineProps<
   BlockLocationTeasersDto & {
     /** Nicht aus Strapi (D-02): Behandlungsname fuer die Kacheltitel. */
     treatmentName?: string;
+    /** Startseite: je Kachel nur ein Link auf den Standort. */
+    einLink?: boolean;
   }
 >();
 const { openBookingDialog } = useBookingDialog();
