@@ -9,7 +9,11 @@ import type { LocalizationDto } from "~/lib/strapi/dto/types";
 import type { LocationOpenStatus } from "~/lib/strapi/dto/enums";
 import type { LocationSiblingHintDto } from "~/lib/strapi/dto/locationSiblings";
 
-export function useLocationPage() {
+/**
+ * `slugs` nur für Seiten ausserhalb von /standorte/[city]/[location], die einen
+ * festen Standort zeigen (z. B. /willkommen/douglas). Sonst gilt die Route.
+ */
+export function useLocationPage(slugs?: { citySlug: string; locationSlug: string }) {
   const { locale, fallbackLocale, localeProperties, t } = useI18n();
   const { isAdsMode } = useSiteModeFlags();
   const route = useRoute();
@@ -19,8 +23,8 @@ export function useLocationPage() {
   );
   const location = ref<LocationDto | null>(null);
   const { setzeSeitenStandort } = useSeitenStandort();
-  const citySlug = route.params.citySlug as string;
-  const locationSlug = route.params.locationSlug as string;
+  const citySlug = slugs?.citySlug ?? (route.params.citySlug as string);
+  const locationSlug = slugs?.locationSlug ?? (route.params.locationSlug as string);
   const locationLocalizations = ref<LocalizationDto[]>([]);
   const cityLocalizations = ref<LocalizationDto[]>([]);
   const locationOpenStatus = ref<LocationOpenStatus>();
