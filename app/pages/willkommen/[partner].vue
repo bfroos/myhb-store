@@ -92,6 +92,7 @@
 
 <script setup lang="ts">
 import { partnerGutscheinFuer, registrierungsUrl } from "#shared/partnerGutscheine";
+import { ImageBreakpoint, ImageFormat } from "~/lib/strapi/dto/enums";
 
 definePageMeta({ layout: "default" });
 
