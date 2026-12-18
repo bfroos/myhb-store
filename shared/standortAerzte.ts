@@ -52,3 +52,32 @@ function initiale(e: Mitarbeiter): string {
   const quelle = String(e.lastName ?? "").trim() || String(e.firstName ?? "").trim();
   return quelle.charAt(0).toLocaleUpperCase("de");
 }
+
+/**
+ * store#422 (E24, Nachtschicht 19.12.2026): Die Ärzteseite verlinkt die Kollegen,
+ * die an mindestens einem Standort dieses Arztes arbeiten. Crawl 19.12.: Die
+ * Übersicht /aerzte ist in Strapi von Hand gepflegt und zeigt 7 Ärzte mit eigener
+ * Seite nicht (z. B. Derya, Tonia, Csilla); deren Seiten bekamen nur 1–2 Links.
+ * Gleiche Auswahl wie standortAerzteLinks, ohne den Arzt selbst.
+ */
+export function kollegenLinks(
+  mitarbeiter: Mitarbeiter[] | null | undefined,
+  arztSlug: string | null | undefined,
+): StandortArztLink[] {
+  const slug = String(arztSlug ?? "").trim();
+  if (!slug) return [];
+  const liste = mitarbeiter ?? [];
+  const arzt = liste.find((e) => String(e.slug ?? "").trim() === slug);
+  if (!arzt) return [];
+  const orte = (arzt.locations ?? []).map((l) => l?.slug).filter((s): s is string => !!s);
+  const gesehen = new Set<string>([slug]);
+  const out: StandortArztLink[] = [];
+  for (const ort of orte) {
+    for (const d of standortAerzteLinks(liste, ort)) {
+      if (gesehen.has(d.slug)) continue;
+      gesehen.add(d.slug);
+      out.push(d);
+    }
+  }
+  return out.sort((a, b) => a.name.localeCompare(b.name, "de"));
+}

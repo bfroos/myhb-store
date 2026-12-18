@@ -22,6 +22,7 @@
     v-if="fixedBlocks.locations"
     v-bind="fixedBlocks.locations"
   />
+  <BlockLocationDoctors v-if="!isAdsMode" :doctor-slug="String($route.params.slug)" />
   <BlockHautanalyseCta :content="`arzt-${$route.params.slug}`" medium="seite" titel="Deine Hautanalyse per Selfie" />
   <BlockReviewsBlock v-if="reviewsBlock" v-bind="reviewsBlock" />
 </template>
@@ -30,6 +31,7 @@ import { mapDoctorReviewsBlock } from "~/lib/strapi/mapper/mapDoctorPageBlocks";
 import { arztVideos } from "#shared/arztVideos";
 
 const globals = useGlobals();
+const { isAdsMode } = useSiteModeFlags();
 
 const { fetchPage, page, fixedBlocks, seo, breadcrumbItems, localizations } =
   useDoctorPage(globals.value?.brand?.name ?? "");
