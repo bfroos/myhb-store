@@ -12,7 +12,7 @@
           />
         </div>
         <div class="cl__heroText">
-          <p class="cl__eyebrow">Dein Gutschein aus dem {{ p.partner }} Store</p>
+          <p class="cl__eyebrow">Deine Gutscheinkarte</p>
           <h1>
             <span class="pg__betrag">{{ p.betragEuro }}&nbsp;€ Guthaben</span>
             für deine erste Behandlung
@@ -27,7 +27,7 @@
               Registrieren &amp; {{ p.betragEuro }}&nbsp;€ sichern
             </a>
           </div>
-          <p class="pg__hinweis">Für Neukundinnen und Neukunden, einmal je Person.</p>
+          <p class="pg__hinweis">Nur für Neukundinnen und Neukunden.</p>
         </div>
       </section>
 
@@ -213,8 +213,8 @@ const geklickt = (ort: string) =>
   }
   .pg__heroBild {
     min-height: 0;
-    aspect-ratio: 2 / 1;
-    max-height: 24svh;
+    width: 100%;
+    height: clamp(140px, 24svh, 200px);
     overflow: hidden;
   }
   .pg__heroBild :deep(img) {
