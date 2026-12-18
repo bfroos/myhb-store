@@ -7,6 +7,8 @@ import { getFunnelSessionId } from "~/lib/firstPartyFunnel";
 import { currentCheckoutId } from "~/lib/checkoutAttempt";
 import { withLeadToken, withoutLeadToken } from "~/lib/bookingLead";
 import { aktuellesAngebot } from "~/lib/werbeangebotSpeicher";
+import { buchungsGutschein } from "~/lib/buchungsGutschein";
+import { mitGutschein } from "#shared/partnerGutscheine";
 import { mitAngebot } from "#shared/werbeangebot";
 import { isAdsOfferBPath } from "#shared/adsOfferVariant";
 import { NEUKUNDEN_OFFER } from "#shared/newCustomerOffer";
@@ -293,6 +295,8 @@ export function buildBookingUrl(
     if (offer && !url.searchParams.has("offer")) {
       url.searchParams.set("offer", offer);
     }
+    // Gutscheincode der Seite (Partner-Gutscheinkarte, app/lib/buchungsGutschein.ts).
+    url.search = new URL(mitGutschein(url.toString(), buchungsGutschein())).search;
     // Werbeangebot mit Guthaben aus dem Anzeigenlink (myhb-app/myhb-os#2188).
     // Die App liest `angebot=` vor `offer=`; ob Guthaben gebucht wird,
     // entscheidet allein ihre Datenbank (Tabelle werbeangebote).
