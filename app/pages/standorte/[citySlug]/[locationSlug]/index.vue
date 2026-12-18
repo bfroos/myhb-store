@@ -6,6 +6,8 @@
        unter dem Hero statt als Zettel über der Seite (München, 11.12.2026). -->
   <BlockStandortAktion :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
   <BlockHyaluronAktion art="beide" :city-slug="String($route.params.citySlug ?? '')" :location-slug="String($route.params.locationSlug ?? '')" />
+  <!-- E32 store#409: Partner-Praxis (Praxisinhaber, Impressum); nur bei Partner-Standorten. -->
+  <BlockLocationPartnerHinweis :betreiber="partnerBetreiber" />
   <BlockLocationContact
     v-if="fixedBlocks?.locationContact"
     id="standort"
@@ -48,6 +50,8 @@
 </template>
 <script setup lang="ts">
 import { buildVideoObjectSchema } from "~/utils/schemaVideo";
+import { mitPartnerSchema } from "#shared/standortBetreiber";
+import { appLocationFromBookingUrl } from "~/composables/useNextSlot";
 import {
   buildNewCustomerOffer,
   newCustomerFootnote,
@@ -94,12 +98,17 @@ const adsFootnote = computed(() => {
   return `${newCustomerFootnote()}.`;
 });
 
+// E32 store#409: Partner-Praxis aus der App (null an MYHB-Standorten).
+const partnerBetreiber = useStandortBetreiber(
+  () => appLocationFromBookingUrl(location.value?.appBookingUrl) || String(useRoute().params.locationSlug ?? ""),
+);
+
 // Schema.org LocalBusiness
 const config = useRuntimeConfig();
 const route = useRoute();
 const { brandName } = useBrand();
 
-const localBusinessSchema = computed(() =>
+const localBusinessSchema = computed(() => mitPartnerSchema(
   buildLocalBusinessSchema(location.value, {
     publicUrl: (config.public.publicUrl as string) || "",
     path: route.path,
@@ -115,7 +124,10 @@ const localBusinessSchema = computed(() =>
       .filter((page) => (page?.ancestorSlugs?.length ?? 0) > 0)
       .map((page) => page?.name as string),
   }),
-);
+  partnerBetreiber.value,
+  brandName.value,
+  (config.public.publicUrl as string) || "",
+));
 
 // Schema.org VideoObject
 const videoSchema = computed(() => {
