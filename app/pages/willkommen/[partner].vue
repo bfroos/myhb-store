@@ -107,7 +107,7 @@ await fetchWithTreatments();
 
 // Kampagnenseite: nur über die Karte erreichbar, nicht in den Index.
 useSeoMeta({
-  title: `${p.betragEuro} € Guthaben – dein Geschenk von ${p.partner} | MY HEALTH & BEAUTY`,
+  title: `${p.betragEuro} € Guthaben – deine ${p.partner}-Gutscheinkarte | MY HEALTH & BEAUTY`,
   description: `MY HEALTH & BEAUTY jetzt ${p.wo}. Registriere dich und sichere dir ${p.betragEuro} € Guthaben für deine erste Behandlung.`,
   robots: "noindex, follow",
 });
