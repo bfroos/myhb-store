@@ -37,18 +37,28 @@ import { ColorTheme } from "~/lib/strapi/dto/enums";
 import type { StandortArztLink } from "#shared/standortAerzte";
 
 const props = defineProps<{
-  locationSlug: string;
+  /** Standortseite: Ärzte dieses Standorts. */
+  locationSlug?: string;
+  /** Ärzteseite (Nachtschicht 19.12.2026): Kollegen an den Standorten dieses Arztes. */
+  doctorSlug?: string;
 }>();
 
 const { locale } = useI18n();
-const { data } = await useFetch<{ doctors?: StandortArztLink[] }>(
-  () => `/api/standort-aerzte/${props.locationSlug}`,
-  { key: `standort-aerzte:${props.locationSlug}`, default: () => ({ doctors: [] }) },
-);
+const quelle = props.doctorSlug
+  ? { url: `/api/arzt-kollegen/${props.doctorSlug}`, key: `arzt-kollegen:${props.doctorSlug}` }
+  : { url: `/api/standort-aerzte/${props.locationSlug}`, key: `standort-aerzte:${props.locationSlug}` };
+const { data } = await useFetch<{ doctors?: StandortArztLink[] }>(quelle.url, {
+  key: quelle.key,
+  default: () => ({ doctors: [] }),
+});
 const doctors = computed(() => data.value?.doctors ?? []);
 // Standortnamen wechseln den Artikel („in den Köln Arcaden“, „in der
 // MediaPark Klinik“), deshalb ohne Namen.
-const title = computed(() => (locale.value === "en" ? "Our doctors at this location" : "Unsere Ärzte an diesem Standort"));
+const title = computed(() =>
+  props.doctorSlug
+    ? locale.value === "en" ? "More doctors at the same location" : "Weitere Ärzte am selben Standort"
+    : locale.value === "en" ? "Our doctors at this location" : "Unsere Ärzte an diesem Standort",
+);
 </script>
 
 <style scoped>

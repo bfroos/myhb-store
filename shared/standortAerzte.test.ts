@@ -1,6 +1,6 @@
 import { test } from "node:test";
 import assert from "node:assert/strict";
-import { fotoUrl, standortAerzteLinks } from "./standortAerzte.ts";
+import { fotoUrl, kollegenLinks, standortAerzteLinks } from "./standortAerzte.ts";
 
 const arzt = (vorname: string, slug: string | null, orte: string[], extra: Record<string, unknown> = {}) => ({
   academicTitle: "Dr.",
@@ -55,4 +55,28 @@ test("Initiale aus dem Nachnamen, sonst Vorname („Arzt Masoud“ → M)", () =
   assert.equal(d?.initial, "M");
   const [e] = standortAerzteLinks([arzt("Katharina", "k", ["x"], { academicTitle: "Ärztin", lastName: null })], "x");
   assert.equal(e?.initial, "K");
+});
+
+test("Kollegen: alle Ärzte der eigenen Standorte, ohne sich selbst, ohne Doppelte", () => {
+  const liste = [
+    arzt("Anna", "anna", ["koeln-arcaden", "leipzig"]),
+    arzt("Ben", "ben", ["koeln-arcaden"]),
+    arzt("Chef", "chef", ["koeln-arcaden", "leipzig", "berlin"]),
+    arzt("Dora", "dora", ["leipzig"]),
+    arzt("Fremd", "fremd", ["berlin"]),
+    arzt("Weg", "weg", ["leipzig"], { isActive: false }),
+    { ...arzt("Berater", "berater", ["koeln-arcaden"]), employeeType: "staff" },
+  ];
+  assert.deepEqual(
+    kollegenLinks(liste, "anna").map((d) => d.slug),
+    ["ben", "chef", "dora"],
+  );
+  assert.deepEqual(kollegenLinks(liste, "fremd").map((d) => d.slug), ["chef"]);
+});
+
+test("Kollegen: unbekannter oder leerer Slug gibt nichts", () => {
+  const liste = [arzt("Anna", "anna", ["koeln-arcaden"])];
+  assert.deepEqual(kollegenLinks(liste, "gibtsnicht"), []);
+  assert.deepEqual(kollegenLinks(liste, ""), []);
+  assert.deepEqual(kollegenLinks(null, "anna"), []);
 });
