@@ -90,3 +90,11 @@ test("absichtliche 410-Eintraege bleiben erhalten", () => {
     assert.equal(gone.has(path), true, path);
   }
 });
+
+test("keine Ziele auf dem alten Shopify-Shop (E24 #445: sonst drei Spruenge)", () => {
+  // shop.myhealthandbeauty.com leitet selbst weiter. Ziel immer das Endziel eintragen.
+  const hits = readJson("server/assets/redirects.json")
+    .filter((item) => (item.to ?? "").includes("shop.myhealthandbeauty.com"))
+    .map((item) => item.from);
+  assert.deepEqual(hits, []);
+});
