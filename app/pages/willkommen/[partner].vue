@@ -7,26 +7,27 @@
             v-if="location?.buildingImage && isMediaImage(location.buildingImage)"
             :media="location.buildingImage"
             :alt="`MY HEALTH & BEAUTY ${p.wo}`"
-            :sources="{ [ImageBreakpoint.MEDIUM]: ImageFormat.MEDIUM }"
+            :default-format="ImageFormat.MEDIUM"
             priority
           />
         </div>
         <div class="cl__heroText">
-          <p class="cl__eyebrow">Dein Geschenk von {{ p.partner }}</p>
-          <h1>{{ p.betragEuro }} € Guthaben für deine erste Behandlung</h1>
+          <p class="cl__eyebrow">Dein Gutschein aus dem {{ p.partner }} Store</p>
+          <h1>
+            <span class="pg__betrag">{{ p.betragEuro }}&nbsp;€ Guthaben</span>
+            für deine erste Behandlung
+          </h1>
           <p class="cl__lead">
-            MY HEALTH &amp; BEAUTY gibt es jetzt {{ p.wo }}. Ärztliche Ästhetik ohne
-            Wartezimmer: Faltenbehandlung, Hyaluron, Skinbooster und mehr, direkt beim Shoppen.
-          </p>
-          <p class="cl__lead">
-            Registriere dich einmal kurz in unserer App. Dein Guthaben liegt dann sofort in
-            deinem Konto, und du buchst deinen Termin, wann es dir passt.
+            Ärztliche Ästhetik von MY HEALTH &amp; BEAUTY gibt es jetzt {{ p.wo }}. Registriere
+            dich in der App, dann liegen deine {{ p.betragEuro }}&nbsp;€ in deinem Konto. Buchen
+            kannst du später.
           </p>
           <div class="cl__knoepfe">
             <a class="cl__knopf" :href="registrierungsUrl(p, 'hero')" @click="geklickt('hero')">
-              Jetzt registrieren &amp; {{ p.betragEuro }} € sichern
+              Registrieren &amp; {{ p.betragEuro }}&nbsp;€ sichern
             </a>
           </div>
+          <p class="pg__hinweis">Für Neukundinnen und Neukunden, einmal je Person.</p>
         </div>
       </section>
 
@@ -34,41 +35,39 @@
         <p class="cl__eyebrow">So einfach geht's</p>
         <ol class="cl__schritte">
           <li>
-            <span><strong>Registrieren.</strong> Kostenlos in der MY App, mit deiner Handynummer.
-              Der Gutscheincode ist schon eingetragen.</span>
+            <span><strong>Registrieren.</strong> In der MY App, mit deiner Handynummer. Der Code
+              ist schon eingetragen.</span>
           </li>
           <li>
-            <span><strong>Guthaben ist da.</strong> Deine {{ p.betragEuro }} € siehst du direkt in
-              der App.</span>
+            <span><strong>Guthaben ist da.</strong> Deine {{ p.betragEuro }}&nbsp;€ siehst du direkt
+              in der App.</span>
           </li>
           <li>
             <span><strong>Termin buchen, wann du willst.</strong> Das Guthaben wird beim Bezahlen
-              automatisch abgezogen.</span>
+              verrechnet.</span>
           </li>
         </ol>
         <div class="cl__knoepfe">
           <a class="cl__knopf" :href="registrierungsUrl(p, 'schritte')" @click="geklickt('schritte')">
-            {{ p.betragEuro }} € Guthaben aktivieren
+            Jetzt registrieren
           </a>
         </div>
       </section>
     </div>
   </div>
 
-  <BlockStandortAktion :city-slug="p.standort.citySlug" :location-slug="p.standort.locationSlug" />
-
   <BlockTreatmentTeasers v-if="fixedBlocks?.treatmentTeasers" v-bind="fixedBlocks.treatmentTeasers" />
 
   <UiLayoutSectionBlock spacing="sibling">
     <nav class="pg__links" aria-label="Mehr erfahren">
       <NuxtLinkLocale to="/preise" class="pg__link">
-        <strong>Alle Preise</strong><span>Was jede Behandlung kostet</span>
+        <span><strong>Alle Preise</strong><small>Was jede Behandlung kostet</small></span>
       </NuxtLinkLocale>
       <NuxtLinkLocale to="/behandlungen" class="pg__link">
-        <strong>Alle Behandlungen</strong><span>Was wir machen und wie es abläuft</span>
+        <span><strong>Alle Behandlungen</strong><small>Was wir machen und wie es abläuft</small></span>
       </NuxtLinkLocale>
       <NuxtLinkLocale :to="`/standorte/${p.standort.citySlug}/${p.standort.locationSlug}`" class="pg__link">
-        <strong>Der Standort</strong><span>Anfahrt, Öffnungszeiten, Ärztinnen und Ärzte</span>
+        <span><strong>Der Standort</strong><small>Anfahrt, Öffnungszeiten, Ärztinnen und Ärzte</small></span>
       </NuxtLinkLocale>
     </nav>
   </UiLayoutSectionBlock>
@@ -79,10 +78,10 @@
 
   <div class="cl pg pg--ende">
     <div class="cl__blatt pg__ende">
-      <h2>Deine {{ p.betragEuro }} € warten auf dich</h2>
+      <h2>Deine {{ p.betragEuro }}&nbsp;€ warten auf&nbsp;dich</h2>
       <div class="cl__knoepfe">
         <a class="cl__knopf" :href="registrierungsUrl(p, 'ende')" @click="geklickt('ende')">
-          Jetzt registrieren
+          Registrieren &amp; {{ p.betragEuro }}&nbsp;€ sichern
         </a>
       </div>
       <p class="pg__klein">{{ p.bedingungen }}</p>
@@ -92,7 +91,7 @@
 
 <script setup lang="ts">
 import { partnerGutscheinFuer, registrierungsUrl } from "#shared/partnerGutscheine";
-import { ImageBreakpoint, ImageFormat } from "~/lib/strapi/dto/enums";
+import { ImageFormat } from "~/lib/strapi/dto/enums";
 
 definePageMeta({ layout: "default" });
 
@@ -123,6 +122,17 @@ const geklickt = (ort: string) =>
 
 <style src="~/assets/css/club-seiten.css"></style>
 <style scoped>
+/* Wie die übrigen Blöcke als Karten, nicht randlos (Mobile-Review 18.12.2026). */
+.cl.pg {
+  background: transparent;
+  padding: var(--space-bento-gap-sm) var(--container-pad) 0;
+}
+.cl.pg--ende {
+  padding: var(--space-bento-gap) var(--container-pad) var(--space-bento-gap);
+}
+.pg .cl__blatt {
+  border-radius: var(--border-radius-card);
+}
 .pg__heroBild {
   min-height: 320px;
   background: var(--cl-puder);
@@ -134,30 +144,49 @@ const geklickt = (ort: string) =>
   height: 100%;
   object-fit: cover;
 }
-.pg .cl__lead + .cl__lead {
-  margin-top: -8px;
+.pg__betrag {
+  display: block;
+}
+.pg__hinweis {
+  margin: -8px 0 0;
+  font-size: 13px;
+  color: var(--cl-leise);
 }
 .pg__links {
-  display: grid;
-  gap: var(--space-400);
-  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  max-width: 1080px;
+  margin: 0 auto;
+  background: #fff;
+  border-radius: var(--border-radius-card);
+  padding: var(--space-200) var(--space-600);
 }
 .pg__link {
   display: flex;
-  flex-direction: column;
-  gap: 4px;
-  padding: var(--space-500);
-  border-radius: 16px;
-  background: #fff;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-500);
+  padding: var(--space-500) 0;
   color: inherit;
   text-decoration: none;
-  border: 1px solid var(--color-gray-200, #e5e5e5);
 }
-.pg__link:hover {
-  border-color: var(--color-gray-700, #444);
+.pg__link + .pg__link {
+  border-top: 1px solid var(--color-border-mute);
+}
+.pg__link::after {
+  content: "›";
+  font-size: 22px;
+  line-height: 1;
+  color: var(--color-text-muted);
+}
+.pg__link:hover strong {
+  text-decoration: underline;
 }
 .pg__link span {
-  color: var(--color-text-muted, #666);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+.pg__link small {
+  color: var(--color-text-muted);
   font-size: var(--font-sm);
 }
 .pg__ende {
@@ -168,6 +197,9 @@ const geklickt = (ort: string) =>
   align-items: center;
   gap: 20px;
 }
+.pg__ende h2 {
+  text-wrap: balance;
+}
 .pg__klein {
   margin: 0;
   max-width: 560px;
@@ -177,12 +209,70 @@ const geklickt = (ort: string) =>
 }
 @media (max-width: 767px) {
   .pg .cl__hero {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .pg__heroBild {
-    min-height: 220px;
-    max-height: 300px;
+    min-height: 0;
+    aspect-ratio: 2 / 1;
+    max-height: 24svh;
     overflow: hidden;
+  }
+  .pg__heroBild :deep(img) {
+    object-position: center 60%;
+  }
+  .pg .cl__heroText {
+    padding: var(--space-600) var(--space-600) var(--space-700);
+    gap: var(--space-400);
+  }
+  .pg h1 {
+    font-size: 22px;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+  }
+  .pg__betrag {
+    margin-bottom: var(--space-200);
+    font-size: clamp(34px, 10.5vw, 40px);
+    line-height: 1.05;
+    letter-spacing: -1px;
+  }
+  .pg .cl__lead {
+    font-size: 16px;
+    line-height: 1.55;
+  }
+  .pg .cl__knoepfe {
+    width: 100%;
+  }
+  .pg .cl__knopf {
+    display: block;
+    width: 100%;
+    text-align: center;
+    white-space: nowrap;
+    padding: 16px var(--space-500);
+    letter-spacing: 0.5px;
+  }
+  .pg__hinweis {
+    margin-top: -4px;
+    text-align: center;
+  }
+  .pg .cl__abschnitt {
+    padding: var(--space-700) var(--space-600);
+    gap: var(--space-600);
+  }
+  .pg .cl__schritte {
+    gap: var(--space-600);
+  }
+  .pg .cl__schritte li {
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: var(--space-400);
+    font-size: 16px;
+  }
+  .pg .cl__schritte li::before {
+    width: 32px;
+    height: 32px;
+    line-height: 32px;
+  }
+  .pg__links {
+    padding: var(--space-200) var(--space-500);
   }
 }
 </style>
