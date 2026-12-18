@@ -92,6 +92,7 @@
 <script setup lang="ts">
 import { partnerGutscheinFuer, registrierungsUrl } from "#shared/partnerGutscheine";
 import { ImageFormat } from "~/lib/strapi/dto/enums";
+import { setzeBuchungsGutschein } from "~/lib/buchungsGutschein";
 
 definePageMeta({ layout: "default" });
 
@@ -110,6 +111,11 @@ useSeoMeta({
   description: `MY HEALTH & BEAUTY jetzt ${p.wo}. Registriere dich und sichere dir ${p.betragEuro} € Guthaben für deine erste Behandlung.`,
   robots: "noindex, follow",
 });
+
+// Auch „Termin buchen“ auf dieser Seite trägt den Code, sonst fehlt das Guthaben,
+// wenn jemand direkt bucht und sich erst dabei registriert.
+onMounted(() => setzeBuchungsGutschein(p.code));
+onBeforeUnmount(() => setzeBuchungsGutschein(null));
 
 const { trackEvent } = useGoogleAnalytics();
 const geklickt = (ort: string) =>

@@ -53,3 +53,18 @@ export function registrierungsUrl(p: PartnerGutschein, ort: "hero" | "schritte" 
   url.searchParams.set("utm_content", ort);
   return url.toString();
 }
+
+/**
+ * Hängt `gutschein=<code>` an einen Buchungslink der App. Ein Code, der schon im
+ * Link steht, bleibt; ohne Code oder bei kaputter URL kommt der Link unverändert zurück.
+ */
+export function mitGutschein(url: string, code: string | null | undefined): string {
+  if (!code) return url;
+  try {
+    const u = new URL(url);
+    if (!u.searchParams.has("gutschein")) u.searchParams.set("gutschein", code);
+    return u.toString();
+  } catch {
+    return url;
+  }
+}
