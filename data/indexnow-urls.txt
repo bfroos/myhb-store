@@ -426,6 +426,7 @@ https://www.myhealthandbeauty.com/praxissoftware-aesthetische-medizin/kasse-goae
 https://www.myhealthandbeauty.com/praxissoftware-aesthetische-medizin/ki-telefonassistent
 https://www.myhealthandbeauty.com/praxissoftware-aesthetische-medizin/online-terminbuchung
 https://www.myhealthandbeauty.com/praxissoftware-aesthetische-medizin/preise
+https://www.myhealthandbeauty.com/praxissoftware-aesthetische-medizin/standort-check
 https://www.myhealthandbeauty.com/praxissoftware-aesthetische-medizin/vergleich
 https://www.myhealthandbeauty.com/preise
 https://www.myhealthandbeauty.com/produkte/anti-haarausfall/nctf-135-ha
@@ -789,14 +790,12 @@ https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/3-zonen-bo
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/baby-botox
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/barbie-botox
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/browlift
-https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/bunny-lines
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/erdbeerkinn
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/full-face-botox
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/gummy-smile
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/halsfalten-platysma
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/hyperhidrose-starkes-schwitzen
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/kraehenfuesse
-https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/lachfalten
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/lipflip
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/masseter
 https://www.myhealthandbeauty.com/standorte/koeln/koeln-arcaden/botox/migraenebehandlung
